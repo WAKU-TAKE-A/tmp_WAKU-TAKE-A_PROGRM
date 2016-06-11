@@ -349,6 +349,8 @@ Error message and password prompt
 
 <li>その他：忘れやすいけど便利なマクロ関数</li>
 
+<li>どんな場面で使うのか</li>
+
 <li>はじめに</li>
 
 <li>はじめまして、WAKU_TAKE_Aです。このサイトでは...</li>
@@ -6468,11 +6470,7 @@ Error message and password prompt
 <div status="complete" title="$:/Import">
 <pre>The following tiddlers were imported:
 
-# [[はじめに]]
-# [[はじめまして、WAKU_TAKE_Aです。このサイトでは...]]
-# [[マクロの順番]]
-# [[少しだけ注意点があります...]]
-# [[連絡先については...]]</pre>
+# [[使い方の例]]</pre>
 </div>
 <div title="$:/isEncrypted">
 <pre>no</pre>
@@ -8892,10 +8890,10 @@ Error message and password prompt
 <div created="20160528122312752" modified="20160609130206374" title="$:/state/tab-1749438307">
 <pre>$:/core/ui/ControlPanel/Appearance</pre>
 </div>
-<div created="20160528123807672" modified="20160609130641179" title="$:/state/tab/sidebar--1835078512">
+<div created="20160528123807672" modified="20160611095526491" title="$:/state/tab/sidebar--1835078512">
 <pre>$:/core/ui/SideBar/Recent</pre>
 </div>
-<div list="はじめに 目次 ImageJの便利なインターフェースについて" title="$:/StoryList">
+<div list="はじめに" title="$:/StoryList">
 <pre></pre>
 </div>
 <div created="20160528122415748" modified="20160528122415748" title="$:/temp/HidePluginWarning">
@@ -9371,7 +9369,7 @@ This plugin contains tools to help slice up long texts into individual tiddlers.
 <div created="20160609124340295" modified="20160609124340295" title="$:/view">
 <pre>zoomin</pre>
 </div>
-<div created="20160330151342481" list="ImageJの導入方法" modified="20160609124138201" tags="ImageJ" title="ImageJについて" type="text/x-tiddlywiki">
+<div created="20160330151342481" list="どんな場面で使うのか ImageJの導入方法" modified="20160611095625659" tags="ImageJ" title="ImageJについて" type="text/x-tiddlywiki">
 <pre>画像処理を行うにあたり、画像処理ライブラリや画像処理ソフトやは役に立つツールです。
 
 「[[HALCON|http://linx.jp/product/mvtec/halcon/]]」、「[[Matrox Imaging Library|https://ja.wikipedia.org/wiki/Matrox_Imaging_Library]]」、「[[eVision|https://ja.wikipedia.org/wiki/EVision]]」、「[[OpenCV|https://ja.wikipedia.org/wiki/OpenCV]]」、「[[ImageMagick|https://ja.wikipedia.org/wiki/ImageMagick]]」などは、画像処理ライブラリです。C、C++、C#、JAVAなどプログラム言語から扱えるものや、Pythonなどのスクリプト言語から扱えるものがあります。
@@ -9730,11 +9728,53 @@ Array.print(lst_fnms);
 **{{{open()}}}した後は、開いた画像がアクティブになっているので、直ちに{{{getTitle()}}}でウィンドウの名前を取得し、処理直前に{{{selectWindow()}}}するのが、基本の流れの一つ。&lt;br&gt;　
 </pre>
 </div>
-<div created="20160606033753913" modified="20160609123937252" tags="はじめに" title="はじめに" type="text/x-tiddlywiki">
+<div created="20160609044810784" modified="20160611100709107" tags="ImageJ" title="どんな場面で使うのか" type="text/x-tiddlywiki">
+<pre>私がどんなところで&quot;~ImageJ&quot;を使っているか、下にあげてみます。
+
+! 画像のビュアー
+対応している画像形式も多いです。[[DICOM|https://ja.wikipedia.org/wiki/DICOM]]ファイルなんて画像も表示できます。整形外科などのX線画像を、この形式でもらえることもあります。
+
+File ⇒ Open Next (Ctrl + Shit + O(ｵｰ))
+も便利です。
+
+[img[img/view_image_01.jpg]]
+
+! 画像の編集
+簡単な画像の編集なら問題ありません。パワーポイントの資料作り（切り出しとか）にも活躍しています。
+
+[img[img/edit_image_01.jpg]]
+
+! カメラから画像取り込み
+少々難易度が上がりますが、WEBカメラなら&quot;~OpenCV&quot;経由で、産業用カメラならC++のライブラリ経由で、取り込みます。カメラメーカーの標準のビュアーでは実現できない機能を簡単に実装することができます。
+
+下の画像はカメラから連続撮像した画像を表示しています。本サイトで、WEBカメラで連続撮像した画像を表示するサンプルプログラムを、載せれたらいいなと思っています。
+
+[img[img/capture_image_01.jpg]]
+
+! 画像の解析
+上のカメラから取り込んだ画像を解析します。
+背景除去 ⇒ 2値化 ⇒ ラベリング ⇒ ブロッブ解析
+みたいな感じのことを行います。
+
+[img[img/analyze_image_01.jpg]]
+
+! フォルダにある大量のファイルの解析
+上の画像の解析で導いた画像処理アルゴリズムを、大量の画像に対して行います。
+簡単なアルゴリズムなら、&quot;Batch Process&quot;を使いますが、複雑なものは自前でマクロを作成します。
+
+[img[img/batch_process_01.jpg]]
+
+!ちなみに
+仕事の内容は、研究などではなく、量産装置に関連した様々な検知や検査に関わる仕事です。
+
+複雑な画像処理（FFT、HOUGH変換など）は処理が遅くなるので使わないことが多いです。単純な処理が多いですが仕事のアウトプットの速度を求められます。マクロで、ささっと結果の出せる&quot;~ImageJ&quot;は手放せません。</pre>
+</div>
+<div created="20160606033753913" modified="20160611101447613" tags="はじめに" title="はじめに" type="text/x-tiddlywiki">
 <pre>&lt;&lt;slider chkはじめまして、WAKU_TAKE_Aです。このサイトでは...Panel はじめまして、WAKU_TAKE_Aです。このサイトでは... &quot;はじめまして、WAKU_TAKE_Aです。このサイトでは...(click)&quot;&gt;&gt;&lt;br&gt;　
 &lt;&lt;slider chk少しだけ注意点があります...Panel 少しだけ注意点があります... &quot;少しだけ注意点があります...(click)&quot;&gt;&gt;&lt;br&gt;　
 &lt;&lt;slider chk連絡先については...Panel 連絡先については... &quot;連絡先については...(click)&quot;&gt;&gt;&lt;br&gt;　
-[[目次はこちら|目次]]</pre>
+[[目次はこちら|目次]]
+[[最新の記事|どんな場面で使うのか]]</pre>
 </div>
 <div created="20160606034019662" modified="20160609123926028" tags="はじめに" title="はじめまして、WAKU_TAKE_Aです。このサイトでは..." type="text/x-tiddlywiki">
 <pre>「オンラインソフト」や「プログラミング」などについて、発信していけたらと考えています。手始めに、「~ImageJ」という画像処理ソフトについて書いていこうと思います。
@@ -9827,10 +9867,10 @@ jre\bin\javaw.exe
 （[[参考情報|http://imagej.1557.x6.nabble.com/Launcher-problem-td5006499.html]]）
 </pre>
 </div>
-<div created="20160606040621838" modified="20160609124009435" tags="はじめに" title="少しだけ注意点があります..." type="text/x-tiddlywiki">
+<div created="20160606040621838" modified="20160611101514293" tags="はじめに" title="少しだけ注意点があります..." type="text/x-tiddlywiki">
 <pre>本サイトでは、サンプルプログラムを載せる予定です。
 
-基本的に、[[MIT License|https://ja.wikipedia.org/wiki/MIT_License]]にしようと思っています。ここで重要なのは、「作者または著作権者は、ソフトウェアに関してなんら責任を負わない。」の部分です。人の健康や人命にかかわるソフトウェアには使わないことをお勧めします。</pre>
+基本的に、[[MIT License|https://ja.wikipedia.org/wiki/MIT_License]]にしようと思っています。ここで重要なのは、「作者または著作権者は、ソフトウェアに関してなんら責任を負わない。」の部分です。人の健康や人命にかかわるソフトウェアには使わないでください。</pre>
 </div>
 <div created="20160607101906843" list="ImageJについて マクロについて NetBeansによるPlugin作成" modified="20160607113116506" tags="" title="目次" type="text/x-tiddlywiki">
 <pre>!~ImageJ
