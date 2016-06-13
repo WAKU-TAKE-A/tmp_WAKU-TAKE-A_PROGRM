@@ -331,6 +331,8 @@ Error message and password prompt
 
 <li>$:/view</li>
 
+<li>8bit画像について</li>
+
 <li>ImageJについて</li>
 
 <li>ImageJの導入方法</li>
@@ -360,6 +362,8 @@ Error message and password prompt
 <li>マクロのデバッグ方法</li>
 
 <li>マクロの作り方</li>
+
+<li>画像処理のあれこれ</li>
 
 <li>作成したプラグインの置き場所</li>
 
@@ -8866,7 +8870,7 @@ Error message and password prompt
 <div created="20160529050030746" modified="20160529050034712" title="$:/state/folded/テスト">
 <pre>show</pre>
 </div>
-<div created="20160528131029571" modified="20160605140309929" title="$:/state/showeditpreview">
+<div created="20160528131029571" modified="20160613143446759" title="$:/state/showeditpreview">
 <pre>no</pre>
 </div>
 <div created="20160528123853493" modified="20160528123855038" title="$:/state/sidebar">
@@ -8890,7 +8894,7 @@ Error message and password prompt
 <div created="20160528122312752" modified="20160609130206374" title="$:/state/tab-1749438307">
 <pre>$:/core/ui/ControlPanel/Appearance</pre>
 </div>
-<div created="20160528123807672" modified="20160611095526491" title="$:/state/tab/sidebar--1835078512">
+<div created="20160528123807672" modified="20160613205020755" title="$:/state/tab/sidebar--1835078512">
 <pre>$:/core/ui/SideBar/Recent</pre>
 </div>
 <div list="はじめに" title="$:/StoryList">
@@ -9369,6 +9373,33 @@ This plugin contains tools to help slice up long texts into individual tiddlers.
 <div created="20160609124340295" modified="20160609124340295" title="$:/view">
 <pre>zoomin</pre>
 </div>
+<div created="20160613143201335" modified="20160613210301408" tags="ImageJ" title="8bit画像について" type="text/x-tiddlywiki">
+<pre>!8bit画像について
+デジタル画像について初心者の時、&quot;8bit画像&quot;と&quot;グレイスケール画像&quot;は同じであると思っていました。
+
+しかし、違うのです。
+
+そもそも&quot;8bit画像&quot;には、&quot;8bitカラー画像&quot;も存在しています。
+
+では、&quot;8bitグレイスケール画像&quot;と&quot;8bitカラー画像&quot;の違いは何でしょう？
+
+&quot;8bit画像&quot;のデータ部分は、カラーパレットの番号となっています。※1そのカラーパレットの特殊なタイプが、&quot;8bitグレイスケール画像&quot;となります。以下に図を用いて説明します。
+
+[img[img/ColorPallete01.png]]
+
+8bitグレイスケールのカラーパレットは、
+カラーパレットの0番目：(A,R,G,B) = (255,0,0,0)
+カラーパレットの1番目：(A,R,G,B) = (255,1,1,1)
+カラーパレットの2番目：(A,R,G,B) = (255,2,2,2)
+~
+カラーパレットの255番目：(A,R,G,B) = (255,255,255,255)
+
+繰り返しますが、カラーパレットの特殊なタイプが&quot;8bitカラー画像&quot;なのです。（たまたま？）カラーパレット番号と輝度値が一致しているので、&quot;8bitグレイスケール画像&quot;ではデータ部分を輝度値とみなして良いのです。
+
+----
+※1
+ちなみに、24bitカラー画像については、データ部分に輝度値が入っています。</pre>
+</div>
 <div created="20160330151342481" list="どんな場面で使うのか ImageJの導入方法" modified="20160611095625659" tags="ImageJ" title="ImageJについて" type="text/x-tiddlywiki">
 <pre>画像処理を行うにあたり、画像処理ライブラリや画像処理ソフトやは役に立つツールです。
 
@@ -9769,12 +9800,12 @@ File ⇒ Open Next (Ctrl + Shit + O(ｵｰ))
 
 複雑な画像処理（FFT、HOUGH変換など）は処理が遅くなるので使わないことが多いです。単純な処理が多いですが仕事のアウトプットの速度を求められます。マクロで、ささっと結果の出せる&quot;~ImageJ&quot;は手放せません。</pre>
 </div>
-<div created="20160606033753913" modified="20160613134244360" tags="はじめに" title="はじめに" type="text/x-tiddlywiki">
+<div created="20160606033753913" modified="20160613211411593" tags="はじめに" title="はじめに" type="text/x-tiddlywiki">
 <pre>&lt;&lt;slider chkはじめまして、WAKU_TAKE_Aです。このサイトでは...Panel はじめまして、WAKU_TAKE_Aです。このサイトでは... &quot;はじめまして、WAKU_TAKE_Aです。このサイトでは...(click)&quot;&gt;&gt;&lt;br&gt;　
 &lt;&lt;slider chk少しだけ注意点があります...Panel 少しだけ注意点があります... &quot;少しだけ注意点があります...(click)&quot;&gt;&gt;&lt;br&gt;　
 &lt;&lt;slider chk連絡先については...Panel 連絡先については... &quot;連絡先については...(click)&quot;&gt;&gt;&lt;br&gt;　
 [[目次はこちら|目次]]
-[[最新の記事|どんな場面で使うのか]]</pre>
+[[最新の記事|8bit画像について]]</pre>
 </div>
 <div created="20160606034019662" modified="20160613134332136" tags="はじめに" title="はじめまして、WAKU_TAKE_Aです。このサイトでは..." type="text/x-tiddlywiki">
 <pre>----
@@ -9839,6 +9870,9 @@ EXCELと同じようなマクロの記録が使えるというメリットがあ
 **ファイル名に「_（アンダーバー）」を必ず入れてください。&lt;br&gt;（こうしないと~ImageJから見えません）&lt;br&gt;[img[img/ImageJ_Macro_02.png]]&lt;br&gt;（↑一行目を削除してグレイスケール化 ⇒ シャープネス処理のマクロにしました。ファイル名は、test_.txt）
 **Help ⇒ Refresh Menu でPluginsに登録されます。&lt;br&gt;[img[img/ImageJ_Macro_03.png]]&lt;br&gt;　</pre>
 </div>
+<div created="20160613142949325" list="8bit画像について" modified="20160613143155337" tags="ImageJ" title="画像処理のあれこれ" type="text/x-tiddlywiki">
+<pre>&quot;~ImageJ&quot;に限定せず、画像処理の豆知識的なメモを書いていきます。</pre>
+</div>
 <div created="20160604135230758" modified="20160606114442541" tags="ImageJ" title="作成したプラグインの置き場所" type="text/x-tiddlywiki">
 <pre>作成したプラグイン（classファイル）、関連するjarファイルやdllファイルは、&quot;~ImageJ&quot;の適切なフォルダに設置する必要があります。
 
@@ -9874,7 +9908,7 @@ jre\bin\javaw.exe
 
 基本的に、[[MIT License|https://ja.wikipedia.org/wiki/MIT_License]]にしようと思っています。ここで重要なのは、「作者または著作権者は、ソフトウェアに関してなんら責任を負わない。」の部分です。人の健康や人命にかかわるソフトウェアには使わないでください。</pre>
 </div>
-<div created="20160607101906843" list="ImageJについて マクロについて NetBeansによるPlugin作成" modified="20160612003722877" tags="" title="目次" type="text/x-tiddlywiki">
+<div created="20160607101906843" list="ImageJについて マクロについて NetBeansによるPlugin作成 画像処理のあれこれ" modified="20160613210243160" tags="" title="目次" type="text/x-tiddlywiki">
 <pre>!~ImageJ
 [img[img/ImageJ_icon.png]]
 &lt;&lt;toc ImageJ &quot;list[]&quot;&gt;&gt;</pre>
