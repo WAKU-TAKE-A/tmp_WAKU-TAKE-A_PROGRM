@@ -349,11 +349,7 @@ Error message and password prompt
 
 <li>NetBeansのインストールについて</li>
 
-<li>その他：Pixel Inspection Tool</li>
-
-<li>その他：再帰的ファイルリスト取得マクロ</li>
-
-<li>その他：忘れやすいけど便利なマクロ関数</li>
+<li>Pixel Inspection Tool</li>
 
 <li>どんな場面で使うのか</li>
 
@@ -363,17 +359,23 @@ Error message and password prompt
 
 <li>マクロについて</li>
 
+<li>マクロのあれこれ</li>
+
 <li>マクロのデバッグ方法</li>
 
 <li>マクロの作り方</li>
 
 <li>画像処理のあれこれ</li>
 
+<li>再帰的ファイルリスト取得マクロ</li>
+
 <li>作成したプラグインの置き場所</li>
 
 <li>少しだけ注意点があります...</li>
 
 <li>背景除去について</li>
+
+<li>忘れやすいけど便利なマクロ関数</li>
 
 <li>目次</li>
 
@@ -6485,10 +6487,15 @@ Error message and password prompt
 <div created="20160528122946169" modified="20160609124356282" title="$:/DefaultTiddlers">
 <pre>はじめに</pre>
 </div>
-<div status="complete" title="$:/Import">
-<pre>The following tiddlers were imported:
-
-# [[使い方の例]]</pre>
+<div plugin-type="import" status="pending" title="$:/Import" type="application/json">
+<pre>{
+    &quot;tiddlers&quot;: {
+        &quot;Untitled&quot;: {
+            &quot;text&quot;: &quot;その他：再帰的ファイルリスト取得マクロ&quot;,
+            &quot;title&quot;: &quot;Untitled&quot;
+        }
+    }
+}</pre>
 </div>
 <div title="$:/isEncrypted">
 <pre>no</pre>
@@ -8908,10 +8915,10 @@ Error message and password prompt
 <div created="20160528122312752" modified="20160609130206374" title="$:/state/tab-1749438307">
 <pre>$:/core/ui/ControlPanel/Appearance</pre>
 </div>
-<div created="20160528123807672" modified="20160614103808234" title="$:/state/tab/sidebar--1835078512">
-<pre>$:/core/ui/SideBar/Tools</pre>
+<div created="20160528123807672" modified="20160614120322888" title="$:/state/tab/sidebar--1835078512">
+<pre>$:/core/ui/SideBar/More</pre>
 </div>
-<div list="はじめに 背景除去について" title="$:/StoryList">
+<div list="はじめに" title="$:/StoryList">
 <pre></pre>
 </div>
 <div created="20160528122415748" modified="20160528122415748" title="$:/temp/HidePluginWarning">
@@ -9384,10 +9391,10 @@ This plugin contains tools to help slice up long texts into individual tiddlers.
 <div created="20160603232229609" modified="20160603232231227" title="$:/themes/tiddlywiki/vanilla/settings/backgroundimagesize">
 <pre>auto</pre>
 </div>
-<div created="20160609124340295" modified="20160609124340295" title="$:/view">
+<div created="20160609124340295" modified="20160614120110467" title="$:/view">
 <pre>zoomin</pre>
 </div>
-<div created="20160613143201335" modified="20160613210301408" tags="ImageJ" title="8bit画像について" type="text/x-tiddlywiki">
+<div created="20160613143201335" modified="20160614120246866" tags="ImageJ 豆知識" title="8bit画像について" type="text/x-tiddlywiki">
 <pre>!8bit画像について
 デジタル画像について初心者の時、&quot;8bit画像&quot;と&quot;グレイスケール画像&quot;は同じであると思っていました。
 
@@ -9457,7 +9464,7 @@ Javaによる機能拡張ができるので、自作ライブラリを作成し�
 &quot;~ImageJ&quot;のメニュー ⇒ Help ⇒ ~ImageJ Website
 を実行しても本家のHPへアクセスすることができます。</pre>
 </div>
-<div created="20160604123837942" modified="20160607121955981" tags="ImageJ" title="ImageJの便利なインターフェースについて" type="text/x-tiddlywiki">
+<div created="20160604123837942" modified="20160614120228171" tags="ImageJ plugin" title="ImageJの便利なインターフェースについて" type="text/x-tiddlywiki">
 <pre>~ImageJプラグインを作成する際に、以下の3つの重要なインターフェースがあります。
 *ij.pugin.Pluginインターフェース
 *ij.plugin.filter.~PluginFilterインターフェース
@@ -9538,7 +9545,7 @@ public class ABCD implements ExtendedPlugInFilter
 
 ただのプログラミング上のルールにとどまらず、マクロからも呼び出せる強力なプラグインを作成することができます。</pre>
 </div>
-<div created="20160603141118217" modified="20160606115224014" tags="ImageJ" title="NetBeansでプラグイン（Hello World）" type="text/x-tiddlywiki">
+<div created="20160603141118217" modified="20160614120204610" tags="ImageJ plugin" title="NetBeansでプラグイン（Hello World）" type="text/x-tiddlywiki">
 <pre>~NetBeansを使って、「Hello World」の表示を行う&quot;~ImageJ&quot;プラグインを作ってみます。
 
 大まかな流れとしては、以下のようになります
@@ -9611,7 +9618,7 @@ Java言語や、&quot;~ImageJ&quot;のAPIなどの説明をどうするかを悩
 
 </pre>
 </div>
-<div created="20160607112444448" list="NetBeansのインストールについて [[NetBeansでプラグイン（Hello World）]] 作成したプラグインの置き場所 ImageJの便利なインターフェースについて" modified="20160607121124426" tags="ImageJ" title="NetBeansによるPlugin作成" type="text/x-tiddlywiki">
+<div created="20160607112444448" list="NetBeansのインストールについて [[NetBeansでプラグイン（Hello World）]] 作成したプラグインの置き場所 ImageJの便利なインターフェースについて" modified="20160614120141427" tags="ImageJ plugin" title="NetBeansによるPlugin作成" type="text/x-tiddlywiki">
 <pre>[[NetBeans|https://ja.wikipedia.org/wiki/NetBeans]]は、[[統合開発環境(IDE)|https://ja.wikipedia.org/wiki/%E7%B5%B1%E5%90%88%E9%96%8B%E7%99%BA%E7%92%B0%E5%A2%83]]です。無償のオープンソースソフトウェアです。
 
 &quot;~NetBeans&quot;は、基本的なJavaコンパイラを使っています（javacコマンド）。[[ビルドツール|https://ja.wikipedia.org/wiki/%E3%83%93%E3%83%AB%E3%83%89_%28%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2%29]]は[[Apache Ant|https://ja.wikipedia.org/wiki/Apache_Ant]]を使っています。 &quot;~ImageJ&quot;のソースファイルには、Ant用の&quot;build.xml&quot;が入っているくらいなので、Antを利用する&quot;~NetBeans&quot;とは非常に相性が良いです。
@@ -9622,7 +9629,7 @@ Javaの統合開発環境としては[[Eclipse|https://ja.wikipedia.org/wiki/Ecl
 &quot;~ImageJ&quot;のメニュー ⇒ Plugins ⇒ Compile and Run
 を実行することでもコンパイルできますが、デバッグするのは大変です。やはり、ブレークポイントを設定して、ステップ実行とかしたいですよね。</pre>
 </div>
-<div created="20160531102455557" modified="20160607112654213" tags="ImageJ" title="NetBeansのインストールについて" type="text/x-tiddlywiki">
+<div created="20160531102455557" modified="20160614120153890" tags="ImageJ plugin" title="NetBeansのインストールについて" type="text/x-tiddlywiki">
 <pre>&quot;~NetBeans&quot;のインストール方法について述べます。
 以下の2つをインストールします。
 
@@ -9676,7 +9683,7 @@ Google検索「netbeans」
 
 ダウンロード ページに&quot;JDK と ~NetBeans IDE Java SE バンドル&quot;というリンクがありますが、こちらのインストーラはJREが強制的にインストールされるので注意が必要です。</pre>
 </div>
-<div created="20160604125706500" modified="20160607113044726" tags="ImageJ" title="その他：Pixel Inspection Tool" type="text/x-tiddlywiki">
+<div created="20160604125706500" modified="20160614115901701" tags="ImageJ macro" title="Pixel Inspection Tool" type="text/x-tiddlywiki">
 <pre>[[Pixel Inspection Tool|http://rsb.info.nih.gov/ij/plugins/pixel-tool/index.html]]
 実は、この機能をずっと前から欲しいなと思っていました。
 
@@ -9691,87 +9698,6 @@ macro &quot;Pixel Inspector Built-in Tool&quot; {}
 あまり知られていない機能だと思います。
 
 [img[img/pixel-inspector.png]]</pre>
-</div>
-<div created="20160605135717453" modified="20160607114337972" tags="ImageJ" title="その他：再帰的ファイルリスト取得マクロ" type="text/x-tiddlywiki">
-<pre>サブフォルダも含めて、全てのファイルリストを取得したい場合があります。
-
-&quot;getFileList()&quot;は、直下のファイルリストしか取得することができません。
-
-[[&quot;getFileList()&quot;の説明|https://imagej.nih.gov/ij/developer/macro/functions.html#getFileList]]に&quot;the ~ListFilesRecursively macro&quot;のリンク先があります。それに少し手を加えたものを下にあげます。
-
-{{{
-function getFileListRecursively(dir, lst_fnms)
-{
-	list = getFileList(dir);
-	
-	for(i = 0; i &lt; list.length; i++)
-	{
-		if(endsWith(list[i], &quot;/&quot;))
-		{
-			listFiles(&quot;&quot; + dir + list[i]);
-		}
-		else
-		{
-			lst_fnms = Array.concat(lst_fnms,dir + list[i])
-		}
-	}
-	
-	return lst_fnms;
-}
-}}}
-
-使い方としては、以下のようになります。{{{lst_fnms}}}にファイルリストの結果が出力されます。
-
-{{{
-lst_fnms = newArray();
-dir = getDirectory(&quot;select dir&quot;);
-lst_fnms = getFileListRecursively(dir, lst_fnms);
-Array.print(lst_fnms);
-}}}</pre>
-</div>
-<div created="20160604144247414" modified="20160607113033731" tags="ImageJ" title="その他：忘れやすいけど便利なマクロ関数" type="text/x-tiddlywiki">
-<pre>!ダイアログ関連
-#''{{{File.openDialog(title)}}}''
-**ファイル選択ダイアログ&lt;br&gt;　
-#''{{{getDirectory(title)}}}''
-**フォルダ選択ダイアログ&lt;br&gt;　
-#''{{{showMessage(string)}}}'' / ''{{{waitForUser(string)}}}''
-**メッセージボックスを表示してマクロを一時停止する関数
-**{{{showMessage(string)}}}は、ダイアログが表示されている間、他の操作はできない
-**{{{waitForUser(string)}}}は、他の操作を行うことができる&lt;br&gt;　
-#''{{{exit(&quot;error message&quot;)}}}''
-**エラー表示用メッセージボックス、閉じたらマクロを終了する&lt;br&gt;　
-!いろいろな情報を取得する
-#''{{{getBoundingRect(offx, offy, width, height)}}}''
-**ROIを取得する&lt;br&gt;　
-#''{{{getProfile()}}}''
-**輝度の水平方向プロファイルを取得する
-**直前に、{{{setKeyDown(&quot;alt&quot;)}}}を実行することで、垂直方向プロファイルを取得することができる&lt;br&gt;　
-!Resultsテーブル
-#''{{{nResults}}}''
-**表の行数を返す&lt;br&gt;　
-#''{{{run(&quot;Clear Results&quot;)}}}''
-**表のクリア&lt;br&gt;　
-#''{{{setResult(ColTitle, RowNum, Value)}}}''
-**結果の表を作成する
-**{{{ColTitle}}}は文字列、{{{RowNum}}}は0からの整数、{{{Value}}}は数値
-**最低でも1列は、0行から順に埋めなくてはならない
-**2列目以降は、とびとびで入力可能、ただし、他は0で埋められる&lt;br&gt;　
-#''{{{getResult(ColTitle, RowNum)}}}''
-**値を取得&lt;br&gt;　
-#''{{{getResultString(ColTitle, RowNum)}}}''
-**文字列を取得&lt;br&gt;　
-#''{{{saveAs(&quot;Results&quot;, ファイル名)}}}''
-**保存（csv形式）&lt;br&gt;　
-!その他
-#''{{{setBatchMode(true or false or &quot;exit and display&quot;);}}}''
-**バッチモードで実行する
-**引数&lt;br&gt;true・・・バッチモードON&lt;br&gt;false・・・バッチモードOFF&lt;br&gt;&quot;exit and display&quot;・・・バッチモードをOFFにして、すべてのディスプレイを表示する
-**ON中は、OFF中より20倍近い速度で処理する&lt;br&gt;　
-#''{{{selectWindow(name)}}}''
-**ウィンドウをアクティブにします
-**{{{open()}}}した後は、開いた画像がアクティブになっているので、直ちに{{{getTitle()}}}でウィンドウの名前を取得し、処理直前に{{{selectWindow()}}}するのが、基本の流れの一つ。&lt;br&gt;　
-</pre>
 </div>
 <div created="20160609044810784" modified="20160611100709107" tags="ImageJ" title="どんな場面で使うのか" type="text/x-tiddlywiki">
 <pre>私がどんなところで&quot;~ImageJ&quot;を使っているか、下にあげてみます。
@@ -9837,7 +9763,7 @@ File ⇒ Open Next (Ctrl + Shit + O(ｵｰ))
 
 [img[img/maneki-neko_lefthand.png]]</pre>
 </div>
-<div created="20160607111014266" list="マクロの作り方 マクロのデバッグ方法 その他：忘れやすいけど便利なマクロ関数 その他：再帰的ファイルリスト取得マクロ [[その他：Pixel Inspection Tool]]" modified="20160607114511819" tags="ImageJ" title="マクロについて" type="text/x-tiddlywiki">
+<div created="20160607111014266" list="マクロの作り方 マクロのデバッグ方法 マクロのあれこれ" modified="20160614120020444" tags="ImageJ" title="マクロについて" type="text/x-tiddlywiki">
 <pre>~ImageJを使い慣れてくると、自動で処理するツールを自前で作りたくなってきます。
 
 簡単なものならばマクロがお勧めです。
@@ -9846,6 +9772,11 @@ File ⇒ Open Next (Ctrl + Shit + O(ｵｰ))
 EXCELと同じようなマクロの記録が使えるというメリットがあります。
 マクロの記録 ⇒ マクロの作成 ⇒ 自動実行
 なんて感じで、サクッとできてしまいます。</pre>
+</div>
+<div created="20160614115546059" modified="20160614115959180" tags="ImageJ macro" title="マクロのあれこれ" type="text/x-tiddlywiki">
+<pre>* [[忘れやすいけど便利なマクロ関数]]
+*[[再帰的ファイルリスト取得マクロ]]
+*[[Pixel Inspection Tool]]</pre>
 </div>
 <div created="20160605023731770" modified="20160607112145265" tags="ImageJ" title="マクロのデバッグ方法" type="text/x-tiddlywiki">
 <pre>マクロも作り慣れてくると、if文、for文などを利用した複雑なマクロを作るようになってきます。
@@ -9884,10 +9815,47 @@ EXCELと同じようなマクロの記録が使えるというメリットがあ
 **ファイル名に「_（アンダーバー）」を必ず入れてください。&lt;br&gt;（こうしないと~ImageJから見えません）&lt;br&gt;[img[img/ImageJ_Macro_02.png]]&lt;br&gt;（↑一行目を削除してグレイスケール化 ⇒ シャープネス処理のマクロにしました。ファイル名は、test_.txt）
 **Help ⇒ Refresh Menu でPluginsに登録されます。&lt;br&gt;[img[img/ImageJ_Macro_03.png]]&lt;br&gt;　</pre>
 </div>
-<div created="20160613142949325" list="8bit画像について 背景除去について" modified="20160614103202181" tags="ImageJ" title="画像処理のあれこれ" type="text/x-tiddlywiki">
+<div created="20160613142949325" list="8bit画像について 背景除去について" modified="20160614120314297" tags="ImageJ 豆知識" title="画像処理のあれこれ" type="text/x-tiddlywiki">
 <pre>&quot;~ImageJ&quot;に限定せず、画像処理の豆知識的なメモを書いていきます。</pre>
 </div>
-<div created="20160604135230758" modified="20160606114442541" tags="ImageJ" title="作成したプラグインの置き場所" type="text/x-tiddlywiki">
+<div created="20160605135717453" modified="20160614115827701" tags="ImageJ macro" title="再帰的ファイルリスト取得マクロ" type="text/x-tiddlywiki">
+<pre>サブフォルダも含めて、全てのファイルリストを取得したい場合があります。
+
+&quot;getFileList()&quot;は、直下のファイルリストしか取得することができません。
+
+[[&quot;getFileList()&quot;の説明|https://imagej.nih.gov/ij/developer/macro/functions.html#getFileList]]に&quot;the ~ListFilesRecursively macro&quot;のリンク先があります。それに少し手を加えたものを下にあげます。
+
+{{{
+function getFileListRecursively(dir, lst_fnms)
+{
+	list = getFileList(dir);
+	
+	for(i = 0; i &lt; list.length; i++)
+	{
+		if(endsWith(list[i], &quot;/&quot;))
+		{
+			listFiles(&quot;&quot; + dir + list[i]);
+		}
+		else
+		{
+			lst_fnms = Array.concat(lst_fnms,dir + list[i])
+		}
+	}
+	
+	return lst_fnms;
+}
+}}}
+
+使い方としては、以下のようになります。{{{lst_fnms}}}にファイルリストの結果が出力されます。
+
+{{{
+lst_fnms = newArray();
+dir = getDirectory(&quot;select dir&quot;);
+lst_fnms = getFileListRecursively(dir, lst_fnms);
+Array.print(lst_fnms);
+}}}</pre>
+</div>
+<div created="20160604135230758" modified="20160614120216562" tags="ImageJ plugin" title="作成したプラグインの置き場所" type="text/x-tiddlywiki">
 <pre>作成したプラグイン（classファイル）、関連するjarファイルやdllファイルは、&quot;~ImageJ&quot;の適切なフォルダに設置する必要があります。
 
 *classファイル
@@ -9922,7 +9890,7 @@ jre\bin\javaw.exe
 
 基本的に、[[MIT License|https://ja.wikipedia.org/wiki/MIT_License]]にしようと思っています。ここで重要なのは、「作者または著作権者は、ソフトウェアに関してなんら責任を負わない。」の部分です。人の健康や人命にかかわるソフトウェアには使わないでください。</pre>
 </div>
-<div created="20160614101644069" modified="20160614103704594" tags="ImageJ" title="背景除去について" type="text/x-tiddlywiki">
+<div created="20160614101644069" modified="20160614120258410" tags="ImageJ 豆知識" title="背景除去について" type="text/x-tiddlywiki">
 <pre>!背景除去について
 特徴抽出する前準備として、適切な背景除去（Substract Backgraound）を行うことは重要です。
 
@@ -10006,6 +9974,50 @@ FFTは奥が深いです。
 ※1
 移動体を抽出するような場合は、背景の画像を完全に除去することを目的にする場合だってあります。
 この場合、背景除去のアルゴリズムはまったく異なるものになります。</pre>
+</div>
+<div created="20160604144247414" modified="20160614115847341" tags="ImageJ macro" title="忘れやすいけど便利なマクロ関数" type="text/x-tiddlywiki">
+<pre>!ダイアログ関連
+#''{{{File.openDialog(title)}}}''
+**ファイル選択ダイアログ&lt;br&gt;　
+#''{{{getDirectory(title)}}}''
+**フォルダ選択ダイアログ&lt;br&gt;　
+#''{{{showMessage(string)}}}'' / ''{{{waitForUser(string)}}}''
+**メッセージボックスを表示してマクロを一時停止する関数
+**{{{showMessage(string)}}}は、ダイアログが表示されている間、他の操作はできない
+**{{{waitForUser(string)}}}は、他の操作を行うことができる&lt;br&gt;　
+#''{{{exit(&quot;error message&quot;)}}}''
+**エラー表示用メッセージボックス、閉じたらマクロを終了する&lt;br&gt;　
+!いろいろな情報を取得する
+#''{{{getBoundingRect(offx, offy, width, height)}}}''
+**ROIを取得する&lt;br&gt;　
+#''{{{getProfile()}}}''
+**輝度の水平方向プロファイルを取得する
+**直前に、{{{setKeyDown(&quot;alt&quot;)}}}を実行することで、垂直方向プロファイルを取得することができる&lt;br&gt;　
+!Resultsテーブル
+#''{{{nResults}}}''
+**表の行数を返す&lt;br&gt;　
+#''{{{run(&quot;Clear Results&quot;)}}}''
+**表のクリア&lt;br&gt;　
+#''{{{setResult(ColTitle, RowNum, Value)}}}''
+**結果の表を作成する
+**{{{ColTitle}}}は文字列、{{{RowNum}}}は0からの整数、{{{Value}}}は数値
+**最低でも1列は、0行から順に埋めなくてはならない
+**2列目以降は、とびとびで入力可能、ただし、他は0で埋められる&lt;br&gt;　
+#''{{{getResult(ColTitle, RowNum)}}}''
+**値を取得&lt;br&gt;　
+#''{{{getResultString(ColTitle, RowNum)}}}''
+**文字列を取得&lt;br&gt;　
+#''{{{saveAs(&quot;Results&quot;, ファイル名)}}}''
+**保存（csv形式）&lt;br&gt;　
+!その他
+#''{{{setBatchMode(true or false or &quot;exit and display&quot;);}}}''
+**バッチモードで実行する
+**引数&lt;br&gt;true・・・バッチモードON&lt;br&gt;false・・・バッチモードOFF&lt;br&gt;&quot;exit and display&quot;・・・バッチモードをOFFにして、すべてのディスプレイを表示する
+**ON中は、OFF中より20倍近い速度で処理する&lt;br&gt;　
+#''{{{selectWindow(name)}}}''
+**ウィンドウをアクティブにします
+**{{{open()}}}した後は、開いた画像がアクティブになっているので、直ちに{{{getTitle()}}}でウィンドウの名前を取得し、処理直前に{{{selectWindow()}}}するのが、基本の流れの一つ。&lt;br&gt;　
+</pre>
 </div>
 <div created="20160607101906843" list="ImageJについて マクロについて NetBeansによるPlugin作成 画像処理のあれこれ" modified="20160613210243160" tags="" title="目次" type="text/x-tiddlywiki">
 <pre>!~ImageJ
