@@ -117,6 +117,10 @@ Error message and password prompt
 
 <p>This <a class="tc-tiddlylink-external" href="http://tiddlywiki.com" target="_blank">TiddlyWiki</a> contains the following tiddlers:</p><p><ul>
 
+<li>_背景除去について_ゼロパディング</li>
+
+<li>_背景除去について_タイルミラー</li>
+
 <li>$:/config/AutoSave</li>
 
 <li>$:/config/DefaultSidebarTab</li>
@@ -371,6 +375,8 @@ Error message and password prompt
 
 <li>少しだけ注意点があります...</li>
 
+<li>背景除去について</li>
+
 <li>目次</li>
 
 <li>連絡先については...</li>
@@ -385,6 +391,14 @@ Error message and password prompt
 <!--~~ Ordinary tiddlers ~~-->
 
 <div id="storeArea" style="display:none;">
+<div created="20160614103810317" modified="20160614103832279" tags="" title="_背景除去について_ゼロパディング" type="text/x-tiddlywiki">
+<pre>0では無く、平均値をパディングする場合もあります。
+[img[img/SubBack08.bmp]]</pre>
+</div>
+<div created="20160614103837570" modified="20160614103902593" tags="" title="_背景除去について_タイルミラー">
+<pre>タイル状に並べるのですが、境界線で画像はミラー反転させます。
+[img[img/SubBack09.bmp]]</pre>
+</div>
 <div created="20160528122320868" modified="20160528122320868" title="$:/config/AutoSave">
 <pre>no</pre>
 </div>
@@ -8896,10 +8910,10 @@ Error message and password prompt
 <div created="20160528122312752" modified="20160609130206374" title="$:/state/tab-1749438307">
 <pre>$:/core/ui/ControlPanel/Appearance</pre>
 </div>
-<div created="20160528123807672" modified="20160613211456591" title="$:/state/tab/sidebar--1835078512">
+<div created="20160528123807672" modified="20160614103808234" title="$:/state/tab/sidebar--1835078512">
 <pre>$:/core/ui/SideBar/Open</pre>
 </div>
-<div list="$:/Import はじめに" title="$:/StoryList">
+<div list="はじめに 背景除去について" title="$:/StoryList">
 <pre></pre>
 </div>
 <div created="20160528122415748" modified="20160528122415748" title="$:/temp/HidePluginWarning">
@@ -9809,12 +9823,12 @@ File ⇒ Open Next (Ctrl + Shit + O(ｵｰ))
 
 複雑な画像処理（FFT、HOUGH変換など）は処理が遅くなるので使わないことが多いです。単純な処理が多いですが仕事のアウトプットの速度を求められます。マクロで、ささっと結果の出せる&quot;~ImageJ&quot;は手放せません。</pre>
 </div>
-<div created="20160606033753913" modified="20160613211411593" tags="はじめに" title="はじめに" type="text/x-tiddlywiki">
+<div created="20160606033753913" modified="20160614103242029" tags="はじめに" title="はじめに" type="text/x-tiddlywiki">
 <pre>&lt;&lt;slider chkはじめまして、WAKU_TAKE_Aです。このサイトでは...Panel はじめまして、WAKU_TAKE_Aです。このサイトでは... &quot;はじめまして、WAKU_TAKE_Aです。このサイトでは...(click)&quot;&gt;&gt;&lt;br&gt;　
 &lt;&lt;slider chk少しだけ注意点があります...Panel 少しだけ注意点があります... &quot;少しだけ注意点があります...(click)&quot;&gt;&gt;&lt;br&gt;　
 &lt;&lt;slider chk連絡先については...Panel 連絡先については... &quot;連絡先については...(click)&quot;&gt;&gt;&lt;br&gt;　
 [[目次はこちら|目次]]
-[[最新の記事|8bit画像について]]</pre>
+[[最新の記事はこちら|背景除去について]]</pre>
 </div>
 <div created="20160606034019662" modified="20160613134332136" tags="はじめに" title="はじめまして、WAKU_TAKE_Aです。このサイトでは..." type="text/x-tiddlywiki">
 <pre>----
@@ -9879,7 +9893,7 @@ EXCELと同じようなマクロの記録が使えるというメリットがあ
 **ファイル名に「_（アンダーバー）」を必ず入れてください。&lt;br&gt;（こうしないと~ImageJから見えません）&lt;br&gt;[img[img/ImageJ_Macro_02.png]]&lt;br&gt;（↑一行目を削除してグレイスケール化 ⇒ シャープネス処理のマクロにしました。ファイル名は、test_.txt）
 **Help ⇒ Refresh Menu でPluginsに登録されます。&lt;br&gt;[img[img/ImageJ_Macro_03.png]]&lt;br&gt;　</pre>
 </div>
-<div created="20160613142949325" list="8bit画像について" modified="20160613143155337" tags="ImageJ" title="画像処理のあれこれ" type="text/x-tiddlywiki">
+<div created="20160613142949325" list="8bit画像について 背景除去について" modified="20160614103202181" tags="ImageJ" title="画像処理のあれこれ" type="text/x-tiddlywiki">
 <pre>&quot;~ImageJ&quot;に限定せず、画像処理の豆知識的なメモを書いていきます。</pre>
 </div>
 <div created="20160604135230758" modified="20160606114442541" tags="ImageJ" title="作成したプラグインの置き場所" type="text/x-tiddlywiki">
@@ -9916,6 +9930,91 @@ jre\bin\javaw.exe
 本サイトでは、サンプルプログラムを載せる予定です。
 
 基本的に、[[MIT License|https://ja.wikipedia.org/wiki/MIT_License]]にしようと思っています。ここで重要なのは、「作者または著作権者は、ソフトウェアに関してなんら責任を負わない。」の部分です。人の健康や人命にかかわるソフトウェアには使わないでください。</pre>
+</div>
+<div created="20160614101644069" modified="20160614103704594" tags="ImageJ" title="背景除去について" type="text/x-tiddlywiki">
+<pre>!背景除去について
+特徴抽出する前準備として、適切な背景除去（Substract Backgraound）を行うことは重要です。
+
+ここでは、ノイズを消すとか、背景の画像自体を消す（背景のビルや山を消す）というより、以下のようなものを消すことを目的とします。※1
+*画像のなだらかなムラ
+*縞状のノイズ
+
+サンプル画像：
+[img[img/samp_Gradation1.bmp]]
+
+!Meanフィルタを利用した背景除去1
+;処理方法
+:{{{元画像 － Meanフィルタ（元画像） ＋ 平均輝度}}}&lt;br&gt;差分を取るので、事前にunsigned⇒signedにしておかないとデータが欠損します。~ImageJの場合は32bitで出力します。
+
+Meanフィルタ後の画像（フィルタのレンジは40）
+[img[img/SubBack01.bmp]]
+
+背景除去後
+[img[img/SubBack02.bmp]]
+
+!Meanフィルタを利用した背景除去2
+「Flat Field Correction（フラットフィールド補正）」による方法です。こちらは撮像後の画像処理というより、撮像時での補正を対象にしている手法のようです。1と違って割ります。
+
+;処理方法
+:{{{元画像 ／ Meanフィルタ（元画像） × 平均輝度}}}&lt;br&gt;最後に平均輝度をかけています。
+
+背景除去後
+[img[img/SubBack03.bmp]]
+
+「Meanフィルタを利用した背景除去」の1を使うか、2を使うかは、背景ノイズの種類によって変わるのだと思います。背景ノイズが加算的なら1だし、乗算的（CCDのムラ）なら2を使えば良いのでしょう。
+
+ただし、2は割り算がメインの処理なので、1より処理時間は多くかかります。
+
+!FFTを利用したバンドパスフィルタ
+;処理方法
+:{{{FFT -&gt; FFTデータに対してバンドパスフィルタ -&gt; 逆FFT}}}
+
+FFTデータ
+[img[img/SubBack04.bmp]]
+バンドパスフィルタ（~ImageJにて作成）
+[img[img/SubBack05.bmp]]
+逆FFT後
+[img[img/SubBack06.bmp]]
+
+上の逆FFT後の画像には、平均値フィルタを利用したものと比べてムラが残っています。これはラップアラウンド効果によるものです。
+
+これを防止する方法としては、FFT処理前に、ゼロパディング([[参考|_背景除去について_ゼロパディング]])や画像をタイル状に並べたり（[[参考|_背景除去について_タイルミラー]]）する前処理を行う方法があります。
+
+以下は画像をタイル状に並べる方法を行ったもの。
+[img[img/SubBack07.bmp]]
+端の方もムラが無くなっています。
+
+さらにFFTにおいては、フィルタにうまい細工を加えると縞状のノイズを消すことも可能です。
+
+縦線を付与したバンドパスフィルタ（~ImageJにて作成）
+[img[img/SubBack11.bmp]]
+逆FFT後
+[img[img/SubBack10.bmp]]
+縞状のノイズを消すことができました。
+
+FFTは奥が深いです。
+
+ただし、注意点としては、
+*万能ではありません
+*FFT自体の処理は時間がかかります。さらにパディングなんかしたら処理時間はさらにup。
+
+!Rolling Ball Algorithm
+;処理方法
+:[[Rolling Ball Algorithm |http://imagejdocu.tudor.lu/doku.php?id=gui:process:subtract_background]]&lt;br&gt;~ImageJの背景除去コマンドで採用されている方法です。
+
+アルゴリズムは、、、未勉強です。論文を読むか、http://rsbweb.nih.gov/ij/plugins/rolling-ball.html のコードを参考にすれば分かるはず。。。
+
+アルゴリズムについて、すこしだけ分かった部分を以下に説明します。
+[img[img/SubBack13.bmp]]
+輝度を高さとする3D表面を考えます。所望の径のボールを3D表面の下側を転がして、ボール外面の描く面を導き、除算します。Medianフィルタと同様に鋭いスパイク状のノイズを無視する効果が期待できます。
+
+処理後（最後に平均輝度を乗算しています）
+[img[img/SubBack12.bmp]]
+
+----
+※1
+移動体を抽出するような場合は、背景の画像を完全に除去することを目的にする場合だってあります。
+この場合、背景除去のアルゴリズムはまったく異なるものになります。</pre>
 </div>
 <div created="20160607101906843" list="ImageJについて マクロについて NetBeansによるPlugin作成 画像処理のあれこれ" modified="20160613210243160" tags="" title="目次" type="text/x-tiddlywiki">
 <pre>!~ImageJ
