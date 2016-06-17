@@ -339,6 +339,8 @@ Error message and password prompt
 
 <li>8bit画像について</li>
 
+<li>How_to_use_OpenCV_from_ImageJ</li>
+
 <li>ImageJについて</li>
 
 <li>ImageJの導入方法</li>
@@ -407,8 +409,8 @@ Error message and password prompt
 <div created="20160528130103675" modified="20160528130103675" title="$:/config/DefaultSidebarTab">
 <pre>$:/core/ui/SideBar/Recent</pre>
 </div>
-<div created="20160528130145141" modified="20160609124444993" title="$:/config/Navigation/UpdateAddressBar">
-<pre>no</pre>
+<div created="20160528130145141" modified="20160617141512511" title="$:/config/Navigation/UpdateAddressBar">
+<pre>permalink</pre>
 </div>
 <div created="20160529050015710" modified="20160529050015710" title="$:/config/PageControlButtons/Visibility/$:/core/ui/Buttons/close-all">
 <pre>show</pre>
@@ -8909,13 +8911,13 @@ Error message and password prompt
 <div created="20160528122359379" modified="20160528122428173" title="$:/state/tab-1342078386">
 <pre>$:/core/ui/ControlPanel/Plugins/Add/Plugins</pre>
 </div>
-<div created="20160528122312752" modified="20160609130206374" title="$:/state/tab-1749438307">
-<pre>$:/core/ui/ControlPanel/Appearance</pre>
+<div created="20160528122312752" modified="20160617141449493" title="$:/state/tab-1749438307">
+<pre>$:/core/ui/ControlPanel/Settings</pre>
 </div>
-<div created="20160528123807672" modified="20160614120527112" title="$:/state/tab/sidebar--1835078512">
+<div created="20160528123807672" modified="20160617145102730" title="$:/state/tab/sidebar--1835078512">
 <pre>$:/core/ui/SideBar/Open</pre>
 </div>
-<div list="はじめに" title="$:/StoryList">
+<div list="はじめに How_to_use_OpenCV_from_ImageJ" title="$:/StoryList">
 <pre></pre>
 </div>
 <div created="20160528122415748" modified="20160528122415748" title="$:/temp/HidePluginWarning">
@@ -9425,6 +9427,23 @@ svg.tc-image-new-button, svg.tc-image-options-button, svg.tc-image-save-button, 
 ※1
 ちなみに、24bitカラー画像については、データ部分に輝度値が入っています。</pre>
 </div>
+<div created="20160617134734238" modified="20160617145036796" tags="ImageJ plugin" title="How_to_use_OpenCV_from_ImageJ" type="text/vnd.tiddlywiki">
+<pre>Windows版OpenCVにはJava用のラッパーが用意されています。これを使って、OpenCVの関数を利用するプラグインを作ってみます。
+今回使った関数は、[[boundingRect()|http://opencv.jp/opencv-2svn/cpp/structural_analysis_and_shape_descriptors.html#cv-boundingrect]]です。
+
+今回は、以下の動画で説明します。（64bit、OpenCV3.1）
+
+&lt;iframe width=&quot;560&quot; height=&quot;315&quot; src=&quot;http://www.youtube.com/embed/jMDD9ER9dRs&quot; frameborder=&quot;0&quot; allowfullscreen&gt;&lt;/iframe&gt;
+
+サンプルプログラムとサンプル画像は以下にあります。（右クリックで保存してください）
+
+''サンプルプログラム (sample program)''&lt;br&gt;
+　　[[OCV__LoadLibrary.java|http://www.ne.jp/asahi/umi/noboru/img/OCV__LoadLibrary.java]] （Load library）&lt;br&gt;
+　　[[OCV_BoundingRect.java|http://www.ne.jp/asahi/umi/noboru/img/OCV_BoundingRect.java]] （boundingRect() sample）&lt;br&gt;
+''サンプル画像 (sample image)''&lt;br&gt;
+　　[[BoundingRect_Sample.png|http://www.ne.jp/asahi/umi/noboru/img/BoundingRect_Sample.png]]
+</pre>
+</div>
 <div created="20160330151342481" list="どんな場面で使うのか ImageJの導入方法" modified="20160611095625659" tags="ImageJ" title="ImageJについて" type="text/x-tiddlywiki">
 <pre>画像処理を行うにあたり、画像処理ライブラリや画像処理ソフトやは役に立つツールです。
 
@@ -9549,7 +9568,7 @@ public class ABCD implements ExtendedPlugInFilter
 
 ただのプログラミング上のルールにとどまらず、マクロからも呼び出せる強力なプラグインを作成することができます。</pre>
 </div>
-<div created="20160603141118217" modified="20160614120204610" tags="ImageJ plugin" title="NetBeansでプラグイン（Hello World）" type="text/x-tiddlywiki">
+<div created="20160603141118217" modified="20160617141303575" tags="ImageJ plugin" title="NetBeansでプラグイン（Hello World）" type="text/x-tiddlywiki">
 <pre>~NetBeansを使って、「Hello World」の表示を行う&quot;~ImageJ&quot;プラグインを作ってみます。
 
 大まかな流れとしては、以下のようになります
@@ -9565,10 +9584,10 @@ build.xmlは、ビルド時のさまざまな動作（タスク）を記述し�
 !1. 新規プロジェクトの作成
 (1) &quot;ファイル&quot; ⇒ &quot;新規プロジェクト&quot; ⇒ &quot;カテゴリー&quot; ⇒ &quot;Javaクラス・ライブラリ&quot; ⇒&quot;次&gt;&quot;
 
-(2) プロジェクト名を&quot;ij_plugins&quot; ⇒ 終了
-**例では、&quot;ij_plugins&quot;としましたが、好きな名前で構いません
+(2) プロジェクト名を&quot;ij_tools&quot; ⇒ 終了
+**例では、&quot;ij_tools&quot;としましたが、好きな名前で構いません※1
 
-(3) &quot;プロジェクト&quot;ウィンドウの&quot;ij_plugins&quot;を右クリックして、プロバティを開きます
+(3) &quot;プロジェクト&quot;ウィンドウの&quot;ij_tools&quot;を右クリックして、プロバティを開きます
 
 (4) ライブラリの設定
 ** Javaプラットフォームを選択します。もし新しく追加する場合は、&quot;プラットフォームの管理&quot; ⇒ &quot;プラットフォームの追加&quot;を行ってください。
@@ -9586,7 +9605,7 @@ build.xmlは、ビルド時のさまざまな動作（タスク）を記述し�
 
 今回は、[[こちら|http://www.ne.jp/asahi/umi/noboru/img/hello_world.java]]からJavaファイルをダウンロードして、”ファイル”ウィンドウのsrcフォルダに、ダウンロードした&quot;hello_world.java&quot;をドラッグ＆ドロップします。
 
-Java言語や、&quot;~ImageJ&quot;のAPIなどの説明をどうするかを悩みましたが、とりあえずはJavaファイルをダウンロードする方法をとることにしました。
+Java言語や、&quot;~ImageJ&quot;のAPIなどの説明は次回以降にしようと思います。
 
 !3. Ant用&quot;build.xml&quot;の編集
 ”ファイル”ウィンドウの&quot;build.xml&quot;のプラスマークをクリックして展開し、&quot;compile&quot;をクリックします。少し上に、&quot;-post-compile&quot;のターゲットがあります。
@@ -9619,10 +9638,14 @@ Java言語や、&quot;~ImageJ&quot;のAPIなどの説明をどうするかを悩
 クリックすると、
 [img[img/hello_world_02.jpg]]
 
+----
+※1
+名前に「plugins」の語句が入らないようにしてください。試してみれば分かりますが、プラグインが~ImageJのメニューに登録される階層がおかしくなります。（場合があります）
+
 
 </pre>
 </div>
-<div created="20160607112444448" list="NetBeansのインストールについて [[NetBeansでプラグイン（Hello World）]] 作成したプラグインの置き場所 ImageJの便利なインターフェースについて" modified="20160614120141427" tags="ImageJ plugin" title="NetBeansによるPlugin作成" type="text/x-tiddlywiki">
+<div created="20160607112444448" list="NetBeansのインストールについて [[NetBeansでプラグイン（Hello World）]] 作成したプラグインの置き場所 ImageJの便利なインターフェースについて How_to_use_OpenCV_from_ImageJ" modified="20160617143414831" tags="ImageJ plugin" title="NetBeansによるPlugin作成" type="text/x-tiddlywiki">
 <pre>[[NetBeans|https://ja.wikipedia.org/wiki/NetBeans]]は、[[統合開発環境(IDE)|https://ja.wikipedia.org/wiki/%E7%B5%B1%E5%90%88%E9%96%8B%E7%99%BA%E7%92%B0%E5%A2%83]]です。無償のオープンソースソフトウェアです。
 
 &quot;~NetBeans&quot;は、基本的なJavaコンパイラを使っています（javacコマンド）。[[ビルドツール|https://ja.wikipedia.org/wiki/%E3%83%93%E3%83%AB%E3%83%89_%28%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2%29]]は[[Apache Ant|https://ja.wikipedia.org/wiki/Apache_Ant]]を使っています。 &quot;~ImageJ&quot;のソースファイルには、Ant用の&quot;build.xml&quot;が入っているくらいなので、Antを利用する&quot;~NetBeans&quot;とは非常に相性が良いです。
@@ -9744,12 +9767,12 @@ File ⇒ Open Next (Ctrl + Shit + O(ｵｰ))
 
 複雑な画像処理（FFT、HOUGH変換など）は処理が遅くなるので使わないことが多いです。単純な処理が多いですが仕事のアウトプットの速度を求められます。マクロで、ささっと結果の出せる&quot;~ImageJ&quot;は手放せません。</pre>
 </div>
-<div created="20160606033753913" modified="20160614103242029" tags="はじめに" title="はじめに" type="text/x-tiddlywiki">
+<div created="20160606033753913" modified="20160617144857309" tags="はじめに" title="はじめに" type="text/x-tiddlywiki">
 <pre>&lt;&lt;slider chkはじめまして、WAKU_TAKE_Aです。このサイトでは...Panel はじめまして、WAKU_TAKE_Aです。このサイトでは... &quot;はじめまして、WAKU_TAKE_Aです。このサイトでは...(click)&quot;&gt;&gt;&lt;br&gt;　
 &lt;&lt;slider chk少しだけ注意点があります...Panel 少しだけ注意点があります... &quot;少しだけ注意点があります...(click)&quot;&gt;&gt;&lt;br&gt;　
 &lt;&lt;slider chk連絡先については...Panel 連絡先については... &quot;連絡先については...(click)&quot;&gt;&gt;&lt;br&gt;　
 [[目次はこちら|目次]]
-[[最新の記事はこちら|背景除去について]]</pre>
+[[最新の記事はこちら|How_to_use_OpenCV_from_ImageJ]]</pre>
 </div>
 <div created="20160606034019662" modified="20160613134332136" tags="はじめに" title="はじめまして、WAKU_TAKE_Aです。このサイトでは..." type="text/x-tiddlywiki">
 <pre>----
@@ -9894,7 +9917,7 @@ jre\bin\javaw.exe
 
 基本的に、[[MIT License|https://ja.wikipedia.org/wiki/MIT_License]]にしようと思っています。ここで重要なのは、「作者または著作権者は、ソフトウェアに関してなんら責任を負わない。」の部分です。人の健康や人命にかかわるソフトウェアには使わないでください。</pre>
 </div>
-<div created="20160614101644069" modified="20160614120258410" tags="ImageJ 豆知識" title="背景除去について" type="text/x-tiddlywiki">
+<div created="20160614101644069" modified="20160616150900718" tags="ImageJ 豆知識" title="背景除去について" type="text/x-tiddlywiki">
 <pre>!背景除去について
 特徴抽出する前準備として、適切な背景除去（Substract Backgraound）を行うことは重要です。
 
@@ -9902,26 +9925,29 @@ jre\bin\javaw.exe
 *画像のなだらかなムラ
 *縞状のノイズ
 
-サンプル画像：
+元画像
 [img[img/samp_Gradation1.bmp]]
 
 !Meanフィルタを利用した背景除去1
 ;処理方法
-:{{{元画像 － Meanフィルタ（元画像） ＋ 平均輝度}}}&lt;br&gt;差分を取るので、事前にunsigned⇒signedにしておかないとデータが欠損します。~ImageJの場合は32bitで出力します。
+:{{{元画像 － Meanフィルタ ＋ 平均輝度}}}&lt;br&gt;差分を取るので、事前にunsigned⇒signedにしておかないとデータが欠損します。~ImageJの場合は32bitで出力します。
 
-Meanフィルタ後の画像（フィルタのレンジは40）
+元画像にMeanフィルタ処理をした画像（フィルタのレンジは40）
 [img[img/SubBack01.bmp]]
 
-背景除去後
+処理後の画像
 [img[img/SubBack02.bmp]]
 
 !Meanフィルタを利用した背景除去2
 「Flat Field Correction（フラットフィールド補正）」による方法です。こちらは撮像後の画像処理というより、撮像時での補正を対象にしている手法のようです。1と違って割ります。
 
 ;処理方法
-:{{{元画像 ／ Meanフィルタ（元画像） × 平均輝度}}}&lt;br&gt;最後に平均輝度をかけています。
+:{{{元画像 ／ Meanフィルタ × 平均輝度}}}&lt;br&gt;最後に平均輝度をかけています。
 
-背景除去後
+元画像にMeanフィルタ処理をした画像（フィルタのレンジは40）
+[img[img/SubBack01.bmp]]
+
+処理後の画像
 [img[img/SubBack03.bmp]]
 
 「Meanフィルタを利用した背景除去」の1を使うか、2を使うかは、背景ノイズの種類によって変わるのだと思います。背景ノイズが加算的なら1だし、乗算的（CCDのムラ）なら2を使えば良いのでしょう。
@@ -9943,7 +9969,7 @@ FFTデータ
 
 これを防止する方法としては、FFT処理前に、ゼロパディング([[参考|_背景除去について_ゼロパディング]])や画像をタイル状に並べたり（[[参考|_背景除去について_タイルミラー]]）する前処理を行う方法があります。
 
-以下は画像をタイル状に並べる方法を行ったもの。
+以下は画像をタイル状に並べる前処理を行ったものです。
 [img[img/SubBack07.bmp]]
 端の方もムラが無くなっています。
 
@@ -10023,7 +10049,7 @@ FFTは奥が深いです。
 **{{{open()}}}した後は、開いた画像がアクティブになっているので、直ちに{{{getTitle()}}}でウィンドウの名前を取得し、処理直前に{{{selectWindow()}}}するのが、基本の流れの一つ。&lt;br&gt;　
 </pre>
 </div>
-<div created="20160607101906843" list="ImageJについて マクロについて NetBeansによるPlugin作成 画像処理のあれこれ" modified="20160613210243160" tags="" title="目次" type="text/x-tiddlywiki">
+<div created="20160607101906843" list="ImageJについて マクロについて NetBeansによるPlugin作成 画像処理のあれこれ" modified="20160617141610442" tags="" title="目次" type="text/x-tiddlywiki">
 <pre>!~ImageJ
 [img[img/ImageJ_icon.png]]
 &lt;&lt;toc ImageJ &quot;list[]&quot;&gt;&gt;</pre>
