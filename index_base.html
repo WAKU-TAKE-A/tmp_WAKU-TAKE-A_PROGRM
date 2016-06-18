@@ -353,6 +353,10 @@ Error message and password prompt
 
 <li>Pixel Inspection Tool</li>
 
+<li>TiddlyWiki Classicの記法について</li>
+
+<li>TiddlyWiki5の記法について</li>
+
 <li>どんな場面で使うのか</li>
 
 <li>はじめに</li>
@@ -8917,10 +8921,10 @@ Error message and password prompt
 <div created="20160528122312752" modified="20160617141449493" title="$:/state/tab-1749438307">
 <pre>$:/core/ui/ControlPanel/Settings</pre>
 </div>
-<div created="20160528123807672" modified="20160617144843333" title="$:/state/tab/sidebar--1835078512">
-<pre>$:/core/ui/SideBar/Recent</pre>
+<div created="20160528123807672" modified="20160618081828479" title="$:/state/tab/sidebar--1835078512">
+<pre>$:/core/ui/SideBar/Open</pre>
 </div>
-<div list="はじめに How_to_use_OpenCV_from_ImageJ" title="$:/StoryList">
+<div list="TiddlyWiki5の記法について はじめに 目次 How_to_use_OpenCV_from_ImageJ" title="$:/StoryList">
 <pre></pre>
 </div>
 <div created="20160528122415748" modified="20160528122415748" title="$:/temp/HidePluginWarning">
@@ -9423,21 +9427,33 @@ This plugin contains tools to help slice up long texts into individual tiddlers.
 ※1
 ちなみに、24bitカラー画像については、データ部分に輝度値が入っています。</pre>
 </div>
-<div created="20160617134734238" modified="20160617145036796" tags="ImageJ plugin" title="How_to_use_OpenCV_from_ImageJ" type="text/vnd.tiddlywiki">
+<div created="20160617134734238" modified="20160618081452908" tags="ImageJ plugin" title="How_to_use_OpenCV_from_ImageJ" type="text/vnd.tiddlywiki">
 <pre>Windows版OpenCVにはJava用のラッパーが用意されています。これを使って、OpenCVの関数を利用するプラグインを作ってみます。
 今回使った関数は、[[boundingRect()|http://opencv.jp/opencv-2svn/cpp/structural_analysis_and_shape_descriptors.html#cv-boundingrect]]です。
 
 今回は、以下の動画で説明します。（64bit、OpenCV3.1）
 
-&lt;iframe width=&quot;560&quot; height=&quot;315&quot; src=&quot;http://www.youtube.com/embed/jMDD9ER9dRs&quot; frameborder=&quot;0&quot; allowfullscreen&gt;&lt;/iframe&gt;
+&lt;iframe width=&quot;560&quot; height=&quot;315&quot; src=&quot;http://www.youtube.com/embed/MSeVE_0RYM8&quot; frameborder=&quot;0&quot; allowfullscreen&gt;&lt;/iframe&gt;
 
 サンプルプログラムとサンプル画像は以下にあります。（右クリックで保存してください）
 
-''サンプルプログラム (sample program)''&lt;br&gt;
-　　[[OCV__LoadLibrary.java|http://www.ne.jp/asahi/umi/noboru/img/OCV__LoadLibrary.java]] （Load library）&lt;br&gt;
-　　[[OCV_BoundingRect.java|http://www.ne.jp/asahi/umi/noboru/img/OCV_BoundingRect.java]] （boundingRect() sample）&lt;br&gt;
-''サンプル画像 (sample image)''&lt;br&gt;
-　　[[BoundingRect_Sample.png|http://www.ne.jp/asahi/umi/noboru/img/BoundingRect_Sample.png]]
+;サンプルプログラム (sample programs)
+:[[OCV__LoadLibrary.java|http://www.ne.jp/asahi/umi/noboru/img/OCV__LoadLibrary.java]] （Load library）
+:[[OCV_BoundingRect.java|http://www.ne.jp/asahi/umi/noboru/img/OCV_BoundingRect.java]] （boundingRect() sample）
+;サンプル画像 (sample image)
+:[[BoundingRect_Sample.png|http://www.ne.jp/asahi/umi/noboru/img/BoundingRect_Sample.png]]
+
+!簡単な説明
+;25秒、ダウンロード
+:バージョン3.0以上でラベリング関数が利用できるようになります。
+;1分、プロジェクトの名前
+:プロジェクトの名前に「plugins」のキーワードは入れない方が良いです。プラグインがImageJに登録される階層がおかしくなる場合があります。
+;2分20秒、プロバティ設定
+:「コンパイル後にJARをビルド」のチェックを外しています。外さない場合は、「コンパイル後のタスク」において、moveをcopyに変更してください。
+;4分35秒、コーディング
+:今回は設定部分に注目しています。コーディングについては説明しません。しかし今後、サンプルプログラムをアップして簡単な説明を書くような形式で、発信できたら良いなと思っています。
+
+
 </pre>
 </div>
 <div created="20160330151342481" list="どんな場面で使うのか ImageJの導入方法" modified="20160611095625659" tags="ImageJ" title="ImageJについて" type="text/x-tiddlywiki">
@@ -9721,6 +9737,14 @@ macro &quot;Pixel Inspector Built-in Tool&quot; {}
 あまり知られていない機能だと思います。
 
 [img[img/pixel-inspector.png]]</pre>
+</div>
+<div created="20160618081752933" modified="20160618081947640" tags="help" title="TiddlyWiki Classicの記法について">
+<pre>;参考URL
+:[[熱血＠メモの「メモ/TiddlyWiki/整形ルール」|http://nekketu.com/id_memo/page/%E3%83%A1%E3%83%A2/TiddlyWiki/%E6%95%B4%E5%BD%A2%E3%83%AB%E3%83%BC%E3%83%AB]]</pre>
+</div>
+<div created="20160618081303152" modified="20160618082029288" tags="help" title="TiddlyWiki5の記法について">
+<pre>;参考URL
+:[[TiddlyWiki5を使ってみようの「TiddlyWiki5の記法の簡単まとめ」|http://bacchus.ivory.ne.jp/bourbon/?p=378]]</pre>
 </div>
 <div created="20160609044810784" modified="20160611100709107" tags="ImageJ" title="どんな場面で使うのか" type="text/x-tiddlywiki">
 <pre>私がどんなところで&quot;~ImageJ&quot;を使っているか、下にあげてみます。
