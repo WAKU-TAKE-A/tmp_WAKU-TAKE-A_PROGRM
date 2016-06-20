@@ -4,16 +4,16 @@ import ij.gui.GenericDialog;
 import ij.gui.Roi;
 import ij.measure.ResultsTable;
 import ij.plugin.filter.ExtendedPlugInFilter;
-import static ij.plugin.filter.PlugInFilter.DOES_8G;
-import static ij.plugin.filter.PlugInFilter.DONE;
 import ij.plugin.filter.PlugInFilterRunner;
 import ij.process.ImageProcessor;
+import java.util.ArrayList;
+import java.util.List;
 import org.opencv.core.MatOfPoint;
 import org.opencv.core.Point;
+import org.opencv.core.Rect;
 import org.opencv.imgproc.Imgproc;
-import java.util.List;
-import java.util.ArrayList;
-import org.opencv.core.Rect; 
+import static ij.plugin.filter.PlugInFilter.DOES_8G;
+import static ij.plugin.filter.PlugInFilter.DONE;
 
 /*
  * The MIT License
@@ -52,7 +52,7 @@ public class OCV_BoundingRect implements ExtendedPlugInFilter
     private ImagePlus impSrc = null;
     private String name_cmd = null;
 
-    /* 
+    /*
      * @see ij.plugin.filter.ExtendedPlugInFilter#setNPasses(int)
      */
     @Override
@@ -61,18 +61,18 @@ public class OCV_BoundingRect implements ExtendedPlugInFilter
         // do nothing
     }
 
-    /* 
+    /*
      * @see ij.plugin.filter.ExtendedPlugInFilter#showDialog(ij.ImagePlus, java.lang.String, ij.plugin.filter.PlugInFilterRunner)
      */
     @Override
     public int showDialog(ImagePlus imp, String cmd, PlugInFilterRunner prf)
     {
         name_cmd = cmd;
-    
+
         GenericDialog gd = new GenericDialog(name_cmd + "...");
         gd.addCheckbox("enable_set_roi", enSetRoi);
         gd.showDialog();
-        
+
         if (gd.wasCanceled())
         {
             return DONE;
@@ -84,7 +84,7 @@ public class OCV_BoundingRect implements ExtendedPlugInFilter
         }
     }
 
-    /* 
+    /*
      * @see ij.plugin.filter.PlugInFilter#run(ij.process.ImageProcessor)
      */
     @Override
@@ -110,7 +110,7 @@ public class OCV_BoundingRect implements ExtendedPlugInFilter
 
         if(lstPt.isEmpty())
         {
-                return;
+            return;
         }
 
         pts.fromList(lstPt);
@@ -118,7 +118,7 @@ public class OCV_BoundingRect implements ExtendedPlugInFilter
         showData(rect);
     }
 
-    /* 
+    /*
      * @see ij.plugin.filter.PlugInFilter#setup(java.lang.String, ij.ImagePlus)
      */
     @Override
@@ -129,7 +129,7 @@ public class OCV_BoundingRect implements ExtendedPlugInFilter
             IJ.error("Library is not loaded.");
             return DONE;
         }
-        
+
         if (imp == null)
         {
             IJ.noImage();
@@ -141,7 +141,7 @@ public class OCV_BoundingRect implements ExtendedPlugInFilter
             return DOES_8G;
         }
     }
-    
+
     private void showData(Rect rect)
     {
         ResultsTable rt = new ResultsTable() ;
@@ -156,7 +156,7 @@ public class OCV_BoundingRect implements ExtendedPlugInFilter
         rt.addValue("BX", rect.x);
         rt.addValue("BY", rect.y);
         rt.addValue("Width", rect.width);
-        rt.addValue("Height", rect.height); 
+        rt.addValue("Height", rect.height);
         rt.show("Results");
     }
 }
