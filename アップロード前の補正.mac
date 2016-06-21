@@ -1,0 +1,6 @@
+﻿// サイドバーの初期表示変更
+S_Replace('<pre>$:/core/ui/SideBar/Tools</pre>', '<pre>$:/core/ui/SideBar/Open</pre>', 56);
+// アクセスカウンターの登録
+S_Replace('<pre>★☆■□</pre>', '<pre><IMG SRC="http://cgi.www.ne.jp/cgi-bin/Count.cgi?df=index.dat&dd=D&prgb=172;172;172&tr=Y&ft=0" ALT=""></pre>', 56);
+S_Replace('★☆■□', '', 56);
+S_ReDraw(0); // 再描画
