@@ -41,6 +41,7 @@ import org.opencv.imgproc.Imgproc;
 /**
  * convexHull (OpenCV)
  * @author WAKU_TAKE_A
+ * @version 0.9.1.0
  */
 public class OCV_ConvexHull implements ExtendedPlugInFilter
 {
@@ -83,7 +84,7 @@ public class OCV_ConvexHull implements ExtendedPlugInFilter
             enCW = (boolean)gd.getNextBoolean();
             enSetRoi = (boolean)gd.getNextBoolean();
 
-            return IJ.setupDialog(imp, DOES_8G);
+            return DOES_8G;
         }
     }
 

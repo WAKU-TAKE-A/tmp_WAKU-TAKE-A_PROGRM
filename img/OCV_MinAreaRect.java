@@ -41,15 +41,18 @@ import org.opencv.imgproc.Imgproc;
 /**
  * minAreaRect (OpenCV)
  * @author WAKU_TAKE_A
+ * @version 0.9.1.0
  */
 public class OCV_MinAreaRect implements ExtendedPlugInFilter
 {
     // static var.
     private static boolean enSetRoi;
+    private static boolean enRefTbl = true;
 
     // var.
     private ImagePlus impSrc = null;
     private String name_cmd = null;
+    private int nPass;
 
     /*
      * @see ij.plugin.filter.ExtendedPlugInFilter#setNPasses(int)
@@ -57,7 +60,7 @@ public class OCV_MinAreaRect implements ExtendedPlugInFilter
     @Override
     public void setNPasses(int arg0)
     {
-        // do nothing
+        nPass = arg0;
     }
 
     /*
@@ -70,6 +73,7 @@ public class OCV_MinAreaRect implements ExtendedPlugInFilter
 
         GenericDialog gd = new GenericDialog(name_cmd + "...");
         gd.addCheckbox("enable_set_roi", enSetRoi);
+        gd.addCheckbox("enable_refresh_table", enRefTbl);
         gd.showDialog();
 
         if (gd.wasCanceled())
@@ -79,7 +83,9 @@ public class OCV_MinAreaRect implements ExtendedPlugInFilter
         else
         {
             enSetRoi = (boolean)gd.getNextBoolean();
-            return IJ.setupDialog(imp, DOES_8G);
+            enRefTbl = (boolean)gd.getNextBoolean();
+            
+            return IJ.setupDialog(imp, DOES_8G); // Displays a "Process all images?" dialog
         }
     }
 
@@ -143,7 +149,12 @@ public class OCV_MinAreaRect implements ExtendedPlugInFilter
 
     private void showData(RotatedRect rect)
     {
-        ResultsTable rt = new ResultsTable() ;
+        ResultsTable rt = ResultsTable.getResultsTable();
+
+        if(rt == null || rt.getCounter() == 0)
+        {
+            rt = new ResultsTable();
+        }
 
         if(enSetRoi)
         {
@@ -168,6 +179,11 @@ public class OCV_MinAreaRect implements ExtendedPlugInFilter
 
             PolygonRoi proi = new PolygonRoi(xPoints, yPoints, Roi.POLYGON);
             impSrc.setRoi(proi);
+        }
+        
+        if(enRefTbl && 1 == nPass)
+        {
+            rt.reset();
         }
 
         rt.incrementCounter();

@@ -12,8 +12,6 @@ import org.opencv.core.MatOfPoint;
 import org.opencv.core.Point;
 import org.opencv.core.Rect;
 import org.opencv.imgproc.Imgproc;
-import static ij.plugin.filter.PlugInFilter.DOES_8G;
-import static ij.plugin.filter.PlugInFilter.DONE;
 
 /*
  * The MIT License
@@ -42,15 +40,18 @@ import static ij.plugin.filter.PlugInFilter.DONE;
 /**
  * boundingRect (OpenCV)
  * @author WAKU_TAKE_A
+ * @version 0.9.1.0
  */
 public class OCV_BoundingRect implements ExtendedPlugInFilter
 {
     // static var.
     private static boolean enSetRoi;
+    private static boolean enRefTbl = true;
 
     // var.
     private ImagePlus impSrc = null;
     private String name_cmd = null;
+    private int nPass;
 
     /*
      * @see ij.plugin.filter.ExtendedPlugInFilter#setNPasses(int)
@@ -58,7 +59,7 @@ public class OCV_BoundingRect implements ExtendedPlugInFilter
     @Override
     public void setNPasses(int arg0)
     {
-        // do nothing
+        nPass = arg0;
     }
 
     /*
@@ -71,6 +72,7 @@ public class OCV_BoundingRect implements ExtendedPlugInFilter
 
         GenericDialog gd = new GenericDialog(name_cmd + "...");
         gd.addCheckbox("enable_set_roi", enSetRoi);
+        gd.addCheckbox("enable_refresh_table", enRefTbl);
         gd.showDialog();
 
         if (gd.wasCanceled())
@@ -80,7 +82,9 @@ public class OCV_BoundingRect implements ExtendedPlugInFilter
         else
         {
             enSetRoi = (boolean)gd.getNextBoolean();
-            return IJ.setupDialog(imp, DOES_8G);
+            enRefTbl = (boolean)gd.getNextBoolean();
+            
+            return IJ.setupDialog(imp, DOES_8G); // Displays a "Process all images?" dialog
         }
     }
 
@@ -110,7 +114,7 @@ public class OCV_BoundingRect implements ExtendedPlugInFilter
 
         if(lstPt.isEmpty())
         {
-            return;
+                return;
         }
 
         pts.fromList(lstPt);
@@ -144,12 +148,23 @@ public class OCV_BoundingRect implements ExtendedPlugInFilter
 
     private void showData(Rect rect)
     {
-        ResultsTable rt = new ResultsTable() ;
+        
+        ResultsTable rt = ResultsTable.getResultsTable();
 
+        if(rt == null || rt.getCounter() == 0)
+        {
+            rt = new ResultsTable();
+        }
+       
         if(enSetRoi)
         {
             Roi roi = new Roi(rect.x, rect.y, rect.width, rect.height);
             impSrc.setRoi(roi);
+        }
+        
+        if(enRefTbl && 1 == nPass)
+        {
+            rt.reset();
         }
 
         rt.incrementCounter();

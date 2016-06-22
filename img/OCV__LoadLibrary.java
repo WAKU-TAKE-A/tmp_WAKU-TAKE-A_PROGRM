@@ -32,6 +32,7 @@ import org.opencv.core.Core;
 /**
  * load library
  * @author WAKU_TAKE_A
+ * @version 0.9.1.0
  */
 public class OCV__LoadLibrary implements ExtendedPlugInFilter
 {
