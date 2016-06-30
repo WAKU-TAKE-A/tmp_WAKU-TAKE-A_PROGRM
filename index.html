@@ -363,15 +363,13 @@ Error message and password prompt
 
 <li>8bit画像について</li>
 
-<li>ExtendedPluginFilterの動作を確認しよう！</li>
+<li>How_to_use_OpenCV_from_ImageJ</li>
 
 <li>How_to_use_OpenCV_from_ImageJ_eng</li>
 
 <li>How_to_use_OpenCV_from_ImageJ_part_2_eng</li>
 
-<li>ImageJからOpenCVを利用する方法</li>
-
-<li>ImageJからOpenCVを利用する方法2</li>
+<li>How_to_use_OpenCV_from_ImageJ_Part2</li>
 
 <li>ImageJについて</li>
 
@@ -380,6 +378,8 @@ Error message and password prompt
 <li>ImageJの導入方法と使い方</li>
 
 <li>ImageJの便利なインターフェースについて</li>
+
+<li>Let's_check_the_operation_of_ExtendedPlugInFilter</li>
 
 <li>NetBeansでプラグイン（Hello World）</li>
 
@@ -9021,7 +9021,7 @@ Error message and password prompt
 <div created="20160623122519534" modified="20160628100712944" title="$:/state/tab/moresidebar-401116514">
 <pre>$:/core/ui/MoreSideBar/Shadows</pre>
 </div>
-<div created="20160528123807672" modified="20160629212722794" title="$:/state/tab/sidebar--1835078512">
+<div created="20160528123807672" modified="20160630154618307" title="$:/state/tab/sidebar--1835078512">
 <pre>$:/core/ui/SideBar/Open</pre>
 </div>
 <div created="20160628102126071" modified="20160629150004548" title="$:/state/toc/ImageJ-ImageJについて--162784193">
@@ -9036,13 +9036,13 @@ Error message and password prompt
 <div created="20160628102415005" modified="20160628102641219" title="$:/state/toc/ImageJ-画像処理のあれこれ--162784193">
 <pre>close</pre>
 </div>
-<div created="20160628151241665" modified="20160629151642505" title="$:/state/toc/TiddlyWiki-TiddlyWikiについて--1374422427">
-<pre>open</pre>
+<div created="20160628151241665" modified="20160629213944954" title="$:/state/toc/TiddlyWiki-TiddlyWikiについて--1374422427">
+<pre>close</pre>
 </div>
 <div created="20160628102117807" modified="20160628102638235" title="$:/state/toc/マクロについて-マクロのあれこれ--162784193">
 <pre>close</pre>
 </div>
-<div list="TopPage" title="$:/StoryList">
+<div list="$:/Import TopPage TiddlyWikiの記事 TiddlyWikiの導入方法と新しいTiddlerの作り方" title="$:/StoryList">
 <pre></pre>
 </div>
 <div created="20160528122415748" modified="20160528122415748" title="$:/temp/HidePluginWarning">
@@ -9555,29 +9555,39 @@ svg.tc-image-new-button, svg.tc-image-options-button, svg.tc-image-save-button, 
 ※1
 ちなみに、24bitカラー画像については、データ部分に輝度値が入っています。</pre>
 </div>
-<div created="20160626132343935" modified="20160628101451973" tags="NetBeansによるPlugin作成" title="ExtendedPluginFilterの動作を確認しよう！" type="text/vnd.tiddlywiki">
-<pre>ExtendedPluginFilterは、ImageJにおいて非常に重要なインターフェースです。他にもインターフェースはありますが、とりあえずこれを覚えておけば、他のものは推測できると思います。詳細な説明は[[ImageJの便利なインターフェースについて]]をご覧ください。
+<div created="20160617134734238" modified="20160630153601700" tags="NetBeansによるPlugin作成" title="How_to_use_OpenCV_from_ImageJ" type="text/vnd.tiddlywiki">
+<pre>Windows版OpenCVにはJava用のラッパーが用意されています。これを使って、OpenCVの関数を利用するプラグインを作ってみます。
+今回使った関数は、「[[boundingRect()|http://opencv.jp/opencv-2svn/cpp/structural_analysis_and_shape_descriptors.html#cv-boundingrect]]」です。
 
-プログラミング~動作確認までを行った動画を作成しましたので、ご覧ください。
+以下の動画で説明します。
 
-&lt;iframe width=&quot;560&quot; height=&quot;315&quot; src=&quot;http://www.youtube.com/embed/JB6wTTqLFT8&quot; frameborder=&quot;0&quot; allowfullscreen&gt;&lt;/iframe&gt;
+&lt;iframe width=&quot;560&quot; height=&quot;315&quot; src=&quot;http://www.youtube.com/embed/MSeVE_0RYM8&quot; frameborder=&quot;0&quot; allowfullscreen&gt;&lt;/iframe&gt;
 
 サンプルプログラムとサンプル画像は以下にあります。（右クリックで保存してください）
 
-;サンプルプログラム
-:[[EX_ExtPlgFlt.java|http://www.ne.jp/asahi/umi/noboru/img/EX_ExtPlgFlt.java]] 
-;サンプル画像
-:[[ExtendedPlugInFilter_Sample0.png|http://www.ne.jp/asahi/umi/noboru/img/ExtendedPlugInFilter_Sample0.png]] 
-:[[ExtendedPlugInFilter_Sample1.png|http://www.ne.jp/asahi/umi/noboru/img/ExtendedPlugInFilter_Sample1.png]] 
-:[[ExtendedPlugInFilter_Sample2.png|http://www.ne.jp/asahi/umi/noboru/img/ExtendedPlugInFilter_Sample2.png]] 
+;サンプルプログラム (sample programs)
+:[[OCV__LoadLibrary.java|http://www.ne.jp/asahi/umi/noboru/img/OCV__LoadLibrary.java]] （Load library）
+:[[OCV_BoundingRect.java|http://www.ne.jp/asahi/umi/noboru/img/OCV_BoundingRect.java]] （boundingRect() sample）
+;サンプル画像 (sample image)
+:[[BoundingRect_Sample.png|http://www.ne.jp/asahi/umi/noboru/img/BoundingRect_Sample.png]]
 
-あと動画の途中で出てくる、build.xmlの編集内容は以下の通りです。
+!簡単な説明
+;25秒、ダウンロード
+:バージョン3.0以上でラベリング関数が利用できるようになります。
+;1分、プロジェクトの名前
+:プロジェクトの名前に「plugins」のキーワードは入れない方が良いです。プラグインがImageJに登録される階層がおかしくなる場合があります。
+;2分20秒、プロバティ設定
+:「コンパイル後にJARをビルド」のチェックを外しています。外さない場合は、「コンパイル後のタスク」において、moveをcopyに変更してください。
+;4分35秒、コーディング
+:今回は設定部分に注目しています。コーディングについては説明しません。しかし今後、サンプルプログラムをアップして簡単な説明を書くような形式で、発信できたら良いなと思っています。
 
-```xml
-    &lt;move todir=&quot;plugins&quot;&gt;
-        &lt;fileset dir=&quot;${build.classes.dir}&quot; includes=&quot;EX_*.class&quot;/&gt;
-    &lt;/move&gt;
-```</pre>
+----
+プログラムの変更履歴
+
+2016/06/22 ver0.9.1.0&lt;br&gt;
+*バージョン番号を付与しました&lt;br&gt;
+*結果の表を新規に作成するかどうかのフラグを追加しました&lt;br&gt;
+*スタック画像に対応しました&lt;br&gt;</pre>
 </div>
 <div created="20160622124123052" modified="20160628102138479" tags="english" title="How_to_use_OpenCV_from_ImageJ_eng">
 <pre>The OpenCV of the Windows version has been wrapper for Java. Using that, I created plugin using &quot;boundingRect()&quot; function  of OpenCV.
@@ -9641,41 +9651,7 @@ Change history of programs
 *Added a flag indicating whether or not it possible to create new&lt;br&gt;
 *It supported a stack image&lt;br&gt;</pre>
 </div>
-<div created="20160617134734238" modified="20160628101506420" tags="NetBeansによるPlugin作成" title="ImageJからOpenCVを利用する方法" type="text/vnd.tiddlywiki">
-<pre>Windows版OpenCVにはJava用のラッパーが用意されています。これを使って、OpenCVの関数を利用するプラグインを作ってみます。
-今回使った関数は、「[[boundingRect()|http://opencv.jp/opencv-2svn/cpp/structural_analysis_and_shape_descriptors.html#cv-boundingrect]]」です。
-
-以下の動画で説明します。
-
-&lt;iframe width=&quot;560&quot; height=&quot;315&quot; src=&quot;http://www.youtube.com/embed/MSeVE_0RYM8&quot; frameborder=&quot;0&quot; allowfullscreen&gt;&lt;/iframe&gt;
-
-サンプルプログラムとサンプル画像は以下にあります。（右クリックで保存してください）
-
-;サンプルプログラム (sample programs)
-:[[OCV__LoadLibrary.java|http://www.ne.jp/asahi/umi/noboru/img/OCV__LoadLibrary.java]] （Load library）
-:[[OCV_BoundingRect.java|http://www.ne.jp/asahi/umi/noboru/img/OCV_BoundingRect.java]] （boundingRect() sample）
-;サンプル画像 (sample image)
-:[[BoundingRect_Sample.png|http://www.ne.jp/asahi/umi/noboru/img/BoundingRect_Sample.png]]
-
-!簡単な説明
-;25秒、ダウンロード
-:バージョン3.0以上でラベリング関数が利用できるようになります。
-;1分、プロジェクトの名前
-:プロジェクトの名前に「plugins」のキーワードは入れない方が良いです。プラグインがImageJに登録される階層がおかしくなる場合があります。
-;2分20秒、プロバティ設定
-:「コンパイル後にJARをビルド」のチェックを外しています。外さない場合は、「コンパイル後のタスク」において、moveをcopyに変更してください。
-;4分35秒、コーディング
-:今回は設定部分に注目しています。コーディングについては説明しません。しかし今後、サンプルプログラムをアップして簡単な説明を書くような形式で、発信できたら良いなと思っています。
-
-----
-プログラムの変更履歴
-
-2016/06/22 ver0.9.1.0&lt;br&gt;
-*バージョン番号を付与しました&lt;br&gt;
-*結果の表を新規に作成するかどうかのフラグを追加しました&lt;br&gt;
-*スタック画像に対応しました&lt;br&gt;</pre>
-</div>
-<div created="20160621015712353" modified="20160628101522772" tags="NetBeansによるPlugin作成" title="ImageJからOpenCVを利用する方法2" type="text/vnd.tiddlywiki">
+<div created="20160621015712353" modified="20160630153713156" tags="NetBeansによるPlugin作成" title="How_to_use_OpenCV_from_ImageJ_Part2" type="text/vnd.tiddlywiki">
 <pre>今回は以下の関数のサンプルプログラムを作成しました。ImageJの標準では利用できない機能だと思います。
 
 ;convexHull()
@@ -9712,7 +9688,7 @@ Change history of programs
 *スタック画像に対応しました&lt;br&gt;
 </pre>
 </div>
-<div created="20160330151342481" list="どんな場面で使うのか ImageJの導入方法" modified="20160628101822137" tags="ImageJ" title="ImageJについて" type="text/x-tiddlywiki">
+<div created="20160330151342481" list="どんな場面で使うのか TiddlyWikiの導入方法と新しいTiddlerの作り方" modified="20160630153408045" tags="ImageJ" title="ImageJについて" type="text/x-tiddlywiki">
 <pre>画像処理を行うにあたり、画像処理ライブラリや画像処理ソフトやは役に立つツールです。
 
 「[[HALCON|http://linx.jp/product/mvtec/halcon/]]」、「[[Matrox Imaging Library|https://ja.wikipedia.org/wiki/Matrox_Imaging_Library]]」、「[[eVision|https://ja.wikipedia.org/wiki/EVision]]」、「[[OpenCV|https://ja.wikipedia.org/wiki/OpenCV]]」、「[[ImageMagick|https://ja.wikipedia.org/wiki/ImageMagick]]」などは、画像処理ライブラリです。C、C++、C#、JAVAなどプログラム言語から扱えるものや、Pythonなどのスクリプト言語から扱えるものがあります。
@@ -9735,10 +9711,10 @@ GUIから扱える画像処理ソフトが珍しいのに加え、パブリッ�
 
 Javaによる機能拡張ができるので、自作ライブラリを作成したり、~OpenCVを使って足りない機能を追加したり、[[JNI|https://ja.wikipedia.org/wiki/Java_Native_Interface]]や[[JNA|https://ja.wikipedia.org/wiki/Java_Native_Access]]を使ってネC言語のライブラリを利用することが可能です。</pre>
 </div>
-<div created="20160607101906843" list="ImageJについて マクロについて NetBeansによるPlugin作成 画像処理のあれこれ" modified="20160628103801404" tags="" title="ImageJの記事" type="text/x-tiddlywiki">
+<div created="20160607101906843" list="ImageJについて マクロについて NetBeansによるPlugin作成 画像処理のあれこれ" modified="20160630153723214" tags="" title="ImageJの記事" type="text/x-tiddlywiki">
 <pre>[img[img/ImageJ_icon.png]]
 
-&lt;&lt;toc-selective-expandable &quot;ImageJ&quot;&gt;&gt;</pre>
+&lt;&lt;toc &quot;ImageJ&quot; &quot;list[]&quot;&gt;&gt;</pre>
 </div>
 <div created="20160530114516260" modified="20160628122914877" tags="ImageJについて" title="ImageJの導入方法と使い方" type="text/x-tiddlywiki">
 <pre>世の中には、良心的なサイトが数多くあります。
@@ -9841,6 +9817,30 @@ public class ABCD implements ExtendedPlugInFilter
 
 ただのプログラミング上のルールにとどまらず、マクロからも呼び出せる強力なプラグインを作成することができます。</pre>
 </div>
+<div created="20160626132343935" modified="20160630153524589" tags="NetBeansによるPlugin作成" title="Let's_check_the_operation_of_ExtendedPlugInFilter" type="text/vnd.tiddlywiki">
+<pre>ExtendedPluginFilterは、ImageJにおいて非常に重要なインターフェースです。他にもインターフェースはありますが、とりあえずこれを覚えておけば、他のものは推測できると思います。詳細な説明は[[ImageJの便利なインターフェースについて]]をご覧ください。
+
+プログラミング~動作確認までを行った動画を作成しましたので、ご覧ください。
+
+&lt;iframe width=&quot;560&quot; height=&quot;315&quot; src=&quot;http://www.youtube.com/embed/JB6wTTqLFT8&quot; frameborder=&quot;0&quot; allowfullscreen&gt;&lt;/iframe&gt;
+
+サンプルプログラムとサンプル画像は以下にあります。（右クリックで保存してください）
+
+;サンプルプログラム
+:[[EX_ExtPlgFlt.java|http://www.ne.jp/asahi/umi/noboru/img/EX_ExtPlgFlt.java]] 
+;サンプル画像
+:[[ExtendedPlugInFilter_Sample0.png|http://www.ne.jp/asahi/umi/noboru/img/ExtendedPlugInFilter_Sample0.png]] 
+:[[ExtendedPlugInFilter_Sample1.png|http://www.ne.jp/asahi/umi/noboru/img/ExtendedPlugInFilter_Sample1.png]] 
+:[[ExtendedPlugInFilter_Sample2.png|http://www.ne.jp/asahi/umi/noboru/img/ExtendedPlugInFilter_Sample2.png]] 
+
+あと動画の途中で出てくる、build.xmlの編集内容は以下の通りです。
+
+```xml
+    &lt;move todir=&quot;plugins&quot;&gt;
+        &lt;fileset dir=&quot;${build.classes.dir}&quot; includes=&quot;EX_*.class&quot;/&gt;
+    &lt;/move&gt;
+```</pre>
+</div>
 <div created="20160603141118217" modified="20160628101405836" tags="NetBeansによるPlugin作成" title="NetBeansでプラグイン（Hello World）" type="text/x-tiddlywiki">
 <pre>~NetBeansを使って、「Hello World」の表示を行う&quot;~ImageJ&quot;プラグインを作ってみます。
 
@@ -9918,7 +9918,7 @@ Java言語や、&quot;~ImageJ&quot;のAPIなどの説明は次回以降にしよ
 
 </pre>
 </div>
-<div created="20160607112444448" list="NetBeansのインストールについて [[NetBeansでプラグイン（Hello World）]] 作成したプラグインの置き場所 ImageJの便利なインターフェースについて ExtendedPluginFilterの動作を確認しよう！ ImageJからOpenCVを利用する方法 ImageJからOpenCVを利用する方法2" modified="20160628101844058" tags="ImageJ" title="NetBeansによるPlugin作成" type="text/x-tiddlywiki">
+<div created="20160607112444448" list="NetBeansのインストールについて [[NetBeansでプラグイン（Hello World）]] 作成したプラグインの置き場所 ImageJの便利なインターフェースについて Let's_check_the_operation_of_ExtendedPlugInFilter How_to_use_OpenCV_from_ImageJ How_to_use_OpenCV_from_ImageJ_Part2" modified="20160630153738699" tags="ImageJ" title="NetBeansによるPlugin作成" type="text/x-tiddlywiki">
 <pre>[[NetBeans|https://ja.wikipedia.org/wiki/NetBeans]]は、[[統合開発環境(IDE)|https://ja.wikipedia.org/wiki/%E7%B5%B1%E5%90%88%E9%96%8B%E7%99%BA%E7%92%B0%E5%A2%83]]です。無償のオープンソースソフトウェアです。
 
 &quot;~NetBeans&quot;は、基本的なJavaコンパイラを使っています（javacコマンド）。[[ビルドツール|https://ja.wikipedia.org/wiki/%E3%83%93%E3%83%AB%E3%83%89_%28%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2%29]]は[[Apache Ant|https://ja.wikipedia.org/wiki/Apache_Ant]]を使っています。 &quot;~ImageJ&quot;のソースファイルには、Ant用の&quot;build.xml&quot;が入っているくらいなので、Antを利用する&quot;~NetBeans&quot;とは非常に相性が良いです。
@@ -10007,16 +10007,16 @@ macro &quot;Pixel Inspector Built-in Tool&quot; {}
 <pre>;参考URL
 :[[TiddlyWiki5を使ってみようの「TiddlyWiki5の記法の簡単まとめ」|http://bacchus.ivory.ne.jp/bourbon/?p=378]]</pre>
 </div>
-<div created="20160628103703143" modified="20160628124802911" tags="TiddlyWiki" title="TiddlyWikiについて">
-<pre>単一のHTMLファイルで動く[[Wiki|https://ja.wikipedia.org/wiki/%E3%82%A6%E3%82%A3%E3%82%AD]]です。個人のPCにダウンロードして、個人的なWikiとして使うことが多いと思います。
+<div created="20160628103703143" modified="20160629213500758" tags="TiddlyWiki" title="TiddlyWikiについて">
+<pre>単一のHTMLファイルで動く[[Wiki|https://ja.wikipedia.org/wiki/%E3%82%A6%E3%82%A3%E3%82%AD]]です。ローカルPCにダウンロードして、個人的なWikiとして使うことが多いと思います。
 
-1つの記事は「Tiddler」と呼ばれます。様々な記法を使って、ウェブページのように作成することが可能です。（文字の修飾、他の「Tiddler」やURLへのリンク、画像の埋め込みなど）
+1つの記事は「Tiddler」と呼ばれます。文字の修飾／他の「Tiddler」やURLへのリンク／画像や動画の埋め込みなどによって、ウェブページのようにすることが可能です。
 
 TiddlyWikiの1つのHTMLファイルは、複数の「Tiddler」で構成されており、あたかもウェブサイトのようになります。
 
 つまり、作成したファイルをサーバーに設置すれば、そのままウェブサイトになるという優れものです。本サイトもTiddlyWikiで作成されています。</pre>
 </div>
-<div created="20160628093530259" modified="20160628103821924" title="TiddlyWikiの記事" type="text/vnd.tiddlywiki">
+<div created="20160628093530259" modified="20160630153852466" title="TiddlyWikiの記事" type="text/vnd.tiddlywiki">
 <pre>&lt;style&gt;
 .my-gallery svg {
 width: 5em;
@@ -10030,23 +10030,25 @@ margin: 1em;
 &lt;/$list&gt;
 &lt;/div&gt;
 
-&lt;&lt;toc-selective-expandable &quot;TiddlyWiki&quot;&gt;&gt;
+&lt;&lt;toc &quot;TiddlyWiki&quot;&gt;&gt;
 </pre>
 </div>
-<div created="20160628123056371" modified="20160628211441813" tags="TiddlyWikiについて" title="TiddlyWikiの導入方法と新しいTiddlerの作り方">
-<pre>導入方法も使い方はいたって簡単です。まず以下にアクセスしてください。
+<div created="20160628123056371" modified="20160630154550543" tags="TiddlyWikiについて" title="TiddlyWikiの導入方法と新しいTiddlerの作り方">
+<pre>導入方法や使い方（複雑なテクニックを使わなければ）は、いたって簡単です。まず以下にアクセスしてください。
 
 &gt;http://tiddlywiki.com/empty.html
 
 [img[img/download_empty_01.jpg]]
 
- {{$:/core/images/done-button}} をクリックすると、empty.htmlを保存できます。（ふるまいは、ブラウザによって異なります）このHTMLファイルが、TiddlyWikiのファイルです。
+サイドバーのチェックボタンをクリックすると、empty.htmlを保存できます。（ふるまいは、ブラウザによって異なります）このHTMLファイルが、TiddlyWikiのファイルです。
 
 [img[img/download_empty_02.jpg]]
 
-新しい「Tiddler」（記事）を作成するには、 {{$:/core/images/new-button}}をクリックしてください。
+新しい「Tiddler」（記事）を作成するには、サイドバーのプラスボタンをクリックしてください。
 
-編集後に保存する場合は、 {{$:/core/images/done-button}} をクリックしてください。
+[img[img/new_tiddler.jpg]]
+
+編集後に保存する場合は、 緑のチェックボタンをクリックした後、サイドバーのチェックボタンをクリックしてください。
 
 
 </pre>
