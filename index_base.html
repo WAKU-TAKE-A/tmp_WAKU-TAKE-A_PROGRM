@@ -409,6 +409,8 @@ Error message and password prompt
 
 <li>TopThumbnail_2_TiddlyWiki</li>
 
+<li>いろいろなリセット</li>
+
 <li>ダイアログ作成</li>
 
 <li>どんな場面で使うのか</li>
@@ -9045,14 +9047,14 @@ Error message and password prompt
 <div created="20160528122312752" modified="20160702155328277" title="$:/state/tab-1749438307">
 <pre>$:/core/ui/ControlPanel/Plugins</pre>
 </div>
-<div created="20160628212627082" modified="20160704205058030" title="$:/state/tab-1998831963">
-<pre>連絡先</pre>
+<div created="20160628212627082" modified="20160705143440154" title="$:/state/tab-1998831963">
+<pre>はじめまして</pre>
 </div>
 <div created="20160623122519534" modified="20160702153712072" title="$:/state/tab/moresidebar-401116514">
 <pre>$:/core/ui/MoreSideBar/Tags</pre>
 </div>
-<div created="20160528123807672" modified="20160705120126273" title="$:/state/tab/sidebar--1835078512">
-<pre>$:/core/ui/SideBar/More</pre>
+<div created="20160528123807672" modified="20160705133425081" title="$:/state/tab/sidebar--1835078512">
+<pre>$:/core/ui/SideBar/Recent</pre>
 </div>
 <div created="20160628102126071" modified="20160629150004548" title="$:/state/toc/ImageJ-ImageJについて--162784193">
 <pre>close</pre>
@@ -9072,7 +9074,7 @@ Error message and password prompt
 <div created="20160628102117807" modified="20160628102638235" title="$:/state/toc/マクロについて-マクロのあれこれ--162784193">
 <pre>close</pre>
 </div>
-<div list="TopPage ど忘れした時に見るメモ" title="$:/StoryList">
+<div list="TopPage" title="$:/StoryList">
 <pre></pre>
 </div>
 <div created="20160528122415748" modified="20160528122415748" title="$:/temp/HidePluginWarning">
@@ -9551,7 +9553,7 @@ This plugin contains tools to help slice up long texts into individual tiddlers.
 <div created="20160623064755012" modified="20160629151654273" title="$:/view">
 <pre>zoomin</pre>
 </div>
-<div created="20160703010256007" modified="20160705120038258" tags="sliderMemo" title="1次元配列" type="text/x-tiddlywiki">
+<div created="20160703010256007" modified="20160705143059869" tags="sliderMemo" title="1次元配列" type="text/x-tiddlywiki">
 <pre>----
 ~ImageJで使われる変数は、タイプレスです。宣言する必要はありません。
 配列は、1次元配列を利用することができます。
@@ -9559,7 +9561,7 @@ This plugin contains tools to help slice up long texts into individual tiddlers.
 * 新規作成
 {{{
 a = newArray(10); // サイズ10の配列の新規作成
-Array.print(a); // 配列用print関数（log.txtに 追 記 します）
+Array.print(a); // 配列用print関数（Logウィンドウに 追 記 します）
 
 b = newArray(&quot;a&quot;, &quot;b&quot;, &quot;c&quot;); // 直接初期化できます
 Array.show(”abc”, b); // 表示用ウィンドウを、新 規 に作成し表示します
@@ -10039,7 +10041,7 @@ macro &quot;Pixel Inspector Built-in Tool&quot; {}
 
 [img[img/pixel-inspector.png]]</pre>
 </div>
-<div created="20160705114920440" modified="20160705115628630" tags="sliderMemo" title="Resultsテーブル" type="text/x-tiddlywiki">
+<div created="20160705114920440" modified="20160705133441962" tags="sliderMemo" title="Resultsテーブル" type="text/x-tiddlywiki">
 <pre>----
 Resultsテーブルに関するマクロです。数値を取得するマクロと文字列を取得するマクロが異なるところを良く忘れます。
 
@@ -10128,6 +10130,25 @@ margin: 1em;
 <div background-color="#EDB431" caption="TiddlyWikiの記事" color="#fff" created="20160628093411546" image="powerd_by_tiddlywiki.gif" link="TiddlyWikiの記事" modified="20160629142834730" tags="TopThumbnail" title="TopThumbnail_2_TiddlyWiki">
 <pre></pre>
 </div>
+<div created="20160705133407647" modified="20160705133857376" tags="sliderMemo" title="いろいろなリセット" type="text/x-tiddlywiki">
+<pre>----
+リセットに関しては、統一された記述がないので、はっきり言って覚えきれません。
+
+#''{{{List.clear()}}}''
+**Listをリセットします
+**ちなみに、{{{List.setMeasurements}}}からの{{{List.getValue(key)}}}が便利なことに最近気づきました&lt;br&gt;　
+#''{{{Overlay.clear}}}''
+**オーバーレイをリセットします&lt;br&gt;　
+#''{{{print(&quot;\\Clear&quot;) }}}''
+**Logウィンドウをリセットします&lt;br&gt;　
+#''{{{resetThreshold}}}''
+**設定した閾値をリセットします&lt;br&gt;　
+#''{{{roiManager(&quot;reset&quot;)}}}''
+**ROIマネージャーで管理しているROIをリセットします&lt;br&gt;　
+#''{{{run(&quot;Clear Results&quot;)}}}''
+**Resultsテーブルのリセット&lt;br&gt;　
+----</pre>
+</div>
 <div created="20160703013727336" modified="20160705111121548" tags="sliderMemo" title="ダイアログ作成" type="text/x-tiddlywiki">
 <pre>----
 * ~ImageJのダイアログ作成はシンプルです。以下にサンプルを書いてみます。
@@ -10193,13 +10214,14 @@ File ⇒ Open Next (Ctrl + Shit + O(ｵｰ))
 
 複雑な画像処理（FFT、HOUGH変換など）は処理が遅くなるので使わないことが多いです。単純な処理が多いですが仕事のアウトプットの速度を求められます。マクロで、ささっと結果の出せる&quot;~ImageJ&quot;は手放せません。</pre>
 </div>
-<div created="20160703005815968" modified="20160705115948403" tags="マクロについて" title="ど忘れした時に見るメモ" type="text/x-tiddlywiki">
+<div created="20160703005815968" modified="20160705133929343" tags="マクロについて" title="ど忘れした時に見るメモ" type="text/x-tiddlywiki">
 <pre>~ImageJを少しのあいだ使わないだけで、マクロ関数の使い方などをすぐにど忘れしてしまいます。そんな時に使えそうなメモを作成しました。（主に自分用）
 * &lt;&lt;slider chk1次元配列Panel 1次元配列 &quot;【1次元配列】...(click)&quot;&gt;&gt;&lt;br&gt;　
 * &lt;&lt;slider chk標準ダイアログPanel 標準ダイアログ &quot;【標準ダイアログ】...(click)&quot;&gt;&gt;&lt;br&gt;　
 * &lt;&lt;slider chkダイアログ作成Panel ダイアログ作成 &quot;【ダイアログ作成】...(click)&quot;&gt;&gt;&lt;br&gt;　
 * &lt;&lt;slider chkResultsテーブルPanel Resultsテーブル &quot;【Resultsテーブル】...(click)&quot;&gt;&gt;&lt;br&gt;　
-* &lt;&lt;slider chkバッチモードPanel バッチモード &quot;【バッチモード】...(click)&quot;&gt;&gt;&lt;br&gt;　</pre>
+* &lt;&lt;slider chkバッチモードPanel バッチモード &quot;【バッチモード】...(click)&quot;&gt;&gt;&lt;br&gt;　
+* &lt;&lt;slider chkいろいろなリセットPanel いろいろなリセット &quot;【いろいろなリセット】...(click)&quot;&gt;&gt;&lt;br&gt;　</pre>
 </div>
 <div created="20160606034019662" modified="20160626131243907" tags="はじめに" title="はじめまして" type="text/x-tiddlywiki">
 <pre>はじめまして、~WAKU_TAKE_Aです。
