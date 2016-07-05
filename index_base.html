@@ -359,6 +359,8 @@ Error message and password prompt
 
 <li>$:/view</li>
 
+<li>1次元配列</li>
+
 <li>8bit画像について</li>
 
 <li>How_to_use_OpenCV_from_ImageJ</li>
@@ -387,6 +389,8 @@ Error message and password prompt
 
 <li>Pixel Inspection Tool</li>
 
+<li>Resultsテーブル</li>
+
 <li>TiddlyWiki Classicの記法について</li>
 
 <li>TiddlyWiki5の記法について</li>
@@ -405,11 +409,17 @@ Error message and password prompt
 
 <li>TopThumbnail_2_TiddlyWiki</li>
 
+<li>ダイアログ作成</li>
+
 <li>どんな場面で使うのか</li>
+
+<li>ど忘れした時に見るメモ</li>
 
 <li>はじめまして</li>
 
 <li>はじめまして（続き）</li>
+
+<li>バッチモード</li>
 
 <li>マクロについて</li>
 
@@ -430,6 +440,8 @@ Error message and password prompt
 <li>注意点！！</li>
 
 <li>背景除去について</li>
+
+<li>標準ダイアログ</li>
 
 <li>忘れやすいけど便利なマクロ関数</li>
 
@@ -9033,14 +9045,14 @@ Error message and password prompt
 <div created="20160528122312752" modified="20160702155328277" title="$:/state/tab-1749438307">
 <pre>$:/core/ui/ControlPanel/Plugins</pre>
 </div>
-<div created="20160628212627082" modified="20160629212649730" title="$:/state/tab-1998831963">
-<pre>はじめまして</pre>
+<div created="20160628212627082" modified="20160704205058030" title="$:/state/tab-1998831963">
+<pre>連絡先</pre>
 </div>
 <div created="20160623122519534" modified="20160702153712072" title="$:/state/tab/moresidebar-401116514">
 <pre>$:/core/ui/MoreSideBar/Tags</pre>
 </div>
-<div created="20160528123807672" modified="20160702155312933" title="$:/state/tab/sidebar--1835078512">
-<pre>$:/core/ui/SideBar/Tools</pre>
+<div created="20160528123807672" modified="20160705120126273" title="$:/state/tab/sidebar--1835078512">
+<pre>$:/core/ui/SideBar/More</pre>
 </div>
 <div created="20160628102126071" modified="20160629150004548" title="$:/state/toc/ImageJ-ImageJについて--162784193">
 <pre>close</pre>
@@ -9060,7 +9072,7 @@ Error message and password prompt
 <div created="20160628102117807" modified="20160628102638235" title="$:/state/toc/マクロについて-マクロのあれこれ--162784193">
 <pre>close</pre>
 </div>
-<div list="" title="$:/StoryList">
+<div list="TopPage ど忘れした時に見るメモ" title="$:/StoryList">
 <pre></pre>
 </div>
 <div created="20160528122415748" modified="20160528122415748" title="$:/temp/HidePluginWarning">
@@ -9539,6 +9551,23 @@ This plugin contains tools to help slice up long texts into individual tiddlers.
 <div created="20160623064755012" modified="20160629151654273" title="$:/view">
 <pre>zoomin</pre>
 </div>
+<div created="20160703010256007" modified="20160705120038258" tags="sliderMemo" title="1次元配列" type="text/x-tiddlywiki">
+<pre>----
+~ImageJで使われる変数は、タイプレスです。宣言する必要はありません。
+配列は、1次元配列を利用することができます。
+
+* 新規作成
+{{{
+a = newArray(10); // サイズ10の配列の新規作成
+Array.print(a); // 配列用print関数（log.txtに 追 記 します）
+
+b = newArray(&quot;a&quot;, &quot;b&quot;, &quot;c&quot;); // 直接初期化できます
+Array.show(”abc”, b); // 表示用ウィンドウを、新 規 に作成し表示します
+}}}
+
+* その他のメソッドは、[[ImageJの”Built-in Macro Functions”のA|https://imagej.nih.gov/ij/developer/macro/functions.html#A]]を見て下さい。
+----</pre>
+</div>
 <div created="20160613143201335" modified="20160628101630402" tags="画像処理のあれこれ" title="8bit画像について" type="text/x-tiddlywiki">
 <pre>!8bit画像について
 デジタル画像について初心者の時、&quot;8bit画像&quot;と&quot;グレイスケール画像&quot;は同じであると思っていました。
@@ -9699,7 +9728,7 @@ Change history of programs
 *スタック画像に対応しました&lt;br&gt;
 </pre>
 </div>
-<div created="20160330151342481" list="どんな場面で使うのか TiddlyWikiの導入方法と新しいTiddlerの作り方" modified="20160630153408045" tags="ImageJ" title="ImageJについて" type="text/x-tiddlywiki">
+<div created="20160330151342481" list="どんな場面で使うのか ImageJの導入方法と使い方" modified="20160703014237074" tags="ImageJ" title="ImageJについて" type="text/x-tiddlywiki">
 <pre>画像処理を行うにあたり、画像処理ライブラリや画像処理ソフトやは役に立つツールです。
 
 「[[HALCON|http://linx.jp/product/mvtec/halcon/]]」、「[[Matrox Imaging Library|https://ja.wikipedia.org/wiki/Matrox_Imaging_Library]]」、「[[eVision|https://ja.wikipedia.org/wiki/EVision]]」、「[[OpenCV|https://ja.wikipedia.org/wiki/OpenCV]]」、「[[ImageMagick|https://ja.wikipedia.org/wiki/ImageMagick]]」などは、画像処理ライブラリです。C、C++、C#、JAVAなどプログラム言語から扱えるものや、Pythonなどのスクリプト言語から扱えるものがあります。
@@ -9722,7 +9751,7 @@ GUIから扱える画像処理ソフトが珍しいのに加え、パブリッ�
 
 Javaによる機能拡張ができるので、自作ライブラリを作成したり、~OpenCVを使って足りない機能を追加したり、[[JNI|https://ja.wikipedia.org/wiki/Java_Native_Interface]]や[[JNA|https://ja.wikipedia.org/wiki/Java_Native_Access]]を使ってネC言語のライブラリを利用することが可能です。</pre>
 </div>
-<div created="20160607101906843" list="ImageJについて マクロについて NetBeansによるPlugin作成 画像処理のあれこれ" modified="20160630153723214" tags="" title="ImageJの記事" type="text/x-tiddlywiki">
+<div created="20160607101906843" list="ImageJについて マクロについて NetBeansによるPlugin作成 画像処理のあれこれ" modified="20160703014227008" tags="" title="ImageJの記事" type="text/x-tiddlywiki">
 <pre>[img[img/ImageJ_icon.png]]
 
 &lt;&lt;toc &quot;ImageJ&quot; &quot;list[]&quot;&gt;&gt;</pre>
@@ -10010,6 +10039,27 @@ macro &quot;Pixel Inspector Built-in Tool&quot; {}
 
 [img[img/pixel-inspector.png]]</pre>
 </div>
+<div created="20160705114920440" modified="20160705115628630" tags="sliderMemo" title="Resultsテーブル" type="text/x-tiddlywiki">
+<pre>----
+Resultsテーブルに関するマクロです。数値を取得するマクロと文字列を取得するマクロが異なるところを良く忘れます。
+
+#''{{{nResults}}}''
+**表の行数を返す&lt;br&gt;　
+#''{{{run(&quot;Clear Results&quot;)}}}''
+**表のクリア&lt;br&gt;　
+#''{{{setResult(ColTitle, RowNum, Value)}}}''
+**結果の表を作成する
+**{{{ColTitle}}}は文字列、{{{RowNum}}}は0からの整数、{{{Value}}}は数値
+**最低でも1列は、0行から埋めなくてはならない
+**2列目以降は、とびとびで入力可能、ただし、他は0で埋められる&lt;br&gt;　
+#''{{{getResult(ColTitle, RowNum)}}}''
+**数値を取得&lt;br&gt;　
+#''{{{getResultString(ColTitle, RowNum)}}}''
+**文字列を取得&lt;br&gt;　
+#''{{{saveAs(&quot;Results&quot;, ファイル名)}}}''
+**保存（csv形式）&lt;br&gt;　
+----</pre>
+</div>
 <div created="20160618081752933" modified="20160618081947640" tags="help" title="TiddlyWiki Classicの記法について">
 <pre>;参考URL
 :[[熱血＠メモの「メモ/TiddlyWiki/整形ルール」|http://nekketu.com/id_memo/page/%E3%83%A1%E3%83%A2/TiddlyWiki/%E6%95%B4%E5%BD%A2%E3%83%AB%E3%83%BC%E3%83%AB]]</pre>
@@ -10069,7 +10119,7 @@ margin: 1em;
 
 &lt;&lt;tabs &quot;はじめまして はじめまして（続き） 注意点！！ 連絡先&quot; &quot;はじめまして&quot; &quot;&quot; &quot;tc-vertical&quot;&gt;&gt;</pre>
 </div>
-<div background-color="#EDB431" caption="最新の記事" color="#fff" created="20160623020420147" image="logo_RecentArticle.gif" link="TiddlyWikiの導入方法と新しいTiddlerの作り方" modified="20160702153728777" tags="TopThumbnail" title="TopThumbnail_0_New">
+<div background-color="#EDB431" caption="最新の記事" color="#fff" created="20160623020420147" image="logo_RecentArticle.gif" link="ど忘れした時に見るメモ" modified="20160705120138042" tags="TopThumbnail" title="TopThumbnail_0_New">
 <pre></pre>
 </div>
 <div background-color="#EDB431" caption="ImageJの記事" color="#fff" created="20160623064532664" image="logo_ImageJ.gif" link="ImageJの記事" modified="20160628093408695" tags="TopThumbnail" title="TopThumbnail_1_ImageJ">
@@ -10077,6 +10127,30 @@ margin: 1em;
 </div>
 <div background-color="#EDB431" caption="TiddlyWikiの記事" color="#fff" created="20160628093411546" image="powerd_by_tiddlywiki.gif" link="TiddlyWikiの記事" modified="20160629142834730" tags="TopThumbnail" title="TopThumbnail_2_TiddlyWiki">
 <pre></pre>
+</div>
+<div created="20160703013727336" modified="20160705111121548" tags="sliderMemo" title="ダイアログ作成" type="text/x-tiddlywiki">
+<pre>----
+* ~ImageJのダイアログ作成はシンプルです。以下にサンプルを書いてみます。
+{{{
+// 新規にダイアログを作成します、まだ、表示されません
+Dialog.create(&quot;タイトル&quot;);
+
+// ダイアログを追加していきます
+Dialog.addNumber(&quot;数値&quot;, 123); //(label, default)
+Dialog.addCheckbox(&quot;論理&quot;, true); //(label, default)
+Dialog.addChoice(&quot;コンボ&quot;, newArray(&quot;a&quot;, &quot;b&quot;, &quot;c&quot;), &quot;b&quot;); //(label, items, default)
+
+// ここで、ダイアログを表示します
+Dialog.show();
+
+// ダイアログから情報を追加した順番に取得します
+v1 = Dialog.getNumber();
+v2 = Dialog.getCheckbox();
+v3 = Dialog.getChoice();
+}}}
+
+* Dialogの説明は、[[ImageJの”Built-in Macro Functions”のD|https://imagej.nih.gov/ij/developer/macro/functions.html#D]]を。
+----</pre>
 </div>
 <div created="20160609044810784" modified="20160628101234900" tags="ImageJについて" title="どんな場面で使うのか" type="text/x-tiddlywiki">
 <pre>私がどんなところで&quot;~ImageJ&quot;を使っているか、下にあげてみます。
@@ -10119,6 +10193,14 @@ File ⇒ Open Next (Ctrl + Shit + O(ｵｰ))
 
 複雑な画像処理（FFT、HOUGH変換など）は処理が遅くなるので使わないことが多いです。単純な処理が多いですが仕事のアウトプットの速度を求められます。マクロで、ささっと結果の出せる&quot;~ImageJ&quot;は手放せません。</pre>
 </div>
+<div created="20160703005815968" modified="20160705115948403" tags="マクロについて" title="ど忘れした時に見るメモ" type="text/x-tiddlywiki">
+<pre>~ImageJを少しのあいだ使わないだけで、マクロ関数の使い方などをすぐにど忘れしてしまいます。そんな時に使えそうなメモを作成しました。（主に自分用）
+* &lt;&lt;slider chk1次元配列Panel 1次元配列 &quot;【1次元配列】...(click)&quot;&gt;&gt;&lt;br&gt;　
+* &lt;&lt;slider chk標準ダイアログPanel 標準ダイアログ &quot;【標準ダイアログ】...(click)&quot;&gt;&gt;&lt;br&gt;　
+* &lt;&lt;slider chkダイアログ作成Panel ダイアログ作成 &quot;【ダイアログ作成】...(click)&quot;&gt;&gt;&lt;br&gt;　
+* &lt;&lt;slider chkResultsテーブルPanel Resultsテーブル &quot;【Resultsテーブル】...(click)&quot;&gt;&gt;&lt;br&gt;　
+* &lt;&lt;slider chkバッチモードPanel バッチモード &quot;【バッチモード】...(click)&quot;&gt;&gt;&lt;br&gt;　</pre>
+</div>
 <div created="20160606034019662" modified="20160626131243907" tags="はじめに" title="はじめまして" type="text/x-tiddlywiki">
 <pre>はじめまして、~WAKU_TAKE_Aです。
 
@@ -10137,7 +10219,20 @@ File ⇒ Open Next (Ctrl + Shit + O(ｵｰ))
 
 [img[img/maneki-neko_lefthand.png]]</pre>
 </div>
-<div created="20160607111014266" list="マクロの作り方 マクロのデバッグ方法 マクロのあれこれ" modified="20160614120020444" tags="ImageJ" title="マクロについて" type="text/x-tiddlywiki">
+<div created="20160705111213199" modified="20160705111807968" tags="sliderMemo" title="バッチモード" type="text/x-tiddlywiki">
+<pre>----
+表示の更新を止めることで、マクロを高速化することができます。（20倍近い）正常に動作しないマクロ関数があるので注意が必要です。
+
+{{{
+setBatchMode(true); //バッチモードON
+
+setBatchMode(false&quot;); //バッチモードOFF
+
+setBatchMode(&quot;exit and display&quot;); //バッチモードをOFFにして、すべてのディスプレイを表示する
+}}}
+----</pre>
+</div>
+<div created="20160607111014266" list="マクロの作り方 マクロのデバッグ方法 ど忘れした時に見るメモ マクロのあれこれ" modified="20160705112624242" tags="ImageJ" title="マクロについて" type="text/x-tiddlywiki">
 <pre>~ImageJを使い慣れてくると、自動で処理するツールを自前で作りたくなってきます。
 
 簡単なものならばマクロがお勧めです。
@@ -10147,7 +10242,7 @@ EXCELと同じようなマクロの記録が使えるというメリットがあ
 マクロの記録 ⇒ マクロの作成 ⇒ 自動実行
 なんて感じで、サクッとできてしまいます。</pre>
 </div>
-<div created="20160614115546059" modified="20160628102820099" tags="マクロについて" title="マクロのあれこれ" type="text/vnd.tiddlywiki">
+<div created="20160614115546059" modified="20160705115646013" tags="マクロについて" title="マクロのあれこれ" type="text/vnd.tiddlywiki">
 <pre>ImageJのマクロの豆知識的な記事を書いていきます。
 
 &lt;&lt;toc &quot;マクロのあれこれ&quot;&gt;&gt;</pre>
@@ -10260,8 +10355,10 @@ jre\bin\javaw.exe
 （[[参考情報|http://imagej.1557.x6.nabble.com/Launcher-problem-td5006499.html]]）
 </pre>
 </div>
-<div created="20160628211528615" modified="20160629145749230" title="私の好きな保存方法">
-<pre>私の好きな保存方法
+<div created="20160628211528615" modified="20160703014542350" title="私の好きな保存方法">
+<pre>[img[img/under_construction.png]]
+
+私の好きな保存方法
 
 必要なアプリケーション、[[Gecko系のブラウザ|https://ja.wikipedia.org/wiki/Gecko]]、テキスト編集ソフト
 
@@ -10365,7 +10462,23 @@ FFTは奥が深いです。
 移動体を抽出するような場合は、背景の画像を完全に除去することを目的にする場合だってあります。
 この場合、背景除去のアルゴリズムはまったく異なるものになります。</pre>
 </div>
-<div created="20160604144247414" modified="20160628102113104" tags="マクロのあれこれ" title="忘れやすいけど便利なマクロ関数" type="text/x-tiddlywiki">
+<div created="20160705111939722" modified="20160705115356911" tags="sliderMemo" title="標準ダイアログ" type="text/x-tiddlywiki">
+<pre>----
+標準で用意されているダイアログです。
+
+#''{{{File.openDialog(title)}}}''
+**ファイル選択ダイアログ&lt;br&gt;　
+#''{{{getDirectory(title)}}}''
+**フォルダ選択ダイアログ&lt;br&gt;　
+#''{{{showMessage(string)}}}''
+**モーダルなメッセージボックス（ダイアログが表示されている間、他の操作はできない）&lt;br&gt;　
+#''{{{waitForUser(string)}}}''
+**モードレスなメッセージボックス（ダイアログが表示されている間も、他の操作を行うことができる）&lt;br&gt;　
+#''{{{exit(&quot;error message&quot;)}}}''
+**エラー表示用メッセージボックス、閉じたらマクロを終了する&lt;br&gt;　
+----</pre>
+</div>
+<div created="20160604144247414" modified="20160705115714565" title="忘れやすいけど便利なマクロ関数" type="text/x-tiddlywiki">
 <pre>!ダイアログ関連
 #''{{{File.openDialog(title)}}}''
 **ファイル選択ダイアログ&lt;br&gt;　
