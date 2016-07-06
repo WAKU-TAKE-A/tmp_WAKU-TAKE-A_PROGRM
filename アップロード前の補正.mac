@@ -3,4 +3,9 @@ S_Replace('<pre>$:/core/ui/SideBar/Tools</pre>', '<pre>$:/core/ui/SideBar/Open</
 // アクセスカウンターの登録
 S_Replace('<pre>ようこそ★☆■□</pre>', '<pre>ようこそ<IMG SRC="http://cgi.www.ne.jp/cgi-bin/Count.cgi?df=index.dat&dd=D&prgb=172;172;172&tr=Y&ft=0" ALT=""></pre>', 56);
 S_Replace('★☆■□', '', 56);
+S_GoFileTop();	// ファイルの先頭に移動
+// Toolsサイドバーの削除
+S_SearchNext('$:/core/ui/SideBar/Tools', 56);	// 次を検索
+S_SearchNext('$:/core/ui/SideBar/Tools', 56);	// 次を検索
+S_Replace('&quot;tags&quot;: &quot;$:/tags/SideBar&quot;,', '&quot;tags&quot;: &quot;$:/tmp&quot;,', 56);	// 置換
 S_ReDraw(0); // 再描画
