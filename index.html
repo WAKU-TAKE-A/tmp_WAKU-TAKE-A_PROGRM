@@ -401,6 +401,8 @@ Error message and password prompt
 
 <li>TiddlyWikiについて</li>
 
+<li>TiddlyWikiのマクロ</li>
+
 <li>TiddlyWikiの記事</li>
 
 <li>TiddlyWikiの導入方法と新しいTiddlerの作り方</li>
@@ -9062,7 +9064,7 @@ Error message and password prompt
 <div created="20160623122519534" modified="20160702153712072" title="$:/state/tab/moresidebar-401116514">
 <pre>$:/core/ui/MoreSideBar/Tags</pre>
 </div>
-<div created="20160528123807672" modified="20160706115029164" title="$:/state/tab/sidebar--1835078512">
+<div created="20160528123807672" modified="20160708131221424" title="$:/state/tab/sidebar--1835078512">
 <pre>$:/core/ui/SideBar/Open</pre>
 </div>
 <div created="20160628102126071" modified="20160629150004548" title="$:/state/toc/ImageJ-ImageJについて--162784193">
@@ -9083,7 +9085,7 @@ Error message and password prompt
 <div created="20160628102117807" modified="20160628102638235" title="$:/state/toc/マクロについて-マクロのあれこれ--162784193">
 <pre>close</pre>
 </div>
-<div list="TopPage ImageJの記事" title="$:/StoryList">
+<div list="TopPage" title="$:/StoryList">
 <pre></pre>
 </div>
 <div created="20160528122415748" modified="20160528122415748" title="$:/temp/HidePluginWarning">
@@ -10086,7 +10088,7 @@ Resultsテーブルに関するマクロです。数値を取得するマクロ�
 <pre>;参考URL
 :[[TiddlyWiki5を使ってみようの「TiddlyWiki5の記法の簡単まとめ」|http://bacchus.ivory.ne.jp/bourbon/?p=378]]</pre>
 </div>
-<div created="20160628103703143" modified="20160705202647696" tags="TiddlyWiki" title="TiddlyWikiについて" type="text/vnd.tiddlywiki">
+<div created="20160628103703143" list="TiddlyWikiの導入方法と新しいTiddlerの作り方 私の好きな保存方法" modified="20160708130642028" tags="TiddlyWiki" title="TiddlyWikiについて" type="text/vnd.tiddlywiki">
 <pre>単一のHTMLファイルで動く[[Wiki|https://ja.wikipedia.org/wiki/%E3%82%A6%E3%82%A3%E3%82%AD]]です。ローカルPCにダウンロードして、個人的なWikiとして使うことが多いと思います。
 
 1つの記事は「Tiddler」と呼ばれます。文字の修飾／他の「Tiddler」やURLへのリンク／画像や動画の埋め込みなどによって、ウェブページのようにすることが可能です。
@@ -10098,7 +10100,21 @@ TiddlyWikiの1つのHTMLファイルは、複数の「Tiddler」で構成され�
 右下のpowered by TiddlyWikiの小さなロゴをクリックすると、公式ページを開きます。&lt;br&gt;
 [img[powerd_by_tiddlywiki.gif]]こんなやつ</pre>
 </div>
-<div created="20160628093530259" modified="20160630153852466" title="TiddlyWikiの記事" type="text/vnd.tiddlywiki">
+<div created="20160706055103669" modified="20160708131154176" tags="" title="TiddlyWikiのマクロ" type="text/vnd.tiddlywiki">
+<pre>TiddlyWiki には標準でマクロが組み込まれています。これらのマクロを使うことで、様々な機能を呼び出すことができます。
+
+構文としては以下のようになります。
+
+[img[img/macro_syntax_01.png]]&lt;br&gt;
+（TiddlyWikiのHPより）
+
+幾つかのマクロについて、以下のリンク先で説明します。
+
+[[Study the macro of TiddlyWiki|http://www.ne.jp/asahi/umi/noboru/study_the_macro.html]]
+
+本ページと異なり、簡単に新規Tiddlerの作成や保存が可能ですので、いろいろ試してみてください。ローカルPCに保存することも可能です。</pre>
+</div>
+<div created="20160708125714594" list="TiddlyWikiについて TiddlyWikiのマクロ" modified="20160708130342543" title="TiddlyWikiの記事" type="text/vnd.tiddlywiki">
 <pre>&lt;style&gt;
 .my-gallery svg {
 width: 5em;
@@ -10112,7 +10128,7 @@ margin: 1em;
 &lt;/$list&gt;
 &lt;/div&gt;
 
-&lt;&lt;toc &quot;TiddlyWiki&quot;&gt;&gt;
+&lt;&lt;toc &quot;TiddlyWiki&quot; &quot;list[]&quot;&gt;&gt;
 </pre>
 </div>
 <div created="20160628123056371" modified="20160702154004440" tags="TiddlyWikiについて" title="TiddlyWikiの導入方法と新しいTiddlerの作り方">
@@ -10133,14 +10149,14 @@ margin: 1em;
 
 </pre>
 </div>
-<div created="20160606033753913" modified="20160628212620092" title="TopPage" type="text/vnd.tiddlywiki">
+<div created="20160606033753913" modified="20160708131111596" title="TopPage" type="text/vnd.tiddlywiki">
 <pre>&lt;div align=center style=&quot;width:300px;&quot;&gt;
 &lt;&lt;list-thumbnails filter:&quot;[tag[TopThumbnail]]&quot; width:&quot;285&quot; height:&quot;75&quot;&gt;&gt;
 &lt;/div&gt;
 
 &lt;&lt;tabs &quot;はじめまして はじめまして（続き） 注意点！！ 連絡先&quot; &quot;はじめまして&quot; &quot;&quot; &quot;tc-vertical&quot;&gt;&gt;</pre>
 </div>
-<div background-color="#EDB431" caption="最新の記事" color="#fff" created="20160623020420147" image="logo_RecentArticle.gif" link="ど忘れした時に見るメモ" modified="20160705120138042" tags="TopThumbnail" title="TopThumbnail_0_New">
+<div background-color="#EDB431" caption="最新の記事" color="#fff" created="20160623020420147" image="logo_RecentArticle.gif" link="TiddlyWikiのマクロ" modified="20160708131131434" tags="TopThumbnail" title="TopThumbnail_0_New">
 <pre></pre>
 </div>
 <div background-color="#EDB431" caption="ImageJの記事" color="#fff" created="20160623064532664" image="logo_ImageJ.gif" link="ImageJの記事" modified="20160628093408695" tags="TopThumbnail" title="TopThumbnail_1_ImageJ">
@@ -10396,17 +10412,32 @@ jre\bin\javaw.exe
 （[[参考情報|http://imagej.1557.x6.nabble.com/Launcher-problem-td5006499.html]]）
 </pre>
 </div>
-<div created="20160628211528615" modified="20160703014542350" title="私の好きな保存方法">
-<pre>[img[img/under_construction.png]]
+<div created="20160701035209792" modified="20160708125533803" tags="TiddlyWikiについて" title="私の好きな保存方法">
+<pre>Tiddlerの編集後の保存方法は、以下のやり方を好んで使います。
 
-私の好きな保存方法
+必要なアプリケーションは、「[[Gecko系のブラウザ|https://ja.wikipedia.org/wiki/Gecko]]」と「テキスト編集ソフト」です。
 
-必要なアプリケーション、[[Gecko系のブラウザ|https://ja.wikipedia.org/wiki/Gecko]]、テキスト編集ソフト
+以下の説明では、Gecko系のブラウザは「[[Waterfox|https://www.waterfoxproject.org/]]」、テキスト編集ソフトは「[[サクラエディタ|http://sakura-editor.sourceforge.net/index.html.ja]]」とします。
 
-私は、[[サクラエディタ|http://sakura-editor.sourceforge.net/download.html]]を好きで良く使います。素晴らしいソフトです。新しいPCには必ず入れるソフトの筆頭です。
+まず、TIｄｄｌｙWikiのファイルをGecko系のブラウザで開きます。編集後、[img[img/save_button.jpg]]クリックします（図1）。
 
+[img[img/my_save_01.jpg]]
+図1
 
-ブラウザはFireFoxなど</pre>
+Gecko系のブラウザの場合、以下のような画面が開きますので、``Open with``を選択し、アプリケーションに「サクラエディタ」を選択します（図2）。
+
+[img[img/my_save_02.jpg]]
+図2
+
+「サクラエディタ」が起動しますので、所望のファイル名で保存しましょう。
+
+保存の際に重要なのは、文字コードセットを「UTF-8」、改行コードを「LF (UNIX)」にすることです（図3）。
+
+[img[img/my_save_03.jpg]]
+図3
+
+このやり方の良いところは、図2の段階で直接htmlファイルを編集することができるところです。直接ファイルをいじったチューニングが可能となります。
+</pre>
 </div>
 <div created="20160606040621838" modified="20160623125009728" tags="はじめに" title="注意点！！" type="text/x-tiddlywiki">
 <pre>少しだけ注意点があります。
