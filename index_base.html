@@ -9084,7 +9084,7 @@ Error message and password prompt
 <div created="20160628102117807" modified="20160628102638235" title="$:/state/toc/マクロについて-マクロのあれこれ--162784193">
 <pre>close</pre>
 </div>
-<div list="TopPage ImageJの記事 8bit画像について" title="$:/StoryList">
+<div list="TopPage ImageJの記事 8bit画像について ど忘れした時に見るメモ" title="$:/StoryList">
 <pre></pre>
 </div>
 <div created="20160528122415748" modified="20160528122415748" title="$:/temp/HidePluginWarning">
@@ -9740,25 +9740,24 @@ Change history of programs
 *スタック画像に対応しました&lt;br&gt;
 </pre>
 </div>
-<div created="20160330151342481" list="どんな場面で使うのか ImageJの導入方法と使い方" modified="20160703014237074" tags="ImageJ" title="ImageJについて" type="text/x-tiddlywiki">
+<div created="20160330151342481" list="どんな場面で使うのか ImageJの導入方法と使い方" modified="20160711120827408" tags="ImageJ" title="ImageJについて" type="text/x-tiddlywiki">
 <pre>画像処理を行うにあたり、画像処理ライブラリや画像処理ソフトやは役に立つツールです。
 
 「[[HALCON|http://linx.jp/product/mvtec/halcon/]]」、「[[Matrox Imaging Library|https://ja.wikipedia.org/wiki/Matrox_Imaging_Library]]」、「[[eVision|https://ja.wikipedia.org/wiki/EVision]]」、「[[OpenCV|https://ja.wikipedia.org/wiki/OpenCV]]」、「[[ImageMagick|https://ja.wikipedia.org/wiki/ImageMagick]]」などは、画像処理ライブラリです。C、C++、C#、JAVAなどプログラム言語から扱えるものや、Pythonなどのスクリプト言語から扱えるものがあります。
 
-中でも無料で使えることもあり、「~OpenCV」はポピュラーです。「Python + ~OpenCV」とという組み合わせは、強力です。
+中でも無料で使えることもあり、「~OpenCV」はポピュラーです。「Python + ~OpenCV」という組み合わせは強力です。
 
-「[[Adobe Photoshop|https://ja.wikipedia.org/wiki/Adobe_Photoshop]]」、「[[Corel Paint Shop Pro|https://ja.wikipedia.org/wiki/Corel_Paint_Shop_Pro]]」、「[[GIMP|https://ja.wikipedia.org/wiki/GIMP]]」などのように、[[GUI|https://ja.wikipedia.org/wiki/グラフィカルユーザインタフェース]]から扱えるものもあります。これらは、画像処理ソフトというより画像編集ソフトと言われるものです。画像処理のアルゴリズムはブラックボックスになっていることが多いようです。
+「[[Adobe Photoshop|https://ja.wikipedia.org/wiki/Adobe_Photoshop]]」、「[[Corel Paint Shop Pro|https://ja.wikipedia.org/wiki/Corel_Paint_Shop_Pro]]」、「[[GIMP|https://ja.wikipedia.org/wiki/GIMP]]」などのように、[[GUI|https://ja.wikipedia.org/wiki/グラフィカルユーザインタフェース]]から扱えるものもあります。これらは、画像処理ソフトというより画像編集ソフトと言われるもので、画像処理のアルゴリズムはブラックボックスになっていることが多いようです。
 
-「[[ImageJ|https://ja.wikipedia.org/wiki/ImageJ]]」は、上記で言うとGUIから扱えるツールになります。
-
-GUIから扱える画像処理ソフトが珍しいのに加え、パブリック・ドメイン（一切の制限が無い 非コピーレフトのフリーソフトウェアライセンス）であること、画像処理アルゴリズムが明らかであること、などが特徴です。
+「[[ImageJ|https://ja.wikipedia.org/wiki/ImageJ]]」は、上記で言うとGUIから扱えるツールになります。GUIから扱える純粋な画像処理ソフトは非常に珍しいです。
 
 「~ImageJ」の特徴
-*GUIから扱える画像処理ツール
-*パブリック・ドメイン
-*Javaで作成されているので、「Linux」、「Mac OS X」、「Windows」で動作する
-*独自マクロ言語／Javaなどによる機能拡張（プラグイン）
-*マクロの記録機能
+* GUIから扱える純粋な画像処理ソフト
+* パブリック・ドメイン（一切の制限が無い非コピーレフトのフリーソフトウェアライセンス）
+* 画像処理アルゴリズムが明らかである
+* Javaで作成されているので、「Linux」、「Mac OS X」、「Windows」で動作する
+* 独自マクロ言語／Javaなどによる機能拡張（プラグイン）
+* マクロの記録機能
 などなど
 
 Javaによる機能拡張ができるので、自作ライブラリを作成したり、~OpenCVを使って足りない機能を追加したり、[[JNI|https://ja.wikipedia.org/wiki/Java_Native_Interface]]や[[JNA|https://ja.wikipedia.org/wiki/Java_Native_Access]]を使ってネC言語のライブラリを利用することが可能です。</pre>
@@ -9893,7 +9892,7 @@ public class ABCD implements ExtendedPlugInFilter
     &lt;/move&gt;
 ```</pre>
 </div>
-<div created="20160603141118217" modified="20160628101405836" tags="NetBeansによるPlugin作成" title="NetBeansでプラグイン（Hello World）" type="text/x-tiddlywiki">
+<div created="20160603141118217" modified="20160711121124088" tags="NetBeansによるPlugin作成" title="NetBeansでプラグイン（Hello World）" type="text/x-tiddlywiki">
 <pre>~NetBeansを使って、「Hello World」の表示を行う&quot;~ImageJ&quot;プラグインを作ってみます。
 
 大まかな流れとしては、以下のようになります
@@ -9965,7 +9964,7 @@ Java言語や、&quot;~ImageJ&quot;のAPIなどの説明は次回以降にしよ
 
 ----
 ※1
-名前に「plugins」の語句が入らないようにしてください。試してみれば分かりますが、プラグインが~ImageJのメニューに登録される階層がおかしくなります。（場合があります）
+名前に「plugins」の語句が入らないようにしてください。試してみれば分かりますが、~ImageJのメニューに登録されるプラグインの階層がおかしくなります。（場合があります）
 
 
 </pre>
@@ -10281,11 +10280,11 @@ setBatchMode(&quot;exit and display&quot;); //バッチモードをOFFにして�
 }}}
 ----</pre>
 </div>
-<div created="20160607111014266" list="マクロの作り方 マクロのデバッグ方法 ど忘れした時に見るメモ マクロのあれこれ" modified="20160705112624242" tags="ImageJ" title="マクロについて" type="text/x-tiddlywiki">
-<pre>~ImageJを使い慣れてくると、自動で処理するツールを自前で作りたくなってきます。
+<div created="20160607111014266" list="マクロの作り方 マクロのデバッグ方法 ど忘れした時に見るメモ マクロのあれこれ" modified="20160711115744536" tags="ImageJ" title="マクロについて" type="text/x-tiddlywiki">
+<pre>~ImageJを使い慣れてくると、自動で処理するツールを作りたくなってきます。
 
 簡単なものならばマクロがお勧めです。
-（ただし、処理速度はおせじにも速いとは言えません）
+（ただし、処理速度は速いとは言えません）
 
 EXCELと同じようなマクロの記録が使えるというメリットがあります。
 マクロの記録 ⇒ マクロの作成 ⇒ 自動実行
