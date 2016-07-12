@@ -385,6 +385,8 @@ Error message and password prompt
 
 <li>Let's_check_the_operation_of_ExtendedPlugInFilter</li>
 
+<li>Let's_check_the_operation_of_ExtendedPlugInFilter_eng</li>
+
 <li>NetBeansでプラグイン（Hello World）</li>
 
 <li>NetBeansによるPlugin作成</li>
@@ -9064,7 +9066,7 @@ Error message and password prompt
 <div created="20160623122519534" modified="20160702153712072" title="$:/state/tab/moresidebar-401116514">
 <pre>$:/core/ui/MoreSideBar/Tags</pre>
 </div>
-<div created="20160528123807672" modified="20160712141753417" title="$:/state/tab/sidebar--1835078512">
+<div created="20160528123807672" modified="20160712145621543" title="$:/state/tab/sidebar--1835078512">
 <pre>$:/core/ui/SideBar/Open</pre>
 </div>
 <div created="20160628102126071" modified="20160629150004548" title="$:/state/toc/ImageJ-ImageJについて--162784193">
@@ -9085,7 +9087,7 @@ Error message and password prompt
 <div created="20160628102117807" modified="20160628102638235" title="$:/state/toc/マクロについて-マクロのあれこれ--162784193">
 <pre>close</pre>
 </div>
-<div list="TopPage TiddlyWikiの記事 TiddlyWikiのマクロ" title="$:/StoryList">
+<div list="$:/Import Let's_check_the_operation_of_ExtendedPlugInFilter_eng Let's_check_the_operation_of_ExtendedPlugInFilter TopPage" title="$:/StoryList">
 <pre></pre>
 </div>
 <div created="20160528122415748" modified="20160528122415748" title="$:/temp/HidePluginWarning">
@@ -9893,6 +9895,30 @@ public class ABCD implements ExtendedPlugInFilter
 :[[ExtendedPlugInFilter_Sample2.png|http://www.ne.jp/asahi/umi/noboru/img/ExtendedPlugInFilter_Sample2.png]] 
 
 あと動画の途中で出てくる、build.xmlの編集内容は以下の通りです。
+
+```xml
+    &lt;move todir=&quot;plugins&quot;&gt;
+        &lt;fileset dir=&quot;${build.classes.dir}&quot; includes=&quot;EX_*.class&quot;/&gt;
+    &lt;/move&gt;
+```</pre>
+</div>
+<div created="20160712145138383" modified="20160712145450026" tags="english" title="Let's_check_the_operation_of_ExtendedPlugInFilter_eng" type="text/vnd.tiddlywiki">
+<pre>&quot;ExtendedPluginFilter&quot; is an interface in the Java programming language. It is very important. 
+
+Please see programming and testing video.
+
+&lt;iframe width=&quot;560&quot; height=&quot;315&quot; src=&quot;http://www.youtube.com/embed/JB6wTTqLFT8&quot; frameborder=&quot;0&quot; allowfullscreen&gt;&lt;/iframe&gt;
+
+Sample programs and the sample image are located in the following.
+
+;The sample programs
+:[[EX_ExtPlgFlt.java|http://www.ne.jp/asahi/umi/noboru/img/EX_ExtPlgFlt.java]] 
+;Sample images
+:[[ExtendedPlugInFilter_Sample0.png|http://www.ne.jp/asahi/umi/noboru/img/ExtendedPlugInFilter_Sample0.png]] 
+:[[ExtendedPlugInFilter_Sample1.png|http://www.ne.jp/asahi/umi/noboru/img/ExtendedPlugInFilter_Sample1.png]] 
+:[[ExtendedPlugInFilter_Sample2.png|http://www.ne.jp/asahi/umi/noboru/img/ExtendedPlugInFilter_Sample2.png]] 
+
+The editing points of build.xml are as follows.
 
 ```xml
     &lt;move todir=&quot;plugins&quot;&gt;
