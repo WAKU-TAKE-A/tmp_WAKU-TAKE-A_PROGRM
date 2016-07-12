@@ -36,22 +36,22 @@ import java.awt.Rectangle;
 public class WK_ChangePixelValue implements ExtendedPlugInFilter
 {
     // static var.
-	private final int FLAGS = DOES_8G | DOES_16 | CONVERT_TO_FLOAT;
-    
+    private final int FLAGS = DOES_8G | DOES_16 | CONVERT_TO_FLOAT;
+
     private static final int USHORT_MAX = 65535;
     private static final int UBYTE_MAX = 255;
-    
+
     private static final String INNER = "inner";
     private static final String OUTER = "outer";
     private static final String[] BYNARY_TYPE = { INNER, OUTER };
-    
-	// var.
+
+    // var.
     private static int lower = 0;
     private static int upper = 0;
     private static String type = INNER;
     private static int valTrue = 255;
     private static int valFalse = 0;
-    
+
     private String nameCmd = null;
     private int valMax = 0;
 
@@ -59,21 +59,21 @@ public class WK_ChangePixelValue implements ExtendedPlugInFilter
      * @see ij.plugin.filter.ExtendedPlugInFilter#showDialog(ij.ImagePlus, java.lang.String, ij.plugin.filter.PlugInFilterRunner)
      */
     @Override
-    public int showDialog(ImagePlus ip, String string, PlugInFilterRunner pifr) 
+    public int showDialog(ImagePlus ip, String string, PlugInFilterRunner pifr)
     {
         nameCmd = string.trim();
         lower = 0 < ip.getProcessor().getMinThreshold() ? (int)(ip.getProcessor().getMinThreshold()) : lower;
         upper = 0 < ip.getProcessor().getMaxThreshold() ? (int)(ip.getProcessor().getMaxThreshold()) : upper;
         type = type == null ? INNER : type;
-                
+
         GenericDialog gd = new GenericDialog(nameCmd);
-        
+
         gd.addNumericField("lower", lower, 0);
         gd.addNumericField("upper", upper, 0);
         gd.addChoice("range_of_true", BYNARY_TYPE, type);
         gd.addNumericField("value_of_true", valTrue, 0);
         gd.addNumericField("value_of_false", valFalse, 0);
-        
+
         gd.showDialog();
 
         if (gd.wasCanceled())
@@ -81,7 +81,7 @@ public class WK_ChangePixelValue implements ExtendedPlugInFilter
             return DONE;
         }
         else
-        {        
+        {
             lower = (int)gd.getNextNumber();
             upper = (int)gd.getNextNumber();
 
@@ -90,16 +90,16 @@ public class WK_ChangePixelValue implements ExtendedPlugInFilter
                 IJ.error("ERR : upper < lower");
                 return DONE;
             }
-            
+
             lower = checkValue(lower, 0, valMax);
-            upper = checkValue(upper, 0, valMax);        
-            
+            upper = checkValue(upper, 0, valMax);
+
             type = (String)BYNARY_TYPE[(int)gd.getNextChoiceIndex()];
-            
+
             valTrue = (int)gd.getNextNumber();
             valFalse = (int)gd.getNextNumber();
             valTrue = checkValue(valTrue, 0, valMax);
-            valFalse = checkValue(valFalse, 0, valMax);                
+            valFalse = checkValue(valFalse, 0, valMax);
 
             return IJ.setupDialog(ip, FLAGS); // Displays a "Process all images?" dialog.
         }
@@ -128,7 +128,7 @@ public class WK_ChangePixelValue implements ExtendedPlugInFilter
         else
         {
             int bd = ip.getBitDepth();
-            
+
             if(bd == 8)
             {
                 valMax = UBYTE_MAX;
@@ -137,7 +137,7 @@ public class WK_ChangePixelValue implements ExtendedPlugInFilter
             {
                 valMax = USHORT_MAX;
             }
-            
+
             return FLAGS;
         }
     }
@@ -147,13 +147,13 @@ public class WK_ChangePixelValue implements ExtendedPlugInFilter
      */
     @Override
     public void run(ImageProcessor ip)
-    {     
+    {
         float[] srcdst = (float[])((FloatProcessor)ip).getPixels();
         int imw = ip.getWidth();
         int imh = ip.getHeight();
         int numpix = imw * imh;
         Rectangle rect;
-        
+
         if(ip.getRoi() != null)
         {
             rect = ip.getRoi().getBounds();
@@ -163,8 +163,8 @@ public class WK_ChangePixelValue implements ExtendedPlugInFilter
             rect = null;
         }
 
-        float[] table = makeTable(lower, upper, type, valTrue, valFalse);        
-        
+        float[] table = makeTable(lower, upper, type, valTrue, valFalse);
+
         if(rect == null)
         {
             changePixelValue(srcdst, numpix, table);
@@ -174,11 +174,11 @@ public class WK_ChangePixelValue implements ExtendedPlugInFilter
             changePixelValue(srcdst, imw, rect.x, rect.y, rect.width, rect.height, table);
         }
     }
-    
+
     private int checkValue(int src, int min, int max)
     {
         int dst = 0;
-        
+
         if(src < min)
         {
             dst = min;
@@ -191,14 +191,14 @@ public class WK_ChangePixelValue implements ExtendedPlugInFilter
         {
             dst = src;
         }
-        
+
         return dst;
     }
-    
+
     private float[] makeTable(int lower, int upper, String type, int val_tr, int val_fls)
     {
         float[] table_new = new float[valMax  + 1];
-    
+
         for (int i = 0; i < lower; i++)
         {
             if(type.equals(OUTER)) // true
@@ -234,10 +234,10 @@ public class WK_ChangePixelValue implements ExtendedPlugInFilter
                 table_new[i] = (float)val_fls;
             }
         }
-    
+
         return table_new;
     }
-    
+
     private void changePixelValue(float[] src, int num, float[] tbl)
     {
         for (int i = 0; i < num; i++)
@@ -245,7 +245,7 @@ public class WK_ChangePixelValue implements ExtendedPlugInFilter
             src[i] = tbl[(int)src[i]];
         }
     }
-    
+
     private void changePixelValue(float[] src, int str, int roix, int roiy, int roiw, int roih, float[] tbl)
     {
         int k = 0;

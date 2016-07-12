@@ -146,11 +146,11 @@ public class OCV_ConvexHull implements ExtendedPlugInFilter
             return DOES_8G;
         }
     }
-    
+
     private void showData(MatOfPoint pts, MatOfInt hull)
     {
         ResultsTable rt = new ResultsTable();
-        
+
         int num_hull = (int)hull.size().height;
         float[] xPoints = new float[num_hull];
         float[] yPoints = new float[num_hull];
@@ -160,14 +160,14 @@ public class OCV_ConvexHull implements ExtendedPlugInFilter
             int index = (int)hull.get(i, 0)[0];
             xPoints[i] = (float)pts.get(index, 0)[0];
             yPoints[i] = (float)pts.get(index, 0)[1];
-            
+
             rt.incrementCounter();
             rt.addValue("X", xPoints[i]);
             rt.addValue("Y", yPoints[i]);
         }
-        
+
         rt.show("Results");
-        
+
         if(enSetRoi)
         {
             PolygonRoi proi = new PolygonRoi(xPoints, yPoints, Roi.POLYGON);

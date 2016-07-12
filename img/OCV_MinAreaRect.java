@@ -84,7 +84,7 @@ public class OCV_MinAreaRect implements ExtendedPlugInFilter
         {
             enSetRoi = (boolean)gd.getNextBoolean();
             enRefTbl = (boolean)gd.getNextBoolean();
-            
+
             return IJ.setupDialog(imp, DOES_8G); // Displays a "Process all images?" dialog
         }
     }
@@ -180,7 +180,7 @@ public class OCV_MinAreaRect implements ExtendedPlugInFilter
             PolygonRoi proi = new PolygonRoi(xPoints, yPoints, Roi.POLYGON);
             impSrc.setRoi(proi);
         }
-        
+
         if(enRefTbl && 1 == nPass)
         {
             rt.reset();

@@ -301,6 +301,8 @@ Error message and password prompt
 
 <li>list-links_Macro</li>
 
+<li>Other</li>
+
 <li>sampA</li>
 
 <li>sampB</li>
@@ -320,6 +322,14 @@ Error message and password prompt
 <li>tabs_Macro</li>
 
 <li>tag Macro</li>
+
+<li>Task01</li>
+
+<li>Task02</li>
+
+<li>Task03</li>
+
+<li>TaskManagement</li>
 
 <li>TopPage</li>
 
@@ -6391,8 +6401,9 @@ Error message and password prompt
     }
 }</pre>
 </div>
-<div created="20160628025119444" modified="20160629034341415" title="$:/DefaultTiddlers">
-<pre>TopPage</pre>
+<div created="20160628025119444" modified="20160712135113143" title="$:/DefaultTiddlers">
+<pre>TopPage
+Other</pre>
 </div>
 <div title="$:/isEncrypted">
 <pre>no</pre>
@@ -6428,7 +6439,7 @@ Error message and password prompt
 <div created="20160628024930694" modified="20160629022556367" title="$:/SiteTitle">
 <pre>Study the macro of TiddlyWiki</pre>
 </div>
-<div created="20160628022518299" modified="20160628022601649" title="$:/state/showeditpreview">
+<div created="20160628022518299" modified="20160712141032318" title="$:/state/showeditpreview">
 <pre>no</pre>
 </div>
 <div created="20160629033750847" modified="20160629034704273" title="$:/state/tab-1249560321">
@@ -6437,8 +6448,8 @@ Error message and password prompt
 <div created="20160629021548061" modified="20160629022513170" title="$:/state/tab-1749438307">
 <pre>$:/core/ui/ControlPanel/Info</pre>
 </div>
-<div created="20160628014516319" modified="20160630034425230" title="$:/state/tab/sidebar--1835078512">
-<pre>$:/core/ui/SideBar/Open</pre>
+<div created="20160628014516319" modified="20160712141046933" title="$:/state/tab/sidebar--1835078512">
+<pre>$:/core/ui/SideBar/Recent</pre>
 </div>
 <div created="20160628014625514" modified="20160628014626138" title="$:/state/toc/sampleToc-tocC--409579679">
 <pre>close</pre>
@@ -6482,7 +6493,7 @@ Error message and password prompt
 <div created="20160628023123882" modified="20160628023124386" title="$:/state/toc/tagMain-sampC-949172619">
 <pre>close</pre>
 </div>
-<div list="TopPage" title="$:/StoryList">
+<div list="Other TopPage" title="$:/StoryList">
 <pre></pre>
 </div>
 <div plugin-type="info" title="$:/temp/info-plugin" type="application/json">
@@ -6981,6 +6992,10 @@ This plugin contains tools to help slice up long texts into individual tiddlers.
 
 &lt;&lt;list-links filter:&quot;[tag[sampC]]&quot;&gt;&gt;</pre>
 </div>
+<div created="20160712135028166" modified="20160712141359398" tags="" title="Other" type="text/vnd.tiddlywiki">
+<pre>!__Study the other function__
+&lt;&lt;toc &quot;Other&quot;&gt;&gt;</pre>
+</div>
 <div created="20160628014109091" modified="20160628024343119" tags="tagMain" title="sampA" type="text/vnd.tiddlywiki">
 <pre>AAA</pre>
 </div>
@@ -7077,7 +7092,44 @@ The tag is &quot;sampC&quot;.</pre>
 
 &lt;&lt;tag &quot;macro&quot;&gt;&gt;</pre>
 </div>
-<div created="20160629034233390" modified="20160629035905401" tags="" title="TopPage" type="text/vnd.tiddlywiki">
+<div created="20160712135658293" modified="20160712140938799" tags="Task" title="Task01" type="text/vnd.tiddlywiki">
+<pre>Task01</pre>
+</div>
+<div created="20160712135750172" modified="20160712135758760" tags="Task" title="Task02" type="text/vnd.tiddlywiki">
+<pre>Task02</pre>
+</div>
+<div created="20160712135800801" modified="20160712135806974" tags="Task" title="Task03" type="text/vnd.tiddlywiki">
+<pre>Task03</pre>
+</div>
+<div created="20160712135235350" modified="20160712141216885" tags="Other" title="TaskManagement">
+<pre>TiddlyWiki5はカスタマイズすることなく、タスク管理システムとして使用することもできます。
+
+以下は、タグ「Task」のTiddlerにおいて、タグ「done」がついている場合はチェック、ついていない場合は未チェックになる例です。チェックボックスでタグ「done」の付与を制御することもできます。
+
+!!!__記述__
+```
+&lt;$list filter=&quot;[tag[Task]]&quot;&gt;
+
+&lt;$checkbox tag=&quot;done&quot;&gt; &lt;$link to={{!!title}}&gt;&lt;$view field=&quot;title&quot;/&gt;&lt;/$link&gt;&lt;/$checkbox&gt;
+
+&lt;/$list&gt;
+```
+
+!!!__見え方__
+&lt;$list filter=&quot;[tag[Task]]&quot;&gt;
+
+&lt;$checkbox tag=&quot;done&quot;&gt; &lt;$link to={{!!title}}&gt;&lt;$view field=&quot;title&quot;/&gt;&lt;/$link&gt;&lt;/$checkbox&gt;
+
+&lt;/$list&gt;
+
+!!!__追記__
+```
+&lt;$list filter=&quot;[tag[Task]!tag[done]]&quot;&gt;
+```
+
+とすることで、タグ「done」がついたTiddlerを非表示にすることもできます。</pre>
+</div>
+<div created="20160629034233390" modified="20160712141402676" tags="" title="TopPage" type="text/vnd.tiddlywiki">
 <pre>!__Study the macro of TiddlyWiki__
 &lt;&lt;toc &quot;macro&quot; &quot;sort[title]&quot;&gt;&gt;</pre>
 </div>

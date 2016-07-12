@@ -37,8 +37,8 @@ import org.opencv.core.Core;
 public class OCV__LoadLibrary implements ExtendedPlugInFilter
 {
     public static boolean isLoad = false;
-    
-    /* 
+
+    /*
      * @see ij.plugin.filter.ExtendedPlugInFilter#setNPasses(int)
      */
     @Override
@@ -47,7 +47,7 @@ public class OCV__LoadLibrary implements ExtendedPlugInFilter
         // do nothing
     }
 
-    /* 
+    /*
      * @see ij.plugin.filter.ExtendedPlugInFilter#showDialog(ij.ImagePlus, java.lang.String, ij.plugin.filter.PlugInFilterRunner)
      */
     @Override
@@ -56,7 +56,7 @@ public class OCV__LoadLibrary implements ExtendedPlugInFilter
         return IJ.setupDialog(imp, NO_IMAGE_REQUIRED);
     }
 
-    /* 
+    /*
      * @see ij.plugin.filter.PlugInFilter#run(ij.process.ImageProcessor)
      */
     @Override
@@ -67,12 +67,12 @@ public class OCV__LoadLibrary implements ExtendedPlugInFilter
             IJ.error("Load already !");
             return;
         }
-        
+
         try
         {
             System.loadLibrary(Core.NATIVE_LIBRARY_NAME);
             IJ.showMessage("Load " + Core.NATIVE_LIBRARY_NAME + ".dll");
-            
+
             isLoad = true;
         }
         catch(Exception ex)
@@ -81,7 +81,7 @@ public class OCV__LoadLibrary implements ExtendedPlugInFilter
         }
     }
 
-    /* 
+    /*
      * @see ij.plugin.filter.PlugInFilter#setup(java.lang.String, ij.ImagePlus)
      */
     @Override

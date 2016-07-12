@@ -83,7 +83,7 @@ public class OCV_BoundingRect implements ExtendedPlugInFilter
         {
             enSetRoi = (boolean)gd.getNextBoolean();
             enRefTbl = (boolean)gd.getNextBoolean();
-            
+
             return IJ.setupDialog(imp, DOES_8G); // Displays a "Process all images?" dialog
         }
     }
@@ -148,20 +148,20 @@ public class OCV_BoundingRect implements ExtendedPlugInFilter
 
     private void showData(Rect rect)
     {
-        
+
         ResultsTable rt = ResultsTable.getResultsTable();
 
         if(rt == null || rt.getCounter() == 0)
         {
             rt = new ResultsTable();
         }
-       
+
         if(enSetRoi)
         {
             Roi roi = new Roi(rect.x, rect.y, rect.width, rect.height);
             impSrc.setRoi(roi);
         }
-        
+
         if(enRefTbl && 1 == nPass)
         {
             rt.reset();

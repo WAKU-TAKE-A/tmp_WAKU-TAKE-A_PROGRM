@@ -53,7 +53,7 @@ public class OCV_FitEllipse implements ExtendedPlugInFilter
     private String name_cmd = null;
     private int nPass;
 
-    /* 
+    /*
      * @see ij.plugin.filter.ExtendedPlugInFilter#setNPasses(int)
      */
     @Override
@@ -62,7 +62,7 @@ public class OCV_FitEllipse implements ExtendedPlugInFilter
         nPass = arg0;
     }
 
-    /* 
+    /*
      * @see ij.plugin.filter.ExtendedPlugInFilter#showDialog(ij.ImagePlus, java.lang.String, ij.plugin.filter.PlugInFilterRunner)
      */
     @Override
@@ -70,7 +70,7 @@ public class OCV_FitEllipse implements ExtendedPlugInFilter
     {
         name_cmd = cmd;
 
-        GenericDialog gd = new GenericDialog(name_cmd + "...");        
+        GenericDialog gd = new GenericDialog(name_cmd + "...");
         gd.addCheckbox("enable_set_roi", enSetRoi);
         gd.addCheckbox("enable_refresh_table", enRefTbl);
         gd.showDialog();
@@ -83,12 +83,12 @@ public class OCV_FitEllipse implements ExtendedPlugInFilter
         {
             enSetRoi = (boolean)gd.getNextBoolean();
             enRefTbl = (boolean)gd.getNextBoolean();
-            
+
             return IJ.setupDialog(imp, DOES_8G); // Displays a "Process all images?" dialog
         }
     }
 
-    /* 
+    /*
      * @see ij.plugin.filter.PlugInFilter#run(ij.process.ImageProcessor)
      */
     @Override
@@ -122,7 +122,7 @@ public class OCV_FitEllipse implements ExtendedPlugInFilter
         showData(rect);
     }
 
-    /* 
+    /*
      * @see ij.plugin.filter.PlugInFilter#setup(java.lang.String, ij.ImagePlus)
      */
     @Override
@@ -133,7 +133,7 @@ public class OCV_FitEllipse implements ExtendedPlugInFilter
             IJ.error("Library is not loaded.");
             return DONE;
         }
-        
+
         if (imp == null)
         {
             IJ.noImage();
@@ -145,7 +145,7 @@ public class OCV_FitEllipse implements ExtendedPlugInFilter
             return DOES_8G;
         }
     }
-    
+
     private void showData(RotatedRect rect)
     {
         ResultsTable rt = ResultsTable.getResultsTable();
@@ -172,11 +172,11 @@ public class OCV_FitEllipse implements ExtendedPlugInFilter
             yPoints[0] = (float)((0) * sin + (h / 2.0) * cos + cy);
             xPoints[1] = (float)((0) * cos - ((-1) * h / 2.0) * sin + cx);
             yPoints[1] = (float)((0) * sin + ((-1) * h / 2.0) * cos + cy);
-            
+
             EllipseRoi eroi = new EllipseRoi(xPoints[0], yPoints[0], xPoints[1], yPoints[1], ratio);
             impSrc.setRoi(eroi);
         }
-        
+
         if(enRefTbl && 1 == nPass)
         {
             rt.reset();
