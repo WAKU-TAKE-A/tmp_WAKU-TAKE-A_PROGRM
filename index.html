@@ -9064,13 +9064,13 @@ Error message and password prompt
 <div created="20160528122312752" modified="20160702155328277" title="$:/state/tab-1749438307">
 <pre>$:/core/ui/ControlPanel/Plugins</pre>
 </div>
-<div created="20160628212627082" modified="20160715132217886" title="$:/state/tab-1998831963">
+<div created="20160628212627082" modified="20160715132100423" title="$:/state/tab-1998831963">
 <pre>はじめまして</pre>
 </div>
 <div created="20160623122519534" modified="20160702153712072" title="$:/state/tab/moresidebar-401116514">
 <pre>$:/core/ui/MoreSideBar/Tags</pre>
 </div>
-<div created="20160528123807672" modified="20160715132336204" title="$:/state/tab/sidebar--1835078512">
+<div created="20160528123807672" modified="20160717015621941" title="$:/state/tab/sidebar--1835078512">
 <pre>$:/core/ui/SideBar/Open</pre>
 </div>
 <div created="20160628102126071" modified="20160629150004548" title="$:/state/toc/ImageJ-ImageJについて--162784193">
@@ -10402,9 +10402,10 @@ lst_fnms = getFileListRecursively(dir, lst_fnms);
 Array.print(lst_fnms);
 }}}</pre>
 </div>
-<div created="20160715121849301" modified="20160715130630217" tags="NetBeansによるPlugin作成" title="作成したプラグインの一覧" type="text/vnd.tiddlywiki">
+<div created="20160715121849301" modified="20160717015542438" tags="NetBeansによるPlugin作成" title="作成したプラグインの一覧" type="text/vnd.tiddlywiki">
 <pre>ファイルは、GitHubの[ext[IJToolsUsingOpenCV|https://github.com/WAKU-TAKE-A/IJToolsUsingOpenCV]]にあります。&lt;br&gt;
-OCV_***.javaは、OpenCVを利用したプラグイン、WK_***.javaは、それ以外のプラグイン です。
+OCV_***.javaは、OpenCVを利用したプラグイン、WK_***.javaは、それ以外のプラグイン です。&lt;br&gt;
+コンパイルは、[[How_to_use_OpenCV_from_ImageJ]]を参考にしてくだい。
 
 ;``OCV_AdaptiveThreshold.java``
 :[ext[adaptiveThreshold()|http://docs.opencv.org/master/d7/d1b/group__imgproc__misc.html#ga72b913f352e4a1b1b397736707afcde3]]
@@ -10412,11 +10413,10 @@ OCV_***.javaは、OpenCVを利用したプラグイン、WK_***.javaは、それ
 ;``OCV_BoundingRect.java``
 :[ext[boundingRect()|http://docs.opencv.org/master/d3/dc0/group__imgproc__shape.html#gacb413ddce8e48ff3ca61ed7cf626a366]]
 :点群を包含する傾いていない最小の矩形を求めます
-;``OCV_ConnectedComponents.java``
-:[ext[connectedComponents()|http://docs.opencv.org/master/d3/dc0/group__imgproc__shape.html#gac2718a64ade63475425558aa669a943a]]
-:ラベリング
-:3.0以上で実装された機能です
-:ラベリング画像はOpenCVの機能で作成されていますが、ROIはImageJのdoWand()を使っています。
+;``OCV_ConnectedComponentsWithStats.java``
+:[ext[connectedComponentsWithStats()|http://docs.opencv.org/master/d3/dc0/group__imgproc__shape.html#gae57b028a2b2ca327227c2399a9d53241]]
+:重心・面積・外接矩形の座標の情報が得られるラベリングです
+:OpenCV3.0からの機能です
 ;``OCV_ConvexHull.java``
 :[ext[convexHull()|http://docs.opencv.org/master/d3/dc0/group__imgproc__shape.html#ga014b28e56cb8854c0de4a211cb2be656]]
 :点集合に対する凸包を求めます
@@ -10425,10 +10425,13 @@ OCV_***.javaは、OpenCVを利用したプラグイン、WK_***.javaは、それ
 :2次元の点集合に楕円をフィッティングします
 ;``OCV_LinearPolar.java``
 :[ext[linearPolar()|http://docs.opencv.org/master/da/d54/group__imgproc__transform.html#gaa38a6884ac8b6e0b9bed47939b5362f3]]
+:画像を極座標空間に写像します
 ;``OCV_LogPolar.java``
 :[ext[logPolar()|http://docs.opencv.org/master/da/d54/group__imgproc__transform.html#gaec3a0b126a85b5ca2c667b16e0ae022d]]
+:画像を対数極座標空間に写像します
 ;``OCV_MatchTemplate.java``
 :[ext[matchTemplate()|http://docs.opencv.org/master/df/dfb/group__imgproc__object.html#ga586ebfb0a7fb604b35a23d85391329be&amp;gsc.tab=0]]
+:テンプレートと、それに重なった画像領域とを比較します
 ;``OCV_MinAreaRect.java``
 :[ext[minAreaRect()|http://docs.opencv.org/master/d3/dc0/group__imgproc__shape.html#ga3d476a3417130ae5154aea421ca7ead9]]
 :与えられた2次元点集合を囲む、（回転を考慮した）最小の矩形を求めます
@@ -10437,10 +10440,12 @@ OCV_***.javaは、OpenCVを利用したプラグイン、WK_***.javaは、それ
 :与えられた2次元点集合を囲む最小の円を求めます
 ;``OCV__LoadLibrary.java``
 :ライブラリのロード
+:``OCV_***``を利用する前に実行します
 ;``WK_ChangePixelValue.java``
 :2値化
 ;``WK_RoiMan_Limited.java``
-:ROIマネージャーにおける限定
+:ROIマネージャーでROIの計測情報から絞り込みをします
+:すでに``Results``ウィンドウが表示されていればその計測情報を利用し、なければROIマネージャーの``Measure``を実行します
 ;``WK_RoiMan_SelectAll.java``
 :ROIマネージャーにおける全選択（ありそうだけど標準では提供されていない）
 </pre>
