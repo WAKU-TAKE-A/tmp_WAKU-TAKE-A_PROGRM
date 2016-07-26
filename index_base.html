@@ -395,6 +395,8 @@ Error message and password prompt
 
 <li>Resultsテーブル</li>
 
+<li>Tag</li>
+
 <li>TiddlyWiki Classicの記法について</li>
 
 <li>TiddlyWiki5の記法について</li>
@@ -9058,11 +9060,11 @@ Error message and password prompt
 <div created="20160628212627082" modified="20160715132100423" title="$:/state/tab-1998831963">
 <pre>はじめまして</pre>
 </div>
-<div created="20160623122519534" modified="20160702153712072" title="$:/state/tab/moresidebar-401116514">
-<pre>$:/core/ui/MoreSideBar/Tags</pre>
+<div created="20160623122519534" modified="20160726134037909" title="$:/state/tab/moresidebar-401116514">
+<pre>$:/core/ui/MoreSideBar/Shadows</pre>
 </div>
-<div created="20160528123807672" modified="20160717015440934" title="$:/state/tab/sidebar--1835078512">
-<pre>$:/core/ui/SideBar/Recent</pre>
+<div created="20160528123807672" modified="20160726134104285" title="$:/state/tab/sidebar--1835078512">
+<pre>Tag</pre>
 </div>
 <div created="20160628102126071" modified="20160629150004548" title="$:/state/toc/ImageJ-ImageJについて--162784193">
 <pre>close</pre>
@@ -9082,7 +9084,7 @@ Error message and password prompt
 <div created="20160628102117807" modified="20160628102638235" title="$:/state/toc/マクロについて-マクロのあれこれ--162784193">
 <pre>close</pre>
 </div>
-<div list="TopPage List_of_ImageJ_plugins_that_I_made" title="$:/StoryList">
+<div list="TopPage ImageJの記事 どんな場面で使うのか" title="$:/StoryList">
 <pre></pre>
 </div>
 <div created="20160528122415748" modified="20160528122415748" title="$:/temp/HidePluginWarning">
@@ -9895,11 +9897,14 @@ The editing points of build.xml are as follows.
     &lt;/move&gt;
 ```</pre>
 </div>
-<div created="20160715121849301" modified="20160721132455048" tags="NetBeansによるPlugin作成" title="List_of_ImageJ_plugins_that_I_made" type="text/vnd.tiddlywiki">
-<pre>私が作成したプラグインの一覧です。&lt;br&gt;
+<div created="20160715121849301" modified="20160726142545712" tags="NetBeansによるPlugin作成" title="List_of_ImageJ_plugins_that_I_made" type="text/vnd.tiddlywiki">
+<pre>私が作成したプラグインの一覧です。
+
 ファイルは、GitHubの[ext[IJToolsUsingOpenCV|https://github.com/WAKU-TAKE-A/IJToolsUsingOpenCV]]にあります。&lt;br&gt;
 OCV_***.javaは、OpenCVを利用したプラグイン、WK_***.javaは、それ以外のプラグイン です。&lt;br&gt;
 コンパイルは、[[NetBeansでプラグイン（Hello World）]]や[[How_to_use_OpenCV_from_ImageJ]]を参考にしてくだい。
+
+注目してほしいのは、処理のベース部分は思いの外に簡単なところです。煩雑になっている原因は、出力結果をRoiManagerやResultsTableに反映させるところだと思います。自分でも作れそうな気がしませんか。
 
 ;``OCV_AdaptiveThreshold.java``
 :[ext[adaptiveThreshold()|http://docs.opencv.org/master/d7/d1b/group__imgproc__misc.html#ga72b913f352e4a1b1b397736707afcde3]]
@@ -10130,6 +10135,17 @@ Resultsテーブルに関するマクロです。数値を取得するマクロ�
 **保存（csv形式）&lt;br&gt;　
 ----</pre>
 </div>
+<div created="20160726134005400" modified="20160726134055269" tags="$:/tags/SideBar" title="Tag">
+<pre>&lt;$list filter={{$:/core/Filters/AllTags!!filter}}&gt;
+
+&lt;$transclude tiddler=&quot;$:/core/ui/TagTemplate&quot;/&gt;
+
+&lt;/$list&gt;
+
+&lt;hr class=&quot;tc-untagged-separator&quot;&gt;
+
+{{$:/core/ui/UntaggedTemplate}}</pre>
+</div>
 <div created="20160618081752933" modified="20160713123847666" tags="help" title="TiddlyWiki Classicの記法について">
 <pre>;参考URL
 :[[熱血＠メモの「メモ/TiddlyWiki/整形ルール」|http://nekketu.com/id_memo/page/%E3%83%A1%E3%83%A2/TiddlyWiki/%E6%95%B4%E5%BD%A2%E3%83%AB%E3%83%BC%E3%83%AB]]</pre>
@@ -10258,7 +10274,7 @@ v3 = Dialog.getChoice();
 * Dialogの説明は、[[ImageJの”Built-in Macro Functions”のD|https://imagej.nih.gov/ij/developer/macro/functions.html#D]]を。
 ----</pre>
 </div>
-<div created="20160609044810784" modified="20160628101234900" tags="ImageJについて" title="どんな場面で使うのか" type="text/x-tiddlywiki">
+<div created="20160609044810784" modified="20160726143342012" tags="ImageJについて" title="どんな場面で使うのか" type="text/x-tiddlywiki">
 <pre>私がどんなところで&quot;~ImageJ&quot;を使っているか、下にあげてみます。
 
 ! 画像のビュアー
@@ -10295,9 +10311,8 @@ File ⇒ Open Next (Ctrl + Shit + O(ｵｰ))
 [img[img/batch_process_01.jpg]]
 
 !ちなみに
-仕事の内容は、研究などではなく、量産装置に関連した様々な検知や検査に関わる仕事です。
-
-複雑な画像処理（FFT、HOUGH変換など）は処理が遅くなるので使わないことが多いです。単純な処理が多いですが仕事のアウトプットの速度を求められます。マクロで、ささっと結果の出せる&quot;~ImageJ&quot;は手放せません。</pre>
+このサイトで言いたいのは、（皆さん知っていると思いますが）&quot;~ImageJ&quot;が非常に素晴らしいソフトだということです。
+良く出来たソフトはたくさんありますが、使えば使うほど創造力をかきたてられるソフトは、なかなかないと思います。</pre>
 </div>
 <div created="20160703005815968" modified="20160705133929343" tags="マクロについて" title="ど忘れした時に見るメモ" type="text/x-tiddlywiki">
 <pre>~ImageJを少しのあいだ使わないだけで、マクロ関数の使い方などをすぐにど忘れしてしまいます。そんな時に使えそうなメモを作成しました。（主に自分用）
