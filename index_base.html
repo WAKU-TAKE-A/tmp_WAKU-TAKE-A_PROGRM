@@ -369,10 +369,6 @@ Error message and password prompt
 
 <li>How_to_use_OpenCV_from_ImageJ</li>
 
-<li>How_to_use_OpenCV_from_ImageJ_eng</li>
-
-<li>How_to_use_OpenCV_from_ImageJ_part_2_eng</li>
-
 <li>How_to_use_OpenCV_from_ImageJ_Part2</li>
 
 <li>ImageJについて</li>
@@ -384,8 +380,6 @@ Error message and password prompt
 <li>ImageJの便利なインターフェースについて</li>
 
 <li>Let's_check_the_operation_of_ExtendedPlugInFilter</li>
-
-<li>Let's_check_the_operation_of_ExtendedPlugInFilter_eng</li>
 
 <li>List_of_ImageJ_plugins_that_I_made</li>
 
@@ -9102,8 +9096,8 @@ Error message and password prompt
 <div created="20160623122519534" modified="20160726134037909" title="$:/state/tab/moresidebar-401116514">
 <pre>$:/core/ui/MoreSideBar/Shadows</pre>
 </div>
-<div created="20160528123807672" modified="20160728115448071" title="$:/state/tab/sidebar--1835078512">
-<pre>$:/core/ui/SideBar/Tools</pre>
+<div created="20160528123807672" modified="20160728124510988" title="$:/state/tab/sidebar--1835078512">
+<pre>Tag</pre>
 </div>
 <div created="20160728121351025" modified="20160728121351585" title="$:/state/tabs/controlpanel/toolbars-1345989671">
 <pre>$:/core/ui/ControlPanel/Toolbars/PageControls</pre>
@@ -9126,7 +9120,7 @@ Error message and password prompt
 <div created="20160628102117807" modified="20160628102638235" title="$:/state/toc/マクロについて-マクロのあれこれ--162784193">
 <pre>close</pre>
 </div>
-<div list="TopPage" title="$:/StoryList">
+<div list="TopPage ImageJの記事 How_to_use_OpenCV_from_ImageJ_Part2" title="$:/StoryList">
 <pre></pre>
 </div>
 <div created="20160528122415748" modified="20160528122415748" title="$:/temp/HidePluginWarning">
@@ -9649,13 +9643,13 @@ Array.show(”abc”, b); // 表示用ウィンドウを、新 規 に作成し�
 ※1
 ちなみに、24bitカラー画像については、データ部分に輝度値が入っています。</pre>
 </div>
-<div created="20160617134734238" modified="20160715131432003" tags="NetBeansによるPlugin作成" title="How_to_use_OpenCV_from_ImageJ" type="text/vnd.tiddlywiki">
-<pre>Windows版OpenCVにはJava用のラッパーが用意されています。これを使って、OpenCVの関数を利用するプラグインを作ってみます。
-今回使った関数は、「[ext[boundingRect()|http://docs.opencv.org/master/d3/dc0/group__imgproc__shape.html#gacb413ddce8e48ff3ca61ed7cf626a366]]」です。
+<div created="20160617134734238" modified="20160728124431382" tags="NetBeansによるPlugin作成" title="How_to_use_OpenCV_from_ImageJ" type="text/x-tiddlywiki">
+<pre>Windows版~OpenCVにはJava用のラッパーが用意されています。これを使って、~OpenCVの関数を利用するプラグインを作ってみます。
+今回使った関数は、「[[boundingRect()|http://docs.opencv.org/master/d3/dc0/group__imgproc__shape.html#gacb413ddce8e48ff3ca61ed7cf626a366]]」です。
 
 以下の動画で説明します。
 
-&lt;iframe width=&quot;560&quot; height=&quot;315&quot; src=&quot;http://www.youtube.com/embed/MSeVE_0RYM8&quot; frameborder=&quot;0&quot; allowfullscreen&gt;&lt;/iframe&gt;
+[img[img/How_to_use_OpenCV_from_ImageJ.jpg][https://youtu.be/MSeVE_0RYM8]]
 
 サンプルプログラムとサンプル画像は以下にあります。（※1）
 
@@ -9673,60 +9667,10 @@ Array.show(”abc”, b); // 表示用ウィンドウを、新 規 に作成し�
 ;2分20秒、プロバティ設定
 :「コンパイル後にJARをビルド」のチェックを外しています。外さない場合は、「コンパイル後のタスク」において、moveをcopyに変更してください。
 ;4分35秒、コーディング
-:今回は設定部分に注目しています。コーディングについては説明しません。しかし今後、サンプルプログラムをアップして簡単な説明を書くような形式で、発信できたら良いなと思っています。
-
-----
-※1&lt;br&gt;
-サンプルプログラムは、「GitHub」で管理することにしました。&lt;br&gt;
-「GitHub」のサンプルプログラム右上の「Raw」ボタンを右クリックし、リンク先を保存しください。</pre>
+:今回は設定部分に注目しています。コーディングについては説明しません。しかし今後、サンプルプログラムをアップして簡単な説明を書くような形式で、発信できたら良いなと思っています。</pre>
 </div>
-<div created="20160622124123052" modified="20160715131549131" tags="english" title="How_to_use_OpenCV_from_ImageJ_eng">
-<pre>The OpenCV of the Windows version has been wrapper for Java. Using that, I created plugin using &quot;[[boundingRect()|http://docs.opencv.org/master/d3/dc0/group__imgproc__shape.html#gacb413ddce8e48ff3ca61ed7cf626a366]]&quot; function  of OpenCV.
-
-It is described in the following video.
-
-&lt;iframe width=&quot;560&quot; height=&quot;315&quot; src=&quot;http://www.youtube.com/embed/MSeVE_0RYM8&quot; frameborder=&quot;0&quot; allowfullscreen&gt;&lt;/iframe&gt;
-
-Sample programs and the sample image are located in the following.I will manage the sample program in &quot;GitHub&quot;.
-
-;Sample programs
-:[[OCV__LoadLibrary.java|https://github.com/WAKU-TAKE-A/IJToolsUsingOpenCV/blob/master/OCV__LoadLibrary.java]] （Load library）
-:[[OCV_BoundingRect.java|https://github.com/WAKU-TAKE-A/IJToolsUsingOpenCV/blob/master/OCV_BoundingRect.java]] （boundingRect() sample）
-
-;The sample image
-:[[BoundingRect_Sample.bmp|http://www.ne.jp/asahi/umi/noboru/img/BoundingRect_Sample.bmp]]</pre>
-</div>
-<div created="20160622120232948" modified="20160712205344649" tags="english" title="How_to_use_OpenCV_from_ImageJ_part_2_eng" type="text/vnd.tiddlywiki">
-<pre>I created sample programs of the following functions. I think that the following functions are not available in the standard ImageJ.
-
-;convexHull()
-:Finds the convex hull of a point set.
-;fitEllipse()
-:Fits an ellipse around a set of 2D points.
-;minAreaRect()
-:Finds a rotated rectangle of the minimum area enclosing the input 2D point set.
-;minEnclosingCircle()
-:Finds a circle of the minimum area enclosing a 2D point set.
-
-For more information, please see the video.
-
-&lt;iframe width=&quot;560&quot; height=&quot;315&quot; src=&quot;http://www.youtube.com/embed/eEgV6jvVV0c&quot; frameborder=&quot;0&quot; allowfullscreen&gt;&lt;/iframe&gt;
-
-Sample programs and the sample image are located in the following.I will manage the sample program in &quot;GitHub&quot;.
-
-;Sample programs
-:[[OCV_ConvexHull.java|https://github.com/WAKU-TAKE-A/IJToolsUsingOpenCV/blob/master/OCV_ConvexHull.java]] 
-:[[OCV_FitEllipse.java|https://github.com/WAKU-TAKE-A/IJToolsUsingOpenCV/blob/master/OCV_FitEllipse.java]] 
-:[[OCV_MinAreaRect.java|https://github.com/WAKU-TAKE-A/IJToolsUsingOpenCV/blob/master/OCV_MinAreaRect.java]] 
-:[[OCV_MinEnclosingCircle.java|https://github.com/WAKU-TAKE-A/IJToolsUsingOpenCV/blob/master/OCV_MinEnclosingCircle.java]] 
-:[[OCV__LoadLibrary.java|https://github.com/WAKU-TAKE-A/IJToolsUsingOpenCV/blob/master/OCV__LoadLibrary.java]] （previous video）
-:[[OCV_BoundingRect.java|https://github.com/WAKU-TAKE-A/IJToolsUsingOpenCV/blob/master/OCV_BoundingRect.java]] （previous video）
-
-;The sample Image
-:[[BoundingRect_Sample.bmp|http://www.ne.jp/asahi/umi/noboru/img/BoundingRect_Sample.bmp]] （previous video）</pre>
-</div>
-<div created="20160621015712353" modified="20160712204640059" tags="NetBeansによるPlugin作成" title="How_to_use_OpenCV_from_ImageJ_Part2" type="text/vnd.tiddlywiki">
-<pre>今回は以下の関数のサンプルプログラムを作成しました。ImageJの標準では利用できない機能だと思います。
+<div created="20160621015712353" modified="20160728124503517" tags="NetBeansによるPlugin作成" title="How_to_use_OpenCV_from_ImageJ_Part2" type="text/x-tiddlywiki">
+<pre>今回は以下の関数のサンプルプログラムを作成しました。~ImageJの標準では利用できない機能だと思います。
 
 ;convexHull()
 :点集合に対する凸包を求めます
@@ -9739,7 +9683,7 @@ Sample programs and the sample image are located in the following.I will manage 
 
 詳しくは、動画をご覧ください。
 
-&lt;iframe width=&quot;560&quot; height=&quot;315&quot; src=&quot;http://www.youtube.com/embed/eEgV6jvVV0c&quot; frameborder=&quot;0&quot; allowfullscreen&gt;&lt;/iframe&gt;
+[img[img/How_to_use_OpenCV_from_ImageJ_part2.jpg][https://youtu.be/eEgV6jvVV0c]]
 
 サンプルプログラムとサンプル画像は以下にあります。（※1）
 
@@ -9752,11 +9696,6 @@ Sample programs and the sample image are located in the following.I will manage 
 :[[OCV_BoundingRect.java|https://github.com/WAKU-TAKE-A/IJToolsUsingOpenCV/blob/master/OCV_BoundingRect.java]] （以前の動画のサンプル）
 ;サンプル画像
 :[[BoundingRect_Sample.bmp|http://www.ne.jp/asahi/umi/noboru/img/BoundingRect_Sample.bmp]] （以前の動画のサンプル）
-
-----
-※1&lt;br&gt;
-サンプルプログラムは、「GitHub」で管理することにしました。&lt;br&gt;
-「GitHub」のサンプルプログラム右上の「Raw」ボタンを右クリックし、リンク先を保存しください。
 </pre>
 </div>
 <div created="20160330151342481" list="どんな場面で使うのか ImageJの導入方法と使い方" modified="20160711120827408" tags="ImageJ" title="ImageJについて" type="text/x-tiddlywiki">
@@ -9891,12 +9830,12 @@ public class ABCD implements ExtendedPlugInFilter
 
 ただのプログラミング上のルールにとどまらず、マクロからも呼び出せる強力なプラグインを作成することができます。</pre>
 </div>
-<div created="20160626132343935" modified="20160713115656417" tags="NetBeansによるPlugin作成" title="Let's_check_the_operation_of_ExtendedPlugInFilter" type="text/vnd.tiddlywiki">
-<pre>ExtendedPluginFilterは、ImageJにおいて非常に重要なインターフェースです。他にもインターフェースはありますが、とりあえずこれを覚えておけば、他のものは推測できると思います。詳細な説明は[[ImageJの便利なインターフェースについて]]をご覧ください。
+<div created="20160626132343935" modified="20160728123905403" tags="NetBeansによるPlugin作成" title="Let's_check_the_operation_of_ExtendedPlugInFilter" type="text/x-tiddlywiki">
+<pre>~ExtendedPluginFilterは、~ImageJにおいて非常に重要なインターフェースです。他にもインターフェースはありますが、とりあえずこれを覚えておけば、他のものは推測できると思います。詳細な説明は[[ImageJの便利なインターフェースについて]]をご覧ください。
 
 プログラミング~動作確認までを行った動画を作成しましたので、ご覧ください。
 
-&lt;iframe width=&quot;560&quot; height=&quot;315&quot; src=&quot;http://www.youtube.com/embed/JB6wTTqLFT8&quot; frameborder=&quot;0&quot; allowfullscreen&gt;&lt;/iframe&gt;
+[img[img/Let_us_check_the_operation_of_ExtendedPlugInFilter.jpg][https://youtu.be/JB6wTTqLFT8]]
 
 サンプルプログラムとサンプル画像は以下にあります。（右クリックで保存してください）
 
@@ -9909,35 +9848,11 @@ public class ABCD implements ExtendedPlugInFilter
 
 あと動画の途中で出てくる、build.xmlの編集内容は以下の通りです。
 
-```xml
+{{{
     &lt;move todir=&quot;plugins&quot;&gt;
         &lt;fileset dir=&quot;${build.classes.dir}&quot; includes=&quot;EX_*.class&quot;/&gt;
     &lt;/move&gt;
-```</pre>
-</div>
-<div created="20160712145138383" modified="20160713115716817" tags="english" title="Let's_check_the_operation_of_ExtendedPlugInFilter_eng" type="text/vnd.tiddlywiki">
-<pre>&quot;ExtendedPluginFilter&quot; is an interface in the Java programming language. It is very important. 
-
-Please see programming and testing video.
-
-&lt;iframe width=&quot;560&quot; height=&quot;315&quot; src=&quot;http://www.youtube.com/embed/JB6wTTqLFT8&quot; frameborder=&quot;0&quot; allowfullscreen&gt;&lt;/iframe&gt;
-
-Sample programs and the sample image are located in the following.
-
-;The sample programs
-:[[EX_ExtPlgFlt.java|https://github.com/WAKU-TAKE-A/IJSampleProgram/blob/master/EX_ExtPlgFlt.java]] 
-;Sample images
-:[[ExtendedPlugInFilter_Sample0.bmp|http://www.ne.jp/asahi/umi/noboru/img/ExtendedPlugInFilter_Sample0.bmp]] 
-:[[ExtendedPlugInFilter_Sample1.bmp|http://www.ne.jp/asahi/umi/noboru/img/ExtendedPlugInFilter_Sample1.bmp]] 
-:[[ExtendedPlugInFilter_Sample2.bmp|http://www.ne.jp/asahi/umi/noboru/img/ExtendedPlugInFilter_Sample2.bmp]] 
-
-The editing points of build.xml are as follows.
-
-```xml
-    &lt;move todir=&quot;plugins&quot;&gt;
-        &lt;fileset dir=&quot;${build.classes.dir}&quot; includes=&quot;EX_*.class&quot;/&gt;
-    &lt;/move&gt;
-```</pre>
+}}}</pre>
 </div>
 <div created="20160715121849301" modified="20160726203234250" tags="NetBeansによるPlugin作成" title="List_of_ImageJ_plugins_that_I_made" type="text/vnd.tiddlywiki">
 <pre>私が作成したプラグインの一覧です。
