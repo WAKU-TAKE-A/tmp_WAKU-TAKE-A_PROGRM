@@ -44,7 +44,7 @@ ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF S
 DAMAGE.
 " />
 <link id="faviconLink" rel="shortcut icon" href="favicon.ico">
-<title>WAKU-TAKE-A — オンラインソフトのあれこれ</title>
+<title>WAKU-TAKE-A — 私の好きなオンラインソフト</title>
 <!--~~ This is a Tiddlywiki file. The points of interest in the file are marked with this pattern ~~--><!--~~ Raw markup ~~-->
 
 </head>
@@ -181,6 +181,8 @@ Error message and password prompt
 
 <li>$:/state/tab-1749438307</li>
 
+<li>$:/state/tab-1998831963</li>
+
 <li>$:/state/tab/sidebar--1835078512</li>
 
 <li>$:/state/tabs/controlpanel/toolbars-1345989671</li>
@@ -188,6 +190,8 @@ Error message and password prompt
 <li>$:/StoryList</li>
 
 <li>$:/temp/info-plugin</li>
+
+<li>$:/temp/search</li>
 
 <li>$:/theme</li>
 
@@ -229,9 +233,9 @@ Error message and password prompt
 
 <li>8bit画像について</li>
 
-<li>How_to_use_OpenCV_from_ImageJ</li>
+<li>ExtendedPluginFilterの動作を確認しよう！</li>
 
-<li>How_to_use_OpenCV_from_ImageJ_Part2</li>
+<li>ImageJからOpenCVを利用しよう！</li>
 
 <li>ImageJについて</li>
 
@@ -240,8 +244,6 @@ Error message and password prompt
 <li>ImageJの導入方法と使い方</li>
 
 <li>ImageJの便利なインターフェースについて</li>
-
-<li>Let's_check_the_operation_of_ExtendedPlugInFilter</li>
 
 <li>List_of_ImageJ_plugins_that_I_made</li>
 
@@ -256,10 +258,6 @@ Error message and password prompt
 <li>Resultsテーブル</li>
 
 <li>Tag</li>
-
-<li>TiddlyWiki Classicの記法について</li>
-
-<li>TiddlyWiki5の記法について</li>
 
 <li>TiddlyWikiについて</li>
 
@@ -314,8 +312,6 @@ Error message and password prompt
 <li>背景除去について</li>
 
 <li>標準ダイアログ</li>
-
-<li>忘れやすいけど便利なマクロ関数</li>
 
 <li>連絡先</li>
 
@@ -10651,8 +10647,8 @@ Error message and password prompt
     }
 }</pre>
 </div>
-<div created="20160528122900889" modified="20160728115058991" title="$:/SiteSubtitle">
-<pre>オンラインソフトのあれこれ</pre>
+<div created="20160528122900889" modified="20160802121559417" title="$:/SiteSubtitle">
+<pre>私の好きなオンラインソフト</pre>
 </div>
 <div created="20160528122849862" modified="20160730094045744" title="$:/SiteTitle">
 <pre>WAKU-TAKE-A</pre>
@@ -10666,7 +10662,10 @@ Error message and password prompt
 <div created="20160730094000909" modified="20160730094037804" title="$:/state/tab-1749438307">
 <pre>$:/core/ui/ControlPanel/Info</pre>
 </div>
-<div created="20160730093948607" modified="20160731123514767" title="$:/state/tab/sidebar--1835078512">
+<div created="20160802121310270" modified="20160802135256377" title="$:/state/tab-1998831963">
+<pre>はじめまして</pre>
+</div>
+<div created="20160730093948607" modified="20160802141412539" title="$:/state/tab/sidebar--1835078512">
 <pre>$:/core/ui/SideBar/Open</pre>
 </div>
 <div created="20160730094008533" modified="20160730094019893" title="$:/state/tabs/controlpanel/toolbars-1345989671">
@@ -10688,6 +10687,9 @@ Error message and password prompt
         }
     }
 }</pre>
+</div>
+<div created="20160802111511887" modified="20160802111511887" title="$:/temp/search">
+<pre>How_to_use_OpenCV_from_ImageJ</pre>
 </div>
 <div created="20160609124414327" modified="20160609124414327" title="$:/theme">
 <pre>$:/themes/tiddlywiki/vanilla</pre>
@@ -10847,7 +10849,7 @@ svg.tc-image-new-button, svg.tc-image-options-button, svg.tc-image-save-button, 
 <div created="20160603232229609" modified="20160603232231227" title="$:/themes/tiddlywiki/vanilla/settings/backgroundimagesize">
 <pre>auto</pre>
 </div>
-<div created="20160623064755012" modified="20160731123436520" title="$:/view">
+<div created="20160623064755012" modified="20160802141344748" title="$:/view">
 <pre>zoomin</pre>
 </div>
 <div created="20160703010256007" modified="20160705143059869" tags="sliderMemo" title="1次元配列" type="text/x-tiddlywiki">
@@ -10867,7 +10869,7 @@ Array.show(”abc”, b); // 表示用ウィンドウを、新 規 に作成し�
 * その他のメソッドは、[[ImageJの”Built-in Macro Functions”のA|https://imagej.nih.gov/ij/developer/macro/functions.html#A]]を見て下さい。
 ----</pre>
 </div>
-<div created="20160613143201335" modified="20160710113550361" tags="画像処理のあれこれ" title="8bit画像について" type="text/x-tiddlywiki">
+<div created="20160613143201335" modified="20160802115613112" tags="ImageJ" title="8bit画像について" type="text/x-tiddlywiki">
 <pre>!8bit画像について
 デジタル画像について初心者の時、&quot;8bit画像&quot;と&quot;グレイスケール画像&quot;は同じであると思っていました。
 
@@ -10894,62 +10896,38 @@ Array.show(”abc”, b); // 表示用ウィンドウを、新 規 に作成し�
 ※1
 ちなみに、24bitカラー画像については、データ部分に輝度値が入っています。</pre>
 </div>
-<div created="20160617134734238" modified="20160728124431382" tags="NetBeansによるPlugin作成" title="How_to_use_OpenCV_from_ImageJ" type="text/x-tiddlywiki">
-<pre>Windows版~OpenCVにはJava用のラッパーが用意されています。これを使って、~OpenCVの関数を利用するプラグインを作ってみます。
-今回使った関数は、「[[boundingRect()|http://docs.opencv.org/master/d3/dc0/group__imgproc__shape.html#gacb413ddce8e48ff3ca61ed7cf626a366]]」です。
+<div created="20160626132343935" modified="20160802120835553" tags="ImageJ" title="ExtendedPluginFilterの動作を確認しよう！" type="text/x-tiddlywiki">
+<pre>~ExtendedPluginFilterは、~ImageJにおいて非常に重要なインターフェースです。他にもインターフェースはありますが、とりあえずこれを覚えておけば、他のものは推測できると思います。詳細な説明は[[ImageJの便利なインターフェースについて]]をご覧ください。
 
-以下の動画で説明します。
+プログラミング~動作確認までを行った動画を作成しましたので、ご覧ください。
 
-[img[img/How_to_use_OpenCV_from_ImageJ.jpg][https://youtu.be/MSeVE_0RYM8]]
+[img[img/Let_us_check_the_operation_of_ExtendedPlugInFilter.jpg][https://youtu.be/JB6wTTqLFT8]]
 
-サンプルプログラムとサンプル画像は以下にあります。（※1）
-
-;サンプルプログラム (sample programs)
-:[[OCV__LoadLibrary.java|https://github.com/WAKU-TAKE-A/IJToolsUsingOpenCV/blob/master/OCV__LoadLibrary.java]] （Load library）
-:[[OCV_BoundingRect.java|https://github.com/WAKU-TAKE-A/IJToolsUsingOpenCV/blob/master/OCV_BoundingRect.java]] （boundingRect() sample）
-;サンプル画像 (sample image)
-:[[BoundingRect_Sample.bmp|http://www.ne.jp/asahi/umi/noboru/img/BoundingRect_Sample.bmp]]
-
-!簡単な説明
-;25秒、ダウンロード
-:バージョン3.0以上でラベリング関数が利用できるようになります。
-;1分、プロジェクトの名前
-:プロジェクトの名前に「plugins」のキーワードは入れない方が良いです。プラグインがImageJに登録される階層がおかしくなる場合があります。
-;2分20秒、プロバティ設定
-:「コンパイル後にJARをビルド」のチェックを外しています。外さない場合は、「コンパイル後のタスク」において、moveをcopyに変更してください。
-;4分35秒、コーディング
-:今回は設定部分に注目しています。コーディングについては説明しません。しかし今後、サンプルプログラムをアップして簡単な説明を書くような形式で、発信できたら良いなと思っています。</pre>
-</div>
-<div created="20160621015712353" modified="20160728124503517" tags="NetBeansによるPlugin作成" title="How_to_use_OpenCV_from_ImageJ_Part2" type="text/x-tiddlywiki">
-<pre>今回は以下の関数のサンプルプログラムを作成しました。~ImageJの標準では利用できない機能だと思います。
-
-;convexHull()
-:点集合に対する凸包を求めます
-;fitEllipse()
-:点集合に対して最もフィットする楕円を求めます
-;minAreaRect()
-:点集合を囲む（回転を含む）最小の矩形領域を求めます
-;minEnclosingCircle()
-:点集合を囲む最小外接円を求めます
-
-詳しくは、動画をご覧ください。
-
-[img[img/How_to_use_OpenCV_from_ImageJ_part2.jpg][https://youtu.be/eEgV6jvVV0c]]
-
-サンプルプログラムとサンプル画像は以下にあります。（※1）
+サンプルプログラムとサンプル画像は以下にあります。（右クリックで保存してください）
 
 ;サンプルプログラム
-:[[OCV_ConvexHull.java|https://github.com/WAKU-TAKE-A/IJToolsUsingOpenCV/blob/master/OCV_ConvexHull.java]] 
-:[[OCV_FitEllipse.java|https://github.com/WAKU-TAKE-A/IJToolsUsingOpenCV/blob/master/OCV_FitEllipse.java]] 
-:[[OCV_MinAreaRect.java|https://github.com/WAKU-TAKE-A/IJToolsUsingOpenCV/blob/master/OCV_MinAreaRect.java]] 
-:[[OCV_MinEnclosingCircle.java|https://github.com/WAKU-TAKE-A/IJToolsUsingOpenCV/blob/master/OCV_MinEnclosingCircle.java]] 
-:[[OCV__LoadLibrary.java|https://github.com/WAKU-TAKE-A/IJToolsUsingOpenCV/blob/master/OCV__LoadLibrary.java]] （以前の動画のサンプル）
-:[[OCV_BoundingRect.java|https://github.com/WAKU-TAKE-A/IJToolsUsingOpenCV/blob/master/OCV_BoundingRect.java]] （以前の動画のサンプル）
+:[[EX_ExtPlgFlt.java|https://github.com/WAKU-TAKE-A/IJSampleProgram/blob/master/EX_ExtPlgFlt.java]] 
 ;サンプル画像
-:[[BoundingRect_Sample.bmp|http://www.ne.jp/asahi/umi/noboru/img/BoundingRect_Sample.bmp]] （以前の動画のサンプル）
-</pre>
+:[[ExtendedPlugInFilter_Sample0.bmp|https://waku-take-a.github.io/img/ExtendedPlugInFilter_Sample0.bmp]] 
+:[[ExtendedPlugInFilter_Sample1.bmp|https://waku-take-a.github.io/img/ExtendedPlugInFilter_Sample1.bmp]] 
+:[[ExtendedPlugInFilter_Sample2.bmp|https://waku-take-a.github.io/img/ExtendedPlugInFilter_Sample2.bmp]] 
+
+あと動画の途中で出てくる、build.xmlの編集内容は以下の通りです。
+
+{{{
+    &lt;move todir=&quot;plugins&quot;&gt;
+        &lt;fileset dir=&quot;${build.classes.dir}&quot; includes=&quot;EX_*.class&quot;/&gt;
+    &lt;/move&gt;
+}}}</pre>
 </div>
-<div created="20160330151342481" list="どんな場面で使うのか ImageJの導入方法と使い方" modified="20160711120827408" tags="ImageJ" title="ImageJについて" type="text/x-tiddlywiki">
+<div created="20160802114648553" modified="20160802114804112" tags="ImageJ" title="ImageJからOpenCVを利用しよう！" type="text/vnd.tiddlywiki">
+<pre>Windows版OpenCVにはJava用のラッパーが用意されています。これを使って、OpenCVの関数を利用するプラグインを作ってみました。
+
+コードは以下にあります。
+
+https://github.com/WAKU-TAKE-A/IJToolsUsingOpenCV</pre>
+</div>
+<div created="20160802115225866" modified="20160802115228235" tags="ImageJ" title="ImageJについて" type="text/x-tiddlywiki">
 <pre>画像処理を行うにあたり、画像処理ライブラリや画像処理ソフトやは役に立つツールです。
 
 「[[HALCON|http://linx.jp/product/mvtec/halcon/]]」、「[[Matrox Imaging Library|https://ja.wikipedia.org/wiki/Matrox_Imaging_Library]]」、「[[eVision|https://ja.wikipedia.org/wiki/EVision]]」、「[[OpenCV|https://ja.wikipedia.org/wiki/OpenCV]]」、「[[ImageMagick|https://ja.wikipedia.org/wiki/ImageMagick]]」などは、画像処理ライブラリです。C、C++、C#、JAVAなどプログラム言語から扱えるものや、Pythonなどのスクリプト言語から扱えるものがあります。
@@ -10971,12 +10949,28 @@ Array.show(”abc”, b); // 表示用ウィンドウを、新 規 に作成し�
 
 Javaによる機能拡張ができるので、自作ライブラリを作成したり、~OpenCVを使って足りない機能を追加したり、[[JNI|https://ja.wikipedia.org/wiki/Java_Native_Interface]]や[[JNA|https://ja.wikipedia.org/wiki/Java_Native_Access]]を使ってネC言語のライブラリを利用することが可能です。</pre>
 </div>
-<div created="20160607101906843" list="ImageJについて マクロについて NetBeansによるPlugin作成 画像処理のあれこれ" modified="20160715130703920" tags="" title="ImageJの記事" type="text/x-tiddlywiki">
+<div created="20160607101906843" list="" modified="20160802115448594" tags="" title="ImageJの記事" type="text/x-tiddlywiki">
 <pre>[img[img/ImageJ_icon.png]]
 
-&lt;&lt;toc &quot;ImageJ&quot; &quot;list[]&quot;&gt;&gt;</pre>
+# [[ImageJについて]]
+#* [[どんな場面で使うのか]]
+#* [[ImageJの導入方法と使い方]]
+# [[マクロについて]]
+#* [[マクロの作り方]]
+#* [[マクロのデバッグ方法]]
+#* [[ど忘れした時に見るメモ]]
+# [[NetBeansによるPlugin作成]]
+#* [[NetBeansのインストールについて]]
+#* [[NetBeansでプラグイン（Hello World）]]
+#* [[作成したプラグインの置き場所]]
+#* [[ImageJの便利なインターフェースについて]]
+#* [[ExtendedPluginFilterの動作を確認しよう！]]
+#* [[ImageJからOpenCVを利用しよう！]]
+# [[画像処理のあれこれ]]
+#* [[8bit画像について]]
+#* [[背景除去について]]</pre>
 </div>
-<div created="20160530114516260" modified="20160628122914877" tags="ImageJについて" title="ImageJの導入方法と使い方" type="text/x-tiddlywiki">
+<div created="20160530114516260" modified="20160802115254363" tags="ImageJ" title="ImageJの導入方法と使い方" type="text/x-tiddlywiki">
 <pre>世の中には、良心的なサイトが数多くあります。
 
 &quot;~ImageJ&quot;の導入方法や使用方法についても、私がわざわざ説明するよりも、すでに以下のような素晴らしいサイトがあります。
@@ -10996,7 +10990,7 @@ Javaによる機能拡張ができるので、自作ライブラリを作成し�
 &quot;~ImageJ&quot;のメニュー ⇒ Help ⇒ ~ImageJ Website
 を実行しても本家のHPへアクセスすることができます。</pre>
 </div>
-<div created="20160604123837942" modified="20160714112539045" tags="NetBeansによるPlugin作成" title="ImageJの便利なインターフェースについて" type="text/x-tiddlywiki">
+<div created="20160604123837942" modified="20160802120851448" tags="ImageJ" title="ImageJの便利なインターフェースについて" type="text/x-tiddlywiki">
 <pre>~ImageJプラグインを作成する際に、以下の3つの重要なインターフェースがあります。
 *ij.pugin.Pluginインターフェース
 *ij.plugin.filter.~PluginFilterインターフェース
@@ -11081,30 +11075,6 @@ public class ABCD implements ExtendedPlugInFilter
 
 ただのプログラミング上のルールにとどまらず、マクロからも呼び出せる強力なプラグインを作成することができます。</pre>
 </div>
-<div created="20160626132343935" modified="20160728123905403" tags="NetBeansによるPlugin作成" title="Let's_check_the_operation_of_ExtendedPlugInFilter" type="text/x-tiddlywiki">
-<pre>~ExtendedPluginFilterは、~ImageJにおいて非常に重要なインターフェースです。他にもインターフェースはありますが、とりあえずこれを覚えておけば、他のものは推測できると思います。詳細な説明は[[ImageJの便利なインターフェースについて]]をご覧ください。
-
-プログラミング~動作確認までを行った動画を作成しましたので、ご覧ください。
-
-[img[img/Let_us_check_the_operation_of_ExtendedPlugInFilter.jpg][https://youtu.be/JB6wTTqLFT8]]
-
-サンプルプログラムとサンプル画像は以下にあります。（右クリックで保存してください）
-
-;サンプルプログラム
-:[[EX_ExtPlgFlt.java|https://github.com/WAKU-TAKE-A/IJSampleProgram/blob/master/EX_ExtPlgFlt.java]] 
-;サンプル画像
-:[[ExtendedPlugInFilter_Sample0.bmp|http://www.ne.jp/asahi/umi/noboru/img/ExtendedPlugInFilter_Sample0.bmp]] 
-:[[ExtendedPlugInFilter_Sample1.bmp|http://www.ne.jp/asahi/umi/noboru/img/ExtendedPlugInFilter_Sample1.bmp]] 
-:[[ExtendedPlugInFilter_Sample2.bmp|http://www.ne.jp/asahi/umi/noboru/img/ExtendedPlugInFilter_Sample2.bmp]] 
-
-あと動画の途中で出てくる、build.xmlの編集内容は以下の通りです。
-
-{{{
-    &lt;move todir=&quot;plugins&quot;&gt;
-        &lt;fileset dir=&quot;${build.classes.dir}&quot; includes=&quot;EX_*.class&quot;/&gt;
-    &lt;/move&gt;
-}}}</pre>
-</div>
 <div created="20160715121849301" modified="20160729152002453" tags="NetBeansによるPlugin作成" title="List_of_ImageJ_plugins_that_I_made" type="text/vnd.tiddlywiki">
 <pre>私が作成したプラグインの一覧です。
 
@@ -11169,7 +11139,7 @@ OCV_***.javaは、OpenCVを利用したプラグイン、WK_***.javaは、それ
 :ROIマネージャーにおける全選択（ありそうだけど標準では提供されていない）
 </pre>
 </div>
-<div created="20160603141118217" modified="20160713115332617" tags="NetBeansによるPlugin作成" title="NetBeansでプラグイン（Hello World）" type="text/x-tiddlywiki">
+<div created="20160603141118217" modified="20160802120907625" tags="ImageJ" title="NetBeansでプラグイン（Hello World）" type="text/x-tiddlywiki">
 <pre>~NetBeansを使って、「Hello World」の表示を行う&quot;~ImageJ&quot;プラグインを作ってみます。
 
 大まかな流れとしては、以下のようになります
@@ -11246,7 +11216,7 @@ Java言語や、&quot;~ImageJ&quot;のAPIなどの説明は次回以降にしよ
 
 </pre>
 </div>
-<div created="20160607112444448" list="NetBeansのインストールについて [[NetBeansでプラグイン（Hello World）]] 作成したプラグインの置き場所 ImageJの便利なインターフェースについて Let's_check_the_operation_of_ExtendedPlugInFilter How_to_use_OpenCV_from_ImageJ How_to_use_OpenCV_from_ImageJ_Part2 List_of_ImageJ_plugins_that_I_made" modified="20160719205216768" tags="ImageJ" title="NetBeansによるPlugin作成" type="text/x-tiddlywiki">
+<div created="20160802115520872" modified="20160802115523265" tags="ImageJ" title="NetBeansによるPlugin作成" type="text/x-tiddlywiki">
 <pre>[[NetBeans|https://ja.wikipedia.org/wiki/NetBeans]]は、[[統合開発環境(IDE)|https://ja.wikipedia.org/wiki/%E7%B5%B1%E5%90%88%E9%96%8B%E7%99%BA%E7%92%B0%E5%A2%83]]です。無償のオープンソースソフトウェアです。
 
 &quot;~NetBeans&quot;は、基本的なJavaコンパイラを使っています（javacコマンド）。[[ビルドツール|https://ja.wikipedia.org/wiki/%E3%83%93%E3%83%AB%E3%83%89_%28%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2%29]]は[[Apache Ant|https://ja.wikipedia.org/wiki/Apache_Ant]]を使っています。 &quot;~ImageJ&quot;のソースファイルには、Ant用の&quot;build.xml&quot;が入っているくらいなので、Antを利用する&quot;~NetBeans&quot;とは非常に相性が良いです。
@@ -11257,7 +11227,7 @@ Javaの統合開発環境としては[[Eclipse|https://ja.wikipedia.org/wiki/Ecl
 &quot;~ImageJ&quot;のメニュー ⇒ Plugins ⇒ Compile and Run
 を実行することでもコンパイルできますが、デバッグするのは大変です。やはり、ブレークポイントを設定して、ステップ実行とかしたいですよね。</pre>
 </div>
-<div created="20160531102455557" modified="20160628101900633" tags="NetBeansによるPlugin作成" title="NetBeansのインストールについて" type="text/x-tiddlywiki">
+<div created="20160531102455557" modified="20160802120920103" tags="ImageJ" title="NetBeansのインストールについて" type="text/x-tiddlywiki">
 <pre>&quot;~NetBeans&quot;のインストール方法について述べます。
 以下の2つをインストールします。
 
@@ -11359,14 +11329,6 @@ Resultsテーブルに関するマクロです。数値を取得するマクロ�
 
 {{$:/core/ui/UntaggedTemplate}}</pre>
 </div>
-<div created="20160618081752933" modified="20160713123847666" tags="help" title="TiddlyWiki Classicの記法について">
-<pre>;参考URL
-:[[熱血＠メモの「メモ/TiddlyWiki/整形ルール」|http://nekketu.com/id_memo/page/%E3%83%A1%E3%83%A2/TiddlyWiki/%E6%95%B4%E5%BD%A2%E3%83%AB%E3%83%BC%E3%83%AB]]</pre>
-</div>
-<div created="20160618081303152" modified="20160713123902042" tags="help" title="TiddlyWiki5の記法について">
-<pre>;参考URL
-:[[TiddlyWiki5を使ってみようの「TiddlyWiki5の記法の簡単まとめ」|http://bacchus.ivory.ne.jp/bourbon/?p=378]]</pre>
-</div>
 <div created="20160628103703143" list="TiddlyWikiの導入方法と新しいTiddlerの作り方 私の好きな保存方法 記法について" modified="20160713124101371" tags="TiddlyWiki" title="TiddlyWikiについて" type="text/vnd.tiddlywiki">
 <pre>単一のHTMLファイルで動く[[Wiki|https://ja.wikipedia.org/wiki/%E3%82%A6%E3%82%A3%E3%82%AD]]です。ローカルPCにダウンロードして、個人的なWikiとして使うことが多いと思います。
 
@@ -11426,7 +11388,7 @@ margin: 1em;
 
 </pre>
 </div>
-<div created="20160606033753913" modified="20160728115255043" title="TopPage" type="text/vnd.tiddlywiki">
+<div created="20160606033753913" modified="20160802121322677" title="TopPage" type="text/vnd.tiddlywiki">
 <pre>&lt;div align=center style=&quot;width:300px;&quot;&gt;
 &lt;&lt;list-thumbnails filter:&quot;[tag[TopThumbnail]]&quot; width:&quot;285&quot; height:&quot;75&quot;&gt;&gt;
 &lt;/div&gt;
@@ -11485,7 +11447,7 @@ v3 = Dialog.getChoice();
 * Dialogの説明は、[[ImageJの”Built-in Macro Functions”のD|https://imagej.nih.gov/ij/developer/macro/functions.html#D]]を。
 ----</pre>
 </div>
-<div created="20160609044810784" modified="20160726203905877" tags="ImageJについて" title="どんな場面で使うのか" type="text/x-tiddlywiki">
+<div created="20160609044810784" modified="20160802115241475" tags="ImageJ" title="どんな場面で使うのか" type="text/x-tiddlywiki">
 <pre>私がどんなところで&quot;~ImageJ&quot;を使っているか、下にあげてみます。
 
 ! 画像のビュアー
@@ -11525,7 +11487,7 @@ File ⇒ Open Next (Ctrl + Shit + O(ｵｰ))
 このサイトで言いたいのは、（皆さん知っていると思いますが）&quot;~ImageJ&quot;が非常に素晴らしいソフトだということです。
 良く出来たソフトはたくさんありますが、使えば使うほど創造力をかきたてられるソフトは、なかなかないと思います。</pre>
 </div>
-<div created="20160703005815968" modified="20160705133929343" tags="マクロについて" title="ど忘れした時に見るメモ" type="text/x-tiddlywiki">
+<div created="20160703005815968" modified="20160802115345282" tags="ImageJ" title="ど忘れした時に見るメモ" type="text/x-tiddlywiki">
 <pre>~ImageJを少しのあいだ使わないだけで、マクロ関数の使い方などをすぐにど忘れしてしまいます。そんな時に使えそうなメモを作成しました。（主に自分用）
 * &lt;&lt;slider chk1次元配列Panel 1次元配列 &quot;【1次元配列】...(click)&quot;&gt;&gt;&lt;br&gt;　
 * &lt;&lt;slider chk標準ダイアログPanel 標準ダイアログ &quot;【標準ダイアログ】...(click)&quot;&gt;&gt;&lt;br&gt;　
@@ -11534,14 +11496,15 @@ File ⇒ Open Next (Ctrl + Shit + O(ｵｰ))
 * &lt;&lt;slider chkバッチモードPanel バッチモード &quot;【バッチモード】...(click)&quot;&gt;&gt;&lt;br&gt;　
 * &lt;&lt;slider chkいろいろなリセットPanel いろいろなリセット &quot;【いろいろなリセット】...(click)&quot;&gt;&gt;&lt;br&gt;　</pre>
 </div>
-<div created="20160606034019662" modified="20160730092152570" tags="はじめに" title="はじめまして" type="text/x-tiddlywiki">
-<pre>はじめまして、~WAKU-TAKE-Aです。
+<div created="20160606034019662" modified="20160802121353207" tags="はじめに" title="はじめまして" type="text/x-tiddlywiki">
+<pre>はじめまして。
 
-このサイトでは、「オンラインソフト」や「プログラミング」などについて、発信していけたらと考えています。手始めに、「~ImageJ」という画像処理ソフトについて書いていこうと思います。
+このサイトでは、「オンラインソフト」や「プログラミング」などについて、発信していけたらと考えています。
+手始めに、「~ImageJ」という画像処理ソフトについて書いていこうと思います。
 
 ...~~続きへ~~</pre>
 </div>
-<div created="20160623125533551" modified="20160628110844142" tags="はじめに" title="はじめまして（続き）" type="text/x-tiddlywiki">
+<div created="20160623125533551" modified="20160802121411020" tags="はじめに" title="はじめまして（続き）" type="text/x-tiddlywiki">
 <pre>「[[オンラインソフトウェア|https://ja.wikipedia.org/wiki/%E3%82%AA%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%B3%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2]]」が好きで、会社でもプライベートでも良く使います。（以降オンラインソフト）
 
 使い始めたのは、大学の頃です。今の「株式会社ベクター」がオンラインソフトのサイトを開設した頃です。（年齢がばれますね）自分がPCでこんなことができたら良いなと思うことは、たいてい誰かが作っていることに感動しました。
@@ -11565,7 +11528,7 @@ setBatchMode(&quot;exit and display&quot;); //バッチモードをOFFにして�
 }}}
 ----</pre>
 </div>
-<div created="20160607111014266" list="マクロの作り方 マクロのデバッグ方法 ど忘れした時に見るメモ マクロのあれこれ" modified="20160711115744536" tags="ImageJ" title="マクロについて" type="text/x-tiddlywiki">
+<div created="20160802115302241" modified="20160802115304277" tags="ImageJ" title="マクロについて" type="text/x-tiddlywiki">
 <pre>~ImageJを使い慣れてくると、自動で処理するツールを作りたくなってきます。
 
 簡単なものならばマクロがお勧めです。
@@ -11575,12 +11538,12 @@ EXCELと同じようなマクロの記録が使えるというメリットがあ
 マクロの記録 ⇒ マクロの作成 ⇒ 自動実行
 なんて感じで、サクッとできてしまいます。</pre>
 </div>
-<div created="20160614115546059" modified="20160705115646013" tags="マクロについて" title="マクロのあれこれ" type="text/vnd.tiddlywiki">
+<div created="20160614115546059" modified="20160802115400900" tags="ImageJ" title="マクロのあれこれ" type="text/vnd.tiddlywiki">
 <pre>ImageJのマクロの豆知識的な記事を書いていきます。
 
 &lt;&lt;toc &quot;マクロのあれこれ&quot;&gt;&gt;</pre>
 </div>
-<div created="20160605023731770" modified="20160628101315773" tags="マクロについて" title="マクロのデバッグ方法" type="text/x-tiddlywiki">
+<div created="20160605023731770" modified="20160802115334090" tags="ImageJ" title="マクロのデバッグ方法" type="text/x-tiddlywiki">
 <pre>マクロも作り慣れてくると、if文、for文などを利用した複雑なマクロを作るようになってきます。
 
 するとバグがたいてい発生ししてしまいます。この原因調査はDebugメニューを使って効率的に行うことができます。
@@ -11602,7 +11565,7 @@ EXCELと同じようなマクロの記録が使えるというメリットがあ
 ;Abort
 :デバッグモードを終了します。</pre>
 </div>
-<div created="20160604130637285" modified="20160628101302717" tags="マクロについて" title="マクロの作り方" type="text/x-tiddlywiki">
+<div created="20160604130637285" modified="20160802115323165" tags="ImageJ" title="マクロの作り方" type="text/x-tiddlywiki">
 <pre>*Plugins ⇒ Macros ⇒ Record で、Recorderを起動します。&lt;br&gt;　
 *Plugins ⇒ New ⇒Macroで、新規マクロを起動します。&lt;br&gt;　
 *適当に処理を実行してみましょう。&lt;br&gt;画像を開く（File→Open） &lt;br&gt;⇒ グレイスケール化（Image→Type→8-bit） &lt;br&gt;⇒ シャープネス処理（Process→Sharpen）&lt;br&gt; Recorderにはこんな感じで表示されているはずです。&lt;br&gt;[img[img/ImageJ_Macro_01.jpg]]&lt;br&gt;　
@@ -11617,10 +11580,8 @@ EXCELと同じようなマクロの記録が使えるというメリットがあ
 **ファイル名に「_（アンダーバー）」を必ず入れてください。&lt;br&gt;（こうしないと~ImageJから見えません）&lt;br&gt;[img[img/ImageJ_Macro_02.jpg]]&lt;br&gt;（↑一行目を削除してグレイスケール化 ⇒ シャープネス処理のマクロにしました。ファイル名は、test_.txt）
 **Help ⇒ Refresh Menu でPluginsに登録されます。&lt;br&gt;[img[img/ImageJ_Macro_03.jpg]]&lt;br&gt;　</pre>
 </div>
-<div created="20160613142949325" list="8bit画像について 背景除去について" modified="20160628102718035" tags="ImageJ" title="画像処理のあれこれ" type="text/vnd.tiddlywiki">
-<pre>&quot;ImageJ&quot;に限定せず、画像処理の豆知識的な記事を書いていきます。
-
-&lt;&lt;toc &quot;画像処理のあれこれ&quot;&gt;&gt;</pre>
+<div created="20160802115534024" modified="20160802115600536" tags="ImageJ" title="画像処理のあれこれ" type="text/vnd.tiddlywiki">
+<pre>&quot;ImageJ&quot;に限定せず、画像処理の豆知識的な記事を書いていきます。</pre>
 </div>
 <div created="20160713123749072" modified="20160731095901041" tags="TiddlyWikiについて" title="記法について" type="text/vnd.tiddlywiki">
 <pre>基礎的な記法については、以下のサイトを見てください。
@@ -11668,7 +11629,7 @@ lst_fnms = getFileListRecursively(dir, lst_fnms);
 Array.print(lst_fnms);
 }}}</pre>
 </div>
-<div created="20160604135230758" modified="20160628101419828" tags="NetBeansによるPlugin作成" title="作成したプラグインの置き場所" type="text/x-tiddlywiki">
+<div created="20160604135230758" modified="20160802120934394" tags="ImageJ" title="作成したプラグインの置き場所" type="text/x-tiddlywiki">
 <pre>作成したプラグイン（classファイル）、関連するjarファイルやdllファイルは、&quot;~ImageJ&quot;の適切なフォルダに設置する必要があります。
 
 *classファイル
@@ -11724,14 +11685,14 @@ Gecko系のブラウザの場合、以下のような画面が開きますので
 このやり方の良いところは、図2の段階で直接htmlファイルを編集することができるところです。直接ファイルをいじったチューニングが可能となります。
 </pre>
 </div>
-<div created="20160606040621838" modified="20160623125009728" tags="はじめに" title="注意点！！" type="text/x-tiddlywiki">
+<div created="20160606040621838" modified="20160802121831971" tags="はじめに" title="注意点！！" type="text/x-tiddlywiki">
 <pre>少しだけ注意点があります。
 
-本サイトでは、サンプルプログラムを載せる予定です。
+サンプルプログラムを載せる予定です（正確には~GitHubに）。
 
 基本的に、[[MIT License|https://ja.wikipedia.org/wiki/MIT_License]]にしようと思っています。ここで重要なのは、「作者または著作権者は、ソフトウェアに関してなんら責任を負わない。」の部分です。人の健康や人命にかかわるソフトウェアには使わないでください。</pre>
 </div>
-<div created="20160614101644069" modified="20160628101644836" tags="画像処理のあれこれ" title="背景除去について" type="text/x-tiddlywiki">
+<div created="20160614101644069" modified="20160802115624065" tags="ImageJ" title="背景除去について" type="text/x-tiddlywiki">
 <pre>!背景除去について
 特徴抽出する前準備として、適切な背景除去（Substract Backgraound）を行うことは重要です。
 
@@ -11834,50 +11795,6 @@ FFTは奥が深いです。
 #''{{{exit(&quot;error message&quot;)}}}''
 **エラー表示用メッセージボックス、閉じたらマクロを終了する&lt;br&gt;　
 ----</pre>
-</div>
-<div created="20160604144247414" modified="20160705115714565" title="忘れやすいけど便利なマクロ関数" type="text/x-tiddlywiki">
-<pre>!ダイアログ関連
-#''{{{File.openDialog(title)}}}''
-**ファイル選択ダイアログ&lt;br&gt;　
-#''{{{getDirectory(title)}}}''
-**フォルダ選択ダイアログ&lt;br&gt;　
-#''{{{showMessage(string)}}}'' / ''{{{waitForUser(string)}}}''
-**メッセージボックスを表示してマクロを一時停止する関数
-**{{{showMessage(string)}}}は、ダイアログが表示されている間、他の操作はできない
-**{{{waitForUser(string)}}}は、他の操作を行うことができる&lt;br&gt;　
-#''{{{exit(&quot;error message&quot;)}}}''
-**エラー表示用メッセージボックス、閉じたらマクロを終了する&lt;br&gt;　
-!いろいろな情報を取得する
-#''{{{getBoundingRect(offx, offy, width, height)}}}''
-**ROIを取得する&lt;br&gt;　
-#''{{{getProfile()}}}''
-**輝度の水平方向プロファイルを取得する
-**直前に、{{{setKeyDown(&quot;alt&quot;)}}}を実行することで、垂直方向プロファイルを取得することができる&lt;br&gt;　
-!Resultsテーブル
-#''{{{nResults}}}''
-**表の行数を返す&lt;br&gt;　
-#''{{{run(&quot;Clear Results&quot;)}}}''
-**表のクリア&lt;br&gt;　
-#''{{{setResult(ColTitle, RowNum, Value)}}}''
-**結果の表を作成する
-**{{{ColTitle}}}は文字列、{{{RowNum}}}は0からの整数、{{{Value}}}は数値
-**最低でも1列は、0行から順に埋めなくてはならない
-**2列目以降は、とびとびで入力可能、ただし、他は0で埋められる&lt;br&gt;　
-#''{{{getResult(ColTitle, RowNum)}}}''
-**値を取得&lt;br&gt;　
-#''{{{getResultString(ColTitle, RowNum)}}}''
-**文字列を取得&lt;br&gt;　
-#''{{{saveAs(&quot;Results&quot;, ファイル名)}}}''
-**保存（csv形式）&lt;br&gt;　
-!その他
-#''{{{setBatchMode(true or false or &quot;exit and display&quot;);}}}''
-**バッチモードで実行する
-**引数&lt;br&gt;true・・・バッチモードON&lt;br&gt;false・・・バッチモードOFF&lt;br&gt;&quot;exit and display&quot;・・・バッチモードをOFFにして、すべてのディスプレイを表示する
-**ON中は、OFF中より20倍近い速度で処理する&lt;br&gt;　
-#''{{{selectWindow(name)}}}''
-**ウィンドウをアクティブにします
-**{{{open()}}}した後は、開いた画像がアクティブになっているので、直ちに{{{getTitle()}}}でウィンドウの名前を取得し、処理直前に{{{selectWindow()}}}するのが、基本の流れの一つ。&lt;br&gt;　
-</pre>
 </div>
 <div created="20160606063941773" modified="20160730092213658" tags="はじめに" title="連絡先" type="text/vnd.tiddlywiki">
 <pre>連絡先に関しては、ツイッターの「返信」もしくは、「ダイレクトメッセージ」を使ってもらえればと思います。
