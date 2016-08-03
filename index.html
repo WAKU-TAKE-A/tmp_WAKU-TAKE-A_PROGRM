@@ -257,6 +257,10 @@ Error message and password prompt
 
 <li>Resultsテーブル</li>
 
+<li>Rについて</li>
+
+<li>Rを試してみよう！</li>
+
 <li>Tag</li>
 
 <li>TiddlyWikiについて</li>
@@ -10662,10 +10666,10 @@ Error message and password prompt
 <div created="20160730094000909" modified="20160730094037804" title="$:/state/tab-1749438307">
 <pre>$:/core/ui/ControlPanel/Info</pre>
 </div>
-<div created="20160802121310270" modified="20160802135256377" title="$:/state/tab-1998831963">
+<div created="20160802121310270" modified="20160803104800953" title="$:/state/tab-1998831963">
 <pre>はじめまして</pre>
 </div>
-<div created="20160730093948607" modified="20160802141656233" title="$:/state/tab/sidebar--1835078512">
+<div created="20160730093948607" modified="20160803122126669" title="$:/state/tab/sidebar--1835078512">
 <pre>$:/core/ui/SideBar/Open</pre>
 </div>
 <div created="20160730094008533" modified="20160730094019893" title="$:/state/tabs/controlpanel/toolbars-1345989671">
@@ -10849,7 +10853,7 @@ svg.tc-image-new-button, svg.tc-image-options-button, svg.tc-image-save-button, 
 <div created="20160603232229609" modified="20160603232231227" title="$:/themes/tiddlywiki/vanilla/settings/backgroundimagesize">
 <pre>auto</pre>
 </div>
-<div created="20160623064755012" modified="20160802141344748" title="$:/view">
+<div created="20160623064755012" modified="20160803122104148" title="$:/view">
 <pre>zoomin</pre>
 </div>
 <div created="20160703010256007" modified="20160705143059869" tags="sliderMemo" title="1次元配列" type="text/x-tiddlywiki">
@@ -11318,6 +11322,185 @@ Resultsテーブルに関するマクロです。数値を取得するマクロ�
 **保存（csv形式）&lt;br&gt;　
 ----</pre>
 </div>
+<div created="20160803110036466" modified="20160803115514257" tags="R" title="Rについて" type="text/vnd.tiddlywiki">
+<pre>まずは、私が語るより、こちらを参照してください。
+
+[[Wikipediaの「R言語」|http://ja.wikipedia.org/wiki/R%E8%A8%80%E8%AA%9E]]
+
+なんか凄いアプリケーションだ！と感じません？
+
+一応簡単にまとめてみます。
+
+# 統計計算とグラフィックスのための言語・環境
+# 行列演算が可能
+# 統計関数が豊富
+# C言語に近い記述でプログラミングが可能
+# CUI（Commande User Interface）で敷居が高い
+
+「コマンド形式版のEXCEL」と言ってもよいかもしれません。
+
+統計解析Rに興味が出てきた方は、以下の3つのサイトを見てみるとよいかもしれません。
+
+;[[R-Tips|http://cse.naro.affrc.go.jp/takezawa/r-tips/r.html]]
+:PDF版は今でも私の参考書です。
+;[[RjpWiki|http://www.okadajp.org/RWiki/]]
+:困った時にはまず見に来ます。[[リンク集|http://www.okadajp.org/RWiki/?%E3%83%AA%E3%83%B3%E3%82%AF%E9%9B%86]]も見てください。
+;[[CRAN|https://cran.r-project.org/]]
+:最新版のダウンロード、パッケージの追加。</pre>
+</div>
+<div created="20160803110343383" modified="20160803121953439" tags="R" title="Rを試してみよう！" type="text/x-tiddlywiki">
+<pre>!では
+以下の指示どおりやってみてください。なんとなくRの雰囲気がつかめるかもしれません。
+{{{
+5+5 [return]
+}}}
+として入力してみましょう。
+{{{
+[1] 10
+}}}
+と表示されましたね。まあ、こんな使い方はしないと思いますが。
+{{{
+a&lt;-5+5 [return]
+}}}
+何も出力されません。
+{{{
+a [return]
+}}}
+としてみましょう。{{{a&lt;-5+5}}}で、aという変数に答えが入力されました。
+{{{
+ls() [return]
+}}}
+以下のように表示されると思います。
+{{{
+[1] &quot;a&quot; 
+}}}
+先ほど、aを''変数''と表現しましたが、Rでは''オブジェクト''と言います。
+変数、ユーザー定義関数などの全てが、オブジェクトとして管理されます。
+
+さて、統計解析のソフトにおいて、”データの入出力をどうするか？”は非常に重要なポイントになります。
+以下のプログラム”read_cl.r”、”write_cl.r”をデスクトップに保存します。
+その後、Rの画面にD&amp;Dしましょう。
+
+★クリップボードを読込む関数★
+[[read_cl.r|https://waku-take-a.github.io/img/read_cl.r]]
+★クリップボードに書込む関数★
+[[write_cl.r|https://waku-take-a.github.io/img/write_cl.r]]
+
+{{{
+ls() [return]
+}}}
+とすると、&quot;a&quot;のほかに&quot;write.cl&quot;、&quot;read.cl&quot;が作成されたことが分かります。
+
+これら2つの関数は、Rのオブジェクトの内容をクリップボードにコピーしたり、クリップボードからRにペーストする関数です。つまり、クリップボード経由でデータのやり取りをしようというわけです。
+
+{{{
+write.cl(a) [return]
+}}}
+エクセル上でペーストしてみてください。貼り付けられましたか？
+オブジェクトaの内容をエクセルに貼り付けることができました。
+
+以下のデータをコピーしてエクセルに貼り付けてください。
+（右クリック⇒形式を選択して貼り付け⇒値⇒OK）
+-----
+X	Y	Defect
+1	1	A
+2	3	A
+4	5	A
+10	10	B
+6	15	C
+1	5	B
+5	20	A
+3	4	C
+15	20	D
+
+----
+
+さらに貼り付けたデータをエクセル上で再度コピーしてください。
+（実際はこの作業は不要ですが、エクセルからデータをRに貼り付けれることを確認してみてください）
+
+{{{
+b&lt;-read.cl() [return]
+b [return]
+}}}
+データがRに取り込まれましたね。
+
+しかし、この関数によるデータのやり取りでは、すぐに上限に達してしまいます。
+古いVerだとすぐにオーバーフローします。最近のVerでは数万行可能なことは確認しています。
+
+実際のやり取りではcsvファイルなどを経由してやり取りすることになると思います。
+read.csv()、write.csv()などを使います。（ここで詳細は説明しません）
+
+!グラフを描画してみましょう
+さてデータを取り込めたのでグラフ描画してみましょう。
+{{{
+plot(b[,1],b[,2]) [return]
+}}}
+[img[img/graph01.jpg]]
+グラフが表示されましたね。b[x,y]において、xはエクセルで言う行番号、yは列番号。
+b[,N]は列を一度に選択しています。
+plot(x,y)はグラフ描画のコマンドで、xはx軸、yはy軸を示しています。
+
+以下のコマンドを入力してください。
+{{{
+plot(b[,1],b[,2],col=c(2,3,4,5)[unclass(b[,3])],cex=2) [return]
+}}}
+[img[img/graph02.jpg]]
+plot関数にはさまざまなオプションがあります。
+cex=はドットの大きさを指定します。デフォルトは1です。
+col=は色の指定でそれぞれのDefect列に対応する色でプロットしています。
+（ここで詳細は説明しません）
+
+ちなみに、このグラフをエクセルで書かせようと思うと、結構めんどくさいし、多分応用がききません。
+（ABCD別々にプロットさせるかな・・・）
+
+{{{
+plot(b[,1],b[,2],col=2) [return]
+}}}
+とすれば全て赤色でプロットします。
+色は数値でも、色名でも指定できます。
+{{{
+plot(b[,1],b[,2],col=&quot;blue&quot;,xlab=&quot;X!&quot;,ylab=&quot;Y!&quot;) [return]
+}}}
+色名で指定しました。
+xlab=&quot;&quot;、ylab=&quot;&quot;はラベル名の設定。
+
+{{{
+hist(b[,2]) [return]
+}}}
+[img[img/graph03.jpg]]
+ヒストグラムも書けます。エクセルにはないですね。
+
+さらに、こんなのはどうでしょう？
+{{{
+c&lt;-subset(b,b[,1]&gt;=3 &amp; b[,1]&lt;=6) [return]
+c [return]
+}}}
+subset(データ,条件)はデータからある条件の数値だけ抽出する関数です。
+b[,1]の中で3～6のものだけ抽出しました。
+さらにこうすると、
+{{{
+plot(b[,1],b[,2],col=&quot;blue&quot;,xlab=&quot;X!&quot;,ylab=&quot;Y!&quot;) [return]
+points(c[,1],c[,2],col=&quot;red&quot;,cex=2) [return]
+}}}
+[img[img/graph04.jpg]]
+抽出したデータだけを追加描画できました。
+
+!どうです？
+どうです？エクセルよりデータが良く見えてきませんか？
+Rは、統計解析だけではなくデータマイニング（データの可視化）という分野にも良くでてきます。
+
+パッケージを追加することで、
+3Dグラフの描画、クラスタ分析、画像の読み込み、データベース連携などにも対応できます。
+処理速度もスクリプト言語にしては早いのではないでしょうか。
+
+----
+※1
+write.clやread.clにはオプションがあります。
+a&lt;-read.cl(header=FALSE)とすればヘッダーなしでオブジェクトaに読み込みます。
+write.cl(b,header=FALSE)とすればオブジェクトbをヘッダーなしでクリップボードに読み込みます。
+デフォルトはともにTRUEになってます。
+</pre>
+</div>
 <div created="20160726134005400" modified="20160726134055269" tags="$:/tags/SideBar" title="Tag">
 <pre>&lt;$list filter={{$:/core/Filters/AllTags!!filter}}&gt;
 
@@ -11341,7 +11524,7 @@ TiddlyWikiの1つのHTMLファイルは、複数の「Tiddler」で構成され�
 右下のpowered by TiddlyWikiの小さなロゴをクリックすると、公式ページを開きます。&lt;br&gt;
 [img[powerd_by_tiddlywiki.gif]]こんなやつ</pre>
 </div>
-<div created="20160706055103669" modified="20160731123421114" tags="" title="TiddlyWikiの機能" type="text/vnd.tiddlywiki">
+<div created="20160706055103669" modified="20160802150605137" tags="TiddlyWiki" title="TiddlyWikiの機能" type="text/vnd.tiddlywiki">
 <pre>TiddlyWiki の記法の詳細な説明は、
 
 http://tiddlywiki.com/#WikiText 
@@ -11353,7 +11536,7 @@ http://tiddlywiki.com/#WikiText
 本ページと異なり、簡単に新規Tiddlerの作成や保存が可能ですので、よろしければ、いろいろ試してみてください。&lt;br&gt;
 ローカルPCに保存することも可能です。</pre>
 </div>
-<div created="20160708125714594" list="TiddlyWikiについて TiddlyWikiの機能" modified="20160731101058425" title="TiddlyWikiの記事" type="text/vnd.tiddlywiki">
+<div created="20160708125714594" list="TiddlyWikiについて TiddlyWikiの機能" modified="20160802150514994" title="TiddlyWikiの記事" type="text/vnd.tiddlywiki">
 <pre>&lt;style&gt;
 .my-gallery svg {
 width: 5em;
@@ -11367,10 +11550,13 @@ margin: 1em;
 &lt;/$list&gt;
 &lt;/div&gt;
 
-&lt;&lt;toc &quot;TiddlyWiki&quot; &quot;list[]&quot;&gt;&gt;
-</pre>
+# [[TiddlyWikiについて]]
+#* [[TiddlyWikiの導入方法と新しいTiddlerの作り方]]
+#* [[私の好きな保存方法]]
+#* [[記法について]]
+# [[TiddlyWikiの機能]]</pre>
 </div>
-<div created="20160628123056371" modified="20160702154004440" tags="TiddlyWikiについて" title="TiddlyWikiの導入方法と新しいTiddlerの作り方">
+<div created="20160628123056371" modified="20160802150532114" tags="TiddlyWiki" title="TiddlyWikiの導入方法と新しいTiddlerの作り方">
 <pre>導入方法や使い方（複雑なテクニックを使わなければ）は、いたって簡単です。まず以下にアクセスしてください。
 
 &gt;http://tiddlywiki.com/empty.html
@@ -11388,14 +11574,14 @@ margin: 1em;
 
 </pre>
 </div>
-<div created="20160606033753913" modified="20160802121322677" title="TopPage" type="text/vnd.tiddlywiki">
+<div created="20160606033753913" modified="20160803103336674" title="TopPage" type="text/vnd.tiddlywiki">
 <pre>&lt;div align=center style=&quot;width:300px;&quot;&gt;
 &lt;&lt;list-thumbnails filter:&quot;[tag[TopThumbnail]]&quot; width:&quot;285&quot; height:&quot;75&quot;&gt;&gt;
 &lt;/div&gt;
 
 &lt;&lt;tabs &quot;はじめまして はじめまして（続き） 注意点！！ 連絡先&quot; &quot;はじめまして&quot; &quot;&quot; &quot;tc-vertical&quot;&gt;&gt;</pre>
 </div>
-<div background-color="#EDB431" caption="最新の記事" color="#fff" created="20160623020420147" image="logo_RecentArticle.gif" link="List_of_ImageJ_plugins_that_I_made" modified="20160719205234705" tags="TopThumbnail" title="TopThumbnail_0_New">
+<div background-color="#EDB431" caption="最新の記事" color="#fff" created="20160623020420147" image="logo_RecentArticle.gif" link="ImageJからOpenCVを利用しよう！" modified="20160803104645666" tags="TopThumbnail" title="TopThumbnail_0_New">
 <pre></pre>
 </div>
 <div background-color="#EDB431" caption="ImageJの記事" color="#fff" created="20160623064532664" image="logo_ImageJ.gif" link="ImageJの記事" modified="20160628093408695" tags="TopThumbnail" title="TopThumbnail_1_ImageJ">
@@ -11496,20 +11682,19 @@ File ⇒ Open Next (Ctrl + Shit + O(ｵｰ))
 * &lt;&lt;slider chkバッチモードPanel バッチモード &quot;【バッチモード】...(click)&quot;&gt;&gt;&lt;br&gt;　
 * &lt;&lt;slider chkいろいろなリセットPanel いろいろなリセット &quot;【いろいろなリセット】...(click)&quot;&gt;&gt;&lt;br&gt;　</pre>
 </div>
-<div created="20160606034019662" modified="20160802121353207" tags="はじめに" title="はじめまして" type="text/x-tiddlywiki">
+<div created="20160606034019662" modified="20160803104301644" tags="はじめに" title="はじめまして" type="text/vnd.tiddlywiki">
 <pre>はじめまして。
 
 このサイトでは、「オンラインソフト」や「プログラミング」などについて、発信していけたらと考えています。
-手始めに、「~ImageJ」という画像処理ソフトについて書いていこうと思います。
 
-...~~続きへ~~</pre>
+...,,続きへ,,</pre>
 </div>
-<div created="20160623125533551" modified="20160802121411020" tags="はじめに" title="はじめまして（続き）" type="text/x-tiddlywiki">
-<pre>「[[オンラインソフトウェア|https://ja.wikipedia.org/wiki/%E3%82%AA%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%B3%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2]]」が好きで、会社でもプライベートでも良く使います。（以降オンラインソフト）
+<div created="20160623125533551" modified="20160803104401762" tags="はじめに" title="はじめまして（続き）" type="text/vnd.tiddlywiki">
+<pre>「[[オンラインソフトウェア|https://ja.wikipedia.org/wiki/%E3%82%AA%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%B3%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2]]」を使い始めたのは大学の頃です。今の「株式会社ベクター」がオンラインソフトのサイトを開設した頃です。（年齢がばれますね）
 
-使い始めたのは、大学の頃です。今の「株式会社ベクター」がオンラインソフトのサイトを開設した頃です。（年齢がばれますね）自分がPCでこんなことができたら良いなと思うことは、たいてい誰かが作っていることに感動しました。
+ずっと使う方がメインだったのですが、本サイトを立ち上げる中、自分のプログラムも公開してみたいと思い始めました。「GitHub」で公開していこうと思います（[[こちら|https://github.com/WAKU-TAKE-A]]）。
 
-オンラインソフトに少しでも関われたら良いなと思い本サイトを作成しました。私の記事やサンプルプログラムが、皆さまの創造力の一助になればと思います。
+きっと良いソフトは、人の創造力をかきたてるのでしょう。
 
 サイトの作成は初めての試みですので、試行錯誤です。拙い点も多いと思いますが、よろしくお願いします。
 
@@ -11583,7 +11768,7 @@ EXCELと同じようなマクロの記録が使えるというメリットがあ
 <div created="20160802115534024" modified="20160802115600536" tags="ImageJ" title="画像処理のあれこれ" type="text/vnd.tiddlywiki">
 <pre>&quot;ImageJ&quot;に限定せず、画像処理の豆知識的な記事を書いていきます。</pre>
 </div>
-<div created="20160713123749072" modified="20160731095901041" tags="TiddlyWikiについて" title="記法について" type="text/vnd.tiddlywiki">
+<div created="20160713123749072" modified="20160802150554177" tags="TiddlyWiki" title="記法について" type="text/vnd.tiddlywiki">
 <pre>基礎的な記法については、以下のサイトを見てください。
 
 [[TiddlyWiki5を使ってみようの「TiddlyWiki5の記法の簡単まとめ」|http://bacchus.ivory.ne.jp/bourbon/?p=378]]
@@ -11658,7 +11843,7 @@ jre\bin\javaw.exe
 （[[参考情報|http://imagej.1557.x6.nabble.com/Launcher-problem-td5006499.html]]）
 </pre>
 </div>
-<div created="20160701035209792" modified="20160708125533803" tags="TiddlyWikiについて" title="私の好きな保存方法">
+<div created="20160701035209792" modified="20160802150543017" tags="TiddlyWiki" title="私の好きな保存方法">
 <pre>Tiddlerの編集後の保存方法は、以下のやり方を好んで使います。
 
 必要なアプリケーションは、「[[Gecko系のブラウザ|https://ja.wikipedia.org/wiki/Gecko]]」と「テキスト編集ソフト」です。
