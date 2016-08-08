@@ -10682,13 +10682,13 @@ Error message and password prompt
 <div created="20160804143215660" modified="20160804143215660" title="$:/state/tab/moresidebar-401116514">
 <pre>$:/core/ui/MoreSideBar/Shadows</pre>
 </div>
-<div created="20160730093948607" modified="20160804143344619" title="$:/state/tab/sidebar--1835078512">
+<div created="20160730093948607" modified="20160805112215235" title="$:/state/tab/sidebar--1835078512">
 <pre>$:/core/ui/SideBar/Open</pre>
 </div>
 <div created="20160730094008533" modified="20160730094019893" title="$:/state/tabs/controlpanel/toolbars-1345989671">
 <pre>$:/core/ui/ControlPanel/Toolbars/PageControls</pre>
 </div>
-<div list="TopPage" title="$:/StoryList">
+<div list="$:/Import TopPage" title="$:/StoryList">
 <pre></pre>
 </div>
 <div plugin-type="info" title="$:/temp/info-plugin" type="application/json">
@@ -11352,11 +11352,11 @@ Resultsテーブルに関するマクロです。数値を取得するマクロ�
 
 「コマンド形式版のEXCEL」と言ってもよいかもしれません。</pre>
 </div>
-<div created="20160803110343383" modified="20160804120825523" tags="R" title="Rを試してみよう！" type="text/x-tiddlywiki">
+<div created="20160803110343383" modified="20160805105317070" tags="R" title="Rを試してみよう！" type="text/x-tiddlywiki">
 <pre>!では
 以下の指示どおりやってみてください。なんとなくRの雰囲気がつかめるかもしれません。
 {{{
-5+5 [return]
+5 + 5 [return]
 }}}
 として入力してみましょう。
 {{{
@@ -11364,13 +11364,13 @@ Resultsテーブルに関するマクロです。数値を取得するマクロ�
 }}}
 と表示されましたね。まあ、こんな使い方はしないと思いますが。
 {{{
-a&lt;-5+5 [return]
+a &lt;- 5 + 5 [return]
 }}}
 何も出力されません。
 {{{
 a [return]
 }}}
-としてみましょう。{{{a&lt;-5+5}}}で、aという変数に答えが入力されました。
+としてみましょう。{{{a &lt;- 5 + 5}}}で、{{a}}という変数に答えが入力されました。
 {{{
 ls() [return]
 }}}
@@ -11378,11 +11378,11 @@ ls() [return]
 {{{
 [1] &quot;a&quot; 
 }}}
-先ほど、aを''変数''と表現しましたが、Rでは''オブジェクト''と言います。
+先ほど、{{a}}を''変数''と表現しましたが、Rでは''オブジェクト''と言います。
 変数、ユーザー定義関数などの全てが、オブジェクトとして管理されます。
 
 さて、統計解析のソフトにおいて、”データの入出力をどうするか？”は非常に重要なポイントになります。
-以下のプログラム”read_cl.r”、”write_cl.r”をデスクトップに保存します。
+以下のプログラム{{read_cl.r}}、{{write_cl.r}}をデスクトップに保存します。
 その後、Rの画面にD&amp;Dしましょう。
 
 ★クリップボードを読込む関数★
@@ -11393,7 +11393,7 @@ ls() [return]
 {{{
 ls() [return]
 }}}
-とすると、&quot;a&quot;のほかに&quot;write.cl&quot;、&quot;read.cl&quot;が作成されたことが分かります。
+とすると、{{a}}のほかに{{{write.cl}}}、{{{read.cl}}}が作成されたことが分かります。
 
 これら2つの関数は、Rのオブジェクトの内容をクリップボードにコピーしたり、クリップボードからRにペーストする関数です。つまり、クリップボード経由でデータのやり取りをしようというわけです。
 
@@ -11404,8 +11404,7 @@ write.cl(a) [return]
 オブジェクトaの内容をエクセルに貼り付けることができました。
 
 以下のデータをコピーしてエクセルに貼り付けてください。
-（右クリック⇒形式を選択して貼り付け⇒値⇒OK）
------
+{{{
 X	Y	Defect
 1	1	A
 2	3	A
@@ -11417,13 +11416,13 @@ X	Y	Defect
 3	4	C
 15	20	D
 
-----
+}}}
 
 さらに貼り付けたデータをエクセル上で再度コピーしてください。
 （実際はこの作業は不要ですが、エクセルからデータをRに貼り付けれることを確認してみてください）
 
 {{{
-b&lt;-read.cl() [return]
+b &lt;- read.cl() [return]
 b [return]
 }}}
 データがRに取り込まれましたね。
@@ -11432,38 +11431,38 @@ b [return]
 古いVerだとすぐにオーバーフローします。最近のVerでは数万行可能なことは確認しています。
 
 実際のやり取りではcsvファイルなどを経由してやり取りすることになると思います。
-read.csv()、write.csv()などを使います。（ここで詳細は説明しません）
+{{{read.csv()}}}、{{{write.csv()}}}などを使います。
 
 !グラフを描画してみましょう
 さてデータを取り込めたのでグラフ描画してみましょう。
 {{{
-plot(b[,1],b[,2]) [return]
+plot(b[,1], b[,2], cex=2) [return]
 }}}
 [img[img/graph01.jpg]]
-グラフが表示されましたね。b[x,y]において、xはエクセルで言う行番号、yは列番号。
+グラフが表示されましたね。b[x, y]において、xはエクセルで言う行番号、yは列番号。
 b[,N]は列を一度に選択しています。
-plot(x,y)はグラフ描画のコマンドで、xはx軸、yはy軸を示しています。
+plot(x, y)はグラフ描画のコマンドで、xはx軸、yはy軸を示しています。
 
 以下のコマンドを入力してください。
 {{{
-plot(b[,1],b[,2],col=c(2,3,4,5)[unclass(b[,3])],cex=2) [return]
+plot(b[,1], b[,2], col=c(&quot;red&quot;, &quot;green&quot;, &quot;blue&quot;, &quot;yellow&quot;)[unclass(b[,3])], cex=2) [return]
 }}}
 [img[img/graph02.jpg]]
 plot関数にはさまざまなオプションがあります。
 cex=はドットの大きさを指定します。デフォルトは1です。
 col=は色の指定でそれぞれのDefect列に対応する色でプロットしています。
-（ここで詳細は説明しません）
+(実は、b[,3]は読み込む際に因子化という処理が自動で行われています※2)
 
-ちなみに、このグラフをエクセルで書かせようと思うと、結構めんどくさいし、多分応用がききません。
+このグラフをエクセルで書かせようと思うと、結構めんどくさいし、多分応用がききません。
 （ABCD別々にプロットさせるかな・・・）
 
 {{{
-plot(b[,1],b[,2],col=2) [return]
+plot(b[,1], b[,2], col=2, cex=2) [return]
 }}}
 とすれば全て赤色でプロットします。
 色は数値でも、色名でも指定できます。
 {{{
-plot(b[,1],b[,2],col=&quot;blue&quot;,xlab=&quot;X!&quot;,ylab=&quot;Y!&quot;) [return]
+plot(b[,1], b[,2], col=&quot;blue&quot;, cex=2, xlab=&quot;X&quot;, ylab=&quot;Y&quot;) [return]
 }}}
 色名で指定しました。
 xlab=&quot;&quot;、ylab=&quot;&quot;はラベル名の設定。
@@ -11476,15 +11475,15 @@ hist(b[,2]) [return]
 
 さらに、こんなのはどうでしょう？
 {{{
-c&lt;-subset(b,b[,1]&gt;=3 &amp; b[,1]&lt;=6) [return]
+c &lt;- subset(b, b[,1]&gt;=3 &amp; b[,1]&lt;=6) [return]
 c [return]
 }}}
-subset(データ,条件)はデータからある条件の数値だけ抽出する関数です。
+subset(データ, 条件)はデータからある条件の数値だけ抽出する関数です。
 b[,1]の中で3～6のものだけ抽出しました。
 さらにこうすると、
 {{{
-plot(b[,1],b[,2],col=&quot;blue&quot;,xlab=&quot;X!&quot;,ylab=&quot;Y!&quot;) [return]
-points(c[,1],c[,2],col=&quot;red&quot;,cex=2) [return]
+plot(b[,1], b[,2], col=&quot;blue&quot;, cex=2, xlab=&quot;X&quot;, ylab=&quot;Y&quot;) [return]
+points(c[,1], c[,2], col=&quot;red&quot;, cex=3) [return]
 }}}
 [img[img/graph04.jpg]]
 抽出したデータだけを追加描画できました。
@@ -11493,8 +11492,7 @@ points(c[,1],c[,2],col=&quot;red&quot;,cex=2) [return]
 エクセルよりデータが良く見えてきませんか？
 Rは、統計解析だけではなくデータマイニング（データの可視化）という分野にも良くでてきます。
 
-パッケージを追加することで、
-3Dグラフの描画、クラスタ分析、画像の読み込み、データベース連携などにも対応できます。
+パッケージを追加することで、3Dグラフの描画、クラスタ分析、画像の読み込み、データベース連携などにも対応できます。
 処理速度もスクリプト言語にしては早いのではないでしょうか。
 
 ----
@@ -11503,6 +11501,9 @@ write.clやread.clにはオプションがあります。
 a&lt;-read.cl(header=FALSE)とすればヘッダーなしでオブジェクトaに読み込みます。
 write.cl(b,header=FALSE)とすればオブジェクトbをヘッダーなしでクリップボードに読み込みます。
 デフォルトはともにTRUEになってます。
+
+※2
+逆に自動的に因子化されることでバグが生じる場合もあるのですが。。。
 </pre>
 </div>
 <div created="20160726134005400" modified="20160726134055269" tags="$:/tags/SideBar" title="Tag">
