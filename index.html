@@ -235,6 +235,8 @@ Error message and password prompt
 
 <li>8bit画像について</li>
 
+<li>Draft of 'TopPage'</li>
+
 <li>ExtendedPluginFilterの動作を確認しよう！</li>
 
 <li>ImageJからOpenCVを利用しよう！</li>
@@ -10682,13 +10684,13 @@ Error message and password prompt
 <div created="20160804143215660" modified="20160804143215660" title="$:/state/tab/moresidebar-401116514">
 <pre>$:/core/ui/MoreSideBar/Shadows</pre>
 </div>
-<div created="20160730093948607" modified="20160809205656068" title="$:/state/tab/sidebar--1835078512">
+<div created="20160730093948607" modified="20160812072046958" title="$:/state/tab/sidebar--1835078512">
 <pre>$:/core/ui/SideBar/Open</pre>
 </div>
 <div created="20160730094008533" modified="20160730094019893" title="$:/state/tabs/controlpanel/toolbars-1345989671">
 <pre>$:/core/ui/ControlPanel/Toolbars/PageControls</pre>
 </div>
-<div list="$:/Import TopPage 統計解析Rの記事 Rを試してみよう！" title="$:/StoryList">
+<div list="$:/Import TopPage ImageJの記事 ExtendedPluginFilterの動作を確認しよう！" title="$:/StoryList">
 <pre></pre>
 </div>
 <div plugin-type="info" title="$:/temp/info-plugin" type="application/json">
@@ -10913,12 +10915,22 @@ Array.show(”abc”, b); // 表示用ウィンドウを、新 規 に作成し�
 ※1
 ちなみに、24bitカラー画像については、データ部分に輝度値が入っています。</pre>
 </div>
-<div created="20160626132343935" modified="20160802120835553" tags="ImageJ" title="ExtendedPluginFilterの動作を確認しよう！" type="text/x-tiddlywiki">
-<pre>~ExtendedPluginFilterは、~ImageJにおいて非常に重要なインターフェースです。他にもインターフェースはありますが、とりあえずこれを覚えておけば、他のものは推測できると思います。詳細な説明は[[ImageJの便利なインターフェースについて]]をご覧ください。
+<div created="20160606033753913" draft.of="TopPage" draft.title="TopPage" modified="20160812071548589" title="Draft of 'TopPage'" type="text/vnd.tiddlywiki">
+<pre>&lt;div align=center style=&quot;width:300px;&quot;&gt;
+&lt;&lt;list-thumbnails filter:&quot;[tag[TopThumbnail]]&quot; width:&quot;285&quot; height:&quot;75&quot;&gt;&gt;
+&lt;/div&gt;
+
+&lt;&lt;tabs &quot;はじめまして はじめまして（続き） 注意点！！ 連絡先&quot; &quot;はじめまして&quot; &quot;&quot; &quot;tc-vertical&quot;&gt;&gt;</pre>
+</div>
+<div created="20160626132343935" modified="20160812071847896" tags="ImageJ" title="ExtendedPluginFilterの動作を確認しよう！" type="text/vnd.tiddlywiki">
+<pre>ExtendedPluginFilterは、ImageJにおいて非常に重要なインターフェースです。&lt;br&gt;
+他にもインターフェースはありますが、とりあえずこれを覚えておけば、他のものは推測できると思います。&lt;br&gt;
+詳細な説明は[[ImageJの便利なインターフェースについて]]をご覧ください。
 
 プログラミング~動作確認までを行った動画を作成しましたので、ご覧ください。
 
-[img[img/Let_us_check_the_operation_of_ExtendedPlugInFilter.jpg][https://youtu.be/JB6wTTqLFT8]]
+[img[img/Let_us_check_the_operation_of_ExtendedPlugInFilter.jpg]]&lt;br&gt;
+(https://youtu.be/JB6wTTqLFT8)
 
 サンプルプログラムとサンプル画像は以下にあります。（右クリックで保存してください）
 
@@ -10929,13 +10941,13 @@ Array.show(”abc”, b); // 表示用ウィンドウを、新 規 に作成し�
 :[[ExtendedPlugInFilter_Sample1.bmp|https://waku-take-a.github.io/img/ExtendedPlugInFilter_Sample1.bmp]] 
 :[[ExtendedPlugInFilter_Sample2.bmp|https://waku-take-a.github.io/img/ExtendedPlugInFilter_Sample2.bmp]] 
 
-あと動画の途中で出てくる、build.xmlの編集内容は以下の通りです。
+あと動画の途中で出てくる、``build.xml``の編集内容は以下の通りです。
 
-{{{
+```xml
     &lt;move todir=&quot;plugins&quot;&gt;
         &lt;fileset dir=&quot;${build.classes.dir}&quot; includes=&quot;EX_*.class&quot;/&gt;
     &lt;/move&gt;
-}}}</pre>
+```</pre>
 </div>
 <div created="20160802114648553" modified="20160804130711886" tags="ImageJ" title="ImageJからOpenCVを利用しよう！" type="text/vnd.tiddlywiki">
 <pre>Windows版OpenCVにはJava用のラッパーが用意されています。これを使って、OpenCVの関数を利用するプラグインを作ってみました。
@@ -11587,7 +11599,7 @@ margin: 1em;
 
 &lt;&lt;tabs &quot;はじめまして はじめまして（続き） 注意点！！ 連絡先&quot; &quot;はじめまして&quot; &quot;&quot; &quot;tc-vertical&quot;&gt;&gt;</pre>
 </div>
-<div background-color="#EDB431" caption="最新の記事" color="#fff" created="20160623020420147" image="logo_RecentArticle.gif" link="ImageJからOpenCVを利用しよう！" modified="20160803104645666" tags="TopThumbnail" title="TopThumbnail_0_New">
+<div background-color="#EDB431" caption="最新の記事" color="#fff" created="20160623020420147" image="logo_RecentArticle.gif" link="ImageJからOpenCVを利用しよう！" modified="20160812071626833" tags="_TopThumbnail" title="TopThumbnail_0_New">
 <pre></pre>
 </div>
 <div background-color="#EDB431" caption="ImageJの記事" color="#fff" created="20160623064532664" image="logo_ImageJ.gif" link="ImageJの記事" modified="20160628093408695" tags="TopThumbnail" title="TopThumbnail_1_ImageJ">
