@@ -325,8 +325,6 @@ Error message and password prompt
 
 <li>ImageJの便利なインターフェースについて</li>
 
-<li>List_of_ImageJ_plugins_that_I_made</li>
-
 <li>NetBeansでプラグイン（Hello World）</li>
 
 <li>NetBeansによるPlugin作成</li>
@@ -8222,16 +8220,16 @@ Error message and password prompt
 <div created="20160821083654816" modified="20160821083657664" title="$:/state/tab--959111941">
 <pre>$:/core/ui/ControlPanel/TiddlerFields</pre>
 </div>
-<div created="20160821083613400" modified="20160821083749183" title="$:/state/tab-1749438307">
-<pre>$:/core/ui/ControlPanel/Appearance</pre>
+<div created="20160821083613400" modified="20160821124303356" title="$:/state/tab-1749438307">
+<pre>$:/core/ui/ControlPanel/Plugins</pre>
 </div>
-<div created="20160821084012278" modified="20160821084351180" title="$:/state/tab/sidebar--1835078512">
+<div created="20160821084012278" modified="20160821135840995" title="$:/state/tab/sidebar--1835078512">
 <pre>$:/core/ui/SideBar/Open</pre>
 </div>
 <div created="20160821083712464" modified="20160821083712464" title="$:/state/tabs/controlpanel/toolbars-1345989671">
 <pre>$:/core/ui/ControlPanel/Toolbars/PageControls</pre>
 </div>
-<div list="TopPage" title="$:/StoryList">
+<div list="TopPage ImageJの記事" title="$:/StoryList">
 <pre></pre>
 </div>
 <div created="20160821083642472" modified="20160821083642472" title="$:/temp/HidePluginWarning">
@@ -8868,20 +8866,23 @@ Javaによる機能拡張ができるので、自作ライブラリを作成し�
 &quot;~ImageJ&quot;のメニュー ⇒ Help ⇒ ~ImageJ Website
 を実行しても本家のHPへアクセスすることができます。</pre>
 </div>
-<div created="20160604123837942" modified="20160802120851448" tags="ImageJ" title="ImageJの便利なインターフェースについて" type="text/x-tiddlywiki">
-<pre>~ImageJプラグインを作成する際に、以下の3つの重要なインターフェースがあります。
-*ij.pugin.Pluginインターフェース
-*ij.plugin.filter.~PluginFilterインターフェース
-*ij.plugin.filter.~ExtendedPluginFilterインターフェース
+<div created="20160604123837942" modified="20160821125617320" tags="ImageJ" title="ImageJの便利なインターフェースについて" type="text/vnd.tiddlywiki">
+<pre>ImageJプラグインを作成する際に、以下の3つの重要なインターフェースがあります。
+
+*ij.pugin.Plugin
+*ij.plugin.filter.PluginFilter
+*ij.plugin.filter.ExtendedPluginFilter
 
 Javaにおけるインターフェースは、強制力の強いテンプレートのようなものです。
 
-~ImageJにおいて、上の3つのインターフェースを実装したクラスで作成されたプラグインは、実行時に、ある決まったメソッドが自動的に実行されます。
+ImageJにおいて、上の3つのインターフェースを実装したクラスで作成されたプラグインは、実行時に、ある決まったメソッドが自動的に実行されます。
 
 インターフェースを実装する時には、ある決まったメソッドをユーザーが定義する必要があります。
 
-~PlugIn:単純に実行するだけのプラグイン
-{{{
+!!!__ij.pugin.Plugin__
+単純に実行するだけのプラグインです。
+
+```java
 public class ABCD implements PlugIn
 {
     public void run(ImageProcessor ip)
@@ -8889,9 +8890,12 @@ public class ABCD implements PlugIn
         ～
     }
 }
-}}}
-~PlugInFilter：実行前に、画像のチェックを行う
-{{{
+```
+
+!!!__ij.plugin.filter.PluginFilter__
+実行前に、画像のチェックを行います。
+
+```java
 public class ABCD implements PlugInFilter
 {
     public int setup(String arg, ImagePlus imp)
@@ -8904,9 +8908,12 @@ public class ABCD implements PlugInFilter
         ～
     }
 }
-}}}
-~ExtendedPlugInFilter：実行前に、画像のチェック、パラメータ入力用ダイアログの表示などを行う
-{{{
+```
+
+!!!__ij.plugin.filter.ExtendedPluginFilter__
+実行前に、画像のチェック、パラメータ入力用ダイアログの表示などを行います。
+
+```java
 public class ABCD implements ExtendedPlugInFilter
 {
     public int setup(String arg, ImagePlus imp)
@@ -8929,149 +8936,89 @@ public class ABCD implements ExtendedPlugInFilter
         ～
     }
 }
-}}}
+```
 
+!!!__それぞれのメソッドの意味__
 それぞれのメソッドは、以下のような意味を持ちます。
-*setup()
+
+*``setup()``
 **一度だけ実行されます
-**{{{return DOES_***;}}}とすれば、画像の形式をチェックしてくれます
-***8bitグレイ画像 ： ~DOES_8G
-***16bit画像 ： ~DOES_16
-***RGB ： ~DOES_RGB
-***全画像 ： ~DOES_ALL
-***画像は不要 ： ~NO_IMAGE_REQUIRED
-**setup(arg0, arg1)において
-***arg0 ： 空白ならプログラムの先頭、&quot;final&quot;なら最後に実行されます
-***arg1 ： &quot;~ImagePlus&quot;、つまり画像を意味します&lt;br&gt;　
-*showDialog()
-**setup()の後に、パラメーター入力ダイアログを起動します
+**``return DOES_***;``とすれば、画像の形式をチェックしてくれます
+***8bitグレイ画像 ： ``DOES_8G``
+***16bit画像 ： ``DOES_16``
+***RGB ： ``DOES_RGB``
+***全画像 ： ``DOES_ALL``
+***画像は不要 ： ``NO_IMAGE_REQUIRED``
+**``setup(arg0, arg1)``において
+***``arg0`` ： 空白ならプログラムの先頭、&quot;final&quot;なら最後に実行されます
+***``arg1`` ： &quot;ImagePlus&quot;、つまり画像を意味します&lt;br&gt;　
+*``showDialog()``
+**``setup()``の後に、パラメーター入力ダイアログを起動します
 **必ずフラグを返します&lt;br&gt;　
-*run()
+*``run()``
 **処理を実行します&lt;br&gt;　
-*setNPasses()
+*``setNPasses()``
 **This method is called by ~ImageJ to inform the plugin-filter about the passes to its run method.
 
 ただのプログラミング上のルールにとどまらず、マクロからも呼び出せる強力なプラグインを作成することができます。</pre>
 </div>
-<div created="20160715121849301" modified="20160729152002453" tags="NetBeansによるPlugin作成" title="List_of_ImageJ_plugins_that_I_made" type="text/vnd.tiddlywiki">
-<pre>私が作成したプラグインの一覧です。
+<div created="20160603141118217" modified="20160821124222134" tags="ImageJ" title="NetBeansでプラグイン（Hello World）" type="text/vnd.tiddlywiki">
+<pre>NetBeansを使って、「Hello World」の表示を行う&quot;ImageJ&quot;プラグインを作ってみます。
 
-ファイルは、GitHubの[ext[IJToolsUsingOpenCV|https://github.com/WAKU-TAKE-A/IJToolsUsingOpenCV]]にあります。&lt;br&gt;
-OCV_***.javaは、OpenCVを利用したプラグイン、WK_***.javaは、それ以外のプラグイン です。&lt;br&gt;
-コンパイルは、[[NetBeansでプラグイン（Hello World）]]や[[How_to_use_OpenCV_from_ImageJ]]を参考にしてくだい。
+大まかな流れとしては、以下のようになります。
 
-注目してほしいのは、処理のベース部分は思いの外に簡単なところです。煩雑になっている原因は、出力結果をRoiManagerやResultsTableに反映させるところだと思います。
-
-;``OCV_AdaptiveThreshold.java``
-:[ext[adaptiveThreshold()|http://docs.opencv.org/master/d7/d1b/group__imgproc__misc.html#ga72b913f352e4a1b1b397736707afcde3]]
-:適応的な閾値処理を行います
-;``OCV_BilateralFilter.java``
-:[ext[bilateralFilter()|http://docs.opencv.org/master/d4/d86/group__imgproc__filter.html#ga9d7064d478c95d60003cf839430737ed&amp;gsc.tab=0]]
-:正規分布の重み付きガウシアンフィルタです（[[こちら|http://imagingsolution.net/imaging/bilateralfilter/]]の説明を読んでください）
-;``OCV_BoundingRect.java``
-:[ext[boundingRect()|http://docs.opencv.org/master/d3/dc0/group__imgproc__shape.html#gacb413ddce8e48ff3ca61ed7cf626a366]]
-:点群を包含する傾いていない最小の矩形を求めます
-;``OCV_CntrlUvcCamera.java``
-:[ext[VideoCapture()|http://docs.opencv.org/master/d8/dfe/classcv_1_1VideoCapture.html]]を使って、カメラから画像を取得します
-;``OCV_ConnectedComponentsWithStats.java``
-:[ext[connectedComponentsWithStats()|http://docs.opencv.org/master/d3/dc0/group__imgproc__shape.html#gae57b028a2b2ca327227c2399a9d53241]]
-:重心・面積・外接矩形の座標の情報が得られるラベリングです
-:OpenCV3.0からの機能です
-;``OCV_ConvexHull.java``
-:[ext[convexHull()|http://docs.opencv.org/master/d3/dc0/group__imgproc__shape.html#ga014b28e56cb8854c0de4a211cb2be656]]
-:点集合に対する凸包を求めます
-;``OCV_FitEllipse.java``
-:[ext[fitEllipse()|http://docs.opencv.org/master/d3/dc0/group__imgproc__shape.html#gaf259efaad93098103d6c27b9e4900ffa]]
-:2次元の点集合に楕円をフィッティングします
-;``OCV_GrabCut.java``
-:[ext[grabCut()|http://docs.opencv.org/master/d7/d1b/group__imgproc__misc.html#ga909c1dda50efcbeaa3ce126be862b37f&amp;gsc.tab=0]]
-:GrabCutアルゴリズムを用いて、画像から前景領域抽出（背景除去）します
-;``OCV_LinearPolar.java``
-:[ext[linearPolar()|http://docs.opencv.org/master/da/d54/group__imgproc__transform.html#gaa38a6884ac8b6e0b9bed47939b5362f3]]
-:画像を極座標空間に写像します
-;``OCV_LogPolar.java``
-:[ext[logPolar()|http://docs.opencv.org/master/da/d54/group__imgproc__transform.html#gaec3a0b126a85b5ca2c667b16e0ae022d]]
-:画像を対数極座標空間に写像します
-;``OCV_MatchTemplate.java``
-:[ext[matchTemplate()|http://docs.opencv.org/master/df/dfb/group__imgproc__object.html#ga586ebfb0a7fb604b35a23d85391329be&amp;gsc.tab=0]]
-:テンプレートと、それに重なった画像領域とを比較します
-;``OCV_MinAreaRect.java``
-:[ext[minAreaRect()|http://docs.opencv.org/master/d3/dc0/group__imgproc__shape.html#ga3d476a3417130ae5154aea421ca7ead9]]
-:与えられた2次元点集合を囲む、（回転を考慮した）最小の矩形を求めます
-;``OCV_MinEnclosingCircle.java``
-:[ext[minEnclosingCircle()|http://docs.opencv.org/master/d3/dc0/group__imgproc__shape.html#ga8ce13c24081bbc7151e9326f412190f1]]
-:与えられた2次元点集合を囲む最小の円を求めます
-;``OCV__LoadLibrary.java``
-:ライブラリのロード
-:``OCV_***``を利用する前に実行します
-;``WK_ChangePixelValue.java``
-:2値化
-;``WK_HoughCircles.java``
-:円Hough変換
-;``WK_HuMoments.java``
-:Huモーメント不変量の計算
-;``WK_RoiMan_Limited.java``
-:ROIマネージャーでROIの計測情報から絞り込みをします
-:すでに``Results``ウィンドウが表示されていればその計測情報を利用し、なければROIマネージャーの``Measure``を実行します
-;``WK_RoiMan_SelectAll.java``
-:ROIマネージャーにおける全選択（ありそうだけど標準では提供されていない）
-</pre>
-</div>
-<div created="20160603141118217" modified="20160802120907625" tags="ImageJ" title="NetBeansでプラグイン（Hello World）" type="text/x-tiddlywiki">
-<pre>~NetBeansを使って、「Hello World」の表示を行う&quot;~ImageJ&quot;プラグインを作ってみます。
-
-大まかな流れとしては、以下のようになります
 # 新規プロジェクトの作成
 # 新規クラスの作成
 # Ant用&quot;build.xml&quot;の編集
 # ビルド実行
 
-build.xmlは、ビルド時のさまざまな動作（タスク）を記述したものです。ここでは、作成したclassファイルをpluginsフォルダに移動する動作を追加します。&quot;~ImageJ&quot;では起動時に、pluginsフォルダにあるプラグイン（classファイル）をメニューに追加するからです。
+build.xmlは、ビルド時のさまざまな動作（タスク）を記述したものです。ここでは、作成したclassファイルをpluginsフォルダに移動する動作を追加します。&quot;ImageJ&quot;では起動時に、pluginsフォルダにあるプラグイン（classファイル）をメニューに追加するからです。
 
 「Hello World」の表示を実現するための必要最小限の説明を書きます。
 
 !1. 新規プロジェクトの作成
-(1) &quot;ファイル&quot; ⇒ &quot;新規プロジェクト&quot; ⇒ &quot;カテゴリー&quot; ⇒ &quot;Javaクラス・ライブラリ&quot; ⇒&quot;次&gt;&quot;
-
-(2) プロジェクト名を&quot;ij_tools&quot; ⇒ 終了
-**例では、&quot;ij_tools&quot;としましたが、好きな名前で構いません※1
-
-(3) &quot;プロジェクト&quot;ウィンドウの&quot;ij_tools&quot;を右クリックして、プロバティを開きます
-
-(4) ライブラリの設定
-** Javaプラットフォームを選択します。もし新しく追加する場合は、&quot;プラットフォームの管理&quot; ⇒ &quot;プラットフォームの追加&quot;を行ってください。
-** &quot;JAR/フォルダの追加&quot;で、&quot;~ImageJ&quot;のフォルダにある&quot;ij.jar&quot;を選択し、&quot;開く&quot;をクリックしてください
-
-(5) パッケージングの設定
-** &quot;コンパイル後にJARをビルド&quot;のチェックを外す
-
-(6) 実行の設定
-** メイン・クラスに、&quot;ij.~ImageJ&quot;を入力してください
-** 作業ディレクトリに&quot;.（ドット）&quot;を入力してください
+# &quot;ファイル&quot; ⇒ &quot;新規プロジェクト&quot; ⇒ &quot;カテゴリー&quot; ⇒ &quot;Javaクラス・ライブラリ&quot; ⇒&quot;次&gt;&quot;&lt;br&gt;&lt;br&gt;
+# プロジェクト名を&quot;ij_tools&quot; ⇒ 終了&lt;br&gt;&lt;br&gt;
+#*例では、&quot;ij_tools&quot;としましたが、好きな名前で構いません※1&lt;br&gt;&lt;br&gt;
+# &quot;プロジェクト&quot;ウィンドウの&quot;ij_tools&quot;を右クリックして、プロバティを開きます&lt;br&gt;&lt;br&gt;
+# ライブラリの設定
+#* Javaプラットフォームを選択します。もし新しく追加する場合は、&quot;プラットフォームの管理&quot; ⇒ &quot;プラットフォームの追加&quot;を行ってください。
+#* &quot;JAR/フォルダの追加&quot;で、&quot;~ImageJ&quot;のフォルダにある&quot;ij.jar&quot;を選択し、&quot;開く&quot;をクリックしてください&lt;br&gt;&lt;br&gt;
+# パッケージングの設定
+#* &quot;コンパイル後にJARをビルド&quot;のチェックを外す&lt;br&gt;&lt;br&gt;
+# 実行の設定
+#* メイン・クラスに、&quot;ij.ImageJ&quot;を入力してください
+#* 作業ディレクトリに&quot;.（カンマ）&quot;を入力してください
 
 !2. 新規クラスの作成
 実際には、新規にJavaクラスを追加します。
 
 今回は、[[こちら|https://github.com/WAKU-TAKE-A/IJSampleProgram/blob/master/hello_world.java]]からJavaファイルをダウンロードして（Rawボタンを右クリックして保存してください）、”ファイル”ウィンドウのsrcフォルダに、ダウンロードした&quot;hello_world.java&quot;をドラッグ＆ドロップします。
 
-Java言語や、&quot;~ImageJ&quot;のAPIなどの説明は次回以降にしようと思います。
+Java言語や、&quot;ImageJ&quot;のAPIなどの説明は次回以降にしようと思います。
 
 !3. Ant用&quot;build.xml&quot;の編集
-”ファイル”ウィンドウの&quot;build.xml&quot;のプラスマークをクリックして展開し、&quot;compile&quot;をクリックします。少し上に、&quot;-post-compile&quot;のターゲットがあります。
-{{{
+”ファイル”ウィンドウの&quot;build.xml&quot;のプラスマークをクリックして展開し、&quot;compile&quot;をクリックします。&lt;br&gt;
+少し上に、&quot;-post-compile&quot;のターゲットがあります。
+
+```xml
     &lt;target name=&quot;-post-compile&quot;&gt;
         &lt;!-- Empty placeholder for easier customization. --&gt;
         &lt;!-- You can override this target in the ../build.xml file. --&gt;
     &lt;/target&gt;
-}}}
-以下のように、ファイルの移動を実行するタスクを追加します。こうすることで、コンパイル後、&quot;hello_world.class&quot;がpluginsフォルダに移動します。
-{{{
+```
+
+以下のように、ファイルの移動を実行するタスクを追加します。&lt;br&gt;
+こうすることで、コンパイル後、&quot;hello_world.class&quot;がpluginsフォルダに移動します。
+
+```xml
     &lt;target name=&quot;-post-compile&quot;&gt;
         &lt;!-- Empty placeholder for easier customization. --&gt;
         &lt;!-- You can override this target in the ../build.xml file. --&gt;
         &lt;move file=&quot;${build.classes.dir}/hello_world.class&quot; todir=&quot;plugins&quot; /&gt;
     &lt;/target&gt;
-}}}
+```
+
 実際の画面は以下のようになります。
 [img[img/post_compile_01.jpg]]
 
@@ -9084,12 +9031,14 @@ Java言語や、&quot;~ImageJ&quot;のAPIなどの説明は次回以降にしよ
 ブレークポイントを利用したい場合は、&quot;デバッグ&quot; ⇒ &quot;プロジェクトをデバッグ&quot;を実行してください。
 
 [img[img/hello_world_01.jpg]]
+
 クリックすると、
+
 [img[img/hello_world_02.jpg]]
 
 ----
-※1
-名前に「plugins」の語句が入らないようにしてください。試してみれば分かりますが、~ImageJのメニューに登録されるプラグインの階層がおかしくなります。（場合があります）
+※1&lt;br&gt;
+名前に「plugins」の語句が入らないようにしてください。試してみれば分かりますが、ImageJのメニューに登録されるプラグインの階層がおかしくなります。（場合があります）
 
 
 </pre>
@@ -9503,7 +9452,7 @@ v3 = Dialog.getChoice();
 * Dialogの説明は、[[ImageJの”Built-in Macro Functions”のD|https://imagej.nih.gov/ij/developer/macro/functions.html#D]]を。
 ----</pre>
 </div>
-<div created="20160609044810784" modified="20160802115241475" tags="ImageJ" title="どんな場面で使うのか" type="text/x-tiddlywiki">
+<div created="20160609044810784" modified="20160821125929431" tags="ImageJ" title="どんな場面で使うのか" type="text/x-tiddlywiki">
 <pre>私がどんなところで&quot;~ImageJ&quot;を使っているか、下にあげてみます。
 
 ! 画像のビュアー
@@ -9522,7 +9471,7 @@ File ⇒ Open Next (Ctrl + Shit + O(ｵｰ))
 ! カメラから画像取り込み
 少々難易度が上がりますが、WEBカメラなら&quot;~OpenCV&quot;経由で、産業用カメラならC++のライブラリ経由で、取り込みます。カメラメーカーの標準のビュアーでは実現できない機能を簡単に実装することができます。
 
-下の画像はカメラから連続撮像した画像を表示しています。本サイトで、WEBカメラで連続撮像した画像を表示するサンプルプログラムを、載せれたらいいなと思っています。（ようやく作りました、[[こちら|List_of_ImageJ_plugins_that_I_made]]）
+下の画像はカメラから連続撮像した画像を表示しています。本サイトで、WEBカメラで連続撮像した画像を表示するサンプルプログラムを、載せれたらいいなと思っています。（ようやく作りました、[[こちらのOCV_CntrlUvcCamera.java|https://github.com/WAKU-TAKE-A/IJToolsUsingOpenCV]]）
 
 [img[img/capture_image_01.jpg]]
 
