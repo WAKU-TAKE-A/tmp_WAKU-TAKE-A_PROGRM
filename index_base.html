@@ -125,6 +125,8 @@ Error message and password prompt
 
 <li>$:/config/AutoSave</li>
 
+<li>$:/config/NewJournal/Title</li>
+
 <li>$:/config/PageControlButtons/Visibility/$:/core/ui/Buttons/close-all</li>
 
 <li>$:/config/PageControlButtons/Visibility/$:/core/ui/Buttons/control-panel</li>
@@ -157,6 +159,8 @@ Error message and password prompt
 
 <li>$:/SiteTitle</li>
 
+<li>$:/state/sidebar</li>
+
 <li>$:/state/tab--1963855381</li>
 
 <li>$:/state/tab--2112689675</li>
@@ -164,6 +168,8 @@ Error message and password prompt
 <li>$:/state/tab--959111941</li>
 
 <li>$:/state/tab-1749438307</li>
+
+<li>$:/state/tab-1998831963</li>
 
 <li>$:/state/tab/sidebar--1835078512</li>
 
@@ -311,6 +317,8 @@ Error message and password prompt
 
 <li>1次元配列</li>
 
+<li>2016/08/23</li>
+
 <li>8bit画像について</li>
 
 <li>ExtendedPluginFilterの動作を確認しよう！</li>
@@ -324,6 +332,8 @@ Error message and password prompt
 <li>ImageJの導入方法と使い方</li>
 
 <li>ImageJの便利なインターフェースについて</li>
+
+<li>Journal</li>
 
 <li>List_of_ImageJ_plugins_that_I_made</li>
 
@@ -427,6 +437,9 @@ Error message and password prompt
 </div>
 <div created="20160821083733011" modified="20160821083733011" title="$:/config/AutoSave">
 <pre>no</pre>
+</div>
+<div created="20160823104317067" modified="20160823104343550" title="$:/config/NewJournal/Title">
+<pre>YYYY/0MM/0DD </pre>
 </div>
 <div created="20160821083715882" modified="20160821083715882" title="$:/config/PageControlButtons/Visibility/$:/core/ui/Buttons/close-all">
 <pre>show</pre>
@@ -8097,9 +8110,9 @@ Error message and password prompt
     }
 }</pre>
 </div>
-<div created="20160821083606511" modified="20160821083606511" title="$:/DefaultTiddlers">
+<div created="20160821083606511" modified="20160823105205140" title="$:/DefaultTiddlers">
 <pre>TopPage
-</pre>
+2016/08/23</pre>
 </div>
 <div status="complete" title="$:/Import">
 <pre>The following tiddlers were imported:
@@ -8288,6 +8301,9 @@ Error message and password prompt
 <div created="20160821083551013" modified="20160821083551013" title="$:/SiteTitle">
 <pre>WAKU-TAKE-A</pre>
 </div>
+<div created="20160823105805257" modified="20160823105806656" title="$:/state/sidebar">
+<pre>yes</pre>
+</div>
 <div created="20160821083702296" modified="20160821083847991" title="$:/state/tab--1963855381">
 <pre>$:/core/ui/ControlPanel/Palette</pre>
 </div>
@@ -8297,16 +8313,19 @@ Error message and password prompt
 <div created="20160821083654816" modified="20160821083657664" title="$:/state/tab--959111941">
 <pre>$:/core/ui/ControlPanel/TiddlerFields</pre>
 </div>
-<div created="20160821083613400" modified="20160821124303356" title="$:/state/tab-1749438307">
-<pre>$:/core/ui/ControlPanel/Plugins</pre>
+<div created="20160821083613400" modified="20160823104310243" title="$:/state/tab-1749438307">
+<pre>$:/core/ui/ControlPanel/Info</pre>
 </div>
-<div created="20160821084012278" modified="20160821124255973" title="$:/state/tab/sidebar--1835078512">
-<pre>$:/core/ui/SideBar/Tools</pre>
+<div created="20160823104659071" modified="20160823105233467" title="$:/state/tab-1998831963">
+<pre>はじめまして</pre>
+</div>
+<div created="20160821084012278" modified="20160823105703330" title="$:/state/tab/sidebar--1835078512">
+<pre>$:/core/ui/SideBar/More</pre>
 </div>
 <div created="20160821083712464" modified="20160821083712464" title="$:/state/tabs/controlpanel/toolbars-1345989671">
 <pre>$:/core/ui/ControlPanel/Toolbars/PageControls</pre>
 </div>
-<div list="$:/ControlPanel TopPage" title="$:/StoryList">
+<div list="TopPage 2016/08/23" title="$:/StoryList">
 <pre></pre>
 </div>
 <div created="20160821083642472" modified="20160821083642472" title="$:/temp/HidePluginWarning">
@@ -8812,6 +8831,11 @@ Array.show(”abc”, b); // 表示用ウィンドウを、新 規 に作成し�
 * その他のメソッドは、[[ImageJの”Built-in Macro Functions”のA|https://imagej.nih.gov/ij/developer/macro/functions.html#A]]を見て下さい。
 ----</pre>
 </div>
+<div created="20160823104440180" modified="20160823105726393" tags="Journal" title="2016/08/23" type="text/vnd.tiddlywiki">
+<pre>OpenCVの[[equalizeHist()|http://docs.opencv.org/master/d6/dc7/group__imgproc__hist.html#ga7e54091f0c937d49bf84152a16f76d6e]]を使ったImageJのプラグインを作成しました。
+
+{{$:/core/images/github}}[[IJToolsUsingOpenCV|https://github.com/WAKU-TAKE-A/IJToolsUsingOpenCV]]</pre>
+</div>
 <div created="20160613143201335" modified="20160802115613112" tags="ImageJ" title="8bit画像について" type="text/x-tiddlywiki">
 <pre>!8bit画像について
 デジタル画像について初心者の時、&quot;8bit画像&quot;と&quot;グレイスケール画像&quot;は同じであると思っていました。
@@ -9031,6 +9055,9 @@ public class ABCD implements ExtendedPlugInFilter
 **This method is called by ~ImageJ to inform the plugin-filter about the passes to its run method.
 
 ただのプログラミング上のルールにとどまらず、マクロからも呼び出せる強力なプラグインを作成することができます。</pre>
+</div>
+<div color="#0000ff" created="20160823105719397" modified="20160823105743061" title="Journal">
+<pre></pre>
 </div>
 <div created="20160715121849301" modified="20160729152002453" tags="NetBeansによるPlugin作成" title="List_of_ImageJ_plugins_that_I_made" type="text/vnd.tiddlywiki">
 <pre>私が作成したプラグインの一覧です。
@@ -9524,12 +9551,16 @@ margin: 1em;
 
 </pre>
 </div>
-<div created="20160606033753913" modified="20160804120516740" title="TopPage" type="text/vnd.tiddlywiki">
+<div created="20160606033753913" modified="20160823105634180" title="TopPage" type="text/vnd.tiddlywiki">
 <pre>&lt;div align=center style=&quot;width:300px;&quot;&gt;
 &lt;&lt;list-thumbnails filter:&quot;[tag[TopThumbnail]]&quot; width:&quot;285&quot; height:&quot;75&quot;&gt;&gt;
 &lt;/div&gt;
 
-&lt;&lt;tabs &quot;はじめまして はじめまして（続き） 注意点！！ 連絡先&quot; &quot;はじめまして&quot; &quot;&quot; &quot;tc-vertical&quot;&gt;&gt;</pre>
+&lt;&lt;tabs &quot;はじめまして はじめまして（続き） 注意点！！ 連絡先&quot; &quot;はじめまして&quot; &quot;&quot; &quot;tc-vertical&quot;&gt;&gt;
+
+@@text-align:center;
+TiddlyWiki &lt;&lt;version&gt;&gt;
+@@</pre>
 </div>
 <div background-color="#EDB431" caption="最新の記事" color="#fff" created="20160623020420147" image="logo_RecentArticle.gif" link="ImageJからOpenCVを利用しよう！" modified="20160812071626833" tags="_TopThumbnail" title="TopThumbnail_0_New">
 <pre></pre>
@@ -9642,7 +9673,7 @@ File ⇒ Open Next (Ctrl + Shit + O(ｵｰ))
 
 ...,,続きへ,,</pre>
 </div>
-<div created="20160623125533551" modified="20160804130951183" tags="はじめに" title="はじめまして（続き）" type="text/vnd.tiddlywiki">
+<div created="20160623125533551" modified="20160823104731473" tags="はじめに" title="はじめまして（続き）" type="text/vnd.tiddlywiki">
 <pre>「[[オンラインソフトウェア|https://ja.wikipedia.org/wiki/%E3%82%AA%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%B3%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2]]」を使い始めたのは大学の頃です。今の「株式会社ベクター」がオンラインソフトのサイトを開設した頃です。（年齢がばれますね）
 
 ずっと使う方がメインだったのですが、本サイトを立ち上げる中、自分のプログラムも公開してみたいと思い始めました。「GitHub」で公開していきます。（ {{$:/core/images/github}}[[こちら|https://github.com/WAKU-TAKE-A]] ）
