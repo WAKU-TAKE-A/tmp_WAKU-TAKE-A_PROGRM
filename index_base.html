@@ -397,6 +397,8 @@ Error message and password prompt
 
 <li>マクロの作り方</li>
 
+<li>画像データの変換例</li>
+
 <li>画像処理のあれこれ</li>
 
 <li>記法について</li>
@@ -8322,13 +8324,13 @@ Error message and password prompt
 <div created="20160823104659071" modified="20160827021738310" title="$:/state/tab-1998831963">
 <pre>はじめまして</pre>
 </div>
-<div created="20160821084012278" modified="20160827021604768" title="$:/state/tab/sidebar--1835078512">
-<pre>Tag</pre>
+<div created="20160821084012278" modified="20160901094938397" title="$:/state/tab/sidebar--1835078512">
+<pre>$:/core/ui/SideBar/Tools</pre>
 </div>
 <div created="20160821083712464" modified="20160821083712464" title="$:/state/tabs/controlpanel/toolbars-1345989671">
 <pre>$:/core/ui/ControlPanel/Toolbars/PageControls</pre>
 </div>
-<div list="TopPage 2016/08/24 2016/08/23" title="$:/StoryList">
+<div list="TopPage ImageJの記事 画像データの変換例 2016/08/24 2016/08/23" title="$:/StoryList">
 <pre></pre>
 </div>
 <div created="20160821083642472" modified="20160821083642472" title="$:/temp/HidePluginWarning">
@@ -8927,7 +8929,7 @@ Array.show(”abc”, b); // 表示用ウィンドウを、新 規 に作成し�
 
 Javaによる機能拡張ができるので、自作ライブラリを作成したり、~OpenCVを使って足りない機能を追加したり、[[JNI|https://ja.wikipedia.org/wiki/Java_Native_Interface]]や[[JNA|https://ja.wikipedia.org/wiki/Java_Native_Access]]を使ってネC言語のライブラリを利用することが可能です。</pre>
 </div>
-<div created="20160607101906843" list="" modified="20160804120625691" tags="" title="ImageJの記事" type="text/x-tiddlywiki">
+<div created="20160607101906843" list="" modified="20160901095619363" tags="" title="ImageJの記事" type="text/x-tiddlywiki">
 <pre>[img[img/ImageJ_icon.png]]
 
 # [[ImageJについて]]
@@ -8944,6 +8946,7 @@ Javaによる機能拡張ができるので、自作ライブラリを作成し�
 #* [[ImageJの便利なインターフェースについて]]
 #* [[ExtendedPluginFilterの動作を確認しよう！]]
 #* [[ImageJからOpenCVを利用しよう！]]
+#* [[画像データの変換例]]
 # [[画像処理のあれこれ]]
 #* [[8bit画像について]]
 #* [[背景除去について]]</pre>
@@ -9764,6 +9767,55 @@ EXCELと同じようなマクロの記録が使えるというメリットがあ
 **File ⇒ Save で、~ImageJフォルダ内のpluginsフォルダにマクロを保存します
 **ファイル名に「_（アンダーバー）」を必ず入れてください。&lt;br&gt;（こうしないと~ImageJから見えません）&lt;br&gt;[img[img/ImageJ_Macro_02.jpg]]&lt;br&gt;（↑一行目を削除してグレイスケール化 ⇒ シャープネス処理のマクロにしました。ファイル名は、test_.txt）
 **Help ⇒ Refresh Menu でPluginsに登録されます。&lt;br&gt;[img[img/ImageJ_Macro_03.jpg]]&lt;br&gt;　</pre>
+</div>
+<div created="20160901094941308" modified="20160901100301695" tags="ImageJ" title="画像データの変換例" type="text/vnd.tiddlywiki">
+<pre>ImageJからOpenCVライブラリを利用する際に、``ImageJの画像データ``（ImagePlusクラス／ImageProcessorクラス）~``OpenCVの画像データ``（Matクラス）の変換が重要となります。
+
+具体的には以下のようになります。
+
+;``ImagePlusクラス``
+:*  ImageProcessor (2D image) や ImageStack (3D image)を含んだクラスです。
+:* getChannelProcessor()メソッドを使って、ImageProcessorを得ることできます。
+:* 得られるImageProcessorは、ImagePlusの画像データを参照しています。
+
+↑↓
+
+;``ImageProcessorクラス``
+:* getPixels()メソッドを使って、配列を得ることできます。
+:* 得られる配列は、ImageProcessorの画像データを参照しています。
+:* 8bitグレイスケール画像の時はbyte配列。RGB画像の時はint配列。
+
+↑↓
+
+;``配列（byte[]、int[]など）``
+:* Mat.get()やMat.put()でやり取りします。
+:* コピーです。
+
+↑↓
+
+;``Matクラス``
+
+以下にデータ変換の例を示します。（[[参考にしたコードはこちら|https://github.com/WAKU-TAKE-A/IJToolsUsingOpenCV/blob/master/OCV_EqualizeHist.java]]）
+
+```java
+@Override
+public void run(ImageProcessor ip) // ExtendedPlugInFilterのrunメソッド
+{
+	// srcdst
+	int imw = ip.getWidth();
+	int imh = ip.getHeight();
+	byte[] srcdst_bytes = (byte[])ip.getPixels();
+
+	// mat
+	Mat src_mat = new Mat(imh, imw, CvType.CV_8UC1); // 元画像
+	Mat dst_mat = new Mat(imh, imw, CvType.CV_8UC1); // 結果画像
+
+	// run
+	src_mat.put(0, 0, srcdst_bytes);
+	Imgproc.equalizeHist(src_mat, dst_mat);
+	dst_mat.get(0, 0, srcdst_bytes);
+}
+```</pre>
 </div>
 <div created="20160802115534024" modified="20160802115600536" tags="ImageJ" title="画像処理のあれこれ" type="text/vnd.tiddlywiki">
 <pre>&quot;ImageJ&quot;に限定せず、画像処理の豆知識的な記事を書いていきます。</pre>
