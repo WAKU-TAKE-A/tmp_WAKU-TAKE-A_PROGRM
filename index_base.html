@@ -399,6 +399,8 @@ Error message and password prompt
 
 <li>画像データの変換例</li>
 
+<li>画像データの変換例2</li>
+
 <li>画像処理のあれこれ</li>
 
 <li>記法について</li>
@@ -8330,7 +8332,7 @@ Error message and password prompt
 <div created="20160821083712464" modified="20160821083712464" title="$:/state/tabs/controlpanel/toolbars-1345989671">
 <pre>$:/core/ui/ControlPanel/Toolbars/PageControls</pre>
 </div>
-<div list="TopPage ImageJの記事 画像データの変換例 2016/08/24 2016/08/23" title="$:/StoryList">
+<div list="TopPage ImageJの記事 画像データの変換例2 2016/08/24 2016/08/23" title="$:/StoryList">
 <pre></pre>
 </div>
 <div created="20160821083642472" modified="20160821083642472" title="$:/temp/HidePluginWarning">
@@ -8929,7 +8931,7 @@ Array.show(”abc”, b); // 表示用ウィンドウを、新 規 に作成し�
 
 Javaによる機能拡張ができるので、自作ライブラリを作成したり、~OpenCVを使って足りない機能を追加したり、[[JNI|https://ja.wikipedia.org/wiki/Java_Native_Interface]]や[[JNA|https://ja.wikipedia.org/wiki/Java_Native_Access]]を使ってネC言語のライブラリを利用することが可能です。</pre>
 </div>
-<div created="20160607101906843" list="" modified="20160901095619363" tags="" title="ImageJの記事" type="text/x-tiddlywiki">
+<div created="20160607101906843" list="" modified="20160901105705289" tags="" title="ImageJの記事" type="text/x-tiddlywiki">
 <pre>[img[img/ImageJ_icon.png]]
 
 # [[ImageJについて]]
@@ -8947,6 +8949,7 @@ Javaによる機能拡張ができるので、自作ライブラリを作成し�
 #* [[ExtendedPluginFilterの動作を確認しよう！]]
 #* [[ImageJからOpenCVを利用しよう！]]
 #* [[画像データの変換例]]
+#* [[画像データの変換例2]]
 # [[画像処理のあれこれ]]
 #* [[8bit画像について]]
 #* [[背景除去について]]</pre>
@@ -9816,6 +9819,34 @@ public void run(ImageProcessor ip) // ExtendedPlugInFilterのrunメソッド
 	dst_mat.get(0, 0, srcdst_bytes);
 }
 ```</pre>
+</div>
+<div created="20160901105715725" modified="20160901110309868" tags="ImageJ" title="画像データの変換例2" type="text/vnd.tiddlywiki">
+<pre>ImageJのRGB画像データの配列は、int配列であると[[画像データの変換例]]で述べました。
+
+では、1つの要素であるintから、どうやってRGBの輝度値を取り出すのでしょうか。以下に説明します。
+
+intは、32bitです。1byte × 4のサイズです。&lt;br&gt;
+ImageJにおいて、上位1byteに透過率（a）、次に赤（r）、その次に緑（g）、下位1byteに青（b）の輝度値が収納されています。
+
+それぞれをビットシフトを使って、取り出します。
+
+```java
+配列 image の i 番目の赤（r）、緑（g）、青（b）の輝度値を求めます。
+
+byte b = (byte)(image[i] &amp; 0xff);
+byte g = (byte)((image[i] &gt;&gt; 8) &amp; 0xff);
+byte r = (byte)((image[i] &gt;&gt; 16) &amp; 0xff);
+
+赤（r）、緑（g）、青（b）の輝度値から、配列 image の i 番目の値を求めます。
+
+int b_int = (int)b;
+int g_int = (int)g &lt;&lt; 8;
+int r_int = (int)r &lt;&lt; 16;
+int a_int = 0xff000000;
+image[i] = a + r + g + b;
+```
+
+[[こちら|https://github.com/WAKU-TAKE-A/IJToolsUsingOpenCV/blob/master/OCV__LoadLibrary.java]]に、ImageJのRGB画像データの配列⇔OpenCVのMatクラスの変換を行う関数がありますので、参考にしてください。</pre>
 </div>
 <div created="20160802115534024" modified="20160802115600536" tags="ImageJ" title="画像処理のあれこれ" type="text/vnd.tiddlywiki">
 <pre>&quot;ImageJ&quot;に限定せず、画像処理の豆知識的な記事を書いていきます。</pre>
