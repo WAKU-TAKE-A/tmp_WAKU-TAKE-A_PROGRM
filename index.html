@@ -323,6 +323,8 @@ Error message and password prompt
 
 <li>2016/08/24</li>
 
+<li>2016/09/02</li>
+
 <li>8bit画像について</li>
 
 <li>ExtendedPluginFilterの動作を確認しよう！</li>
@@ -8118,8 +8120,9 @@ Error message and password prompt
     }
 }</pre>
 </div>
-<div created="20160821083606511" modified="20160824103444732" title="$:/DefaultTiddlers">
+<div created="20160821083606511" modified="20160902142417275" title="$:/DefaultTiddlers">
 <pre>TopPage
+2016/09/02
 2016/08/24
 2016/08/23</pre>
 </div>
@@ -8275,7 +8278,7 @@ Error message and password prompt
 <div created="20160821083613400" modified="20160823104310243" title="$:/state/tab-1749438307">
 <pre>$:/core/ui/ControlPanel/Info</pre>
 </div>
-<div created="20160823104659071" modified="20160827021738310" title="$:/state/tab-1998831963">
+<div created="20160823104659071" modified="20160901201405769" title="$:/state/tab-1998831963">
 <pre>はじめまして</pre>
 </div>
 <div created="20160821084012278" modified="20160901094938397" title="$:/state/tab/sidebar--1835078512">
@@ -8284,7 +8287,7 @@ Error message and password prompt
 <div created="20160821083712464" modified="20160821083712464" title="$:/state/tabs/controlpanel/toolbars-1345989671">
 <pre>$:/core/ui/ControlPanel/Toolbars/PageControls</pre>
 </div>
-<div list="$:/Import TopPage 2016/08/24 2016/08/23" title="$:/StoryList">
+<div list="$:/Import TopPage ImageJの記事 2016/09/02 2016/08/24 2016/08/23" title="$:/StoryList">
 <pre></pre>
 </div>
 <div created="20160821083642472" modified="20160821083642472" title="$:/temp/HidePluginWarning">
@@ -8807,17 +8810,24 @@ Array.show(”abc”, b); // 表示用ウィンドウを、新 規 に作成し�
 
 {{$:/core/images/github}}[[IJToolsUsingOpenCV|https://github.com/WAKU-TAKE-A/IJToolsUsingOpenCV]]</pre>
 </div>
-<div created="20160613143201335" modified="20160802115613112" tags="ImageJ" title="8bit画像について" type="text/x-tiddlywiki">
+<div created="20160902141956263" modified="20160902142114070" tags="Journal" title="2016/09/02" type="text/vnd.tiddlywiki">
+<pre>ImageJにてOpenCVのJavaラッパーを使う際のデータ変換について、記事にしました。
+
+[[画像データの変換例]]&lt;br&gt;
+[[画像データの変換例2]]</pre>
+</div>
+<div created="20160613143201335" modified="20160902141606432" tags="ImageJ" title="8bit画像について" type="text/x-tiddlywiki">
 <pre>!8bit画像について
 デジタル画像について初心者の時、&quot;8bit画像&quot;と&quot;グレイスケール画像&quot;は同じであると思っていました。
 
 しかし、違うのです。
 
 そもそも&quot;8bit画像&quot;には、&quot;8bitカラー画像&quot;も存在しています。
-
 では、&quot;8bitグレイスケール画像&quot;と&quot;8bitカラー画像&quot;の違いは何でしょう？
 
-&quot;8bit画像&quot;のデータ部分は、カラーパレットの番号となっています。※1そのカラーパレットの特殊なタイプが、&quot;8bitグレイスケール画像&quot;となります。以下に図を用いて説明します。
+&quot;8bit画像&quot;のデータ部分は、カラーパレットの番号となっています。（※1）
+そのカラーパレットの特殊なタイプが、&quot;8bitグレイスケール画像&quot;となります。
+以下に図を用いて説明します。
 
 [img[img/ColorPallete01.jpg]]
 
@@ -8828,11 +8838,12 @@ Array.show(”abc”, b); // 表示用ウィンドウを、新 規 に作成し�
 ~
 カラーパレットの255番目：(A,R,G,B) = (255,255,255,255)
 
-繰り返しますが、カラーパレットの特殊なタイプが&quot;8bitグレイスケール画像&quot;なのです。（たまたま？）カラーパレット番号と輝度値が一致しているので、&quot;8bitグレイスケール画像&quot;ではデータ部分を輝度値とみなして良いのです。
+繰り返しますが、カラーパレットの特殊なタイプが&quot;8bitグレイスケール画像&quot;なのです。
+（たまたま？）カラーパレット番号と輝度値が一致しているので、&quot;8bitグレイスケール画像&quot;ではデータ部分を輝度値とみなして良いのです。
 
 ----
 ※1
-ちなみに、24bitカラー画像については、データ部分に輝度値が入っています。</pre>
+ちなみに、24bitカラー画像については、データ部分にRGBの輝度値が入ります。</pre>
 </div>
 <div created="20160626132343935" modified="20160814021046158" tags="ImageJ" title="ExtendedPluginFilterの動作を確認しよう！" type="text/vnd.tiddlywiki">
 <pre>ExtendedPluginFilterは、ImageJにおいて非常に重要なインターフェースです。&lt;br&gt;
@@ -9096,7 +9107,7 @@ OCV_***.javaは、OpenCVを利用したプラグイン、WK_***.javaは、それ
 :ROIマネージャーにおける全選択（ありそうだけど標準では提供されていない）
 </pre>
 </div>
-<div created="20160603141118217" modified="20160821124222134" tags="ImageJ" title="NetBeansでプラグイン（Hello World）" type="text/vnd.tiddlywiki">
+<div created="20160603141118217" modified="20160902141235772" tags="ImageJ" title="NetBeansでプラグイン（Hello World）" type="text/vnd.tiddlywiki">
 <pre>NetBeansを使って、「Hello World」の表示を行う&quot;ImageJ&quot;プラグインを作ってみます。
 
 大まかな流れとしては、以下のようになります。
@@ -9117,7 +9128,7 @@ build.xmlは、ビルド時のさまざまな動作（タスク）を記述し�
 # &quot;プロジェクト&quot;ウィンドウの&quot;ij_tools&quot;を右クリックして、プロバティを開きます&lt;br&gt;&lt;br&gt;
 # ライブラリの設定
 #* Javaプラットフォームを選択します。もし新しく追加する場合は、&quot;プラットフォームの管理&quot; ⇒ &quot;プラットフォームの追加&quot;を行ってください。
-#* &quot;JAR/フォルダの追加&quot;で、&quot;~ImageJ&quot;のフォルダにある&quot;ij.jar&quot;を選択し、&quot;開く&quot;をクリックしてください&lt;br&gt;&lt;br&gt;
+#* &quot;JAR/フォルダの追加&quot;で、&quot;ImageJ&quot;のフォルダにある&quot;ij.jar&quot;を選択し、&quot;開く&quot;をクリックしてください&lt;br&gt;&lt;br&gt;
 # パッケージングの設定
 #* &quot;コンパイル後にJARをビルド&quot;のチェックを外す&lt;br&gt;&lt;br&gt;
 # 実行の設定
@@ -9730,73 +9741,75 @@ EXCELと同じようなマクロの記録が使えるというメリットがあ
 **ファイル名に「_（アンダーバー）」を必ず入れてください。&lt;br&gt;（こうしないと~ImageJから見えません）&lt;br&gt;[img[img/ImageJ_Macro_02.jpg]]&lt;br&gt;（↑一行目を削除してグレイスケール化 ⇒ シャープネス処理のマクロにしました。ファイル名は、test_.txt）
 **Help ⇒ Refresh Menu でPluginsに登録されます。&lt;br&gt;[img[img/ImageJ_Macro_03.jpg]]&lt;br&gt;　</pre>
 </div>
-<div created="20160901094941308" modified="20160901100301695" tags="ImageJ" title="画像データの変換例" type="text/vnd.tiddlywiki">
-<pre>ImageJからOpenCVライブラリを利用する際に、``ImageJの画像データ``（ImagePlusクラス／ImageProcessorクラス）~``OpenCVの画像データ``（Matクラス）の変換が重要となります。
+<div created="20160901094941308" modified="20160902142325821" tags="ImageJ" title="画像データの変換例" type="text/vnd.tiddlywiki">
+<pre>ImageJからOpenCVライブラリを利用する際に、ImageJの画像データとOpenCVの画像データの変換が重要となります。
 
 具体的には以下のようになります。
 
-;``ImagePlusクラス``
-:*  ImageProcessor (2D image) や ImageStack (3D image)を含んだクラスです。
-:* getChannelProcessor()メソッドを使って、ImageProcessorを得ることできます。
-:* 得られるImageProcessorは、ImagePlusの画像データを参照しています。
+;``ImageJ の ImagePlusクラス``
+:・  ImageProcessor （2D 画像） や ImageStack （3D 画像）を含んだクラスです。
+:・ getChannelProcessor()メソッドを使って、ImageProcessorを得ることできます。
+:・ 得られるImageProcessorは、ImagePlusの画像データを参照しています。
 
 ↑↓
 
-;``ImageProcessorクラス``
-:* getPixels()メソッドを使って、配列を得ることできます。
-:* 得られる配列は、ImageProcessorの画像データを参照しています。
-:* 8bitグレイスケール画像の時はbyte配列。RGB画像の時はint配列。
+;``ImageJ の ImageProcessorクラス``
+:・ getPixels()メソッドを使って、配列を得ることできます。
+:・ 得られる配列は、ImageProcessorの画像データを参照しています。
+:・ 8bitグレイスケール画像の時はbyte配列。RGB画像の時はint配列。
 
 ↑↓
 
 ;``配列（byte[]、int[]など）``
-:* Mat.get()やMat.put()でやり取りします。
-:* コピーです。
+:・ Matクラスのget()メソッドやput()メソッドでデータのやり取りができます。
+:・ コピーです。
 
 ↑↓
 
-;``Matクラス``
+;``OpneCV の Matクラス``
 
-以下にデータ変換の例を示します。（[[参考にしたコードはこちら|https://github.com/WAKU-TAKE-A/IJToolsUsingOpenCV/blob/master/OCV_EqualizeHist.java]]）
+8bitグレイスケール画像の時のコードの例を以下に示します。（[[参考にしたコードはこちら|https://github.com/WAKU-TAKE-A/IJToolsUsingOpenCV/blob/master/OCV_EqualizeHist.java]]）
 
 ```java
 @Override
 public void run(ImageProcessor ip) // ExtendedPlugInFilterのrunメソッド
 {
-	// srcdst
+	// ImageJにおける画像データ配列
 	int imw = ip.getWidth();
 	int imh = ip.getHeight();
 	byte[] srcdst_bytes = (byte[])ip.getPixels();
 
-	// mat
+	// Matクラスの作成
 	Mat src_mat = new Mat(imh, imw, CvType.CV_8UC1); // 元画像
 	Mat dst_mat = new Mat(imh, imw, CvType.CV_8UC1); // 結果画像
 
-	// run
+	// Matクラスに画像データ配列をコピーして画像処理実行
+	// その後、結果を画像データ配列にコピー
 	src_mat.put(0, 0, srcdst_bytes);
 	Imgproc.equalizeHist(src_mat, dst_mat);
 	dst_mat.get(0, 0, srcdst_bytes);
 }
-```</pre>
+```
+
+RGB画像については、[[こちら|画像データの変換例2]]を見てください。</pre>
 </div>
-<div created="20160901105715725" modified="20160901110309868" tags="ImageJ" title="画像データの変換例2" type="text/vnd.tiddlywiki">
-<pre>ImageJのRGB画像データの配列は、int配列であると[[画像データの変換例]]で述べました。
+<div created="20160901105715725" modified="20160902141935526" tags="ImageJ" title="画像データの変換例2" type="text/vnd.tiddlywiki">
+<pre>「ImageJのRGB画像データの配列」は、int配列であると[[画像データの変換例]]で述べました。
 
-では、1つの要素であるintから、どうやってRGBの輝度値を取り出すのでしょうか。以下に説明します。
+では、1ピクセルの色を表現するint値から、どうやってRGBの輝度値（byte値）を取り出すのでしょうか。以下に説明します。
 
-intは、32bitです。1byte × 4のサイズです。&lt;br&gt;
-ImageJにおいて、上位1byteに透過率（a）、次に赤（r）、その次に緑（g）、下位1byteに青（b）の輝度値が収納されています。
+intは32bitです。1byte × 4のサイズです。
 
-それぞれをビットシフトを使って、取り出します。
+ImageJにおいて、上位1byteに透過率（a）、次に赤（r）、その次に緑（g）、下位1byteに青（b）の輝度値が収納されています。それぞれをビット演算を使って、取り出します。
 
 ```java
-配列 image の i 番目の赤（r）、緑（g）、青（b）の輝度値を求めます。
+int配列 image の i 番目の赤（r）、緑（g）、青（b）の輝度値を求めます。
 
 byte b = (byte)(image[i] &amp; 0xff);
 byte g = (byte)((image[i] &gt;&gt; 8) &amp; 0xff);
 byte r = (byte)((image[i] &gt;&gt; 16) &amp; 0xff);
 
-赤（r）、緑（g）、青（b）の輝度値から、配列 image の i 番目の値を求めます。
+赤（r）、緑（g）、青（b）の輝度値から、int配列 image の i 番目の値を求めます。
 
 int b_int = (int)b;
 int g_int = (int)g &lt;&lt; 8;
@@ -9805,7 +9818,7 @@ int a_int = 0xff000000;
 image[i] = a + r + g + b;
 ```
 
-[[こちら|https://github.com/WAKU-TAKE-A/IJToolsUsingOpenCV/blob/master/OCV__LoadLibrary.java]]に、ImageJのRGB画像データの配列⇔OpenCVのMatクラスの変換を行う関数がありますので、参考にしてください。</pre>
+[[こちら|https://github.com/WAKU-TAKE-A/IJToolsUsingOpenCV/blob/master/OCV__LoadLibrary.java]]に、「ImageJのRGB画像データの配列」と「OpenCVのMatクラス」の変換を行う関数がありますので、参考にしてください。</pre>
 </div>
 <div created="20160802115534024" modified="20160802115600536" tags="ImageJ" title="画像処理のあれこれ" type="text/vnd.tiddlywiki">
 <pre>&quot;ImageJ&quot;に限定せず、画像処理の豆知識的な記事を書いていきます。</pre>
@@ -9856,7 +9869,7 @@ lst_fnms = getFileListRecursively(dir, lst_fnms);
 Array.print(lst_fnms);
 }}}</pre>
 </div>
-<div created="20160604135230758" modified="20160802120934394" tags="ImageJ" title="作成したプラグインの置き場所" type="text/x-tiddlywiki">
+<div created="20160604135230758" modified="20160902141332746" tags="ImageJ" title="作成したプラグインの置き場所" type="text/x-tiddlywiki">
 <pre>作成したプラグイン（classファイル）、関連するjarファイルやdllファイルは、&quot;~ImageJ&quot;の適切なフォルダに設置する必要があります。
 
 *classファイル
@@ -9868,10 +9881,7 @@ Array.print(lst_fnms);
 
 上記のように設置すると正常動作します。
 
-----
-ちなみに、
-
-&quot;~ImageJ&quot;フォルダに&quot;~ImageJ.cfg&quot;があります。この中に、起動時の設定が書かれています。
+ちなみに、&quot;~ImageJ&quot;フォルダに&quot;~ImageJ.cfg&quot;があります。この中に、起動時の設定が書かれています。
 {{{
 .
 jre\bin\javaw.exe
@@ -9937,20 +9947,20 @@ Gecko系のブラウザの場合、以下のような画面が開きますので
 # [[参考になるサイト]]
 #[[パッケージ作成スクリプト]]</pre>
 </div>
-<div created="20160614101644069" modified="20160802115624065" tags="ImageJ" title="背景除去について" type="text/x-tiddlywiki">
+<div created="20160614101644069" modified="20160902141756105" tags="ImageJ" title="背景除去について" type="text/x-tiddlywiki">
 <pre>!背景除去について
 特徴抽出する前準備として、適切な背景除去（Substract Backgraound）を行うことは重要です。
 
-ここでは、ノイズを消すとか、背景の画像自体を消す（背景のビルや山を消す）というより、以下のようなものを消すことを目的とします。※1
-*画像のなだらかなムラ
-*縞状のノイズ
+ここでは、ノイズを消すとか、背景の画像自体を消す（背景のビルや山を消す）というより、以下のようなものを消すことを目的とします。（※1）
+*周期の非常に大きなムラ
+*縞状のムラ
 
 元画像
 [img[img/samp_Gradation1.bmp]]
 
 !Meanフィルタを利用した背景除去1
 ;処理方法
-:{{{元画像 － Meanフィルタ ＋ 平均輝度}}}&lt;br&gt;差分を取るので、事前にunsigned⇒signedにしておかないとデータが欠損します。~ImageJの場合は32bitで出力します。
+:{{{元画像 － Meanフィルタ後の画像 ＋ 平均輝度}}}&lt;br&gt;差分を取るので、事前にunsigned⇒signedにしておかないとデータが欠損します。~ImageJの場合は32bitで出力します。
 
 元画像にMeanフィルタ処理をした画像（フィルタのレンジは40）
 [img[img/SubBack01.bmp]]
@@ -9962,7 +9972,7 @@ Gecko系のブラウザの場合、以下のような画面が開きますので
 「Flat Field Correction（フラットフィールド補正）」による方法です。こちらは撮像後の画像処理というより、撮像時での補正を対象にしている手法のようです。1と違って割ります。
 
 ;処理方法
-:{{{元画像 ／ Meanフィルタ × 平均輝度}}}&lt;br&gt;最後に平均輝度をかけています。
+:{{{元画像 ／ Meanフィルタ後の画像 × 平均輝度}}}&lt;br&gt;最後に平均輝度をかけています。
 
 元画像にMeanフィルタ処理をした画像（フィルタのレンジは40）
 [img[img/SubBack01.bmp]]
@@ -9993,7 +10003,7 @@ FFTデータ
 [img[img/SubBack07.bmp]]
 端の方もムラが無くなっています。
 
-さらにFFTにおいては、フィルタにうまい細工を加えると縞状のノイズを消すことも可能です。
+さらにFFTにおいては、フィルタにうまい細工を加えると縞状のムラを消すことも可能です。
 
 縦線を付与したバンドパスフィルタ（~ImageJにて作成）
 [img[img/SubBack11.bmp]]
