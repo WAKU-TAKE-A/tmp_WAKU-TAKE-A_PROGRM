@@ -289,6 +289,8 @@ Error message and password prompt
 
 <li>$:/themes/tiddlywiki/vanilla</li>
 
+<li>BasicUsage</li>
+
 <li>Example_of_toc_in_the_sidebar</li>
 
 <li>Example_of_toc-expandable</li>
@@ -315,7 +317,11 @@ Error message and password prompt
 
 <li>sampC3</li>
 
+<li>SampleTransA</li>
+
 <li>Study_Macros</li>
+
+<li>Study_Transclusion</li>
 
 <li>Study_Widgets</li>
 
@@ -6401,9 +6407,10 @@ Error message and password prompt
     }
 }</pre>
 </div>
-<div created="20160628025119444" modified="20160731124331849" title="$:/DefaultTiddlers">
+<div created="20160628025119444" modified="20160905132820706" title="$:/DefaultTiddlers">
 <pre>Study_Macros
-Study_Widgets</pre>
+Study_Widgets
+Study_Transclusion</pre>
 </div>
 <div title="$:/isEncrypted">
 <pre>no</pre>
@@ -6448,8 +6455,8 @@ Study_Widgets</pre>
 <div created="20160629021548061" modified="20160629022513170" title="$:/state/tab-1749438307">
 <pre>$:/core/ui/ControlPanel/Info</pre>
 </div>
-<div created="20160628014516319" modified="20160731124257187" title="$:/state/tab/sidebar--1835078512">
-<pre>$:/core/ui/SideBar/Tools</pre>
+<div created="20160628014516319" modified="20160905132747799" title="$:/state/tab/sidebar--1835078512">
+<pre>$:/core/ui/SideBar/Recent</pre>
 </div>
 <div created="20160628014625514" modified="20160628014626138" title="$:/state/toc/sampleToc-tocC--409579679">
 <pre>close</pre>
@@ -6493,7 +6500,7 @@ Study_Widgets</pre>
 <div created="20160628023123882" modified="20160628023124386" title="$:/state/toc/tagMain-sampC-949172619">
 <pre>close</pre>
 </div>
-<div list="Study_Macros Study_Widgets" title="$:/StoryList">
+<div list="Study_Macros Study_Widgets SampleTransA" title="$:/StoryList">
 <pre></pre>
 </div>
 <div plugin-type="info" title="$:/temp/info-plugin" type="application/json">
@@ -6924,6 +6931,52 @@ This plugin contains tools to help slice up long texts into individual tiddlers.
     }
 }</pre>
 </div>
+<div created="20160905123337579" modified="20160905132648166" tags="Transclusion" title="BasicUsage" type="text/vnd.tiddlywiki">
+<pre>参照によってあるTiddlerを別のTiddlerに含有させる機能です。
+
+!!!__例1（Tiddler自体）__
+```
+{{SampleTransA}}
+```
+
+{{SampleTransA}}
+
+!!!__例2（フィールド）__
+```
+{{SampleTransA!!author}}
+```
+{{SampleTransA!!author}}
+
+!!!__例3（タイトル）__
+```
+{{SampleTransA!!title}}
+```
+{{SampleTransA!!title}}
+
+!!!__例4（内容）__
+```
+{{SampleTransA!!text}}
+```
+{{SampleTransA!!text}}
+
+!!!__例5（更新日時）__
+```
+{{SampleTransA!!modified}}
+```
+{{SampleTransA!!modified}}
+
+!!!__例5（カレントTiddlerの情報）__
+Tiddler名を省略するとカレントTiddlerの情報になります。
+
+```
+{{!!title}}
+```
+{{!!title}}
+
+----
+※&lt;br&gt;
+TemplateTiddlerについては理解できませんでした。。。</pre>
+</div>
 <div created="20160628022709873" list="sampA sampB sampC" list-after="$:/core/ui/SideBar/Open" modified="20160629021825579" tags="$:/tags/SideBar example" title="Example_of_toc_in_the_sidebar">
 <pre>!!!__記述__
 ```
@@ -6975,7 +7028,7 @@ This plugin contains tools to help slice up long texts into individual tiddlers.
 !!!__見え方__
 &lt;&lt;toc &quot;tagMain&quot; &quot;list[]&quot;&gt;&gt;</pre>
 </div>
-<div created="20160629035437656" modified="20160802152040256" tags="macro" title="list-links Macro">
+<div created="20160629035437656" modified="20160905124838748" tags="macro" title="list-links Macro">
 <pre>[[list-links Macro|http://tiddlywiki.com/#list-links%20Macro]]は、所望の条件で抽出されたTiddlerのリストを表示します。
 
 !!!__例1（タイトルの先頭が「samp」）__
@@ -7025,10 +7078,16 @@ The tag is &quot;sampC&quot;.</pre>
 
 The tag is &quot;sampC&quot;.</pre>
 </div>
+<div author="WAKU-TAKE-A" created="20160905124457386" modified="20160905130856480" tags="" title="SampleTransA" type="text/vnd.tiddlywiki">
+<pre>Sample of  Transclusion A!</pre>
+</div>
 <div created="20160629034233390" modified="20160731124313602" tags="" title="Study_Macros" type="text/vnd.tiddlywiki">
 <pre>&lt;&lt;toc &quot;macro&quot; &quot;sort[title]&quot;&gt;&gt;</pre>
 </div>
-<div created="20160712135028166" modified="20160731124315090" tags="" title="Study_Widgets" type="text/vnd.tiddlywiki">
+<div created="20160905123201616" modified="20160905124347639" tags="" title="Study_Transclusion" type="text/vnd.tiddlywiki">
+<pre>&lt;&lt;toc &quot;Transclusion&quot;&gt;&gt;</pre>
+</div>
+<div created="20160712135028166" modified="20160905123319301" tags="" title="Study_Widgets" type="text/vnd.tiddlywiki">
 <pre>&lt;&lt;toc &quot;Widgets&quot;&gt;&gt;</pre>
 </div>
 <div created="20160628024644524" modified="20160802152053831" tags="macro" title="Table-of-Contents Macros">
