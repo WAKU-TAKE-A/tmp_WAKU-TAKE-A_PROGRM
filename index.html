@@ -293,6 +293,8 @@ Error message and password prompt
 
 <li>$:/temp/RemoteAssetInfo/http://tiddlywiki.com/library/v5.1.13/index.html/$:/themes/tiddlywiki/vanilla</li>
 
+<li>$:/temp/search</li>
+
 <li>$:/temp/ServerConnection/http://tiddlywiki.com/library/v5.1.13/index.html</li>
 
 <li>$:/themes/tiddlywiki/readonly/styles.tid</li>
@@ -340,8 +342,6 @@ Error message and password prompt
 <li>ImageJの便利なインターフェースについて</li>
 
 <li>Journal</li>
-
-<li>List_of_ImageJ_plugins_that_I_made</li>
 
 <li>NetBeansでプラグイン（Hello World）</li>
 
@@ -8287,7 +8287,7 @@ Error message and password prompt
 <div created="20160821083712464" modified="20160821083712464" title="$:/state/tabs/controlpanel/toolbars-1345989671">
 <pre>$:/core/ui/ControlPanel/Toolbars/PageControls</pre>
 </div>
-<div list="$:/Import TopPage ImageJの記事 2016/09/02 2016/08/24 2016/08/23" title="$:/StoryList">
+<div list="$:/Import TopPage TiddlyWikiの記事 TiddlyWikiの機能 2016/09/02 2016/08/24 2016/08/23" title="$:/StoryList">
 <pre></pre>
 </div>
 <div created="20160821083642472" modified="20160821083642472" title="$:/temp/HidePluginWarning">
@@ -8638,6 +8638,9 @@ This plugin contains tools to help slice up long texts into individual tiddlers.
 <pre></pre>
 </div>
 <div author="JeremyRuston" core-version="&gt;=5.0.0" created="20160821083617117" dependents="" description="Basic theme" modified="20160821083617117" name="Vanilla" original-plugin-type="theme" original-tags="" original-title="$:/themes/tiddlywiki/vanilla" original-type="application/json" server-url="http://tiddlywiki.com/library/v5.1.13/index.html" tags="$:/tags/RemoteAssetInfo" title="$:/temp/RemoteAssetInfo/http://tiddlywiki.com/library/v5.1.13/index.html/$:/themes/tiddlywiki/vanilla" type="text/vnd.tiddlywiki" version="5.1.13">
+<pre></pre>
+</div>
+<div created="20160902230015101" modified="20160902230021016" title="$:/temp/search">
 <pre></pre>
 </div>
 <div created="20160821141610055" modified="20160821141610055" tags="$:/tags/ServerConnection" title="$:/temp/ServerConnection/http://tiddlywiki.com/library/v5.1.13/index.html" url="http://tiddlywiki.com/library/v5.1.13/index.html">
@@ -9043,70 +9046,6 @@ public class ABCD implements ExtendedPlugInFilter
 <div color="#0000ff" created="20160823105719397" modified="20160823105743061" title="Journal">
 <pre></pre>
 </div>
-<div created="20160715121849301" modified="20160729152002453" tags="NetBeansによるPlugin作成" title="List_of_ImageJ_plugins_that_I_made" type="text/vnd.tiddlywiki">
-<pre>私が作成したプラグインの一覧です。
-
-ファイルは、GitHubの[ext[IJToolsUsingOpenCV|https://github.com/WAKU-TAKE-A/IJToolsUsingOpenCV]]にあります。&lt;br&gt;
-OCV_***.javaは、OpenCVを利用したプラグイン、WK_***.javaは、それ以外のプラグイン です。&lt;br&gt;
-コンパイルは、[[NetBeansでプラグイン（Hello World）]]や[[How_to_use_OpenCV_from_ImageJ]]を参考にしてくだい。
-
-注目してほしいのは、処理のベース部分は思いの外に簡単なところです。煩雑になっている原因は、出力結果をRoiManagerやResultsTableに反映させるところだと思います。
-
-;``OCV_AdaptiveThreshold.java``
-:[ext[adaptiveThreshold()|http://docs.opencv.org/master/d7/d1b/group__imgproc__misc.html#ga72b913f352e4a1b1b397736707afcde3]]
-:適応的な閾値処理を行います
-;``OCV_BilateralFilter.java``
-:[ext[bilateralFilter()|http://docs.opencv.org/master/d4/d86/group__imgproc__filter.html#ga9d7064d478c95d60003cf839430737ed&amp;gsc.tab=0]]
-:正規分布の重み付きガウシアンフィルタです（[[こちら|http://imagingsolution.net/imaging/bilateralfilter/]]の説明を読んでください）
-;``OCV_BoundingRect.java``
-:[ext[boundingRect()|http://docs.opencv.org/master/d3/dc0/group__imgproc__shape.html#gacb413ddce8e48ff3ca61ed7cf626a366]]
-:点群を包含する傾いていない最小の矩形を求めます
-;``OCV_CntrlUvcCamera.java``
-:[ext[VideoCapture()|http://docs.opencv.org/master/d8/dfe/classcv_1_1VideoCapture.html]]を使って、カメラから画像を取得します
-;``OCV_ConnectedComponentsWithStats.java``
-:[ext[connectedComponentsWithStats()|http://docs.opencv.org/master/d3/dc0/group__imgproc__shape.html#gae57b028a2b2ca327227c2399a9d53241]]
-:重心・面積・外接矩形の座標の情報が得られるラベリングです
-:OpenCV3.0からの機能です
-;``OCV_ConvexHull.java``
-:[ext[convexHull()|http://docs.opencv.org/master/d3/dc0/group__imgproc__shape.html#ga014b28e56cb8854c0de4a211cb2be656]]
-:点集合に対する凸包を求めます
-;``OCV_FitEllipse.java``
-:[ext[fitEllipse()|http://docs.opencv.org/master/d3/dc0/group__imgproc__shape.html#gaf259efaad93098103d6c27b9e4900ffa]]
-:2次元の点集合に楕円をフィッティングします
-;``OCV_GrabCut.java``
-:[ext[grabCut()|http://docs.opencv.org/master/d7/d1b/group__imgproc__misc.html#ga909c1dda50efcbeaa3ce126be862b37f&amp;gsc.tab=0]]
-:GrabCutアルゴリズムを用いて、画像から前景領域抽出（背景除去）します
-;``OCV_LinearPolar.java``
-:[ext[linearPolar()|http://docs.opencv.org/master/da/d54/group__imgproc__transform.html#gaa38a6884ac8b6e0b9bed47939b5362f3]]
-:画像を極座標空間に写像します
-;``OCV_LogPolar.java``
-:[ext[logPolar()|http://docs.opencv.org/master/da/d54/group__imgproc__transform.html#gaec3a0b126a85b5ca2c667b16e0ae022d]]
-:画像を対数極座標空間に写像します
-;``OCV_MatchTemplate.java``
-:[ext[matchTemplate()|http://docs.opencv.org/master/df/dfb/group__imgproc__object.html#ga586ebfb0a7fb604b35a23d85391329be&amp;gsc.tab=0]]
-:テンプレートと、それに重なった画像領域とを比較します
-;``OCV_MinAreaRect.java``
-:[ext[minAreaRect()|http://docs.opencv.org/master/d3/dc0/group__imgproc__shape.html#ga3d476a3417130ae5154aea421ca7ead9]]
-:与えられた2次元点集合を囲む、（回転を考慮した）最小の矩形を求めます
-;``OCV_MinEnclosingCircle.java``
-:[ext[minEnclosingCircle()|http://docs.opencv.org/master/d3/dc0/group__imgproc__shape.html#ga8ce13c24081bbc7151e9326f412190f1]]
-:与えられた2次元点集合を囲む最小の円を求めます
-;``OCV__LoadLibrary.java``
-:ライブラリのロード
-:``OCV_***``を利用する前に実行します
-;``WK_ChangePixelValue.java``
-:2値化
-;``WK_HoughCircles.java``
-:円Hough変換
-;``WK_HuMoments.java``
-:Huモーメント不変量の計算
-;``WK_RoiMan_Limited.java``
-:ROIマネージャーでROIの計測情報から絞り込みをします
-:すでに``Results``ウィンドウが表示されていればその計測情報を利用し、なければROIマネージャーの``Measure``を実行します
-;``WK_RoiMan_SelectAll.java``
-:ROIマネージャーにおける全選択（ありそうだけど標準では提供されていない）
-</pre>
-</div>
 <div created="20160603141118217" modified="20160902141235772" tags="ImageJ" title="NetBeansでプラグイン（Hello World）" type="text/vnd.tiddlywiki">
 <pre>NetBeansを使って、「Hello World」の表示を行う&quot;ImageJ&quot;プラグインを作ってみます。
 
@@ -9485,14 +9424,14 @@ TiddlyWikiの1つのHTMLファイルは、複数の「Tiddler」で構成され�
 右下のpowered by TiddlyWikiの小さなロゴをクリックすると、公式ページを開きます。&lt;br&gt;
 [img[powerd_by_tiddlywiki.gif]]こんなやつ</pre>
 </div>
-<div created="20160706055103669" modified="20160802150605137" tags="TiddlyWiki" title="TiddlyWikiの機能" type="text/vnd.tiddlywiki">
-<pre>TiddlyWiki の記法の詳細な説明は、
+<div created="20160706055103669" modified="20160905210132421" tags="TiddlyWiki" title="TiddlyWikiの機能" type="text/vnd.tiddlywiki">
+<pre>TiddlyWikiのマクロやウィジェットなどの機能の説明は、
 
 http://tiddlywiki.com/#WikiText 
 
-にありますが、後半の「Macros」「Transclusion」「Variables」「Widgets」などの部分は、なかなか難解です。
+にありますが、後半の「Macros」「Transclusion」「Variables」「Widgets」などの部分は、かなり難解です。
 
-[[こちら|https://waku-take-a.github.io/study_the_tiddlywiki.html]]に、（私の）練習的なページを作りました。
+[[こちら|https://waku-take-a.github.io/img/study_the_tiddlywiki.html]]に、（私の）練習的なページを作りました。
 
 本ページと異なり、簡単に新規Tiddlerの作成や保存が可能ですので、よろしければ、いろいろ試してみてください。&lt;br&gt;
 ローカルPCに保存することも可能です。</pre>
@@ -9601,7 +9540,7 @@ v3 = Dialog.getChoice();
 * Dialogの説明は、[[ImageJの”Built-in Macro Functions”のD|https://imagej.nih.gov/ij/developer/macro/functions.html#D]]を。
 ----</pre>
 </div>
-<div created="20160609044810784" modified="20160802115241475" tags="ImageJ" title="どんな場面で使うのか" type="text/x-tiddlywiki">
+<div created="20160609044810784" modified="20160902230052909" tags="ImageJ" title="どんな場面で使うのか" type="text/x-tiddlywiki">
 <pre>私がどんなところで&quot;~ImageJ&quot;を使っているか、下にあげてみます。
 
 ! 画像のビュアー
@@ -9620,7 +9559,7 @@ File ⇒ Open Next (Ctrl + Shit + O(ｵｰ))
 ! カメラから画像取り込み
 少々難易度が上がりますが、WEBカメラなら&quot;~OpenCV&quot;経由で、産業用カメラならC++のライブラリ経由で、取り込みます。カメラメーカーの標準のビュアーでは実現できない機能を簡単に実装することができます。
 
-下の画像はカメラから連続撮像した画像を表示しています。本サイトで、WEBカメラで連続撮像した画像を表示するサンプルプログラムを、載せれたらいいなと思っています。（ようやく作りました、[[こちら|List_of_ImageJ_plugins_that_I_made]]）
+下の画像はカメラから連続撮像した画像を表示しています。本サイトで、WEBカメラで連続撮像した画像を表示するサンプルプログラムを、載せれたらいいなと思っています。（ようやく作りました、[[こちら|https://github.com/WAKU-TAKE-A/IJToolsUsingOpenCV/blob/master/OCV_CntrlUvcCamera.java]]）
 
 [img[img/capture_image_01.jpg]]
 
