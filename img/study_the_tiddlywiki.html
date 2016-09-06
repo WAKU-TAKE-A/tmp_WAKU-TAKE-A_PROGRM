@@ -289,7 +289,9 @@ Error message and password prompt
 
 <li>$:/themes/tiddlywiki/vanilla</li>
 
-<li>BasicUsage</li>
+<li>Basic Usage</li>
+
+<li>Basic Usage 2</li>
 
 <li>Example_of_toc_in_the_sidebar</li>
 
@@ -318,6 +320,8 @@ Error message and password prompt
 <li>sampC3</li>
 
 <li>SampleTransA</li>
+
+<li>SampleTransB</li>
 
 <li>Study_Macros</li>
 
@@ -6500,7 +6504,7 @@ Study_Transclusion</pre>
 <div created="20160628023123882" modified="20160628023124386" title="$:/state/toc/tagMain-sampC-949172619">
 <pre>close</pre>
 </div>
-<div list="Study_Macros Study_Widgets SampleTransA" title="$:/StoryList">
+<div list="SampleTransB [[Basic Usage 2]] Study_Macros Study_Widgets Study_Transclusion [[Basic Usage]]" title="$:/StoryList">
 <pre></pre>
 </div>
 <div plugin-type="info" title="$:/temp/info-plugin" type="application/json">
@@ -6931,7 +6935,7 @@ This plugin contains tools to help slice up long texts into individual tiddlers.
     }
 }</pre>
 </div>
-<div created="20160905123337579" modified="20160905132648166" tags="Transclusion" title="BasicUsage" type="text/vnd.tiddlywiki">
+<div created="20160905123337579" modified="20160906101918350" tags="Transclusion" title="Basic Usage" type="text/vnd.tiddlywiki">
 <pre>参照によってあるTiddlerを別のTiddlerに含有させる機能です。
 
 !!!__例1（Tiddler自体）__
@@ -6939,31 +6943,31 @@ This plugin contains tools to help slice up long texts into individual tiddlers.
 {{SampleTransA}}
 ```
 
-{{SampleTransA}}
+見え方： {{SampleTransA}}
 
 !!!__例2（フィールド）__
 ```
 {{SampleTransA!!author}}
 ```
-{{SampleTransA!!author}}
+見え方： {{SampleTransA!!author}}
 
 !!!__例3（タイトル）__
 ```
 {{SampleTransA!!title}}
 ```
-{{SampleTransA!!title}}
+見え方： {{SampleTransA!!title}}
 
 !!!__例4（内容）__
 ```
 {{SampleTransA!!text}}
 ```
-{{SampleTransA!!text}}
+見え方： {{SampleTransA!!text}}
 
 !!!__例5（更新日時）__
 ```
 {{SampleTransA!!modified}}
 ```
-{{SampleTransA!!modified}}
+見え方： {{SampleTransA!!modified}}
 
 !!!__例5（カレントTiddlerの情報）__
 Tiddler名を省略するとカレントTiddlerの情報になります。
@@ -6971,11 +6975,45 @@ Tiddler名を省略するとカレントTiddlerの情報になります。
 ```
 {{!!title}}
 ```
-{{!!title}}
+見え方： {{!!title}}
 
 ----
 ※&lt;br&gt;
 TemplateTiddlerについては理解できませんでした。。。</pre>
+</div>
+<div created="20160906101514330" modified="20160906102608425" tags="Transclusion" title="Basic Usage 2" type="text/vnd.tiddlywiki">
+<pre>TiddlerのTypeが、以下の2つの場合に、その名前（name）に対する値（value）を出力することができます。
+
+* Data dictionary (application/x-tiddler-dictionary)
+** このようなTypeのTiddlerを、「DataTiddler」と呼ぶようです
+** textフィールドの例
+```
+name:value
+oct:31
+nov:30
+dec:31
+```
+
+* JSON data (application/json)
+**このようなTypeのTiddlerを、 「JSONTiddler」と呼ぶようです
+** textフィールドの例
+```
+{&quot;name:value&quot;,&quot;oct&quot;:31,&quot;nov&quot;:30,&quot;dec&quot;:31}
+```
+
+記法は、
+
+```
+{{Tiddler名:name}}
+```
+
+例を下に示します。
+
+```
+{{SampleTransB##oct}}
+```
+
+見え方： {{SampleTransB##oct}}</pre>
 </div>
 <div created="20160628022709873" list="sampA sampB sampC" list-after="$:/core/ui/SideBar/Open" modified="20160629021825579" tags="$:/tags/SideBar example" title="Example_of_toc_in_the_sidebar">
 <pre>!!!__記述__
@@ -7080,6 +7118,12 @@ The tag is &quot;sampC&quot;.</pre>
 </div>
 <div author="WAKU-TAKE-A" created="20160905124457386" modified="20160905130856480" tags="" title="SampleTransA" type="text/vnd.tiddlywiki">
 <pre>Sample of  Transclusion A!</pre>
+</div>
+<div created="20160906101658906" modified="20160906102030653" tags="" title="SampleTransB" type="application/x-tiddler-dictionary">
+<pre>name:value
+oct:31
+nov:30
+dec:31</pre>
 </div>
 <div created="20160629034233390" modified="20160731124313602" tags="" title="Study_Macros" type="text/vnd.tiddlywiki">
 <pre>&lt;&lt;toc &quot;macro&quot; &quot;sort[title]&quot;&gt;&gt;</pre>
