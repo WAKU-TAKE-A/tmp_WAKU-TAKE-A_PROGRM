@@ -8291,7 +8291,7 @@ Error message and password prompt
 <div created="20160821083712464" modified="20160821083712464" title="$:/state/tabs/controlpanel/toolbars-1345989671">
 <pre>$:/core/ui/ControlPanel/Toolbars/PageControls</pre>
 </div>
-<div list="$:/Import TopPage 2016/09/11 2016/09/06 2016/09/02" title="$:/StoryList">
+<div list="TopPage ImageJの記事 2016/09/06 2016/09/02" title="$:/StoryList">
 <pre></pre>
 </div>
 <div created="20160821083642472" modified="20160821083642472" title="$:/temp/HidePluginWarning">
@@ -8967,7 +8967,7 @@ Javaによる機能拡張ができるので、自作ライブラリを作成し�
 &quot;~ImageJ&quot;のメニュー ⇒ Help ⇒ ~ImageJ Website
 を実行しても本家のHPへアクセスすることができます。</pre>
 </div>
-<div created="20160604123837942" modified="20160821125617320" tags="ImageJ" title="ImageJの便利なインターフェースについて" type="text/vnd.tiddlywiki">
+<div created="20160604123837942" modified="20160912131437489" tags="ImageJ" title="ImageJの便利なインターフェースについて" type="text/vnd.tiddlywiki">
 <pre>ImageJプラグインを作成する際に、以下の3つの重要なインターフェースがあります。
 
 *ij.pugin.Plugin
@@ -9055,11 +9055,11 @@ public class ABCD implements ExtendedPlugInFilter
 ***``arg1`` ： &quot;ImagePlus&quot;、つまり画像を意味します&lt;br&gt;　
 *``showDialog()``
 **``setup()``の後に、パラメーター入力ダイアログを起動します
-**必ずフラグを返します&lt;br&gt;　
+**setupメソッドと同様に、フラグを返さなくてはなりません&lt;br&gt;　
 *``run()``
 **処理を実行します&lt;br&gt;　
 *``setNPasses()``
-**This method is called by ~ImageJ to inform the plugin-filter about the passes to its run method.
+**This method is called by ImageJ to inform the plugin-filter about the passes to its run method.
 
 ただのプログラミング上のルールにとどまらず、マクロからも呼び出せる強力なプラグインを作成することができます。</pre>
 </div>
@@ -9700,7 +9700,7 @@ EXCELと同じようなマクロの記録が使えるというメリットがあ
 **ファイル名に「_（アンダーバー）」を必ず入れてください。&lt;br&gt;（こうしないと~ImageJから見えません）&lt;br&gt;[img[img/ImageJ_Macro_02.jpg]]&lt;br&gt;（↑一行目を削除してグレイスケール化 ⇒ シャープネス処理のマクロにしました。ファイル名は、test_.txt）
 **Help ⇒ Refresh Menu でPluginsに登録されます。&lt;br&gt;[img[img/ImageJ_Macro_03.jpg]]&lt;br&gt;　</pre>
 </div>
-<div created="20160901094941308" modified="20160906102913129" tags="ImageJ" title="画像データの変換例" type="text/vnd.tiddlywiki">
+<div created="20160901094941308" modified="20160912131523390" tags="ImageJ" title="画像データの変換例" type="text/vnd.tiddlywiki">
 <pre>ImageJからOpenCVライブラリを利用する際に、ImageJの画像データとOpenCVの画像データの変換が重要となります。
 
 具体的には以下のようになります。
@@ -9729,7 +9729,7 @@ EXCELと同じようなマクロの記録が使えるというメリットがあ
 
 「参照」とは、そのものを表しています、つまり、配列が画像データの「参照」であるである場合は、配列の数値を変更すると画像データも更新されます。
 
-コピーとは、同じものを複写しています。つまり、Matクラスの内容がある配列のコピーだった場合には、配列の数値を変更してもMatクラスは更新されません。再度、コピーが必要です。
+「コピー」とは、同じものを複写しています。つまり、Matクラスの内容がある配列の「コピー」だった場合には、配列の数値を変更してもMatクラスは更新されません。再度、「コピー」が必要です。
 
 8bitグレイスケール画像の時のコードの例を以下に示します。（[[参考にしたコードはこちら|https://github.com/WAKU-TAKE-A/IJToolsUsingOpenCV/blob/master/OCV_EqualizeHist.java]]）
 
