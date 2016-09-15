@@ -1,3 +1,7 @@
+<link rel="alternate" hreflang="ja" href="https://waku-take-a.github.io" />
+
+<meta name="description" content="Tips of ImageJ, TiddlyWiki, and so on. Examples are ImageJ macros, ImageJ plugins using OpenCV, practices of TiddlyWiki." />
+
 <script>
   (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
   (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
@@ -8,7 +12,9 @@
   ga('send', 'pageview');
 </script>
 
-<meta name="description" content="Tips of ImageJ, TiddlyWiki, and so on. Examples are ImageJ macros, ImageJ plugins using OpenCV, practices of TiddlyWiki." />
+
+
+
 
 UA-80755908-1:Asahi
 UA-80755908-2:Github
