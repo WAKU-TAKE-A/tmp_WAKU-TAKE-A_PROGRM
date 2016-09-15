@@ -6,8 +6,9 @@
 
   ga('create', 'UA-80755908-2', 'auto');
   ga('send', 'pageview');
-
 </script>
 
+<meta name="description" content="Tips of ImageJ, TiddlyWiki, and so on. Examples are ImageJ macros, ImageJ plugins using OpenCV, practices of TiddlyWiki." />
 
-UA-80755908-1
+UA-80755908-1:Asahi
+UA-80755908-2:Github
