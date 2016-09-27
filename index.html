@@ -345,6 +345,8 @@ Error message and password prompt
 
 <li>2016/09/11</li>
 
+<li>2016/09/28</li>
+
 <li>8bit画像について</li>
 
 <li>ExtendedPluginFilterの動作を確認しよう！</li>
@@ -8138,11 +8140,11 @@ Error message and password prompt
     }
 }</pre>
 </div>
-<div created="20160821083606511" modified="20160911135335514" title="$:/DefaultTiddlers">
+<div created="20160821083606511" modified="20160927204434621" title="$:/DefaultTiddlers">
 <pre>TopPage
+2016/09/28
 2016/09/11
-2016/09/06
-2016/09/02</pre>
+2016/09/06</pre>
 </div>
 <div status="complete" title="$:/Import">
 <pre>The following tiddlers were imported:
@@ -8299,13 +8301,13 @@ Error message and password prompt
 <div created="20160823104659071" modified="20160901201405769" title="$:/state/tab-1998831963">
 <pre>はじめまして</pre>
 </div>
-<div created="20160821084012278" modified="20160919141930182" title="$:/state/tab/sidebar--1835078512">
+<div created="20160821084012278" modified="20160927204018496" title="$:/state/tab/sidebar--1835078512">
 <pre>$:/core/ui/SideBar/Open</pre>
 </div>
 <div created="20160821083712464" modified="20160821083712464" title="$:/state/tabs/controlpanel/toolbars-1345989671">
 <pre>$:/core/ui/ControlPanel/Toolbars/PageControls</pre>
 </div>
-<div list="$:/Import TopPage" title="$:/StoryList">
+<div list="$:/Import TopPage 2016/09/28 2016/09/11 2016/09/06" title="$:/StoryList">
 <pre></pre>
 </div>
 <div created="20160821083642472" modified="20160821083642472" title="$:/temp/HidePluginWarning">
@@ -8842,7 +8844,7 @@ Array.show(”abc”, b); // 表示用ウィンドウを、新 規 に作成し�
 
 {{$:/core/images/github}}[[IJToolsUsingOpenCV|https://github.com/WAKU-TAKE-A/IJToolsUsingOpenCV]]</pre>
 </div>
-<div created="20160911134955358" modified="20160911140528081" tags="Journal" title="2016/09/11" type="text/vnd.tiddlywiki">
+<div created="20160911134955358" modified="20160927204357262" tags="Journal" title="2016/09/11" type="text/vnd.tiddlywiki">
 <pre>OpenCVの特徴量マッチングを使ったプラグインを作成しました。[[OCV_FeatureDetection.java|https://github.com/WAKU-TAKE-A/IJToolsUsingOpenCV/blob/master/OCV_FeatureDetection.java]]
 
 FeatureDetector、DescriptorExtractor、DescriptorMatcherのクラスを使っています。
@@ -8852,6 +8854,15 @@ FeatureDetector、DescriptorExtractor、DescriptorMatcherのクラスを使っ�
 こんな感じの出力が表示できます。
 
 {{$:/core/images/github}}[[IJToolsUsingOpenCV|https://github.com/WAKU-TAKE-A/IJToolsUsingOpenCV]]</pre>
+</div>
+<div created="20160927204028144" modified="20160927205212336" tags="Journal" title="2016/09/28" type="text/vnd.tiddlywiki">
+<pre>ImageJのプラグインにおいて、画像以外の出力（位置、形状など）は「ResultsTable」と「RoiManager」で統一するようにしました。
+
+boudingRect()、convexHull()、fitEllipse()、minAreaRect()、minEnclosingCircle()を使ったプラグインは、スタック画像を処理した時の使い勝手が良くなったと思います。
+
+{{$:/core/images/github}}[[IJToolsUsingOpenCV|https://github.com/WAKU-TAKE-A/IJToolsUsingOpenCV]]
+
+</pre>
 </div>
 <div created="20160613143201335" modified="20160902141606432" tags="ImageJ" title="8bit画像について" type="text/x-tiddlywiki">
 <pre>!8bit画像について
