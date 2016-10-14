@@ -317,7 +317,7 @@ Error message and password prompt
 
 <li>$:/themes/tiddlywiki/vanilla/options/sidebarlayout</li>
 
-<li>1次元配列</li>
+<li>1次元配列について</li>
 
 <li>2016/08/23</li>
 
@@ -330,6 +330,8 @@ Error message and password prompt
 <li>2016/09/11</li>
 
 <li>2016/09/28</li>
+
+<li>2016/10/14</li>
 
 <li>8bit画像について</li>
 
@@ -385,7 +387,7 @@ Error message and password prompt
 
 <li>いろいろなリセット</li>
 
-<li>ダイアログ作成</li>
+<li>ダイアログ作成の例</li>
 
 <li>どんな場面で使うのか</li>
 
@@ -427,7 +429,7 @@ Error message and password prompt
 
 <li>背景除去について</li>
 
-<li>標準ダイアログ</li>
+<li>標準ダイアログについて</li>
 
 <li>連絡先</li>
 
@@ -8124,11 +8126,11 @@ Error message and password prompt
     }
 }</pre>
 </div>
-<div created="20160821083606511" modified="20160927204434621" title="$:/DefaultTiddlers">
+<div created="20160821083606511" modified="20161014145812334" title="$:/DefaultTiddlers">
 <pre>TopPage
+2016/10/14
 2016/09/28
-2016/09/11
-2016/09/06</pre>
+2016/09/11</pre>
 </div>
 <div status="complete" title="$:/Import">
 <pre>The following tiddlers were imported:
@@ -8335,13 +8337,13 @@ Error message and password prompt
 <div created="20160823104659071" modified="20160901201405769" title="$:/state/tab-1998831963">
 <pre>はじめまして</pre>
 </div>
-<div created="20160821084012278" modified="20160927204018496" title="$:/state/tab/sidebar--1835078512">
+<div created="20160821084012278" modified="20161014145554889" title="$:/state/tab/sidebar--1835078512">
 <pre>$:/core/ui/SideBar/Tools</pre>
 </div>
 <div created="20160821083712464" modified="20160821083712464" title="$:/state/tabs/controlpanel/toolbars-1345989671">
 <pre>$:/core/ui/ControlPanel/Toolbars/PageControls</pre>
 </div>
-<div list="TopPage 2016/09/28 2016/09/11 2016/09/06" title="$:/StoryList">
+<div list="TopPage 2016/10/14 2016/09/28 2016/09/11" title="$:/StoryList">
 <pre></pre>
 </div>
 <div created="20160821083642472" modified="20160821083642472" title="$:/temp/HidePluginWarning">
@@ -8694,7 +8696,7 @@ This plugin contains tools to help slice up long texts into individual tiddlers.
 <div author="JeremyRuston" core-version="&gt;=5.0.0" created="20160821083617117" dependents="" description="Basic theme" modified="20160821083617117" name="Vanilla" original-plugin-type="theme" original-tags="" original-title="$:/themes/tiddlywiki/vanilla" original-type="application/json" server-url="http://tiddlywiki.com/library/v5.1.13/index.html" tags="$:/tags/RemoteAssetInfo" title="$:/temp/RemoteAssetInfo/http://tiddlywiki.com/library/v5.1.13/index.html/$:/themes/tiddlywiki/vanilla" type="text/vnd.tiddlywiki" version="5.1.13">
 <pre></pre>
 </div>
-<div created="20160902230015101" modified="20160919140845626" title="$:/temp/search">
+<div created="20160902230015101" modified="20161014235241150" title="$:/temp/search">
 <pre></pre>
 </div>
 <div created="20160821141610055" modified="20160821141610055" tags="$:/tags/ServerConnection" title="$:/temp/ServerConnection/http://tiddlywiki.com/library/v5.1.13/index.html" url="http://tiddlywiki.com/library/v5.1.13/index.html">
@@ -8833,22 +8835,20 @@ This plugin contains tools to help slice up long texts into individual tiddlers.
 <div created="20160821083752823" modified="20160821083752823" title="$:/themes/tiddlywiki/vanilla/options/sidebarlayout">
 <pre>fluid-fixed</pre>
 </div>
-<div created="20160703010256007" modified="20160705143059869" tags="sliderMemo" title="1次元配列" type="text/x-tiddlywiki">
-<pre>----
-~ImageJで使われる変数は、タイプレスです。宣言する必要はありません。
+<div created="20160703010256007" modified="20161014142526781" tags="ImageJ" title="1次元配列について" type="text/vnd.tiddlywiki">
+<pre>~ImageJで使われる変数は、タイプレスです。宣言する必要はありません。
 配列は、1次元配列を利用することができます。
 
-* 新規作成
-{{{
+* 新規作成の仕方
+```java
 a = newArray(10); // サイズ10の配列の新規作成
-Array.print(a); // 配列用print関数（Logウィンドウに 追 記 します）
+Array.print(a); // 配列用print関数（Logウィンドウに追記します）
 
 b = newArray(&quot;a&quot;, &quot;b&quot;, &quot;c&quot;); // 直接初期化できます
-Array.show(”abc”, b); // 表示用ウィンドウを、新 規 に作成し表示します
-}}}
+Array.show(”abc”, b); // 表示用ウィンドウを、新規に作成し表示します
+```
 
-* その他のメソッドは、[[ImageJの”Built-in Macro Functions”のA|https://imagej.nih.gov/ij/developer/macro/functions.html#A]]を見て下さい。
-----</pre>
+* その他のメソッドは、[[ImageJの”Built-in Macro Functions”のA|https://imagej.nih.gov/ij/developer/macro/functions.html#A]]を見て下さい。</pre>
 </div>
 <div created="20160823104440180" modified="20160906103631086" tags="Journal" title="2016/08/23" type="text/vnd.tiddlywiki">
 <pre>OpenCVの[[equalizeHist()|http://docs.opencv.org/3.1.0/d6/dc7/group__imgproc__hist.html#ga7e54091f0c937d49bf84152a16f76d6e]]を使ったImageJのプラグインを作成しました。
@@ -8882,7 +8882,7 @@ FeatureDetector、DescriptorExtractor、DescriptorMatcherのクラスを使っ�
 
 {{$:/core/images/github}}[[IJToolsUsingOpenCV|https://github.com/WAKU-TAKE-A/IJToolsUsingOpenCV]]</pre>
 </div>
-<div created="20160927204028144" modified="20160927205212336" tags="Journal" title="2016/09/28" type="text/vnd.tiddlywiki">
+<div created="20160927204028144" modified="20161014145632820" tags="Journal" title="2016/09/28" type="text/vnd.tiddlywiki">
 <pre>ImageJのプラグインにおいて、画像以外の出力（位置、形状など）は「ResultsTable」と「RoiManager」で統一するようにしました。
 
 boudingRect()、convexHull()、fitEllipse()、minAreaRect()、minEnclosingCircle()を使ったプラグインは、スタック画像を処理した時の使い勝手が良くなったと思います。
@@ -8890,6 +8890,11 @@ boudingRect()、convexHull()、fitEllipse()、minAreaRect()、minEnclosingCircle
 {{$:/core/images/github}}[[IJToolsUsingOpenCV|https://github.com/WAKU-TAKE-A/IJToolsUsingOpenCV]]
 
 </pre>
+</div>
+<div created="20161014145559668" modified="20161014145750888" tags="Journal" title="2016/10/14" type="text/vnd.tiddlywiki">
+<pre>{{$:/core/images/github}}[[IJToolsUsingOpenCV|https://github.com/WAKU-TAKE-A/IJToolsUsingOpenCV]]
+
+に関係するコメントは[[こちらに|https://gist.github.com/WAKU-TAKE-A]]書くことにします。</pre>
 </div>
 <div created="20160613143201335" modified="20160902141606432" tags="ImageJ" title="8bit画像について" type="text/x-tiddlywiki">
 <pre>!8bit画像について
@@ -8947,7 +8952,7 @@ boudingRect()、convexHull()、fitEllipse()、minAreaRect()、minEnclosingCircle
     &lt;/move&gt;
 ```</pre>
 </div>
-<div created="20160607101906843" list="" modified="20160919141251374" tags="" title="ImageJ" type="text/x-tiddlywiki">
+<div created="20160607101906843" list="" modified="20161014145216069" tags="" title="ImageJ" type="text/x-tiddlywiki">
 <pre>[img[img/ImageJ_icon.png]]
 
 # [[ImageJについて]]
@@ -8962,7 +8967,6 @@ boudingRect()、convexHull()、fitEllipse()、minAreaRect()、minEnclosingCircle
 #* [[NetBeansでプラグイン（Hello World）]]
 #* [[作成したプラグインの置き場所]]
 #* [[ImageJの便利なインターフェースについて]]
-#* [[ExtendedPluginFilterの動作を確認しよう！]]
 #* [[ImageJからOpenCVを利用しよう！]]
 #* [[画像データの変換例]]
 #* [[画像データの変換例2]]
@@ -9288,26 +9292,24 @@ macro &quot;Pixel Inspector Built-in Tool&quot; {}
 # [[参考になるサイト]]
 #[[パッケージ作成スクリプト]]</pre>
 </div>
-<div created="20160705114920440" modified="20160705133441962" tags="sliderMemo" title="Resultsテーブル" type="text/x-tiddlywiki">
-<pre>----
-Resultsテーブルに関するマクロです。数値を取得するマクロと文字列を取得するマクロが異なるところを良く忘れます。
+<div created="20160705114920440" modified="20161014143912075" tags="ImageJ" title="Resultsテーブル" type="text/vnd.tiddlywiki">
+<pre>Resultsテーブルに関するマクロです。数値を取得するマクロと文字列を取得するマクロが異なるところを良く忘れます。
 
-#''{{{nResults}}}''
-**表の行数を返す&lt;br&gt;　
-#''{{{run(&quot;Clear Results&quot;)}}}''
-**表のクリア&lt;br&gt;　
-#''{{{setResult(ColTitle, RowNum, Value)}}}''
-**結果の表を作成する
-**{{{ColTitle}}}は文字列、{{{RowNum}}}は0からの整数、{{{Value}}}は数値
-**最低でも1列は、0行から埋めなくてはならない
-**2列目以降は、とびとびで入力可能、ただし、他は0で埋められる&lt;br&gt;　
-#''{{{getResult(ColTitle, RowNum)}}}''
-**数値を取得&lt;br&gt;　
-#''{{{getResultString(ColTitle, RowNum)}}}''
-**文字列を取得&lt;br&gt;　
-#''{{{saveAs(&quot;Results&quot;, ファイル名)}}}''
-**保存（csv形式）&lt;br&gt;　
-----</pre>
+#``nResults``
+#*表の行数を返す&lt;br&gt;　
+#``run(&quot;Clear Results&quot;)``
+#*表のクリア&lt;br&gt;　
+#``setResult(ColTitle, RowNum, Value)``
+#*結果の表を作成する
+#*``ColTitle``は文字列、``RowNum``は0からの整数、``Value``は数値
+#*最低でも1列は、0行から埋めなくてはならない
+#*2列目以降は、とびとびで入力可能、ただし、他は0で埋められる&lt;br&gt;　
+#``getResult(ColTitle, RowNum)``
+#*数値を取得&lt;br&gt;　
+#``getResultString(ColTitle, RowNum)``
+#*文字列を取得&lt;br&gt;　
+#``saveAs(&quot;Results&quot;, ファイル名)``
+#*保存（csv形式）&lt;br&gt;　</pre>
 </div>
 <div created="20160803110036466" modified="20160804120904314" tags="R" title="Rについて" type="text/vnd.tiddlywiki">
 <pre>まずは、私が語るより、こちらを参照してください。
@@ -9577,29 +9579,27 @@ TiddlyWiki &lt;&lt;version&gt;&gt;
 <div background-color="#EDB431" caption="統計解析Rの記事" color="#fff" created="20160804120402058" image="logo_R.gif" link="R" modified="20160919141356085" tags="TopThumbnail" title="TopThumbnail_3_R">
 <pre></pre>
 </div>
-<div created="20160705133407647" modified="20160705133857376" tags="sliderMemo" title="いろいろなリセット" type="text/x-tiddlywiki">
-<pre>----
-リセットに関しては、統一された記述がないので、はっきり言って覚えきれません。
+<div created="20160705133407647" modified="20161014144823342" tags="ImageJ" title="いろいろなリセット" type="text/vnd.tiddlywiki">
+<pre>リセットに関しては、統一された記述がないので、はっきり言って覚えきれません。
 
-#''{{{List.clear()}}}''
-**Listをリセットします
-**ちなみに、{{{List.setMeasurements}}}からの{{{List.getValue(key)}}}が便利なことに最近気づきました&lt;br&gt;　
-#''{{{Overlay.clear}}}''
-**オーバーレイをリセットします&lt;br&gt;　
-#''{{{print(&quot;\\Clear&quot;) }}}''
-**Logウィンドウをリセットします&lt;br&gt;　
-#''{{{resetThreshold}}}''
-**設定した閾値をリセットします&lt;br&gt;　
-#''{{{roiManager(&quot;reset&quot;)}}}''
-**ROIマネージャーで管理しているROIをリセットします&lt;br&gt;　
-#''{{{run(&quot;Clear Results&quot;)}}}''
-**Resultsテーブルのリセット&lt;br&gt;　
-----</pre>
+#``List.clear()``
+#*Listをリセットします
+#*ちなみに、``List.setMeasurements``からの``List.getValue(key)``が便利なことに最近気づきました&lt;br&gt;　
+#``Overlay.clear``
+#*オーバーレイをリセットします&lt;br&gt;　
+#``print(&quot;\\Clear&quot;) ``
+#*Logウィンドウをリセットします&lt;br&gt;　
+#``resetThreshold``
+#*設定した閾値をリセットします&lt;br&gt;　
+#``roiManager(&quot;reset&quot;)``
+#*ROIマネージャーで管理しているROIをリセットします&lt;br&gt;　
+#``run(&quot;Clear Results&quot;)``
+#*Resultsテーブルのリセット&lt;br&gt;　</pre>
 </div>
-<div created="20160703013727336" modified="20160705111121548" tags="sliderMemo" title="ダイアログ作成" type="text/x-tiddlywiki">
-<pre>----
-* ~ImageJのダイアログ作成はシンプルです。以下にサンプルを書いてみます。
-{{{
+<div created="20160703013727336" modified="20161014143345081" tags="ImageJ" title="ダイアログ作成の例" type="text/vnd.tiddlywiki">
+<pre>ImageJのダイアログ作成はシンプルです。以下にサンプルを書いてみます。
+
+```java
 // 新規にダイアログを作成します、まだ、表示されません
 Dialog.create(&quot;タイトル&quot;);
 
@@ -9615,10 +9615,9 @@ Dialog.show();
 v1 = Dialog.getNumber();
 v2 = Dialog.getCheckbox();
 v3 = Dialog.getChoice();
-}}}
+```
 
-* Dialogの説明は、[[ImageJの”Built-in Macro Functions”のD|https://imagej.nih.gov/ij/developer/macro/functions.html#D]]を。
-----</pre>
+Dialogの説明は、[[ImageJの”Built-in Macro Functions”のD|https://imagej.nih.gov/ij/developer/macro/functions.html#D]]を参照してください。</pre>
 </div>
 <div created="20160609044810784" modified="20160902230052909" tags="ImageJ" title="どんな場面で使うのか" type="text/x-tiddlywiki">
 <pre>私がどんなところで&quot;~ImageJ&quot;を使っているか、下にあげてみます。
@@ -9660,14 +9659,16 @@ File ⇒ Open Next (Ctrl + Shit + O(ｵｰ))
 このサイトで言いたいのは、（皆さん知っていると思いますが）&quot;~ImageJ&quot;が非常に素晴らしいソフトだということです。
 良く出来たソフトはたくさんありますが、使えば使うほど創造力をかきたてられるソフトは、なかなかないと思います。</pre>
 </div>
-<div created="20160703005815968" modified="20160802115345282" tags="ImageJ" title="ど忘れした時に見るメモ" type="text/x-tiddlywiki">
-<pre>~ImageJを少しのあいだ使わないだけで、マクロ関数の使い方などをすぐにど忘れしてしまいます。そんな時に使えそうなメモを作成しました。（主に自分用）
-* &lt;&lt;slider chk1次元配列Panel 1次元配列 &quot;【1次元配列】...(click)&quot;&gt;&gt;&lt;br&gt;　
-* &lt;&lt;slider chk標準ダイアログPanel 標準ダイアログ &quot;【標準ダイアログ】...(click)&quot;&gt;&gt;&lt;br&gt;　
-* &lt;&lt;slider chkダイアログ作成Panel ダイアログ作成 &quot;【ダイアログ作成】...(click)&quot;&gt;&gt;&lt;br&gt;　
-* &lt;&lt;slider chkResultsテーブルPanel Resultsテーブル &quot;【Resultsテーブル】...(click)&quot;&gt;&gt;&lt;br&gt;　
-* &lt;&lt;slider chkバッチモードPanel バッチモード &quot;【バッチモード】...(click)&quot;&gt;&gt;&lt;br&gt;　
-* &lt;&lt;slider chkいろいろなリセットPanel いろいろなリセット &quot;【いろいろなリセット】...(click)&quot;&gt;&gt;&lt;br&gt;　</pre>
+<div created="20160703005815968" modified="20161014144932278" tags="ImageJ" title="ど忘れした時に見るメモ" type="text/vnd.tiddlywiki">
+<pre>ImageJを少しのあいだ使わないだけで、マクロ関数の使い方などをすぐにど忘れしてしまいます。&lt;br&gt;
+そんな時に使えそうなメモを作成しました。
+
+* [[1次元配列について]]&lt;br&gt;　
+* [[標準ダイアログについて]]&lt;br&gt;　
+* [[ダイアログ作成の例]]&lt;br&gt;　
+* [[Resultsテーブル]]&lt;br&gt;　
+* [[バッチモード]]&lt;br&gt;　
+* [[いろいろなリセット]]&lt;br&gt;　</pre>
 </div>
 <div created="20160606034019662" modified="20160803104301644" tags="はじめに" title="はじめまして" type="text/vnd.tiddlywiki">
 <pre>はじめまして。
@@ -9695,18 +9696,16 @@ File ⇒ Open Next (Ctrl + Shit + O(ｵｰ))
 
 {{$:/core/images/github}}[[RMakePackage|https://github.com/WAKU-TAKE-A/RMakePackage]]</pre>
 </div>
-<div created="20160705111213199" modified="20160705111807968" tags="sliderMemo" title="バッチモード" type="text/x-tiddlywiki">
-<pre>----
-表示の更新を止めることで、マクロを高速化することができます。（20倍近い）正常に動作しないマクロ関数があるので注意が必要です。
+<div created="20160705111213199" modified="20161014144345192" tags="ImageJ" title="バッチモード" type="text/vnd.tiddlywiki">
+<pre>表示の更新を止めることで、マクロを高速化することができます。（20倍近い）正常に動作しないマクロ関数があるので注意が必要です。
 
-{{{
+```
 setBatchMode(true); //バッチモードON
 
 setBatchMode(false&quot;); //バッチモードOFF
 
 setBatchMode(&quot;exit and display&quot;); //バッチモードをOFFにして、すべてのディスプレイを表示する
-}}}
-----</pre>
+```</pre>
 </div>
 <div created="20160802115302241" modified="20160802115304277" tags="ImageJ" title="マクロについて" type="text/x-tiddlywiki">
 <pre>~ImageJを使い慣れてくると、自動で処理するツールを作りたくなってきます。
@@ -10052,21 +10051,19 @@ FFTは奥が深いです。
 移動体を抽出するような場合は、背景の画像を完全に除去することを目的にする場合だってあります。
 この場合、背景除去のアルゴリズムはまったく異なるものになります。</pre>
 </div>
-<div created="20160705111939722" modified="20160705115356911" tags="sliderMemo" title="標準ダイアログ" type="text/x-tiddlywiki">
-<pre>----
-標準で用意されているダイアログです。
+<div created="20160705111939722" modified="20161014142926170" tags="ImageJ" title="標準ダイアログについて" type="text/vnd.tiddlywiki">
+<pre>標準で用意されているダイアログです。
 
-#''{{{File.openDialog(title)}}}''
-**ファイル選択ダイアログ&lt;br&gt;　
-#''{{{getDirectory(title)}}}''
-**フォルダ選択ダイアログ&lt;br&gt;　
-#''{{{showMessage(string)}}}''
-**モーダルなメッセージボックス（ダイアログが表示されている間、他の操作はできない）&lt;br&gt;　
-#''{{{waitForUser(string)}}}''
-**モードレスなメッセージボックス（ダイアログが表示されている間も、他の操作を行うことができる）&lt;br&gt;　
-#''{{{exit(&quot;error message&quot;)}}}''
-**エラー表示用メッセージボックス、閉じたらマクロを終了する&lt;br&gt;　
-----</pre>
+#``File.openDialog(title)``
+#*ファイル選択ダイアログ&lt;br&gt;　
+#``getDirectory(title)``
+#*フォルダ選択ダイアログ&lt;br&gt;　
+#``showMessage(string)``
+#*モーダルなメッセージボックス（ダイアログが表示されている間、他の操作はできない）&lt;br&gt;　
+#``waitForUser(string)``
+#*モードレスなメッセージボックス（ダイアログが表示されている間も、他の操作を行うことができる）&lt;br&gt;　
+#``exit(&quot;error message&quot;)``
+#*エラー表示用メッセージボックス、閉じたらマクロを終了する&lt;br&gt;　</pre>
 </div>
 <div created="20160606063941773" modified="20160804143309789" tags="はじめに" title="連絡先" type="text/vnd.tiddlywiki">
 <pre>連絡先に関しては、ツイッターの「返信」もしくは、「ダイレクトメッセージ」を使ってもらえればと思います。
