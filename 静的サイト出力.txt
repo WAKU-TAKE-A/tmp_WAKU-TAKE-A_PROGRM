@@ -1,19 +1,21 @@
 Node.js command prompt を実行
 
-
+サイトの初期化
 cd c:\tmp
 tiddlywiki mynewwiki --init server
-tiddlywiki mynewwiki --server
-
-
 49行目 "static/static.css" ⇒ "static.css" （ルートフォルダでないと出力されなかった。手動でstaticフォルダにコピー。）
 
+サーバー起動（2回目以降はここだけで良い）
+tiddlywiki mynewwiki --server
+
+所望のhtmlをimport
 
 cd mynewwiki
 tiddlywiki --build
 
+Home.htmlをindex.htmlに変更する。（htmlファイル内も）
 
-TopPage.htmlをindex.htmlに変更し、以下を<head>に挿入。
+以下をindex.htmlの<head>に挿入。
 
 <link rel="alternate" hreflang="ja" href="https://waku-take-a.github.io" />
 
@@ -29,5 +31,54 @@ TopPage.htmlをindex.htmlに変更し、以下を<head>に挿入。
   ga('send', 'pageview');
 </script>
 
+以下を挿入する。
 
-Tips of ImageJ, TiddlyWiki, and so on
+<p><div class="tc-tiddler-frame tc-tiddler-view-frame tc-tiddler-exists   "><div class="tc-tiddler-title">
+<div class="tc-titlebar">
+<span class="tc-tiddler-controls">
+<span class=" tc-reveal"><button aria-label="more" class="tc-btn-invisible" title="More actions">
+
+
+</button><div class=" tc-reveal" hidden="true"></div></span><span class=" tc-reveal" hidden="true"></span><span class=" tc-reveal" hidden="true"></span><span class=" tc-reveal" hidden="true"></span><span class=" tc-reveal" hidden="true"></span><span class=" tc-reveal" hidden="true"></span><span class=" tc-reveal"><button aria-label="edit" class="tc-btn-invisible" title="Edit this tiddler">
+
+
+</button></span><span class=" tc-reveal" hidden="true"></span><span class=" tc-reveal" hidden="true"></span><span class=" tc-reveal" hidden="true"></span><span class=" tc-reveal" hidden="true"></span><span class=" tc-reveal" hidden="true"></span><span class=" tc-reveal"><button aria-label="close" class="tc-btn-invisible" title="Close this tiddler">
+
+
+</button></span><span class=" tc-reveal" hidden="true"></span><span class=" tc-reveal" hidden="true"></span><span class=" tc-reveal" hidden="true"></span>
+</span>
+
+<span>
+
+<span class="tc-tiddler-title-icon" style="fill:;">
+
+</span>
+
+
+
+<h2 class="tc-title">
+WAKU-TAKE-A
+</h2>
+
+</span>
+
+</div>
+
+<div class="tc-tiddler-info tc-popup-handle tc-reveal" hidden="true"></div>
+</div><div class=" tc-reveal" hidden="true"></div>
+<div class=" tc-reveal">
+<div class="tc-subtitle">
+<a class="tc-tiddlylink tc-tiddlylink-missing" href=".html">
+
+</a> Tips of ImageJ, TiddlyWiki, and so on
+</div>
+</div>
+<div class=" tc-reveal">
+<div class="tc-tags-wrapper"></div>
+</div><div class="tc-tiddler-body tc-reveal"></div>
+
+
+
+</div>
+
+</p>
