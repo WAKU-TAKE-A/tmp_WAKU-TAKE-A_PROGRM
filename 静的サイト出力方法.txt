@@ -1,0 +1,54 @@
+【最初に行う処理】
+
+①Node.js command prompt を実行
+
+②サイトの初期化
+cd c:\tmp\mysite
+tiddlywiki . --init server
+
+tiddlywiki.infoの49行目 "static/static.css" ⇒ "static.css" 
+（ルートフォルダでないと出力されなかった。生成後に手動でstaticフォルダにコピーする。）
+
+
+【2回目以降】
+③サーバー起動
+cd c:\tmp\mysite
+tiddlywiki . --server
+
+④所望のhtmlをImport
+
+⑤Ctrl+Cで終了
+
+⑥tiddlywiki --build
+
+⑦Home.htmlをindex.htmlに変更する。（migrepでHome.html⇒index.html）
+
+⑧index.htmlの編集
+以下をindex.htmlの<head>に挿入。
+
+<link rel="alternate" hreflang="ja" href="https://waku-take-a.github.io" />
+
+<meta name="description" content="Tips of ImageJ, TiddlyWiki, and so on. Examples are ImageJ macros, ImageJ plugins using OpenCV, practices of TiddlyWiki." />
+
+<script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+
+  ga('create', 'UA-80755908-2', 'auto');
+  ga('send', 'pageview');
+</script>
+
+以下を<body>の先頭に挿入する。
+
+<p>
+<h1 class="tc-title">
+WAKU-TAKE-A
+</h1>
+<div class="tc-subtitle">
+<h3 class="tc-title">
+Tips of ImageJ, TiddlyWiki, and so on
+<h3>
+</div>
+</p>
