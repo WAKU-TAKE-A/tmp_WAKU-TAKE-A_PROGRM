@@ -66,9 +66,15 @@ tiddlywiki --build
 7. Copy "static.css" and so on to the folder of "static".
 
 
-そのあと
+
+
+
+-----そのあと
 
 ●Home.htmlをindex.htmlに変更する。（migrepでHome.html⇒index.html）
+
+●migrepで「? Tips of ImageJ, TiddlyWiki, and so on」を削除。
+（<title>Home: WAKU-TAKE-A -- ImageJ、TiddlyWiki、統計解析Rなどの記事.</title>）
 
 ●index.htmlの編集。
 ・以下をindex.htmlの<head>に挿入。
@@ -99,3 +105,24 @@ Tips of ImageJ, TiddlyWiki, and so on
 <h3>
 </div>
 </p>
+
+●ImageJ.html
+<title>ImageJ: WAKU-TAKE-A -- ImageJの記事（ImageJのマクロ、ImageJのプラグイン）</title>
+
+<h2 class="tc-title">
+ImageJの記事
+</h2>
+
+●R.html
+<title>R: WAKU-TAKE-A -- 統計解析Rの記事</title>
+
+<h2 class="tc-title">
+統計解析Rの記事
+</h2>
+
+●TiddlyWiki.html
+<title>TiddlyWiki: WAKU-TAKE-A -- TiddlyWikiの記事（TiddlyWikiの練習ページ、TiddlyWikiから静的サイト生成）</title>
+
+<h2 class="tc-title">
+TiddlyWikiの記事
+</h2>
