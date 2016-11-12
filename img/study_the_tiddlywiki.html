@@ -121,6 +121,8 @@ Error message and password prompt
 
 <li>$:/config/Navigation/UpdateAddressBar</li>
 
+<li>$:/config/PageControlButtons/Visibility/$:/core/ui/Buttons/home</li>
+
 <li>$:/config/WikiParserRules/Inline/wikilink</li>
 
 <li>$:/core</li>
@@ -137,11 +139,21 @@ Error message and password prompt
 
 <li>$:/state/showeditpreview</li>
 
+<li>$:/state/tab--1963855381</li>
+
+<li>$:/state/tab--2112689675</li>
+
+<li>$:/state/tab--959111941</li>
+
 <li>$:/state/tab-1249560321</li>
 
 <li>$:/state/tab-1749438307</li>
 
+<li>$:/state/tab/moresidebar-401116514</li>
+
 <li>$:/state/tab/sidebar--1835078512</li>
+
+<li>$:/state/tabs/controlpanel/toolbars-1345989671</li>
 
 <li>$:/state/toc/sampleToc-tocC--409579679</li>
 
@@ -289,6 +301,8 @@ Error message and password prompt
 
 <li>$:/themes/tiddlywiki/vanilla</li>
 
+<li>$:/themes/tiddlywiki/vanilla/options/sidebarlayout</li>
+
 <li>Basic Usage</li>
 
 <li>Basic Usage 2</li>
@@ -302,6 +316,8 @@ Error message and password prompt
 <li>Example_of_toc-tabbed-internal-nav</li>
 
 <li>Example_of_toc(standard)</li>
+
+<li>LinkWidget</li>
 
 <li>list-links Macro</li>
 
@@ -358,6 +374,9 @@ Error message and password prompt
 </div>
 <div created="20160629021625140" modified="20160629021625140" title="$:/config/Navigation/UpdateAddressBar">
 <pre>permalink</pre>
+</div>
+<div created="20161112104622215" modified="20161112104622215" title="$:/config/PageControlButtons/Visibility/$:/core/ui/Buttons/home">
+<pre>show</pre>
 </div>
 <div created="20160629021603447" modified="20160629021603447" title="$:/config/WikiParserRules/Inline/wikilink">
 <pre>disable</pre>
@@ -6453,14 +6472,29 @@ Study_Transclusion</pre>
 <div created="20160628022518299" modified="20160712141032318" title="$:/state/showeditpreview">
 <pre>no</pre>
 </div>
+<div created="20161112103748554" modified="20161112104613885" title="$:/state/tab--1963855381">
+<pre>$:/core/ui/ControlPanel/Toolbars</pre>
+</div>
+<div created="20161112104601621" modified="20161112104605941" title="$:/state/tab--2112689675">
+<pre>$:/core/ui/ControlPanel/Advanced</pre>
+</div>
+<div created="20161112104606757" modified="20161112104608621" title="$:/state/tab--959111941">
+<pre>$:/core/ui/ControlPanel/TiddlerFields</pre>
+</div>
 <div created="20160629033750847" modified="20160629034704273" title="$:/state/tab-1249560321">
 <pre>sampB</pre>
 </div>
-<div created="20160629021548061" modified="20160629022513170" title="$:/state/tab-1749438307">
-<pre>$:/core/ui/ControlPanel/Info</pre>
+<div created="20160629021548061" modified="20161112104610773" title="$:/state/tab-1749438307">
+<pre>$:/core/ui/ControlPanel/Appearance</pre>
 </div>
-<div created="20160628014516319" modified="20160905132747799" title="$:/state/tab/sidebar--1835078512">
-<pre>$:/core/ui/SideBar/Recent</pre>
+<div created="20161112103331839" modified="20161112103331839" title="$:/state/tab/moresidebar-401116514">
+<pre>$:/core/ui/MoreSideBar/Shadows</pre>
+</div>
+<div created="20160628014516319" modified="20161112104530293" title="$:/state/tab/sidebar--1835078512">
+<pre>$:/core/ui/SideBar/Tools</pre>
+</div>
+<div created="20161112104618837" modified="20161112104618837" title="$:/state/tabs/controlpanel/toolbars-1345989671">
+<pre>$:/core/ui/ControlPanel/Toolbars/PageControls</pre>
 </div>
 <div created="20160628014625514" modified="20160628014626138" title="$:/state/toc/sampleToc-tocC--409579679">
 <pre>close</pre>
@@ -6504,7 +6538,7 @@ Study_Transclusion</pre>
 <div created="20160628023123882" modified="20160628023124386" title="$:/state/toc/tagMain-sampC-949172619">
 <pre>close</pre>
 </div>
-<div list="SampleTransB [[Basic Usage 2]] Study_Macros Study_Widgets Study_Transclusion [[Basic Usage]]" title="$:/StoryList">
+<div list="Study_Macros Study_Widgets LinkWidget Study_Transclusion" title="$:/StoryList">
 <pre></pre>
 </div>
 <div plugin-type="info" title="$:/temp/info-plugin" type="application/json">
@@ -6935,6 +6969,9 @@ This plugin contains tools to help slice up long texts into individual tiddlers.
     }
 }</pre>
 </div>
+<div created="20161112103753180" modified="20161112103753180" title="$:/themes/tiddlywiki/vanilla/options/sidebarlayout">
+<pre>fluid-fixed</pre>
+</div>
 <div created="20160905123337579" modified="20160906101918350" tags="Transclusion" title="Basic Usage" type="text/vnd.tiddlywiki">
 <pre>参照によってあるTiddlerを別のTiddlerに含有させる機能です。
 
@@ -7066,7 +7103,28 @@ dec:31
 !!!__見え方__
 &lt;&lt;toc &quot;tagMain&quot; &quot;list[]&quot;&gt;&gt;</pre>
 </div>
-<div created="20160629035437656" modified="20160905124838748" tags="macro" title="list-links Macro">
+<div created="20161112102758555" modified="20161112104431064" tags="Widgets" title="LinkWidget" type="text/vnd.tiddlywiki">
+<pre>[[LinkWidget|http://tiddlywiki.com/#LinkWidget]]は、``[[ コメント | リンク先Tiddler名 ]]``と同じような機能を提供します。
+
+特徴的なのは、``[[ コメント | リンク先Tiddler名 ]]``では、コメント先にアイコンや画像などを指定できませんが、LinkWidgetなら可能です。
+
+ちなみに、リンク先が外部の場合は、``&lt;a href=&quot;外部リンク先&quot;&gt;コメント&lt;/a&gt;``を利用します。
+
+!!!__例1（アイコンを押すと、sampAへ）__
+```
+&lt;$link to=&quot;sampA&quot; tooltip=&quot;ToolTip_sampA&quot;&gt;{{{$:/core/images/spiral}}}&lt;/$link&gt;
+```
+
+&lt;$link to=&quot;sampA&quot; tooltip=&quot;ToolTip_sampA&quot;&gt;{{$:/core/images/spiral}}&lt;/$link&gt;
+
+!!!__例1（アイコンを押すと、github.comへ）__
+```
+&lt;a href=&quot;https://github.com/&quot; target=&quot;_blank&quot;&gt;{{$:/core/images/github}}&lt;/a&gt;
+```
+
+&lt;a href=&quot;https://github.com/&quot; target=&quot;_blank&quot;&gt;{{$:/core/images/github}}&lt;/a&gt;</pre>
+</div>
+<div created="20160629035437656" modified="20161112103906355" tags="macro" title="list-links Macro">
 <pre>[[list-links Macro|http://tiddlywiki.com/#list-links%20Macro]]は、所望の条件で抽出されたTiddlerのリストを表示します。
 
 !!!__例1（タイトルの先頭が「samp」）__
@@ -7131,7 +7189,7 @@ dec:31</pre>
 <div created="20160905123201616" modified="20160905124347639" tags="" title="Study_Transclusion" type="text/vnd.tiddlywiki">
 <pre>&lt;&lt;toc &quot;Transclusion&quot;&gt;&gt;</pre>
 </div>
-<div created="20160712135028166" modified="20160905123319301" tags="" title="Study_Widgets" type="text/vnd.tiddlywiki">
+<div created="20160712135028166" modified="20161112103951516" tags="" title="Study_Widgets" type="text/vnd.tiddlywiki">
 <pre>&lt;&lt;toc &quot;Widgets&quot;&gt;&gt;</pre>
 </div>
 <div created="20160628024644524" modified="20160802152053831" tags="macro" title="Table-of-Contents Macros">
@@ -7206,10 +7264,12 @@ dec:31</pre>
 <div created="20160712135800801" modified="20160712135806974" tags="Task" title="Task03" type="text/vnd.tiddlywiki">
 <pre>Task03</pre>
 </div>
-<div created="20160712135235350" modified="20160731123041394" tags="Widgets" title="TaskManagement">
+<div created="20160712135235350" modified="20161112105005918" tags="Widgets" title="TaskManagement">
 <pre>TiddlyWiki5はカスタマイズすることなく、タスク管理システムとして使用することもできます。
 
 以下は、タグ「Task」のTiddlerにおいて、タグ「done」がついている場合はチェック、ついていない場合は未チェックになる例です。チェックボックスでタグ「done」の付与を制御することもできます。
+
+以下は``ListWidget``、``CheckboxWidget``、``LinkWidget``などを使っています。
 
 !!!__記述__
 ```
