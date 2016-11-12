@@ -8327,7 +8327,7 @@ Error message and password prompt
 <div created="20160821083712464" modified="20160821083712464" title="$:/state/tabs/controlpanel/toolbars-1345989671">
 <pre>$:/core/ui/ControlPanel/Toolbars/PageControls</pre>
 </div>
-<div list="Home" title="$:/StoryList">
+<div list="Home ImageJ" title="$:/StoryList">
 <pre></pre>
 </div>
 <div created="20160821083642472" modified="20160821083642472" title="$:/temp/HidePluginWarning">
@@ -8819,7 +8819,7 @@ This plugin contains tools to help slice up long texts into individual tiddlers.
 <div created="20160821083752823" modified="20160821083752823" title="$:/themes/tiddlywiki/vanilla/options/sidebarlayout">
 <pre>fluid-fixed</pre>
 </div>
-<div created="20160703010256007" modified="20161110133107643" tags="ImageJ" title="1次元配列について" type="text/vnd.tiddlywiki">
+<div created="20160703010256007" modified="20161112102056295" tags="ImageJ" title="1次元配列について" type="text/vnd.tiddlywiki">
 <pre>ImageJで使われる変数は、タイプレスです。宣言する必要はありません。
 配列は、1次元配列を利用することができます。
 
@@ -9303,21 +9303,26 @@ tiddlywiki --build
 ----
 &lt;$link to=&quot;Home&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;TiddlyWiki&quot;&gt;{{$:/core/images/up-arrow}}TiddlyWikiの記事Topへ&lt;/$link&gt;</pre>
 </div>
-<div created="20160604125706500" modified="20161112015437129" tags="ImageJ" title="Pixel Inspection Tool" type="text/x-tiddlywiki">
+<div created="20160604125706500" modified="20161112101937431" tags="ImageJ" title="Pixel Inspection Tool" type="text/vnd.tiddlywiki">
 <pre>[[Pixel Inspection Tool|http://rsb.info.nih.gov/ij/plugins/pixel-tool/index.html]]
-実は、この機能をずっと前から欲しいなと思っていました。
 
-実に簡単に使うことが可能でした。
+この機能をずっと前から欲しいなと思っていました。&lt;br&gt;
+&quot;ImageJ 1.46h&quot;以降、標準的に使えるようになったようです。
 
-Plugins ⇒ Macros ⇒ ~StartupMacros... ⇒ 以下を追記
-{{{
+Plugins ⇒ Macros ⇒ StartupMacros... &lt;br&gt;
+以下を追記することで使うことができます。
+
+```java
 macro &quot;Pixel Inspector Built-in Tool&quot; {}
-}}}
+```
 
-&quot;~ImageJ&quot;を再起動すると、以下の&quot;PX&quot;と書いたボタンが増えていると思います。
-あまり知られていない機能だと思います。
+&quot;ImageJ&quot;を再起動すると、以下の&quot;PX&quot;と書いたボタンが増えていると思います。&lt;br&gt;
+あまり知られていない機能かもしれません。
 
-[img[img/pixel-inspector.jpg]]</pre>
+[img[img/pixel-inspector.jpg]]
+
+----
+&lt;$link to=&quot;Home&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;ImageJ&quot;&gt;{{$:/core/images/up-arrow}}ImageJの記事Topへ&lt;/$link&gt;</pre>
 </div>
 <div created="20160804120608452" modified="20161112020305508" title="R" type="text/vnd.tiddlywiki">
 <pre>[img[img/R_icon.png]]
@@ -9652,7 +9657,7 @@ http://tiddlywiki.com/#WikiText
 <div background-color="#EDB431" caption="統計解析Rの記事" color="#fff" created="20160804120402058" image="logo_R.gif" link="R" modified="20161112020254685" tags="TopThumbnail" title="TopThumbnail_3_R">
 <pre></pre>
 </div>
-<div created="20160705133407647" modified="20161110133210606" tags="ImageJ" title="いろいろなリセット" type="text/vnd.tiddlywiki">
+<div created="20160705133407647" modified="20161112095802845" tags="ImageJ" title="いろいろなリセット" type="text/vnd.tiddlywiki">
 <pre>リセットに関しては、統一された記述がないので、はっきり言って覚えきれません。
 
 #``List.clear()``
@@ -9672,7 +9677,7 @@ http://tiddlywiki.com/#WikiText
 ----
 &lt;$link to=&quot;Home&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;ImageJ&quot;&gt;{{$:/core/images/up-arrow}}ImageJの記事Topへ&lt;/$link&gt;</pre>
 </div>
-<div created="20160703013727336" modified="20161110133132334" tags="ImageJ" title="ダイアログ作成の例" type="text/vnd.tiddlywiki">
+<div created="20160703013727336" modified="20161112102043311" tags="ImageJ" title="ダイアログ作成の例" type="text/vnd.tiddlywiki">
 <pre>ImageJのダイアログ作成はシンプルです。以下にサンプルを書いてみます。
 
 ```java
@@ -9748,10 +9753,10 @@ File ⇒ Open Next (Ctrl + Shit + O(ｵｰ))
 ----
 &lt;$link to=&quot;Home&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;R&quot;&gt;{{$:/core/images/up-arrow}}Rの記事Topへ&lt;/$link&gt;</pre>
 </div>
-<div created="20160705111213199" modified="20161110133158339" tags="ImageJ" title="バッチモード" type="text/vnd.tiddlywiki">
+<div created="20160705111213199" modified="20161112102025135" tags="ImageJ" title="バッチモード" type="text/vnd.tiddlywiki">
 <pre>表示の更新を止めることで、マクロを高速化することができます。（20倍近い）正常に動作しないマクロ関数があるので注意が必要です。
 
-```
+```java
 setBatchMode(true); //バッチモードON
 
 setBatchMode(false&quot;); //バッチモードOFF
@@ -9947,14 +9952,14 @@ http://tiddlywiki.com/#WikiText
 ----
 &lt;$link to=&quot;Home&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;TiddlyWiki&quot;&gt;{{$:/core/images/up-arrow}}TiddlyWikiの記事Topへ&lt;/$link&gt;</pre>
 </div>
-<div created="20160605135717453" modified="20161112015542080" tags="ImageJ" title="再帰的ファイルリスト取得マクロ" type="text/x-tiddlywiki">
+<div created="20160605135717453" modified="20161112102002680" tags="ImageJ" title="再帰的ファイルリスト取得マクロ" type="text/vnd.tiddlywiki">
 <pre>サブフォルダも含めて、全てのファイルリストを取得したい場合があります。
 
 &quot;getFileList()&quot;は、直下のファイルリストしか取得することができません。
 
-[[&quot;getFileList()&quot;の説明|https://imagej.nih.gov/ij/developer/macro/functions.html#getFileList]]に&quot;the ~ListFilesRecursively macro&quot;のリンク先があります。それに少し手を加えたものを下にあげます。
+[[&quot;getFileList()&quot;の説明|https://imagej.nih.gov/ij/developer/macro/functions.html#getFileList]]に、[[the ListFilesRecursively macro|https://imagej.nih.gov/ij/macros/ListFilesRecursively.txt]]のリンク先があります。それに少し手を加えたものを下にあげます。
 
-{{{
+```java
 function getFileListRecursively(dir, lst_fnms)
 {
 	list = getFileList(dir);
@@ -9963,26 +9968,29 @@ function getFileListRecursively(dir, lst_fnms)
 	{
 		if(endsWith(list[i], &quot;/&quot;))
 		{
-			listFiles(&quot;&quot; + dir + list[i]);
+			lst_fnms = getFileListRecursively(&quot;&quot; + dir + list[i], lst_fnms);
 		}
 		else
 		{
-			lst_fnms = Array.concat(lst_fnms,dir + list[i])
+			lst_fnms = Array.concat(lst_fnms,dir + list[i]);
 		}
 	}
 	
 	return lst_fnms;
 }
-}}}
+```
 
-使い方としては、以下のようになります。{{{lst_fnms}}}にファイルリストの結果が出力されます。
+使い方としては、以下のようになります。``lst_fnms``にファイルリストの結果が出力されます。
 
-{{{
+```java
 lst_fnms = newArray();
 dir = getDirectory(&quot;select dir&quot;);
 lst_fnms = getFileListRecursively(dir, lst_fnms);
-Array.print(lst_fnms);
-}}}</pre>
+Array.show(lst_fnms);
+```
+
+----
+&lt;$link to=&quot;Home&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;ImageJ&quot;&gt;{{$:/core/images/up-arrow}}ImageJの記事Topへ&lt;/$link&gt;</pre>
 </div>
 <div created="20160604135230758" modified="20161104133602958" tags="ImageJ" title="作成したプラグインの置き場所" type="text/vnd.tiddlywiki">
 <pre>作成したプラグイン（classファイル）、関連するjarファイルやdllファイルは、&quot;ImageJ&quot;の適切なフォルダに設置する必要があります。
