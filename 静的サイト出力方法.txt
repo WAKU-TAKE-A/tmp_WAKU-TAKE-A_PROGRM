@@ -71,12 +71,15 @@ tiddlywiki --build
 
 -----そのあと
 
-●Home.htmlをindex.htmlに変更する。（migrepでHome.html⇒index.html）
+●Home.htmlをindex.htmlに変更する。
+
+●migrepでHome.html⇒index.html
 
 ●migrepで「? Tips of ImageJ, TiddlyWiki, and so on」を削除。
-（<title>Home: WAKU-TAKE-A -- ImageJ、TiddlyWiki、統計解析Rなどの記事.</title>）
 
 ●index.htmlの編集。
+・<title>Home: WAKU-TAKE-A -- ImageJ、TiddlyWiki、統計解析Rなどの記事.</title>
+
 ・以下をindex.htmlの<head>に挿入。
 
 <link rel="alternate" hreflang="ja" href="https://waku-take-a.github.io" />
@@ -93,7 +96,7 @@ tiddlywiki --build
   ga('send', 'pageview');
 </script>
 
-・以下を<body>の先頭に挿入する。
+・以下を<body>の上の方に挿入する。
 
 <p>
 <h1 class="tc-title">
