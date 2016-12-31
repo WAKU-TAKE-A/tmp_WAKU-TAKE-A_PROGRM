@@ -75,7 +75,7 @@ tiddlywiki --build
 
 ●migrepでHome.html⇒index.html
 
-●migrepで「? Tips of ImageJ, TiddlyWiki, and so on」を削除。
+●migrepで「- Tips of ImageJ, TiddlyWiki, and so on」を削除。
 
 ●index.htmlの編集。
 ・<title>Home: WAKU-TAKE-A -- ImageJ、TiddlyWiki、統計解析Rなどの記事.</title>
@@ -117,22 +117,52 @@ Tips of ImageJ, TiddlyWiki, and so on
 </div>
 </p>
 
-●ImageJ.html
+●ImageJ.htmlの以下の2点を修正
 <title>ImageJ: WAKU-TAKE-A -- ImageJの記事（ImageJのマクロ、ImageJのプラグイン）</title>
+
+<script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+<script>
+  (adsbygoogle = window.adsbygoogle || []).push({
+    google_ad_client: "ca-pub-6163695023100481",
+    enable_page_level_ads: true
+  });
+</script>
+
+-----
 
 <h2 class="tc-title">
 ImageJの記事
 </h2>
 
-●R.html
+●R.htmlの以下の2点を修正
 <title>R: WAKU-TAKE-A -- 統計解析Rの記事</title>
+
+<script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+<script>
+  (adsbygoogle = window.adsbygoogle || []).push({
+    google_ad_client: "ca-pub-6163695023100481",
+    enable_page_level_ads: true
+  });
+</script>
+
+-----
 
 <h2 class="tc-title">
 統計解析Rの記事
 </h2>
 
-●TiddlyWiki.html
+●TiddlyWiki.htmlの以下の2点を修正
 <title>TiddlyWiki: WAKU-TAKE-A -- TiddlyWikiの記事（TiddlyWikiの練習ページ、TiddlyWikiから静的サイト生成）</title>
+
+<script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+<script>
+  (adsbygoogle = window.adsbygoogle || []).push({
+    google_ad_client: "ca-pub-6163695023100481",
+    enable_page_level_ads: true
+  });
+</script>
+
+----
 
 <h2 class="tc-title">
 TiddlyWikiの記事
