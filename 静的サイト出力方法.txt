@@ -167,3 +167,20 @@ ImageJの記事
 <h2 class="tc-title">
 TiddlyWikiの記事
 </h2>
+
+●Programming.htmlの以下の2点を修正
+<title>Programming: WAKU-TAKE-A -- プログラミングの記事</title>
+
+<script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+<script>
+  (adsbygoogle = window.adsbygoogle || []).push({
+    google_ad_client: "ca-pub-6163695023100481",
+    enable_page_level_ads: true
+  });
+</script>
+
+----
+
+<h2 class="tc-title">
+プログラミングの記事
+</h2>
