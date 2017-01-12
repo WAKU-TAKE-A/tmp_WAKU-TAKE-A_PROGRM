@@ -303,19 +303,19 @@ Error message and password prompt
 
 <li>$:/themes/tiddlywiki/vanilla/options/sidebarlayout</li>
 
+<li>1.Example_of_toc(standard)</li>
+
+<li>2.Example_of_toc-expandable</li>
+
+<li>3.Example_of_toc-selective-expandable</li>
+
+<li>4.Example_of_toc-tabbed-internal-nav</li>
+
+<li>5.Example_of_toc_in_the_sidebar</li>
+
 <li>Basic Usage</li>
 
 <li>Basic Usage 2</li>
-
-<li>Example_of_toc_in_the_sidebar</li>
-
-<li>Example_of_toc-expandable</li>
-
-<li>Example_of_toc-selective-expandable</li>
-
-<li>Example_of_toc-tabbed-internal-nav</li>
-
-<li>Example_of_toc(standard)</li>
 
 <li>LinkWidget</li>
 
@@ -6538,7 +6538,7 @@ Study_Transclusion</pre>
 <div created="20160628023123882" modified="20160628023124386" title="$:/state/toc/tagMain-sampC-949172619">
 <pre>close</pre>
 </div>
-<div list="Study_Macros Study_Widgets LinkWidget Study_Transclusion" title="$:/StoryList">
+<div list="Study_Macros [[Table-of-Contents Macros]] 1.Example_of_toc(standard) sampC Study_Widgets Study_Transclusion" title="$:/StoryList">
 <pre></pre>
 </div>
 <div plugin-type="info" title="$:/temp/info-plugin" type="application/json">
@@ -6972,6 +6972,61 @@ This plugin contains tools to help slice up long texts into individual tiddlers.
 <div created="20161112103753180" modified="20161112103753180" title="$:/themes/tiddlywiki/vanilla/options/sidebarlayout">
 <pre>fluid-fixed</pre>
 </div>
+<div created="20160628014333712" list="sampA sampB sampC" modified="20170112145330774" tags="example" title="1.Example_of_toc(standard)">
+<pre>!!!__記述__
+sampCのリストフィールドには、「sampC3 sampC2 sampC1」と逆順に記載しています。
+
+```
+&lt;&lt;toc &quot;tagMain&quot; &quot;list[]&quot;&gt;&gt;
+```
+!!!__見え方__
+&lt;&lt;toc &quot;tagMain&quot; &quot;list[]&quot;&gt;&gt;
+
+本Tiddlerと「sampC」の``&quot;list[]&quot;``を消してみてください。どうなるでしょうか？</pre>
+</div>
+<div created="20160628014542648" list="sampA sampB sampC" modified="20170112144750731" tags="example" title="2.Example_of_toc-expandable">
+<pre>!!!__記述__
+```
+&lt;&lt;toc-expandable &quot;tagMain&quot; &quot;list[]&quot;&gt;&gt;
+```
+
+!!!__見え方__
+&lt;&lt;toc-expandable &quot;tagMain&quot; &quot;list[]&quot;&gt;&gt;</pre>
+</div>
+<div created="20160628020719534" list="sampA sampB sampC" modified="20170112144822347" tags="example" title="3.Example_of_toc-selective-expandable">
+<pre>!!!__記述__
+```
+&lt;&lt;toc-selective-expandable &quot;tagMain&quot;&gt;&gt;
+```
+
+``&quot;list[]&quot;`` は不要なようです。
+
+!!!__見え方__
+&lt;&lt;toc-selective-expandable &quot;tagMain&quot;&gt;&gt;</pre>
+</div>
+<div created="20160628022454670" list="sampA" modified="20170112144833062" tags="example" title="4.Example_of_toc-tabbed-internal-nav" type="text/vnd.tiddlywiki">
+<pre>!!!__記述__
+```
+&lt;&lt;toc-tabbed-internal-nav &quot;tagMain&quot; &quot;sort[title]&quot;&gt;&gt;
+```
+
+``&quot;list[]&quot;`` は正常に動きませんでした。
+
+!!!__見え方__
+&lt;&lt;toc-tabbed-internal-nav &quot;tagMain&quot; &quot;sort[title]&quot;&gt;&gt;</pre>
+</div>
+<div created="20160628022709873" list="sampA sampB sampC" list-after="$:/core/ui/SideBar/Open" modified="20170112144738548" tags="$:/tags/SideBar example" title="5.Example_of_toc_in_the_sidebar">
+<pre>!!!__記述__
+```
+&lt;&lt;toc-selective-expandable &quot;tagMain&quot;&gt;&gt;
+```
+
+サイドバーに「Example of toc in sidebar」タブが追加されていると思います。&lt;br&gt;
+``list-after`` フィールドを追加しているので、「Open」タブの右に表示されていると思います。
+
+!!!__見え方__
+&lt;&lt;toc-selective-expandable &quot;tagMain&quot;&gt;&gt;</pre>
+</div>
 <div created="20160905123337579" modified="20160906101918350" tags="Transclusion" title="Basic Usage" type="text/vnd.tiddlywiki">
 <pre>参照によってあるTiddlerを別のTiddlerに含有させる機能です。
 
@@ -7052,57 +7107,6 @@ dec:31
 
 見え方： {{SampleTransB##oct}}</pre>
 </div>
-<div created="20160628022709873" list="sampA sampB sampC" list-after="$:/core/ui/SideBar/Open" modified="20160629021825579" tags="$:/tags/SideBar example" title="Example_of_toc_in_the_sidebar">
-<pre>!!!__記述__
-```
-&lt;&lt;toc-selective-expandable &quot;tagMain&quot;&gt;&gt;
-```
-
-サイドバーに「Example of toc in sidebar」タブが追加されていると思います。&lt;br&gt;
-``list-after`` フィールドを追加しているので、「Open」タブの右に表示されていると思います。
-
-!!!__見え方__
-&lt;&lt;toc-selective-expandable &quot;tagMain&quot;&gt;&gt;</pre>
-</div>
-<div created="20160628014542648" list="sampA sampB sampC" modified="20160629021736598" tags="example" title="Example_of_toc-expandable">
-<pre>!!!__記述__
-```
-&lt;&lt;toc-expandable &quot;tagMain&quot; &quot;list[]&quot;&gt;&gt;
-```
-
-!!!__見え方__
-&lt;&lt;toc-expandable &quot;tagMain&quot; &quot;list[]&quot;&gt;&gt;</pre>
-</div>
-<div created="20160628020719534" list="sampA sampB sampC" modified="20160629021803892" tags="example" title="Example_of_toc-selective-expandable">
-<pre>!!!__記述__
-```
-&lt;&lt;toc-selective-expandable &quot;tagMain&quot;&gt;&gt;
-```
-
-``&quot;list[]&quot;`` は不要なようです。
-
-!!!__見え方__
-&lt;&lt;toc-selective-expandable &quot;tagMain&quot;&gt;&gt;</pre>
-</div>
-<div created="20160628022454670" list="sampA" modified="20160629022121821" tags="example" title="Example_of_toc-tabbed-internal-nav" type="text/vnd.tiddlywiki">
-<pre>!!!__記述__
-```
-&lt;&lt;toc-tabbed-internal-nav &quot;tagMain&quot; &quot;sort[title]&quot;&gt;&gt;
-```
-
-``&quot;list[]&quot;`` は正常に動きませんでした。
-
-!!!__見え方__
-&lt;&lt;toc-tabbed-internal-nav &quot;tagMain&quot; &quot;sort[title]&quot;&gt;&gt;</pre>
-</div>
-<div created="20160628014333712" list="sampA sampB sampC" modified="20160629021721976" tags="example" title="Example_of_toc(standard)">
-<pre>!!!__記述__
-```
-&lt;&lt;toc &quot;tagMain&quot; &quot;list[]&quot;&gt;&gt;
-```
-!!!__見え方__
-&lt;&lt;toc &quot;tagMain&quot; &quot;list[]&quot;&gt;&gt;</pre>
-</div>
 <div created="20161112102758555" modified="20161112104431064" tags="Widgets" title="LinkWidget" type="text/vnd.tiddlywiki">
 <pre>[[LinkWidget|http://tiddlywiki.com/#LinkWidget]]は、``[[ コメント | リンク先Tiddler名 ]]``と同じような機能を提供します。
 
@@ -7154,10 +7158,10 @@ Set &quot;sampB1&quot; to the list field.</pre>
 
 The tag is &quot;sampB&quot;.</pre>
 </div>
-<div created="20160628014151838" list="sampC1 sampC2 sampC3" modified="20160628024132232" tags="tagMain" title="sampC" type="text/vnd.tiddlywiki">
-<pre>リスト フィールドに、「sampC1 sampC2 sampC3」を設定してください。
+<div created="20160628014151838" list="sampC3 sampC2 sampC1" modified="20170112145239583" tags="tagMain" title="sampC" type="text/vnd.tiddlywiki">
+<pre>リスト フィールドに、「sampC3 sampC2 sampC1」を設定してください。
 
-Set &quot;sampC1 sampC2 sampC3&quot; to the list field.</pre>
+Set &quot;sampC3 sampC2 sampC1&quot; to the list field.</pre>
 </div>
 <div created="20160628014201069" modified="20160628023729165" tags="sampC" title="sampC1" type="text/vnd.tiddlywiki">
 <pre>タグは「sampC」にしてください。
@@ -7192,16 +7196,18 @@ dec:31</pre>
 <div created="20160712135028166" modified="20161112103951516" tags="" title="Study_Widgets" type="text/vnd.tiddlywiki">
 <pre>&lt;&lt;toc &quot;Widgets&quot;&gt;&gt;</pre>
 </div>
-<div created="20160628024644524" modified="20160802152053831" tags="macro" title="Table-of-Contents Macros">
+<div created="20160628024644524" modified="20170112144939058" tags="macro" title="Table-of-Contents Macros">
 <pre>[[Table-of-Contents Macros|http://tiddlywiki.com/static/Table-of-Contents%2520Macros.html]]（toc）は、TiddlerのTag名を解析して、Tree構造を生成するマクロです。見せるページにするのに重要なマクロです。
 
 以下に簡単なサンプルを作成しました。
 
 !!!__サンプル一覧__
+&lt;div class=&quot;tc-table-of-contents&quot;&gt;
 &lt;&lt;toc &quot;example&quot;&gt;&gt;
+&lt;/div&gt;
 
 !!!__ポイント__
-* Tiddlerの構成は以下の通りです&lt;br&gt;[img[img/toc_01.jpg]]
+* Tiddlerの構成は以下の通りです&lt;br&gt;[img[toc_01.jpg]]
 * listフィールドを設定することで、順番を自由に設定できます（&quot;list[]&quot;を設定する）
 * &quot;sort[title]&quot;で、title名でソートできます
 * 一つ下の階層のtag名は、親のtiddler名にすること</pre>

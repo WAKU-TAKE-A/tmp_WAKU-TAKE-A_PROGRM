@@ -96,15 +96,7 @@ tiddlywiki --build
   ga('send', 'pageview');
 </script>
 
-<script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
-<script>
-  (adsbygoogle = window.adsbygoogle || []).push({
-    google_ad_client: "ca-pub-6163695023100481",
-    enable_page_level_ads: true
-  });
-</script>
-
-・以下を<body>の上の方に挿入する。
+・以下を<body>の<section class="tc-story-river">の直後に挿入する。
 
 <p>
 <h1 class="tc-title">
@@ -117,8 +109,7 @@ Tips of ImageJ, TiddlyWiki, and so on
 </div>
 </p>
 
-●ImageJ.htmlの以下の2点を修正
-<title>ImageJ: WAKU-TAKE-A -- ImageJの記事（ImageJのマクロ、ImageJのプラグイン）</title>
+●広告を入れたいページの<head> 直 後 に、以下を挿入
 
 <script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
 <script>
@@ -127,6 +118,22 @@ Tips of ImageJ, TiddlyWiki, and so on
     enable_page_level_ads: true
   });
 </script>
+
+●ImageJ.htmlの以下の2点を修正
+<head>直後に
+-----
+
+<script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+<script>
+  (adsbygoogle = window.adsbygoogle || []).push({
+    google_ad_client: "ca-pub-6163695023100481",
+    enable_page_level_ads: true
+  });
+</script>
+
+-----
+
+<title>ImageJ: WAKU-TAKE-A -- ImageJの記事（ImageJのマクロ、ImageJのプラグイン）</title>
 
 -----
 
@@ -135,7 +142,8 @@ ImageJの記事
 </h2>
 
 ●R.htmlの以下の2点を修正
-<title>R: WAKU-TAKE-A -- 統計解析Rの記事</title>
+<head>直後に
+-----
 
 <script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
 <script>
@@ -147,12 +155,17 @@ ImageJの記事
 
 -----
 
+<title>R: WAKU-TAKE-A -- 統計解析Rの記事</title>
+
+-----
+
 <h2 class="tc-title">
 統計解析Rの記事
 </h2>
 
 ●TiddlyWiki.htmlの以下の2点を修正
-<title>TiddlyWiki: WAKU-TAKE-A -- TiddlyWikiの記事（TiddlyWikiの練習ページ、TiddlyWikiから静的サイト生成）</title>
+<head>直後に
+-----
 
 <script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
 <script>
@@ -161,6 +174,10 @@ ImageJの記事
     enable_page_level_ads: true
   });
 </script>
+
+-----
+
+<title>TiddlyWiki: WAKU-TAKE-A -- TiddlyWikiの記事（TiddlyWikiの練習ページ、TiddlyWikiから静的サイト生成）</title>
 
 ----
 
@@ -169,7 +186,8 @@ TiddlyWikiの記事
 </h2>
 
 ●Programming.htmlの以下の2点を修正
-<title>Programming: WAKU-TAKE-A -- プログラミングの記事</title>
+<head>直後に
+-----
 
 <script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
 <script>
@@ -179,8 +197,13 @@ TiddlyWikiの記事
   });
 </script>
 
+-----
+
+<title>Programming: WAKU-TAKE-A -- プログラミングの記事</title>
+
 ----
 
 <h2 class="tc-title">
 プログラミングの記事
 </h2>
+
