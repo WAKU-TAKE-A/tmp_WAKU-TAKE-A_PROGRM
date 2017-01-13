@@ -119,7 +119,7 @@ Tips of ImageJ, TiddlyWiki, and so on
   });
 </script>
 
-●ImageJ.htmlの以下の2点を修正
+●ImageJ.htmlの以下の3点を修正
 <head>直後に
 -----
 
@@ -141,7 +141,7 @@ Tips of ImageJ, TiddlyWiki, and so on
 ImageJの記事
 </h2>
 
-●R.htmlの以下の2点を修正
+●R.htmlの以下の3点を修正
 <head>直後に
 -----
 
@@ -163,7 +163,7 @@ ImageJの記事
 統計解析Rの記事
 </h2>
 
-●TiddlyWiki.htmlの以下の2点を修正
+●TiddlyWiki.htmlの以下の3点を修正
 <head>直後に
 -----
 
@@ -185,7 +185,7 @@ ImageJの記事
 TiddlyWikiの記事
 </h2>
 
-●Programming.htmlの以下の2点を修正
+●programming.htmlの以下の3点を修正
 <head>直後に
 -----
 
