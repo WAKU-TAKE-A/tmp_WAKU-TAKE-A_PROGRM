@@ -119,10 +119,6 @@ Error message and password prompt
 
 <p>This <a class="tc-tiddlylink-external" href="http://tiddlywiki.com" rel="noopener noreferrer" target="_blank">TiddlyWiki</a> contains the following tiddlers:</p><p><ul>
 
-<li>_背景除去について_ゼロパディング</li>
-
-<li>_背景除去について_タイルミラー</li>
-
 <li>（01）C#から、C++の関数の実行（概要）</li>
 
 <li>$:/config/AutoSave</li>
@@ -381,7 +377,11 @@ Error message and password prompt
 
 <li>いろいろなリセット</li>
 
+<li>ゼロパディング</li>
+
 <li>ダイアログ作成の例</li>
+
+<li>タイルミラー</li>
 
 <li>どんな場面で使うのか</li>
 
@@ -435,14 +435,6 @@ Error message and password prompt
 <!--~~ Ordinary tiddlers ~~-->
 
 <div id="storeArea" style="display:none;">
-<div created="20160614103810317" modified="20160614103832279" tags="" title="_背景除去について_ゼロパディング" type="text/x-tiddlywiki">
-<pre>0では無く、平均値をパディングする場合もあります。
-[img[img/SubBack08.bmp]]</pre>
-</div>
-<div created="20160614103837570" modified="20160614103902593" tags="" title="_背景除去について_タイルミラー">
-<pre>タイル状に並べるのですが、境界線で画像はミラー反転させます。
-[img[img/SubBack09.bmp]]</pre>
-</div>
 <div created="20170112150904595" modified="20170113161955009" tags="ProgCs" title="（01）C#から、C++の関数の実行（概要）" type="text/vnd.tiddlywiki">
 <pre>C#は、GUIの作成や.NET Frameworkを利用したプログラミングにおいて、便利な言語です。&lt;br&gt;
 しかし、処理速度の面でC++に劣ります。
@@ -8354,7 +8346,7 @@ http://social.msdn.microsoft.com/Forums/ja/vcgeneralja/thread/26516067-fb42-4939
 <div created="20160821083712464" modified="20160821083712464" title="$:/state/tabs/controlpanel/toolbars-1345989671">
 <pre>$:/core/ui/ControlPanel/Toolbars/PageControls</pre>
 </div>
-<div list="Home R Rについて Programming （01）C#から、C++の関数の実行（概要）" title="$:/StoryList">
+<div list="Home" title="$:/StoryList">
 <pre></pre>
 </div>
 <div created="20160821083642472" modified="20160821083642472" title="$:/temp/HidePluginWarning">
@@ -8707,8 +8699,8 @@ This plugin contains tools to help slice up long texts into individual tiddlers.
 <div author="JeremyRuston" core-version="&gt;=5.0.0" created="20160821083617117" dependents="" description="Basic theme" modified="20160821083617117" name="Vanilla" original-plugin-type="theme" original-tags="" original-title="$:/themes/tiddlywiki/vanilla" original-type="application/json" server-url="http://tiddlywiki.com/library/v5.1.13/index.html" tags="$:/tags/RemoteAssetInfo" title="$:/temp/RemoteAssetInfo/http://tiddlywiki.com/library/v5.1.13/index.html/$:/themes/tiddlywiki/vanilla" type="text/vnd.tiddlywiki" version="5.1.13">
 <pre></pre>
 </div>
-<div created="20160902230015101" modified="20161112161059864" title="$:/temp/search">
-<pre></pre>
+<div created="20160902230015101" modified="20170113225740482" title="$:/temp/search">
+<pre>タイル</pre>
 </div>
 <div created="20160821141610055" modified="20160821141610055" tags="$:/tags/ServerConnection" title="$:/temp/ServerConnection/http://tiddlywiki.com/library/v5.1.13/index.html" url="http://tiddlywiki.com/library/v5.1.13/index.html">
 <pre>loaded</pre>
@@ -9733,6 +9725,11 @@ http://tiddlywiki.com/#WikiText
 ----
 &lt;$link to=&quot;Home&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;ImageJ&quot;&gt;{{$:/core/images/up-arrow}}ImageJの記事Topへ&lt;/$link&gt;</pre>
 </div>
+<div created="20160614103810317" modified="20170113225721553" tags="" title="ゼロパディング" type="text/vnd.tiddlywiki">
+<pre>0では無く、平均値をパディングする場合もあります。
+
+[img[img/SubBack08.bmp]]</pre>
+</div>
 <div created="20160703013727336" modified="20161115133730325" tags="ImageJ" title="ダイアログ作成の例" type="text/vnd.tiddlywiki">
 <pre>ImageJのダイアログ作成はシンプルです。以下にサンプルを書いてみます。
 
@@ -9758,6 +9755,11 @@ Dialogの作成方法は、ImageJ API（Java）においても、同様なので
 
 ----
 &lt;$link to=&quot;Home&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;ImageJ&quot;&gt;{{$:/core/images/up-arrow}}ImageJの記事Topへ&lt;/$link&gt;</pre>
+</div>
+<div created="20160614103837570" modified="20170113225754143" tags="" title="タイルミラー" type="text/vnd.tiddlywiki">
+<pre>タイル状に並べるのですが、境界線で画像はミラー反転させます。
+
+[img[img/SubBack09.bmp]]</pre>
 </div>
 <div created="20160609044810784" modified="20161104143054766" tags="ImageJ" title="どんな場面で使うのか" type="text/vnd.tiddlywiki">
 <pre>私がどんなところで&quot;ImageJ&quot;を使っているか、下にあげてみます。
@@ -10146,7 +10148,7 @@ Gecko系のブラウザの場合、以下のような画面が開きますので
 人の健康や人命にかかわるソフトウェアには使わないでください。&lt;br&gt;
 ...,,[[戻る|Home]],,</pre>
 </div>
-<div created="20160614101644069" modified="20161219051218626" tags="ImageJ" title="背景除去について" type="text/vnd.tiddlywiki">
+<div created="20160614101644069" modified="20170113225849401" tags="ImageJ" title="背景除去について" type="text/vnd.tiddlywiki">
 <pre>!背景除去について
 特徴抽出する前準備として、適切な背景除去（Substract Backgraound）を行うことは重要です。
 
@@ -10199,7 +10201,7 @@ FFTデータ&lt;br&gt;
 
 上の逆FFT後の画像には、平均値フィルタを利用したものと比べてムラが残っています。これはラップアラウンド効果によるものです。
 
-これを防止する方法としては、FFT処理前に、ゼロパディング([[参考|_背景除去について_ゼロパディング]])や画像をタイル状に並べたり（[[参考|_背景除去について_タイルミラー]]）する前処理を行う方法があります。
+これを防止する方法としては、FFT処理前に、ゼロパディング([[参考|ゼロパディング]])や画像をタイル状に並べたり（[[参考|タイルミラー]]）する前処理を行う方法があります。
 
 以下は画像をタイル状に並べる前処理を行ったものです。&lt;br&gt;
 [img[img/SubBack07.bmp]]
