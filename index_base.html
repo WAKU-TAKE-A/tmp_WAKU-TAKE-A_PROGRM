@@ -443,8 +443,8 @@ Error message and password prompt
 <pre>タイル状に並べるのですが、境界線で画像はミラー反転させます。
 [img[img/SubBack09.bmp]]</pre>
 </div>
-<div created="20170112150904595" modified="20170112152713762" tags="ProgCs" title="（01）C#から、C++の関数の実行（概要）" type="text/vnd.tiddlywiki">
-<pre>C#は、GUIの作成や.NET Frameworkを利用したプログラミングにおいて非常に便利な言語です。&lt;br&gt;
+<div created="20170112150904595" modified="20170113153708243" tags="ProgCs" title="（01）C#から、C++の関数の実行（概要）" type="text/vnd.tiddlywiki">
+<pre>C#は、GUIの作成や.NET Frameworkを利用したプログラミングにおいて、便利な言語です。&lt;br&gt;
 しかし、処理速度の面でC++に劣ります。
 
 C#からC++の関数を実行することで、この処理速度におけるデメリットを補うことができます。
@@ -452,15 +452,13 @@ C#からC++の関数を実行することで、この処理速度におけるデ
 DllImport属性を使って実行する方法や、C++/CLI（※1）でラッピングする方法などがあります。&lt;br&gt;
 ここでは後者を試してみます。 
 
-C++/CLIでラッピングする方法は、C++の基本型だけでなく、クラスや構造体（※2）もC#で利用することができます。&lt;br&gt;
+C++/CLIでラッピングする方法は、C++の基本型（プリミティブ型）だけでなくクラスや構造体（※2）も、C#で利用することができます。&lt;br&gt;
 （DllImport属性では、C++のクラスをやりとりすることは出来ません）
 
 やり方としてはC++/CLIのマネージ拡張機能を使って、C#とC++の橋渡し（マーシャリング※4）を行います。&lt;br&gt;
 マネージ拡張機能とは、同じモジュール内でアンマネージ・コード（※3）とマネージ・コードを混在させることを可能にする機能です。
 
 C#からC++を利用するのを前提として話を進めます。
-
-今回は概要の説明を、次回から実際のコーディングを行います。
 
 ! アンマネージコードとマネージコードの違いとCLIによる橋渡しについて
 C++/CLIは、先ほども述べたように同じモジュール内でアンマネージ・コードとマネージ・コードを混在させることが可能です。&lt;br&gt;
@@ -8354,7 +8352,7 @@ http://social.msdn.microsoft.com/Forums/ja/vcgeneralja/thread/26516067-fb42-4939
 <div created="20160821083712464" modified="20160821083712464" title="$:/state/tabs/controlpanel/toolbars-1345989671">
 <pre>$:/core/ui/ControlPanel/Toolbars/PageControls</pre>
 </div>
-<div list="（01）C#から、C++の関数の実行（概要） Home Programming" title="$:/StoryList">
+<div list="Home ImageJ 8bit画像について" title="$:/StoryList">
 <pre></pre>
 </div>
 <div created="20160821083642472" modified="20160821083642472" title="$:/temp/HidePluginWarning">
@@ -8963,18 +8961,13 @@ Array.show(”abc”, b); // 表示用ウィンドウを、新規に作成し表
 
 &lt;$link to=&quot;Home&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;</pre>
 </div>
-<div created="20160802114648553" modified="20161115212545814" tags="ImageJ" title="ImageJからOpenCVを利用しよう！" type="text/vnd.tiddlywiki">
+<div created="20160802114648553" modified="20170113154530443" tags="ImageJ" title="ImageJからOpenCVを利用しよう！" type="text/vnd.tiddlywiki">
 <pre>Windows版OpenCVにはJava用のラッパーが用意されています。&lt;br&gt;
 これを使って、OpenCVの関数を利用するプラグインを作ってみました。
 
-コードや詳細な説明は以下にあります。
+コードや詳細な説明は以下からたどってみてください。
 
-&lt;a href=&quot;https://github.com/WAKU-TAKE-A/IJToolsUsingOpenCV&quot; target=&quot;_blank&quot;&gt;{{$:/core/images/github}}IJToolsUsingOpenCV&lt;/a&gt;
-
-また、以下にバイナリーを置いておきます。&lt;br&gt;
-（別途、OpenCVが必要です。[[こちら|http://opencv.org/]]からダウンロードしてください。）
-
-&lt;a href=&quot;https://github.com/WAKU-TAKE-A/IJToolsUsingOpenCV/releases&quot; target=&quot;_blank&quot;&gt;{{$:/core/images/github}}IJToolsUsingOpenCV/releases&lt;/a&gt;
+&lt;a href=&quot;https://github.com/WAKU-TAKE-A/IJToolsUsingOpenCV/wiki&quot; target=&quot;_blank&quot;&gt;{{$:/core/images/github}}IJToolsUsingOpenCVのWiki&lt;/a&gt;
 
 ----
 &lt;$link to=&quot;Home&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;ImageJ&quot;&gt;{{$:/core/images/up-arrow}}ImageJの記事Topへ&lt;/$link&gt;</pre>
@@ -9211,7 +9204,7 @@ build.xmlは、ビルド時のさまざまな動作（タスク）を記述し�
 ----
 &lt;$link to=&quot;Home&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;ImageJ&quot;&gt;{{$:/core/images/up-arrow}}ImageJの記事Topへ&lt;/$link&gt;</pre>
 </div>
-<div created="20160802115520872" modified="20161115134329376" tags="ImageJ" title="NetBeansによるPlugin作成" type="text/vnd.tiddlywiki">
+<div created="20160802115520872" modified="20170113154142911" tags="ImageJ" title="NetBeansによるPlugin作成" type="text/vnd.tiddlywiki">
 <pre>[[NetBeans|https://ja.wikipedia.org/wiki/NetBeans]]は、[[統合開発環境(IDE)|https://ja.wikipedia.org/wiki/%E7%B5%B1%E5%90%88%E9%96%8B%E7%99%BA%E7%92%B0%E5%A2%83]]です。無償のオープンソースソフトウェアです。
 
 &quot;NetBeans&quot;は、基本的なJavaコンパイラを使っています（javacコマンド）。[[ビルドツール|https://ja.wikipedia.org/wiki/%E3%83%93%E3%83%AB%E3%83%89_%28%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2%29]]は[[Apache Ant|https://ja.wikipedia.org/wiki/Apache_Ant]]を使っています。 &quot;ImageJ&quot;のソースファイルには、Ant用の&quot;build.xml&quot;が入っているくらいなので、Antを利用する&quot;NetBeans&quot;とは非常に相性が良いです。
@@ -9231,12 +9224,6 @@ Javaの統合開発環境としては[[Eclipse|https://ja.wikipedia.org/wiki/Ecl
 以下はそれを動画で説明したものです。
 
 &lt;a href=&quot;https://www.youtube.com/watch?v=MSeVE_0RYM8&quot; target=&quot;_blank&quot;&gt;{{$:/core/images/video}}「[ImageJ] ImageJからOpenCVを利用する方法について 」&lt;/a&gt;
-
-作成したプラグインを以下に置いておきます。
-
-&lt;a href=&quot;https://github.com/WAKU-TAKE-A/IJToolsUsingOpenCV&quot; target=&quot;_blank&quot;&gt;{{$:/core/images/github}}「IJToolsUsingOpenCV
-」&lt;/a&gt;&lt;br&gt;
-（releasesにすぐに使えるバイナリーもあります）
 
 ----
 &lt;$link to=&quot;Home&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;ImageJ&quot;&gt;{{$:/core/images/up-arrow}}ImageJの記事Topへ&lt;/$link&gt;</pre>
