@@ -121,6 +121,8 @@ Error message and password prompt
 
 <li>（01）C#から、C++の関数の実行（概要）</li>
 
+<li>（02）C#から、C++の関数の実行（簡単な例）</li>
+
 <li>$:/config/AutoSave</li>
 
 <li>$:/config/NewJournal/Title</li>
@@ -435,7 +437,7 @@ Error message and password prompt
 <!--~~ Ordinary tiddlers ~~-->
 
 <div id="storeArea" style="display:none;">
-<div created="20170112150904595" modified="20170113161955009" tags="ProgCs" title="（01）C#から、C++の関数の実行（概要）" type="text/vnd.tiddlywiki">
+<div created="20170112150904595" modified="20170114061310329" tags="ProgCs" title="（01）C#から、C++の関数の実行（概要）" type="text/vnd.tiddlywiki">
 <pre>C#は、GUIの作成や.NET Frameworkを利用したプログラミングにおいて、便利な言語です。&lt;br&gt;
 しかし、処理速度の面でC++に劣ります。
 
@@ -447,12 +449,12 @@ DllImport属性を使って実行する方法や、C++/CLI（※1）でラッピ
 C++/CLIでラッピングする方法は、C++の基本型（プリミティブ型）だけでなくクラスや構造体（※2）も、C#で利用することができます。&lt;br&gt;
 （DllImport属性では、C++のクラスをやりとりすることは出来ません）
 
-やり方としてはC++/CLIのマネージ拡張機能を使って、C#とC++の橋渡し（マーシャリング※4）を行います。&lt;br&gt;
-マネージ拡張機能とは、同じモジュール内でアンマネージ・コード（※3）とマネージ・コードを混在させることを可能にする機能です。
+やり方としてはC++/CLIのマネージ拡張機能を使って、C#とC++の橋渡し（マーシャリング※3）を行います。&lt;br&gt;
+マネージ拡張機能とは、同じモジュール内でアンマネージ・コード（※4）とマネージ・コードを混在させることを可能にする機能です。
 
 C#からC++を利用するのを前提として話を進めます。
 
-! アンマネージコードとマネージコードの違いとCLIによる橋渡しについて
+!! __アンマネージコードとマネージコードの違いとCLIによる橋渡しについて__
 C++/CLIは、先ほども述べたように同じモジュール内でアンマネージ・コードとマネージ・コードを混在させることが可能です。&lt;br&gt;
 C#側からは、クラスライブラリとして利用することができます。
 
@@ -467,7 +469,7 @@ C#（マネージ・コード）の変数とC++（アンマネージ・コード
 
 うまくC++/CLIのラッパーを作成できれば、C#側において、通常の関数を使うようにC++の関数を使うことが可能になります。
 
-!ポインタを駆使する方法の概要
+!! __ポインタを駆使する方法の概要__
 ヒープ領域の実体部分の構造が同じ変数なら、pin_ptrやGCHandleを利用して、ポインタを抽出してマーシャリングが可能になります。&lt;br&gt;
 「値をコピーする」処理は遅いので、できるだけ「ポインタを駆使する」処理を利用してラッパーを作成します。
 
@@ -483,15 +485,161 @@ http://ja.wikipedia.org/wiki/C%2B%2B/CLI&lt;br&gt;
 配列やポインタなどがメンバにあると難しくなります。
 
 ※3&lt;br&gt;
-マネージ・コード（managed code）とは：&lt;br&gt;
-.NET Frameworkにおける共通言語基盤（CLI）に準拠した仮想機械上で実行される命令（コード）のこと。&lt;br&gt;
-これに対してマネージコード以外のコードはアンマネージ・コード（unmanaged code）やネイティブ・コード （native code）と呼ばれる。
-
-※4&lt;br&gt;
 異なる2つのシステム間で、データを交換できるようにデータを操作する処理。&lt;br&gt;
 上記では、C++/CLIのクラスライブラリで利用していますが、C#のクラスライブラリを利用しなければ実現できない場合もあります。&lt;br&gt;
 配列を要素に持つ構造体をマーシャリングするには、C#のクラスライブラリで定義する必要があります。&lt;br&gt;
 http://social.msdn.microsoft.com/Forums/ja/vcgeneralja/thread/26516067-fb42-4939-9aeb-bcf6d62e68da
+
+※4&lt;br&gt;
+マネージ・コード（managed code）とは：&lt;br&gt;
+.NET Frameworkにおける共通言語基盤（CLI）に準拠した仮想機械上で実行される命令（コード）のこと。&lt;br&gt;
+これに対してマネージコード以外のコードはアンマネージ・コード（unmanaged code）やネイティブ・コード （native code）と呼ばれる。
+
+----
+&lt;$link to=&quot;Home&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;Programming&quot;&gt;{{$:/core/images/up-arrow}}プログラミングの記事Topへ&lt;/$link&gt;</pre>
+</div>
+<div created="20170114023645045" modified="20170114061703638" tags="ProgCs" title="（02）C#から、C++の関数の実行（簡単な例）" type="text/vnd.tiddlywiki">
+<pre>Visual Studio Community 2015を使います。&lt;br&gt;
+（Visual Studio C++ 2015 を使えるようにしてください※1）
+
+!! __C#で、C++のstring.hに定義されているmemcpyを使ってみます__
+C++のstring.hに定義されているmemcpyを利用するラッパーを作成します。&lt;br&gt;
+C++のdllを作る手間が無い分、コード作成は簡単になります。
+
+ポイントは、マネージドな配列をマーシャリングする部分です。
+
+
+!!!【準備】
+* ''C#の新規作成''
+*# ファイル → 新規作成 → プロジェクト → Visual C# → Windows → Windowsフォームアプリケーション
+*#* 例として名前は「test01」としてください
+*# ビルドしておきます&lt;br&gt;&lt;br&gt;
+
+* ''ラッパークラスの新規作成''
+*# ソリューション右クリック → 追加 → 新しいプロジェクト → Visual C++ → CLR → クラスライブラリ
+*#* 例として名前は「WrapperClass」としてください
+*# ビルドしておきます&lt;br&gt;&lt;br&gt;
+
+* ''依存関係の設定など''
+*# ソリューション右クリック → プロバティ → プロジェクトの依存関係
+*#* コンボボックスのtest01を選択 → WrapperClassにチェック
+*# test01の参照設定 右クリック → 参照の追加 → プロジェクト → ソリューション
+*#* WrapperClassにチェック
+*# ビルド → 構成マネージャ
+*#* すべてのプロジェクトにチェックがついていることを確認
+*#* DebugとReleaseの両方を確認すること
+&lt;br&gt;&lt;br&gt;
+
+!!! 【CLRのラッパークラスの作成】
+*WrapperClass.hの内容を、以下に置き換えます。
+
+```cpp
+// memcpyのラッピング（ヘッダ）
+
+#pragma once
+using namespace System;
+
+namespace Wrapper
+{
+	public ref class WrapperClass
+	{
+	public :
+		int MemCopy(array&lt;int&gt;^ src, array&lt;int&gt;^ dst, int size);
+	};
+}
+```
+
+*WrapperClass.cppの内容を、以下に置き換えます。
+
+```cpp
+// memcpyのラッピング（本体）
+
+#include &quot;stdafx.h&quot;
+#include &quot;WrapperClass.h&quot;
+#include &lt;string.h&gt;
+
+int Wrapper::WrapperClass::MemCopy(array&lt;int&gt;^ src, array&lt;int&gt;^ dst, int size)
+{
+	//★ここがポイント
+	//実行中、ガベージコレクションされないように、pin_ptrを使って固定する
+	pin_ptr&lt;int&gt; srcPtr = &amp;src[0];
+	pin_ptr&lt;int&gt; dstPtr = &amp;dst[0];
+
+	//memcpy実行
+	memcpy(dstPtr, srcPtr, sizeof(int) * size);
+
+	//★ここがポイント
+	//固定解除
+	srcPtr = nullptr;
+	dstPtr = nullptr;
+
+	return 0;
+}
+```
+
+@@color:red;
+@@font-weight:bold;
+* ポイント
+** マネージドな変数``array&lt;int&gt;^``を、``pin_ptr``で固定して、&lt;br&gt;アンマネージドな変数を扱う関数（``memcpy``）にポインタを渡しています
+** 固定した後は、解除します（必須！）
+@@
+@@
+
+
+!!! 【C#のForm1クラスのコンストラクタ内でラッパークラスを試してみます】
+
+```cs
+using System;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Windows.Forms;
+using Wrapper;
+
+namespace test01
+{
+	public partial class Form1 : Form
+	{
+		WrapperClass _wr = new WrapperClass(); //WrapperClassのインスタンスを作成
+
+		public Form1()
+		{
+			InitializeComponent();
+
+			int[] a = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
+			int[] b = new int[10];
+
+			MessageBox.Show(&quot;処理前：b[0]=&quot; + b[0].ToString() +
+			    &quot;, b[5]=&quot; + b[5].ToString() +
+			    &quot;, b[10]=&quot; + b[9].ToString());
+
+			_wr.MemCopy(a, b, 10); //処理実行（C#のインテリセンスも働きます）
+
+			MessageBox.Show(&quot;処理後：b[0]=&quot; + b[0].ToString() +
+			    &quot;, b[5]=&quot; + b[5].ToString() +
+			    &quot;, b[10]=&quot; + b[9].ToString());
+
+			Environment.Exit(0);
+		}
+	}
+}
+```
+
+!! __結果__
+処理前、[img[img/Wrapper01.png]]
+
+処理後、[img[img/Wrapper02.png]]
+
+C++の関数で値が書き変わっています。
+
+※1&lt;br&gt;
+ファイル → 新規作成 → プロジェクト → Visual C++&lt;br&gt;
+とした時に、&lt;br&gt;
+Visual C++ 2015 Tools for Windows Desktopをインストール&lt;br&gt;
+と表示される場合は、Visual C++がインストールされていません。&lt;br&gt;
+インストールを実行してください。
 
 ----
 &lt;$link to=&quot;Home&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;Programming&quot;&gt;{{$:/core/images/up-arrow}}プログラミングの記事Topへ&lt;/$link&gt;</pre>
@@ -8316,7 +8464,7 @@ http://social.msdn.microsoft.com/Forums/ja/vcgeneralja/thread/26516067-fb42-4939
 <div created="20160821083551013" modified="20160821083551013" title="$:/SiteTitle">
 <pre>WAKU-TAKE-A</pre>
 </div>
-<div created="20161115211202277" modified="20161116092957601" title="$:/state/showeditpreview">
+<div created="20161115211202277" modified="20170114024159211" title="$:/state/showeditpreview">
 <pre>no</pre>
 </div>
 <div created="20160823105805257" modified="20161103132130030" title="$:/state/sidebar">
@@ -8340,13 +8488,13 @@ http://social.msdn.microsoft.com/Forums/ja/vcgeneralja/thread/26516067-fb42-4939
 <div created="20161104125739420" modified="20161112062240990" title="$:/state/tab/moresidebar-401116514">
 <pre>$:/core/ui/MoreSideBar/Shadows</pre>
 </div>
-<div created="20160821084012278" modified="20170112150901294" title="$:/state/tab/sidebar--1835078512">
+<div created="20160821084012278" modified="20170114023643509" title="$:/state/tab/sidebar--1835078512">
 <pre>$:/core/ui/SideBar/Tools</pre>
 </div>
 <div created="20160821083712464" modified="20160821083712464" title="$:/state/tabs/controlpanel/toolbars-1345989671">
 <pre>$:/core/ui/ControlPanel/Toolbars/PageControls</pre>
 </div>
-<div list="Home" title="$:/StoryList">
+<div list="Home Programming （02）C#から、C++の関数の実行（簡単な例）" title="$:/StoryList">
 <pre></pre>
 </div>
 <div created="20160821083642472" modified="20160821083642472" title="$:/temp/HidePluginWarning">
@@ -9369,7 +9517,7 @@ macro &quot;Pixel Inspector Built-in Tool&quot; {}
 &lt;br&gt;
 &lt;$link to=&quot;Home&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;</pre>
 </div>
-<div created="20160804120608452" modified="20170113161744888" title="R" type="text/vnd.tiddlywiki">
+<div created="20160804120608452" modified="20170114023524218" title="R" type="text/vnd.tiddlywiki">
 <pre>[img[img/R_icon.png]]
 
 # [[Rについて]]
@@ -9622,19 +9770,8 @@ write.cl(b,header=FALSE)とすればオブジェクトbをヘッダーなしで�
 
 {{$:/core/ui/UntaggedTemplate}}</pre>
 </div>
-<div created="20160708125714594" list="TiddlyWikiについて TiddlyWikiの機能" modified="20161112020243812" title="TiddlyWiki" type="text/vnd.tiddlywiki">
-<pre>&lt;style&gt;
-.my-gallery svg {
-width: 5em;
-height: 5em;
-margin: 1em;
-}
-&lt;/style&gt;
-&lt;div class=&quot;my-gallery&quot;&gt;
-&lt;$list filter=&quot;$:/core/icon&quot;&gt;
-&lt;$transclude/&gt;
-&lt;/$list&gt;
-&lt;/div&gt;
+<div created="20160708125714594" list="TiddlyWikiについて TiddlyWikiの機能" modified="20170114023536456" title="TiddlyWiki" type="text/vnd.tiddlywiki">
+<pre>[img[img/TiddlyWiki_icon.png]]
 
 # [[TiddlyWikiについて]]
 #* [[TiddlyWikiの導入方法と新しいTiddlerの作り方]]
