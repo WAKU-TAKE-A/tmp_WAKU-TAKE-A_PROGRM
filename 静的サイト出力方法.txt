@@ -71,21 +71,30 @@ tiddlywiki --build
 
 -----そのあと
 
-●Home.htmlをindex.htmlに変更する。
-
-●migrepでHome.html⇒index.html
-
 ●migrepで「- Tips of ImageJ, TiddlyWiki, and so on」を削除。
 
 ●index.htmlの編集。
-・<title>Home: WAKU-TAKE-A -- ImageJ、TiddlyWiki、統計解析Rなどの記事.</title>
+・修正1
 
-・以下をindex.htmlの<head>に挿入。
+<title>Home: WAKU-TAKE-A -- ImageJ、TiddlyWiki、統計解析Rなどの記事.</title>
 
+・修正2
+
+<h2 class="tc-title">
+Home
+</h2>
+
+・以下をindex.htmlの<head>の直後に挿入。
+
+<script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+<script>
+  (adsbygoogle = window.adsbygoogle || []).push({
+    google_ad_client: "ca-pub-6163695023100481",
+    enable_page_level_ads: true
+  });
+</script>
 <link rel="alternate" hreflang="ja" href="https://waku-take-a.github.io" />
-
 <meta name="description" content="Tips of ImageJ, TiddlyWiki, and so on. Examples are ImageJ macros, ImageJ plugins using OpenCV, practices of TiddlyWiki." />
-
 <script>
   (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
   (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
@@ -108,16 +117,6 @@ Tips of ImageJ, TiddlyWiki, and so on
 <h3>
 </div>
 </p>
-
-●広告を入れたいページの<head> 直 後 に、以下を挿入
-
-<script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
-<script>
-  (adsbygoogle = window.adsbygoogle || []).push({
-    google_ad_client: "ca-pub-6163695023100481",
-    enable_page_level_ads: true
-  });
-</script>
 
 ●ImageJ.htmlの以下の3点を修正
 <head>直後に
@@ -177,7 +176,7 @@ ImageJの記事
 
 -----
 
-<title>TiddlyWiki: WAKU-TAKE-A -- TiddlyWikiの記事（TiddlyWikiの練習ページ、TiddlyWikiから静的サイト生成）</title>
+<title>TiddlyWiki: WAKU-TAKE-A -- TiddlyWikiの記事</title>
 
 ----
 
