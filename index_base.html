@@ -305,7 +305,11 @@ Error message and password prompt
 
 <li>$:/themes/tiddlywiki/vanilla</li>
 
+<li>$:/themes/tiddlywiki/vanilla/metrics/bodyfontsize</li>
+
 <li>$:/themes/tiddlywiki/vanilla/metrics/bodylineheight</li>
+
+<li>$:/themes/tiddlywiki/vanilla/metrics/fontsize</li>
 
 <li>$:/themes/tiddlywiki/vanilla/metrics/lineheight</li>
 
@@ -500,7 +504,7 @@ http://social.msdn.microsoft.com/Forums/ja/vcgeneralja/thread/26516067-fb42-4939
 ----
 &lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;Programming&quot;&gt;{{$:/core/images/up-arrow}}プログラミングの記事Topへ&lt;/$link&gt;</pre>
 </div>
-<div created="20170114023645045" modified="20170114070739110" tags="ProgCs" title="（02）C#から、C++の関数の実行（簡単な例）" type="text/vnd.tiddlywiki">
+<div created="20170114023645045" modified="20170116132513707" tags="ProgCs" title="（02）C#から、C++の関数の実行（簡単な例）" type="text/vnd.tiddlywiki">
 <pre>Visual Studio Community 2015を使います。&lt;br&gt;
 （Visual Studio C++ 2015 を使えるようにしてください※1）
 
@@ -629,12 +633,19 @@ namespace test01
 ```
 
 !! __結果__
+実行ファイルは、``.\test01\bin\Debug``と``.\test01\bin\Release``にあります。
+
 処理前、[img[img/Wrapper01.png]]
 
 処理後、[img[img/Wrapper02.png]]
 
 C++の関数で値が書き変わっています。
 
+!!__ソリューション__
+[ext[ここに|img/test01.zip]]ソリューションを置いておきます。構成マネージャを少しいじっています。（x86以外は削除しました）
+&lt;br&gt;
+&lt;br&gt;
+&lt;br&gt;
 ※1&lt;br&gt;
 ファイル → 新規作成 → プロジェクト → Visual C++&lt;br&gt;
 とした時に、&lt;br&gt;
@@ -8490,13 +8501,13 @@ Visual C++ 2015 Tools for Windows Desktopをインストール&lt;br&gt;
 <div created="20161104125739420" modified="20161112062240990" title="$:/state/tab/moresidebar-401116514">
 <pre>$:/core/ui/MoreSideBar/Shadows</pre>
 </div>
-<div created="20160821084012278" modified="20170115133403870" title="$:/state/tab/sidebar--1835078512">
-<pre>$:/core/ui/SideBar/Recent</pre>
+<div created="20160821084012278" modified="20170116122929223" title="$:/state/tab/sidebar--1835078512">
+<pre>$:/core/ui/SideBar/Tools</pre>
 </div>
 <div created="20160821083712464" modified="20160821083712464" title="$:/state/tabs/controlpanel/toolbars-1345989671">
 <pre>$:/core/ui/ControlPanel/Toolbars/PageControls</pre>
 </div>
-<div list="Node.js上のTiddlyWikiで静的サイトを生成する方法2 index" title="$:/StoryList">
+<div list="$:/ControlPanel index Programming （02）C#から、C++の関数の実行（簡単な例）" title="$:/StoryList">
 <pre></pre>
 </div>
 <div created="20160821083642472" modified="20160821083642472" title="$:/temp/HidePluginWarning">
@@ -8964,10 +8975,16 @@ This plugin contains tools to help slice up long texts into individual tiddlers.
     }
 }</pre>
 </div>
-<div created="20160821083815184" modified="20160821083815237" title="$:/themes/tiddlywiki/vanilla/metrics/bodylineheight">
-<pre>20px</pre>
+<div created="20170116123012927" modified="20170116123516059" title="$:/themes/tiddlywiki/vanilla/metrics/bodyfontsize">
+<pre>16px</pre>
 </div>
-<div created="20160821083812498" modified="20160821083812545" title="$:/themes/tiddlywiki/vanilla/metrics/lineheight">
+<div created="20160821083815184" modified="20170116123518717" title="$:/themes/tiddlywiki/vanilla/metrics/bodylineheight">
+<pre>26px</pre>
+</div>
+<div created="20170116122944686" modified="20170116122955747" title="$:/themes/tiddlywiki/vanilla/metrics/fontsize">
+<pre>14px</pre>
+</div>
+<div created="20160821083812498" modified="20170116123002980" title="$:/themes/tiddlywiki/vanilla/metrics/lineheight">
 <pre>18px</pre>
 </div>
 <div created="20160821083833102" modified="20161219051916123" title="$:/themes/tiddlywiki/vanilla/metrics/sidebarbreakpoint">
