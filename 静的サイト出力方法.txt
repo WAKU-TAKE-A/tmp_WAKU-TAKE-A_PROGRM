@@ -71,7 +71,7 @@ tiddlywiki --build
 
 -----そのあと
 
-●migrepで「- Tips of ImageJ, TiddlyWiki, and so on」を削除。
+●「[?] Tips of ImageJ, TiddlyWiki, and so on」を削除。
 
 ●index.htmlの編集。
 ・修正1
@@ -84,15 +84,8 @@ tiddlywiki --build
 Home
 </h2>
 
-・以下をindex.htmlの<head>の直後に挿入。
+・以下をindex.htmlの<head>の直後に挿入
 
-<script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
-<script>
-  (adsbygoogle = window.adsbygoogle || []).push({
-    google_ad_client: "ca-pub-6163695023100481",
-    enable_page_level_ads: true
-  });
-</script>
 <link rel="alternate" hreflang="ja" href="https://waku-take-a.github.io" />
 <meta name="description" content="Tips of ImageJ, TiddlyWiki, and so on. Examples are ImageJ macros, ImageJ plugins using OpenCV, practices of TiddlyWiki." />
 <script>
@@ -105,7 +98,7 @@ Home
   ga('send', 'pageview');
 </script>
 
-・以下を<body>の<section class="tc-story-river">の直後に挿入する。
+・以下を<section class="tc-story-river">の直後に挿入
 
 <p>
 <h1 class="tc-title">
@@ -118,19 +111,7 @@ Tips of ImageJ, TiddlyWiki, and so on
 </div>
 </p>
 
-●ImageJ.htmlの以下の3点を修正
-<head>直後に
------
-
-<script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
-<script>
-  (adsbygoogle = window.adsbygoogle || []).push({
-    google_ad_client: "ca-pub-6163695023100481",
-    enable_page_level_ads: true
-  });
-</script>
-
------
+●ImageJ.htmlの以下の2点を修正
 
 <title>ImageJ: WAKU-TAKE-A -- ImageJの記事（ImageJのマクロ、ImageJのプラグイン）</title>
 
@@ -140,19 +121,17 @@ Tips of ImageJ, TiddlyWiki, and so on
 ImageJの記事
 </h2>
 
-●R.htmlの以下の3点を修正
-<head>直後に
------
+●programming.htmlの以下の3点を修正
 
-<script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
-<script>
-  (adsbygoogle = window.adsbygoogle || []).push({
-    google_ad_client: "ca-pub-6163695023100481",
-    enable_page_level_ads: true
-  });
-</script>
+<title>Programming: WAKU-TAKE-A -- プログラミングの記事</title>
 
------
+----
+
+<h2 class="tc-title">
+プログラミングの記事
+</h2>
+
+●R.htmlの以下の2点を修正
 
 <title>R: WAKU-TAKE-A -- 統計解析Rの記事</title>
 
@@ -162,19 +141,7 @@ ImageJの記事
 統計解析Rの記事
 </h2>
 
-●TiddlyWiki.htmlの以下の3点を修正
-<head>直後に
------
-
-<script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
-<script>
-  (adsbygoogle = window.adsbygoogle || []).push({
-    google_ad_client: "ca-pub-6163695023100481",
-    enable_page_level_ads: true
-  });
-</script>
-
------
+●TiddlyWiki.htmlの以下の2点を修正
 
 <title>TiddlyWiki: WAKU-TAKE-A -- TiddlyWikiの記事</title>
 
@@ -184,25 +151,15 @@ ImageJの記事
 TiddlyWikiの記事
 </h2>
 
-●programming.htmlの以下の3点を修正
-<head>直後に
------
+●bottom_728x90
 
 <script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+<!-- bottom_728x90 -->
+<ins class="adsbygoogle"
+     style="display:inline-block;width:728px;height:90px"
+     data-ad-client="ca-pub-6163695023100481"
+     data-ad-slot="1779558256"></ins>
 <script>
-  (adsbygoogle = window.adsbygoogle || []).push({
-    google_ad_client: "ca-pub-6163695023100481",
-    enable_page_level_ads: true
-  });
+(adsbygoogle = window.adsbygoogle || []).push({});
 </script>
-
------
-
-<title>Programming: WAKU-TAKE-A -- プログラミングの記事</title>
-
-----
-
-<h2 class="tc-title">
-プログラミングの記事
-</h2>
 
