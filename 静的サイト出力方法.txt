@@ -151,15 +151,27 @@ ImageJの記事
 TiddlyWikiの記事
 </h2>
 
-●bottom_728x90
+●mobile
 
 <script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
-<!-- bottom_728x90 -->
+<!-- mobile -->
 <ins class="adsbygoogle"
-     style="display:inline-block;width:728px;height:90px"
+     style="display:inline-block;width:320px;height:50px"
      data-ad-client="ca-pub-6163695023100481"
-     data-ad-slot="1779558256"></ins>
+     data-ad-slot="3130037052"></ins>
 <script>
 (adsbygoogle = window.adsbygoogle || []).push({});
 </script>
 
+●responsive
+
+<script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+<!-- responsive -->
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-6163695023100481"
+     data-ad-slot="5149997050"
+     data-ad-format="auto"></ins>
+<script>
+(adsbygoogle = window.adsbygoogle || []).push({});
+</script>
