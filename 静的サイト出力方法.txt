@@ -81,8 +81,12 @@ tiddlywiki --build
 ・修正2
 
 <h2 class="tc-title">
-Home
+WAKU-TAKE-A PROGRAMING
 </h2>
+
+・修正3
+
+時刻を「Tips of ImageJ, TiddlyWiki, and so on」
 
 ・以下をindex.htmlの<head>の直後に挿入
 
@@ -97,19 +101,6 @@ Home
   ga('create', 'UA-80755908-2', 'auto');
   ga('send', 'pageview');
 </script>
-
-・以下を<section class="tc-story-river">の直後に挿入
-
-<p>
-<h1 class="tc-title">
-WAKU-TAKE-A
-</h1>
-<div class="tc-subtitle">
-<h3 class="tc-title">
-Tips of ImageJ, TiddlyWiki, and so on
-<h3>
-</div>
-</p>
 
 ●ImageJ.htmlの以下の2点を修正
 
