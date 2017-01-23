@@ -339,11 +339,21 @@ Error message and password prompt
 
 <li>ExtPlgFlt_en</li>
 
+<li>HelpConnect_en</li>
+
+<li>HelpGrabCut_en</li>
+
+<li>HelpHoughC_en</li>
+
+<li>HelpHu_en</li>
+
 <li>HelpLinFit_en</li>
 
 <li>HelpOCV_en</li>
 
 <li>HelpWkRoiMan_en</li>
+
+<li>HelpWrpAff_en</li>
 
 <li>HowTo</li>
 
@@ -8756,7 +8766,7 @@ Visual C++ 2015 Tools for Windows Desktopをインストール&lt;br&gt;
 <div created="20160821083712464" modified="20160821083712464" title="$:/state/tabs/controlpanel/toolbars-1345989671">
 <pre>$:/core/ui/ControlPanel/Toolbars/PageControls</pre>
 </div>
-<div list="index_en ImageJ_en The_brief_descriptions_of_plugins_en index ImageJ プラグインの簡単な説明" title="$:/StoryList">
+<div list="Let_us_try_opencv_from_imagej_en" title="$:/StoryList">
 <pre></pre>
 </div>
 <div created="20160821083642472" modified="20160821083642472" title="$:/temp/HidePluginWarning">
@@ -9345,7 +9355,7 @@ Array.show(”abc”, b); // 表示用ウィンドウを、新規に作成し表
 ----
 &lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;ImageJ&quot;&gt;{{$:/core/images/up-arrow}}ImageJの記事Topへ&lt;/$link&gt;</pre>
 </div>
-<div created="20170122211039393" modified="20170122211339513" tags="ImageJ_en" title="ExtPlgFlt_en" type="text/vnd.tiddlywiki">
+<div created="20170122211039393" modified="20170123204533710" tags="ImageJ_en" title="ExtPlgFlt_en" type="text/vnd.tiddlywiki">
 <pre>ExtendedPluginFilter is a very important interface int ImageJ.&lt;br&gt;
 There are other are interfaces, but it's better to learn how to use this first of all.
 
@@ -9373,7 +9383,99 @@ The edited part of build.xml is as follows.
 ----
 &lt;$link to=&quot;index_en&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;ImageJ_en&quot;&gt;{{$:/core/images/up-arrow}}ImageJ articles&lt;/$link&gt;</pre>
 </div>
-<div created="20170123143219733" modified="20170123151555489" tags="ImageJ_en" title="HelpLinFit_en" type="text/vnd.tiddlywiki">
+<div created="20170123204737150" modified="20170123210538493" tags="ImageJ_en" title="HelpConnect_en" type="text/vnd.tiddlywiki">
+<pre>!! __ Points to note__
+[img[img/connected_01.jpg]]
+
+``Labeld image`` and ``Results`` are the results that ``connectedComponentsWithStats()`` output.
+
+ROI of &quot;ROI Manager&quot; is the circumference of each label with Wand tool.&lt;br&gt;
+As shown, the contents require attention about the hollow figure.
+
+----
+&lt;$link to=&quot;index_en&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;ImageJ_en&quot;&gt;{{$:/core/images/up-arrow}}ImageJ articles&lt;/$link&gt;</pre>
+</div>
+<div created="20170123204758895" modified="20170123210315286" tags="ImageJ_en" title="HelpGrabCut_en" type="text/vnd.tiddlywiki">
+<pre>I take notes of how to make a mask for grabCut().
+
+All areas of a mask image have to be formed with brightness to 0-3.
+
+* 0 : A background.
+* 1 : A foreground.
+* 2 : It seems to be a background.
+* 3 : It seems to be a foreground.
+
+If I don't think out a method to make a mask image , brightness is too low, and I don't know at all what was drawn where.
+
+A example of how to make a mask image is the following.
+
+* Prepare for the 8bit grayscale image , its size is same as the target image and its all pixel is 0.
+* Set 2 to the forground color.
+* Run Edit -&gt; Fill
+* Run Image -&gt; Overlay -&gt; Add Image, overlay the target image. The opacity is about 50.
+* Set 3 to the foreground color.
+* Run Image -&gt; Adjust -&gt; Threshold , the upper threshold and the lower threshold is 3.
+* Draw lines.
+
+Because red lines is drawn, the work becomes easy.
+
+----
+&lt;$link to=&quot;index_en&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;ImageJ_en&quot;&gt;{{$:/core/images/up-arrow}}ImageJ articles&lt;/$link&gt;</pre>
+</div>
+<div created="20170123204838311" modified="20170123205540844" tags="ImageJ_en" title="HelpHoughC_en" type="text/vnd.tiddlywiki">
+<pre>!! __Description of parameters__
+[[Hough transform|https://en.wikipedia.org/wiki/Hough_transform]] is a feature extraction technique used in image analysis. I made this plugin without using OpenCV.
+
+; min_radius
+:- The minimum radius of the circle to detect
+; max_radius
+:- The maximum radius of the circle to detect
+; mode
+:- The number of the steps
+; min_votes
+:- The minimum number of votes
+:- To reduce this parameter, the detection number of circles is increased.
+; range_to_judge_same
+:- the range to judge the same circle
+; enable_add_roi
+:- enable to add ROIs to RoiManager
+; enable_display_table
+:- enable to display the ResultsTable
+; enable_output_hough_image
+:- enable to display the hough image
+:- The Hough image is a stack image.
+
+!! __Sample__
+The sample picture was prepared. Please try it in the following procedures.
+
+* Download the zip file from [[here|https://github.com/WAKU-TAKE-A/IJSampleProgram/blob/master/Sample_WK_HoughCircles.zip]].
+* Unzip the file.
+* Open all files with ImageJ.
+* Run ``WK_HoughCircles``, set it in the same way as ``example_of_hough_c_parameters.jpg``.
+
+----
+&lt;$link to=&quot;index_en&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;ImageJ_en&quot;&gt;{{$:/core/images/up-arrow}}ImageJ articles&lt;/$link&gt;</pre>
+</div>
+<div created="20170123204855462" modified="20170123205127125" tags="ImageJ_en" title="HelpHu_en" type="text/vnd.tiddlywiki">
+<pre>!! __A brief Description__
+HuMoments is one of [[moment invariants|https://en.wikipedia.org/wiki/Image_moment]].&lt;br&gt;
+I made this plugin without using OpenCV.
+
+Column &quot;Match&quot; shows The degree to match the first row.
+
+!! __Sample__
+A simple shape matching was made. Try it in the following procedures.
+
+* Download the zip file from [[here|https://github.com/WAKU-TAKE-A/IJSampleProgram/blob/master/Sample_WK_Humoments.zip]].
+* Unzip the file.
+* Open all files with ImageJ.
+* Run ``OCV__LoadLibrary``.
+* Run ``MatchShapes_UsingHuMoments_Macro.txt``. (Macros -&gt; Run Macro)
+
+----
+&lt;$link to=&quot;index_en&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;ImageJ_en&quot;&gt;{{$:/core/images/up-arrow}}ImageJ articles&lt;/$link&gt;</pre>
+</div>
+<div created="20170123143219733" modified="20170123204919284" tags="ImageJ_en" title="HelpLinFit_en" type="text/vnd.tiddlywiki">
 <pre>!! __A brief Description__
 The coordinates is extracted from ROI registered with RoiManager and the straight line (a slope and a intersection) is calculated with the least-square method.
 
@@ -9392,9 +9494,12 @@ It is checked with lsfit() of statistical analysis R.
 |3.800000e+01|4.900502e-16|
 |-620.22207|7.82649|
 |4235.72500|-15.15677|
-|340.50591729|0.07860645|</pre>
+|340.50591729|0.07860645|
+
+----
+&lt;$link to=&quot;index_en&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;ImageJ_en&quot;&gt;{{$:/core/images/up-arrow}}ImageJ articles&lt;/$link&gt;</pre>
 </div>
-<div created="20170123141437862" modified="20170123141620033" tags="ImageJ_en" title="HelpOCV_en" type="text/vnd.tiddlywiki">
+<div created="20170123141437862" modified="20170123204655211" tags="ImageJ_en" title="HelpOCV_en" type="text/vnd.tiddlywiki">
 <pre>!! __A brief Description__
 Before using the plugins that the prefix word is ``OCV_``, it is necessary to run ``OCV__LoadLibrary`` once.
 
@@ -9403,9 +9508,12 @@ Parameters of the plugins are based on the argument of the function of OpenCV.
 [img[img/ex_img_bilateralFilter.jpg]]
 
 The left one is the document of OpenCV.&lt;br&gt;
-The right one is the dialog of my plugin.</pre>
+The right one is the dialog of my plugin.
+
+----
+&lt;$link to=&quot;index_en&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;ImageJ_en&quot;&gt;{{$:/core/images/up-arrow}}ImageJ articles&lt;/$link&gt;</pre>
 </div>
-<div created="20170123141736396" modified="20170123151859600" tags="ImageJ_en" title="HelpWkRoiMan_en" type="text/vnd.tiddlywiki">
+<div created="20170123141736396" modified="20170123204708745" tags="ImageJ_en" title="HelpWkRoiMan_en" type="text/vnd.tiddlywiki">
 <pre>It is plug in to make it easy to use &quot;RoiManager&quot; more.
 
 ;WK_RoiMan_DisplayedInTheCenter
@@ -9417,7 +9525,40 @@ The right one is the dialog of my plugin.</pre>
 ;[[WK_RoiMan_LinearFitting|HelpLinFit_en]]
 :- To calculate the linear squares from the ROI has been selected.
 ;WK_RoiMan_SelectAll
-:- All ROI is selected.</pre>
+:- All ROI is selected.
+
+----
+&lt;$link to=&quot;index_en&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;ImageJ_en&quot;&gt;{{$:/core/images/up-arrow}}ImageJ articles&lt;/$link&gt;</pre>
+</div>
+<div created="20170123204815220" modified="20170123210105396" tags="ImageJ_en" title="HelpWrpAff_en" type="text/vnd.tiddlywiki">
+<pre>!! __ A brief Description__
+Applies an affine transformation to an image using 2×3 matrix,
+
+dst(x,y) = src(M&lt;sub&gt;11&lt;/sub&gt;x + M&lt;sub&gt;12&lt;/sub&gt;y + M&lt;sub&gt;13&lt;/sub&gt;, M&lt;sub&gt;21&lt;/sub&gt;x + M&lt;sub&gt;22&lt;/sub&gt;y + M&lt;sub&gt;23&lt;/sub&gt;)
+
+It's as follows as related plugins.
+
+; OCV_GetAffineTransform
+:- Calculates an affine transform from three pairs of the corresponding points.
+; OCV_GetRotationMatrix2D
+:- Calculates an affine matrix of 2D rotation.
+; OCV_InvertAffineTransform
+:- Inverts an affine transformation.
+
+!! __ Sample__
+The sample was prepared. Please try it in the following procedures.
+
+OCV_WarpAffine and OCV_InvertAffineTransform read data of ResultsTable as character string, and convert into numerical values.&lt;br&gt;
+Quotation marks that are ``&quot;`` and ``'`` are ignored.
+
+* Download the zip file from [[here|https://github.com/WAKU-TAKE-A/IJSampleProgram/blob/master/Sample_Affine.zip]].
+* Unzip the file.
+* Open ``src.png``, ``RoiSet.zip`` and ``Affine_Macro.txt``.
+* Run ``OCV__LoadLibrary``.
+* Run ``Affine_Macro.txt``. (Macros -&gt; Run Macro)
+
+----
+&lt;$link to=&quot;index_en&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;ImageJ_en&quot;&gt;{{$:/core/images/up-arrow}}ImageJ articles&lt;/$link&gt;</pre>
 </div>
 <div created="20170120142107794" modified="20170120142809031" tags="ImageJ" title="HowTo" type="text/vnd.tiddlywiki">
 <pre>* [[ImageJからOpenCVを利用する方法について]]
@@ -9435,7 +9576,7 @@ The right one is the dialog of my plugin.</pre>
 * [[How to install created plugins|HowToInst_en]]
 * [[How to create a jar file for Fiji etc|HowToCrJar_en]]</pre>
 </div>
-<div created="20170122204626086" modified="20170122210930977" tags="ImageJ_en" title="HowToCmpile01_en" type="text/vnd.tiddlywiki">
+<div created="20170122204626086" modified="20170123204508433" tags="ImageJ_en" title="HowToCmpile01_en" type="text/vnd.tiddlywiki">
 <pre>I created plugin using &quot;[[boundingRect()|http://docs.opencv.org/3.1.0/d3/dc0/group__imgproc__shape.html#gacb413ddce8e48ff3ca61ed7cf626a366]]&quot; function  of OpenCV.
 
 The following video describes how to compile source codes.
@@ -9459,10 +9600,11 @@ The following video describes how to compile source codes.
             &lt;fileset dir=&quot;${build.classes.dir}&quot; includes=&quot;OCV_*.class&quot;/&gt;
         &lt;/move&gt;
 ```
+
 ----
 &lt;$link to=&quot;index_en&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;ImageJ_en&quot;&gt;{{$:/core/images/up-arrow}}ImageJ articles&lt;/$link&gt;</pre>
 </div>
-<div created="20170122205950356" modified="20170122211401933" tags="ImageJ_en" title="HowToCmpile02_en" type="text/vnd.tiddlywiki">
+<div created="20170122205950356" modified="20170123204518841" tags="ImageJ_en" title="HowToCmpile02_en" type="text/vnd.tiddlywiki">
 <pre>I created sample programs of the following functions. I think that the following functions are not available in the standard ImageJ.
 
 ;convexHull()
@@ -9495,7 +9637,7 @@ Sample programs and the sample image are located in the following.
 ----
 &lt;$link to=&quot;index_en&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;ImageJ_en&quot;&gt;{{$:/core/images/up-arrow}}ImageJ articles&lt;/$link&gt;</pre>
 </div>
-<div created="20170123140949729" modified="20170123141118482" tags="ImageJ_en" title="HowToCrJar_en" type="text/vnd.tiddlywiki">
+<div created="20170123140949729" modified="20170123204622624" tags="ImageJ_en" title="HowToCrJar_en" type="text/vnd.tiddlywiki">
 <pre>It's effective to pack the class filese which are ImageJ plugins.
 
 # It is useful when you distribute.
@@ -9523,16 +9665,22 @@ The added task is as follows.
                 &lt;attribute name=&quot;Main-Class&quot; value=&quot;Main&quot; /&gt;
             &lt;/manifest&gt;
         &lt;/jar&gt;
-```</pre>
+```
+
+----
+&lt;$link to=&quot;index_en&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;ImageJ_en&quot;&gt;{{$:/core/images/up-arrow}}ImageJ articles&lt;/$link&gt;</pre>
 </div>
-<div created="20170123140832563" modified="20170123140902117" tags="ImageJ_en" title="HowToInst_en" type="text/vnd.tiddlywiki">
+<div created="20170123140832563" modified="20170123204545754" tags="ImageJ_en" title="HowToInst_en" type="text/vnd.tiddlywiki">
 <pre>It's necessary to copy created plugins (the class files) and the reference libraries (the jar files and the dll files) to the appropriate folder of ImageJ.
 
 * Copy the class files to plugins folder.
 * Copy the reference jar files directly under plugins folder.
 ** opencv-***.jar and so on.
 * Copy the reference dll files to the root folder of ImageJ.
-** opencv_java***.dll and so on.</pre>
+** opencv_java***.dll and so on.
+
+----
+&lt;$link to=&quot;index_en&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;ImageJ_en&quot;&gt;{{$:/core/images/up-arrow}}ImageJ articles&lt;/$link&gt;</pre>
 </div>
 <div created="20160607101906843" list="" modified="20170122210609507" tags="" title="ImageJ" type="text/vnd.tiddlywiki">
 <pre>[img[img/ImageJ_icon.png]]
@@ -9883,7 +10031,7 @@ jarファイルを作る方法を以下の動画にて説明します。
 ----
 &lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;ImageJ&quot;&gt;{{$:/core/images/up-arrow}}ImageJの記事Topへ&lt;/$link&gt;</pre>
 </div>
-<div created="20170122133845908" modified="20170122211527575" tags="ImageJ_en" title="Let_us_try_opencv_from_imagej_en" type="text/vnd.tiddlywiki">
+<div created="20170122133845908" modified="20170123210641883" tags="ImageJ_en" title="Let_us_try_opencv_from_imagej_en" type="text/vnd.tiddlywiki">
 <pre>The OpenCV of the windows version has been wrapper for Java.
 
 IJToolsUsingOpenCV that I made is the plugins using the wrapper. 
@@ -9894,7 +10042,7 @@ It is described in the followings.
 {{HowTo_en}}
 
 !! __The brief descriptions of plugins__
-{{The_brief_descriptions_of_plugins}}
+{{The_brief_descriptions_of_plugins_en}}
 
 !! __The class files__
 [[Here|https://github.com/WAKU-TAKE-A/IJToolsUsingOpenCV/releases]] is the binaries of my plugins (*.class).</pre>
@@ -10167,7 +10315,7 @@ C:\Windows\System32\cmd.exe /k &quot;C:\Program Files\nodejs\nodevars_mysite.bat
 ----
 &lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;TiddlyWiki&quot;&gt;{{$:/core/images/up-arrow}}TiddlyWikiの記事Topへ&lt;/$link&gt;</pre>
 </div>
-<div created="20170121070009587" modified="20170121075115712" tags="ImageJ" title="OCV_ConnectedComponentsWithStatsプラグイン" type="text/vnd.tiddlywiki">
+<div created="20170121070009587" modified="20170123210422771" tags="ImageJ" title="OCV_ConnectedComponentsWithStatsプラグイン" type="text/vnd.tiddlywiki">
 <pre>下図は、``OCV_ConnectedComponentsWithStats()``を実行した際の画面です。
 
 [img[img/connected_01.jpg]]
