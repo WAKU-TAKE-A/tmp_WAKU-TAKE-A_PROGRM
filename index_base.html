@@ -604,7 +604,7 @@ http://social.msdn.microsoft.com/Forums/ja/vcgeneralja/thread/26516067-fb42-4939
 ----
 &lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;Programming&quot;&gt;{{$:/core/images/up-arrow}}プログラミングの記事Topへ&lt;/$link&gt;</pre>
 </div>
-<div created="20170114023645045" modified="20170127160708935" tags="ProgCs" title="（02）C#から、C++の関数の実行（簡単な例）" type="text/vnd.tiddlywiki">
+<div created="20170114023645045" modified="20170130151234554" tags="ProgCs" title="（02）C#から、C++の関数の実行（簡単な例）" type="text/vnd.tiddlywiki">
 <pre>Visual Studio Community 2015を使います。&lt;br&gt;
 （Visual Studio C++ 2015 を使えるようにしてください※1）
 
@@ -617,12 +617,12 @@ C++のdllを作る手間が無い分、コード作成は簡単になります�
 下の手順で作成されたソリューションは、[ext[ここに|img/test01.zip]]あります（※1）。参考にしてください。
 
 !!!【準備】
-* ''C#のプロジェクトの新規作成''
+* ''C#プロジェクトの新規作成''
 *# ファイル → 新規作成 → プロジェクト → Visual C# → Windows → Windowsフォームアプリケーション
 *#* 例として名前は「test01」としてください
 *# ビルドしておきます&lt;br&gt;&lt;br&gt;
 
-* ''C++/CLRラッパークラスの新規作成''
+* ''C++/CLRプロジェクトの新規作成''
 *# ソリューション右クリック → 追加 → 新しいプロジェクト → Visual C++（※2） → CLR → クラスライブラリ
 *#* 例として名前は「WrapperClass」としてください
 *# ビルドしておきます&lt;br&gt;&lt;br&gt;
@@ -636,7 +636,7 @@ C++のdllを作る手間が無い分、コード作成は簡単になります�
 *#* すべてのプロジェクトにチェックがついていることを確認
 *#* DebugとReleaseの両方を確認すること
 
-!!! 【C++/CLRのラッパークラスの作成】
+!!! 【C++/CLRラッパークラスの作成】
 *WrapperClass.hの内容を、以下に置き換えます。
 
 ```cpp
@@ -757,14 +757,14 @@ Visual C++ 2015 Tools for Windows Desktopをインストール&lt;br&gt;
 ----
 &lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;Programming&quot;&gt;{{$:/core/images/up-arrow}}プログラミングの記事Topへ&lt;/$link&gt;</pre>
 </div>
-<div created="20170125143915947" modified="20170127160237030" tags="ProgCs" title="（03）C#から、C++の関数の実行（関数）" type="text/vnd.tiddlywiki">
+<div created="20170125143915947" modified="20170130151757630" tags="ProgCs" title="（03）C#から、C++の関数の実行（関数）" type="text/vnd.tiddlywiki">
 <pre>!! __C++の自作関数を、C#で利用します__
 関数は、「配列の最大値を検索し、インデックスと最大値を返す」という機能です。
 
 手順が少々ややこしくなりますが、基本は[[（02）C#から、C++の関数の実行（簡単な例）]]と変わりません。
 
 !!! 【準備】
-* ''C#のプロジェクトの新規作成''
+* ''C#プロジェクトの新規作成''
 *# ファイル → 新規作成 → プロジェクト → Visual C# → Windows → Windowsフォームアプリケーション
 *#* 例として名前は「test02」としてください
 *# 出力先を変更します''``必須！``''
@@ -772,7 +772,7 @@ Visual C++ 2015 Tools for Windows Desktopをインストール&lt;br&gt;
 *#* 今回の例では、C++の出力先に変更してみました
 *# ビルドしておきます&lt;br&gt;&lt;br&gt;
 
-* ''C++のプロジェクトの新規作成''
+* ''C++プロジェクトの新規作成''
 *# ソリューション 右クリック → 追加 → 新しいプロジェクト → Visual C++ → Win32 → Win32 プロジェクト
 *#* 例として名前は「NativeFunc」
 *#* アプリケーションの種類は「DLL」
@@ -794,9 +794,10 @@ Visual C++ 2015 Tools for Windows Desktopをインストール&lt;br&gt;
 *# test02の参照設定 右クリック → 参照の追加
 *#* WrapperClassを追加する
 
-!!!!自作のdll
-*NativeFunc.h
-```
+!!! 【C++の自作関数の作成】
+* NativeFunc.hの内容を、以下に置き換えます。
+
+```cpp
 #ifdef NATIVEFUNC_EXPORTS
 #define NATIVEFUNC_API __declspec(dllexport)
 #else
@@ -805,13 +806,14 @@ Visual C++ 2015 Tools for Windows Desktopをインストール&lt;br&gt;
 
 namespace Native
 {
-	//num個のint配列srcから最大値のインデックスと最大値を探す関数です
+	// num個のint配列srcから、最大値とそのインデックスを探す関数です
 	NATIVEFUNC_API void Max(int* src, int num, int* mx, int* mxIndex);
 }
 ```
 
-*NativeFunc.cpp
-```
+* NativeFunc.cppの内容を、以下に置き換えます。
+
+```cpp
 #include &quot;stdafx.h&quot;
 #include &quot;NativeFunc.h&quot;
 
@@ -833,9 +835,10 @@ NATIVEFUNC_API void Native::Max(int* src, int num, int* mx, int* mxIndex)
 
 *ポイントは特にありません。普通にコーディングします。
 
-!!!!ラッパークラス
-*WrapperClass.h
-```
+!!! 【C++/CLRラッパークラスの作成】
+* WrapperClass.hの内容を、以下に置き換えます。
+
+```cpp
 // WrapperClass.h
 
 #pragma once
@@ -852,11 +855,9 @@ namespace Wrapper {
 }
 ```
 
-*WrapperClass.cpp
+* WrapperClass.cppの内容を、以下に置き換えます。
 
-```
-// これは メイン DLL ファイルです。
-
+```cpp
 #include &quot;stdafx.h&quot;
 #include &quot;WrapperClass.h&quot;
 #include &quot;..\NativeFunc\NativeFunc.h&quot;
@@ -875,10 +876,13 @@ void Wrapper::WrapperClass::Max(array&lt;int&gt;^ src, int num, int% mx, int% mx
 }
 ```
 
-*ポイントは、
-**マネージドな変数``array&lt;int&gt;^ ``を、``pin_ptr``で固定して、アンマネージドな変数を扱う関数（``Native::Max``）に渡しています。
-**固定した後は、解除します。（必須！）
-
+@@color:red;
+@@font-weight:bold;
+* ポイント
+** マネージドな変数``array&lt;int&gt;^``を、``pin_ptr``で固定して、&lt;br&gt;アンマネージドな変数を扱う関数（``Native::Max``）にポインタを渡しています
+** 固定した後は、解除します（必須！）
+@@
+@@
 
 !!!C #のコード
 *Form1.cs
