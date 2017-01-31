@@ -604,7 +604,7 @@ http://social.msdn.microsoft.com/Forums/ja/vcgeneralja/thread/26516067-fb42-4939
 ----
 &lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;Programming&quot;&gt;{{$:/core/images/up-arrow}}プログラミングの記事Topへ&lt;/$link&gt;</pre>
 </div>
-<div created="20170114023645045" modified="20170130151234554" tags="ProgCs" title="（02）C#から、C++の関数の実行（簡単な例）" type="text/vnd.tiddlywiki">
+<div created="20170114023645045" modified="20170131130749307" tags="ProgCs" title="（02）C#から、C++の関数の実行（簡単な例）" type="text/vnd.tiddlywiki">
 <pre>Visual Studio Community 2015を使います。&lt;br&gt;
 （Visual Studio C++ 2015 を使えるようにしてください※1）
 
@@ -619,16 +619,14 @@ C++のdllを作る手間が無い分、コード作成は簡単になります�
 !!!【準備】
 * ''C#プロジェクトの新規作成''
 *# ファイル → 新規作成 → プロジェクト → Visual C# → Windows → Windowsフォームアプリケーション
-*#* 例として名前は「test01」としてください
-*# ビルドしておきます&lt;br&gt;&lt;br&gt;
+*#* 例として名前は「test01」としてください&lt;br&gt;&lt;br&gt;
 
 * ''C++/CLRプロジェクトの新規作成''
-*# ソリューション右クリック → 追加 → 新しいプロジェクト → Visual C++（※2） → CLR → クラスライブラリ
-*#* 例として名前は「WrapperClass」としてください
-*# ビルドしておきます&lt;br&gt;&lt;br&gt;
+*# ソリューションエクスプローラーのソリューションを右クリック → 追加 → 新しいプロジェクト → Visual C++（※2） → CLR → クラスライブラリ
+*#* 例として名前は「WrapperClass」としてください&lt;br&gt;&lt;br&gt;
 
 * ''依存関係の設定など''
-*# ソリューション右クリック → プロバティ → プロジェクトの依存関係
+*#  ソリューションエクスプローラーのソリューションを右クリック→ プロバティ → プロジェクトの依存関係
 *#* コンボボックスのtest01を選択 → WrapperClassにチェック
 *# test01の参照設定 右クリック → 参照の追加 → プロジェクト → ソリューション
 *#* WrapperClassにチェック
@@ -636,7 +634,7 @@ C++のdllを作る手間が無い分、コード作成は簡単になります�
 *#* すべてのプロジェクトにチェックがついていることを確認
 *#* DebugとReleaseの両方を確認すること
 
-!!! 【C++/CLRラッパークラスの作成】
+!!! 【C++/CLRラッパークラスのコード】
 *WrapperClass.hの内容を、以下に置き換えます。
 
 ```cpp
@@ -692,7 +690,7 @@ int Wrapper::WrapperClass::MemCopy(array&lt;int&gt;^ src, array&lt;int&gt;^ dst,
 @@
 
 
-!!! 【C#のForm1クラスのコンストラクタ内でラッパークラスを試してみます】
+!!! 【C#のForm1クラスのコンストラクタ内で試してみます】
 
 ```cs
 using System;
@@ -757,44 +755,44 @@ Visual C++ 2015 Tools for Windows Desktopをインストール&lt;br&gt;
 ----
 &lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;Programming&quot;&gt;{{$:/core/images/up-arrow}}プログラミングの記事Topへ&lt;/$link&gt;</pre>
 </div>
-<div created="20170125143915947" modified="20170130151757630" tags="ProgCs" title="（03）C#から、C++の関数の実行（関数）" type="text/vnd.tiddlywiki">
+<div created="20170125143915947" modified="20170131130938766" tags="ProgCs" title="（03）C#から、C++の関数の実行（関数）" type="text/vnd.tiddlywiki">
 <pre>!! __C++の自作関数を、C#で利用します__
-関数は、「配列の最大値を検索し、インデックスと最大値を返す」という機能です。
+関数は、「配列の最大値を検索し、インデックスと最大値を返す」という機能のものです。
 
-手順が少々ややこしくなりますが、基本は[[（02）C#から、C++の関数の実行（簡単な例）]]と変わりません。
+手順は[[（02）C#から、C++の関数の実行（簡単な例）]]と比べてややこしくなりますが、基本は変わりません。
 
 !!! 【準備】
 * ''C#プロジェクトの新規作成''
 *# ファイル → 新規作成 → プロジェクト → Visual C# → Windows → Windowsフォームアプリケーション
 *#* 例として名前は「test02」としてください
 *# 出力先を変更します''``必須！``''
-*#* プロバティ→ビルド→出力パスを、「bin\Debug\」⇒「..\Debug\」、」に、また「bin\Release\」⇒「..\Release\」に変更します
-*#* 今回の例では、C++の出力先に変更してみました
-*# ビルドしておきます&lt;br&gt;&lt;br&gt;
+*#* プロバティ → ビルド → 出力パス → Debugにおいては「bin\Debug\」を「..\Debug\」に、Releaseにおいては「bin\Release\」を「..\Release\」に変更します※1
+*#* 今回の例では、C++の出力先に変更してみました&lt;br&gt;&lt;br&gt;
 
 * ''C++プロジェクトの新規作成''
-*# ソリューション 右クリック → 追加 → 新しいプロジェクト → Visual C++ → Win32 → Win32 プロジェクト
+*#  ソリューションエクスプローラーのソリューションを右クリック → 追加 → 新しいプロジェクト → Visual C++ → Win32 → Win32 プロジェクト
 *#* 例として名前は「NativeFunc」
 *#* アプリケーションの種類は「DLL」
-*#* シンボルのエクスポートにチェック
-*# ビルドしておきます&lt;br&gt;&lt;br&gt;
+*#* シンボルのエクスポートにチェック&lt;br&gt;&lt;br&gt;
 
 * ''C++/CLRラッパークラスの新規作成''
-*# ソリューション右クリック → 追加 → 新しいプロジェクト → Visual C++ → CLR → クラスライブラリ
+*#  ソリューションエクスプローラーのソリューションを右クリック → 追加 → 新しいプロジェクト → Visual C++ → CLR → クラスライブラリ
 *#* 例として名前は「WrapperClass」
 *# WrapperClass 右クリック → リンカー → 入力 →追加の依存ファイル
 *#* $(OutDir)NativeFunc.lib''``必須！``''
-*#* 「すべての構成」にしておくこと
-*# ビルドしておきます&lt;br&gt;&lt;br&gt;
+*#* 「すべての構成」にしておくこと&lt;br&gt;&lt;br&gt;
 
 * ''依存関係の設定など''
-*# ソリューション右クリック → プロバティ → プロジェクト依存関係
+*#  ソリューションエクスプローラーのソリューションを右クリック → プロバティ → プロジェクト依存関係
 *#* コンボボックスのtest02を選択 → WrapperClassにチェック
 *#* コンボボックスのWrapperClassを選択 → NativeFuncにチェック
 *# test02の参照設定 右クリック → 参照の追加
 *#* WrapperClassを追加する
+*# ビルド → 構成マネージャ
+*#* すべてのプロジェクトにチェックがついていることを確認
+*#* DebugとReleaseの両方を確認すること
 
-!!! 【C++の自作関数の作成】
+!!! 【C++自作関数のコード】
 * NativeFunc.hの内容を、以下に置き換えます。
 
 ```cpp
@@ -835,7 +833,7 @@ NATIVEFUNC_API void Native::Max(int* src, int num, int* mx, int* mxIndex)
 
 *ポイントは特にありません。普通にコーディングします。
 
-!!! 【C++/CLRラッパークラスの作成】
+!!! 【C++/CLRラッパークラスのコード】
 * WrapperClass.hの内容を、以下に置き換えます。
 
 ```cpp
@@ -884,8 +882,8 @@ void Wrapper::WrapperClass::Max(array&lt;int&gt;^ src, int num, int% mx, int% mx
 @@
 @@
 
-!!!C #のコード
-*Form1.cs
+!!!【C#のForm1クラスのコンストラクタ内で試してみます】
+*Form1.csの内容を、以下に置き換えます。
 
 ```
 using System;
@@ -924,23 +922,16 @@ namespace test02
 }
 ```
 
-プログラムの動きとしては、
 ``int[] a = { 1, 2, 3, 4, 5, 6, 5, 4, 3, 2 }``
 から最大値と最大値のインデックスを取得し表示します。
+&lt;br&gt;
+&lt;br&gt;
+&lt;br&gt;
+※1&lt;br&gt;
+ｘ64を選択した場合には、変更する必要があります。
 
-!
-※1
-当初、C++やC++/CLIのプロバティ「ビルド後イベント」を駆使していましたが、
-あまり拡張性が無いので、最近はもっぱら「出力先」を変更します。
-
-上の例では、C#の出力先を「..\Debug\」や「..\Release\」にしています。
-これは、C++やC++/CLIのプロバティの変更を減らすためです。
-
-しかし、プログラミングを進めると出力先を複数にしたい状況がでてきます。
-そんな時は、「..\abcdef\Debug\」や「..\abcdef\Release\」などのように出力先を変更します。
-これに伴い、C++やC++/CLIの出力先も変更しなくてはいけません。
-プロジェクト右クリック→プロバティ→全般→出力ディレクトリを、所望のパスに変更することで行えます。
-（例えば、「$(~SolutionDir)$(Configuration)\」⇒「$(~SolutionDir)abcdef\$(Configuration)\」などと変更します）</pre>
+----
+&lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;Programming&quot;&gt;{{$:/core/images/up-arrow}}プログラミングの記事Topへ&lt;/$link&gt;</pre>
 </div>
 <div created="20160821083733011" modified="20160821083733011" title="$:/config/AutoSave">
 <pre>no</pre>
