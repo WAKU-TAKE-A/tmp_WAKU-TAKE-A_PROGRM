@@ -604,9 +604,9 @@ http://social.msdn.microsoft.com/Forums/ja/vcgeneralja/thread/26516067-fb42-4939
 ----
 &lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;Programming&quot;&gt;{{$:/core/images/up-arrow}}プログラミングの記事Topへ&lt;/$link&gt;</pre>
 </div>
-<div created="20170114023645045" modified="20170131130749307" tags="ProgCs" title="（02）C#から、C++の関数の実行（簡単な例）" type="text/vnd.tiddlywiki">
+<div created="20170114023645045" modified="20170131140734303" tags="ProgCs" title="（02）C#から、C++の関数の実行（簡単な例）" type="text/vnd.tiddlywiki">
 <pre>Visual Studio Community 2015を使います。&lt;br&gt;
-（Visual Studio C++ 2015 を使えるようにしてください※1）
+Visual Studio C++ 2015 を使えるようにしてください（※1）。
 
 !! __C#で、C++のstring.hに定義されているmemcpyを使ってみます__
 C++のstring.hに定義されているmemcpyを利用するラッパーを作成します。&lt;br&gt;
@@ -614,7 +614,7 @@ C++のdllを作る手間が無い分、コード作成は簡単になります�
 
 ポイントは、マネージドな配列をマーシャリングする部分です。
 
-下の手順で作成されたソリューションは、[ext[ここに|img/test01.zip]]あります（※1）。参考にしてください。
+下の手順で作成されたソリューションは、[ext[ここに|img/test01.zip]]あります（※2）。参考にしてください。
 
 !!!【準備】
 * ''C#プロジェクトの新規作成''
@@ -734,39 +734,43 @@ namespace test01
 !! __結果__
 実行ファイルは、``.\test01\bin\Debug``と``.\test01\bin\Release``にあります。
 
-処理前、[img[img/Wrapper01.png]]
+処理前、[img[img/test01_01.png]]
 
-処理後、[img[img/Wrapper02.png]]
+処理後、[img[img/test01_02.png]]
 
 C++の関数で値が書き変わっています。
 &lt;br&gt;
 &lt;br&gt;
 &lt;br&gt;
 ※1&lt;br&gt;
-構成マネージャを少しいじっています。（x86以外は削除しました）&lt;br&gt;
-※2&lt;br&gt;
 ファイル → 新規作成 → プロジェクト → Visual C++&lt;br&gt;
 とした時に、&lt;br&gt;
 Visual C++ 2015 Tools for Windows Desktopをインストール&lt;br&gt;
 [img[img/install_cpp.png]]&lt;br&gt;
 と表示される場合は、Visual C++がインストールされていません。&lt;br&gt;
 インストールを実行してください。
+※2&lt;br&gt;
+構成マネージャを少しいじっています。（x86以外は削除しました）&lt;br&gt;
 
 ----
 &lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;Programming&quot;&gt;{{$:/core/images/up-arrow}}プログラミングの記事Topへ&lt;/$link&gt;</pre>
 </div>
-<div created="20170125143915947" modified="20170131130938766" tags="ProgCs" title="（03）C#から、C++の関数の実行（関数）" type="text/vnd.tiddlywiki">
+<div created="20170125143915947" modified="20170131140837874" tags="ProgCs" title="（03）C#から、C++の関数の実行（関数）" type="text/vnd.tiddlywiki">
 <pre>!! __C++の自作関数を、C#で利用します__
 関数は、「配列の最大値を検索し、インデックスと最大値を返す」という機能のものです。
 
 手順は[[（02）C#から、C++の関数の実行（簡単な例）]]と比べてややこしくなりますが、基本は変わりません。
+
+下の手順で作成されたソリューションは、[ext[ここに|img/test02.zip]]あります（※1）。参考にしてください。
 
 !!! 【準備】
 * ''C#プロジェクトの新規作成''
 *# ファイル → 新規作成 → プロジェクト → Visual C# → Windows → Windowsフォームアプリケーション
 *#* 例として名前は「test02」としてください
 *# 出力先を変更します''``必須！``''
-*#* プロバティ → ビルド → 出力パス → Debugにおいては「bin\Debug\」を「..\Debug\」に、Releaseにおいては「bin\Release\」を「..\Release\」に変更します※1
+*#* プロバティ → ビルド → 出力パス（※2）
+*#** Debugにおいては「bin\Debug\」を「..\Debug\」に変更します
+*#** Releaseにおいては「bin\Release\」を「..\Release\」に変更します
 *#* 今回の例では、C++の出力先に変更してみました&lt;br&gt;&lt;br&gt;
 
 * ''C++プロジェクトの新規作成''
@@ -922,13 +926,24 @@ namespace test02
 }
 ```
 
+!! __結果__
 ``int[] a = { 1, 2, 3, 4, 5, 6, 5, 4, 3, 2 }``
 から最大値と最大値のインデックスを取得し表示します。
+
+実行ファイルは、``.\Debug``と``.\Release``にあります。
+
+処理前、[img[img/test02_01.png]]
+
+処理後、[img[img/test02_02.png]]
 &lt;br&gt;
 &lt;br&gt;
 &lt;br&gt;
 ※1&lt;br&gt;
-ｘ64を選択した場合には、変更する必要があります。
+構成マネージャを少しいじっています。（x86以外は削除しました）&lt;br&gt;
+※2&lt;br&gt;
+ｘ64を選択した場合には、変更する必要があります。&lt;br&gt;
+※&lt;br&gt;
+C++自作関数内でブレークポイントを設定したい時は、test02プロジェクトのプロバティ → デバッグ →　ネイティブ コードのデバッグを有効にするにチェックを入れてください（無料でこれができるなんて感動ものです）
 
 ----
 &lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;Programming&quot;&gt;{{$:/core/images/up-arrow}}プログラミングの記事Topへ&lt;/$link&gt;</pre>
@@ -8967,7 +8982,7 @@ namespace test02
 <div created="20160821083712464" modified="20160821083712464" title="$:/state/tabs/controlpanel/toolbars-1345989671">
 <pre>$:/core/ui/ControlPanel/Toolbars/PageControls</pre>
 </div>
-<div list="index Programming （02）C#から、C++の関数の実行（簡単な例） （03）C#から、C++の関数の実行（関数）" title="$:/StoryList">
+<div list="index Programming （03）C#から、C++の関数の実行（関数）" title="$:/StoryList">
 <pre></pre>
 </div>
 <div created="20160821083642472" modified="20160821083642472" title="$:/temp/HidePluginWarning">
