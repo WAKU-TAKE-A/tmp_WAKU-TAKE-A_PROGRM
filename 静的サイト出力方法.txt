@@ -142,26 +142,39 @@ ImageJの記事
 TiddlyWikiの記事
 </h2>
 
-●mobile
+●
+</div>
+
+</p>
+
+</section>
+</body>
+</html>
+の直前に
+
+responsive_ja
+----
 
 <script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
-<!-- mobile -->
-<ins class="adsbygoogle"
-     style="display:inline-block;width:320px;height:50px"
-     data-ad-client="ca-pub-6163695023100481"
-     data-ad-slot="3130037052"></ins>
-<script>
-(adsbygoogle = window.adsbygoogle || []).push({});
-</script>
-
-●responsive
-
-<script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
-<!-- responsive -->
+<!-- responsive_ja -->
 <ins class="adsbygoogle"
      style="display:block"
      data-ad-client="ca-pub-6163695023100481"
      data-ad-slot="5149997050"
+     data-ad-format="auto"></ins>
+<script>
+(adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+
+responsive_en
+----
+
+<script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+<!-- responsive_en -->
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-6163695023100481"
+     data-ad-slot="3267161056"
      data-ad-format="auto"></ins>
 <script>
 (adsbygoogle = window.adsbygoogle || []).push({});
