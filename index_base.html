@@ -582,7 +582,7 @@ http://social.msdn.microsoft.com/Forums/ja/vcgeneralja/thread/26516067-fb42-4939
 ----
 &lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;Programming&quot;&gt;{{$:/core/images/up-arrow}}プログラミングの記事Topへ&lt;/$link&gt;</pre>
 </div>
-<div created="20170114023645045" modified="20170131140734303" tags="ProgCs" title="（02）C#から、C++の関数の実行（簡単な例）" type="text/vnd.tiddlywiki">
+<div created="20170114023645045" modified="20170202150336675" tags="ProgCs" title="（02）C#から、C++の関数の実行（簡単な例）" type="text/vnd.tiddlywiki">
 <pre>Visual Studio Community 2015を使います。&lt;br&gt;
 Visual Studio C++ 2015 を使えるようにしてください（※1）。
 
@@ -616,8 +616,6 @@ C++のdllを作る手間が無い分、コード作成は簡単になります�
 *WrapperClass.hの内容を、以下に置き換えます。
 
 ```cpp
-// memcpyのラッピング（ヘッダ）
-
 #pragma once
 using namespace System;
 
@@ -634,24 +632,22 @@ namespace Wrapper
 *WrapperClass.cppの内容を、以下に置き換えます。
 
 ```cpp
-// memcpyのラッピング（本体）
-
 #include &quot;stdafx.h&quot;
 #include &quot;WrapperClass.h&quot;
 #include &lt;string.h&gt;
 
 int Wrapper::WrapperClass::MemCopy(array&lt;int&gt;^ src, array&lt;int&gt;^ dst, int size)
 {
-	//★ここがポイント
-	//実行中、ガベージコレクションされないように、pin_ptrを使って固定する
+	// ★ここがポイント
+	// 実行中、ガベージコレクションされないように、pin_ptrを使って固定する
 	pin_ptr&lt;int&gt; srcPtr = &amp;src[0];
 	pin_ptr&lt;int&gt; dstPtr = &amp;dst[0];
 
-	//memcpy実行
+	// memcpy実行
 	memcpy(dstPtr, srcPtr, sizeof(int) * size);
 
-	//★ここがポイント
-	//固定解除
+	// ★ここがポイント
+	// 固定解除
 	srcPtr = nullptr;
 	dstPtr = nullptr;
 
@@ -668,7 +664,7 @@ int Wrapper::WrapperClass::MemCopy(array&lt;int&gt;^ src, array&lt;int&gt;^ dst,
 @@
 
 
-!!! 【C#のForm1クラスのコンストラクタ内で試してみます】
+!!! 【C#のForm1クラスで試してみます】
 
 ```cs
 using System;
@@ -733,7 +729,7 @@ Visual C++ 2015 Tools for Windows Desktopをインストール&lt;br&gt;
 ----
 &lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;Programming&quot;&gt;{{$:/core/images/up-arrow}}プログラミングの記事Topへ&lt;/$link&gt;</pre>
 </div>
-<div created="20170125143915947" modified="20170131140837874" tags="ProgCs" title="（03）C#から、C++の関数の実行（関数）" type="text/vnd.tiddlywiki">
+<div created="20170125143915947" modified="20170202150736513" tags="ProgCs" title="（03）C#から、C++の関数の実行（関数）" type="text/vnd.tiddlywiki">
 <pre>!! __C++の自作関数を、C#で利用します__
 関数は、「配列の最大値を検索し、インデックスと最大値を返す」という機能のものです。
 
@@ -749,7 +745,7 @@ Visual C++ 2015 Tools for Windows Desktopをインストール&lt;br&gt;
 *#* プロバティ → ビルド → 出力パス（※2）
 *#** Debugにおいては「bin\Debug\」を「..\Debug\」に変更します
 *#** Releaseにおいては「bin\Release\」を「..\Release\」に変更します
-*#* 今回の例では、C++の出力先に変更してみました&lt;br&gt;&lt;br&gt;
+*#* 今回の例では、C++の出力先と同じになるように変更しました&lt;br&gt;&lt;br&gt;
 
 * ''C++プロジェクトの新規作成''
 *#  ソリューションエクスプローラーのソリューションを右クリック → 追加 → 新しいプロジェクト → Visual C++ → Win32 → Win32 プロジェクト
@@ -819,10 +815,7 @@ NATIVEFUNC_API void Native::Max(int* src, int num, int* mx, int* mxIndex)
 * WrapperClass.hの内容を、以下に置き換えます。
 
 ```cpp
-// WrapperClass.h
-
 #pragma once
-#include &quot;..\NativeFunc\NativeFunc.h&quot;
 using namespace System;
 
 namespace Wrapper {
@@ -844,12 +837,17 @@ namespace Wrapper {
 
 void Wrapper::WrapperClass::Max(array&lt;int&gt;^ src, int num, int% mx, int% mxIndex)
 {
+	// ★ここがポイント
+	// 実行中、ガベージコレクションされないように、pin_ptrを使って固定する
 	pin_ptr&lt;int&gt; psrc = &amp;src[0];
 	pin_ptr&lt;int&gt; pmx = &amp;mx;
 	pin_ptr&lt;int&gt; pMxIndex = &amp;mxIndex;
 
+	// 自作関数実行
 	Native::Max(psrc, num, pmx, pMxIndex);
 
+	// ★ここがポイント
+	// 固定解除
 	psrc = nullptr;
 	pmx = nullptr;
 	pMxIndex = nullptr;
@@ -864,7 +862,7 @@ void Wrapper::WrapperClass::Max(array&lt;int&gt;^ src, int num, int% mx, int% mx
 @@
 @@
 
-!!!【C#のForm1クラスのコンストラクタ内で試してみます】
+!!!【C#のForm1クラスで試してみます】
 *Form1.csの内容を、以下に置き換えます。
 
 ```
@@ -8960,7 +8958,7 @@ C++自作関数内でブレークポイントを設定したい時は、test02�
 <div created="20160821083712464" modified="20160821083712464" title="$:/state/tabs/controlpanel/toolbars-1345989671">
 <pre>$:/core/ui/ControlPanel/Toolbars/PageControls</pre>
 </div>
-<div list="index" title="$:/StoryList">
+<div list="index Programming （03）C#から、C++の関数の実行（関数）" title="$:/StoryList">
 <pre></pre>
 </div>
 <div created="20160821083642472" modified="20160821083642472" title="$:/temp/HidePluginWarning">
