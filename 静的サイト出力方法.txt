@@ -71,7 +71,7 @@ tiddlywiki --build
 
 -----そのあと
 
-●「Tips of ImageJ, TiddlyWiki, Programing and so on」を削除。
+●「. Tips of ImageJ, TiddlyWiki, Programing and so on」を削除。
 
 ●index.htmlの編集。
 ・以下をindex.htmlの<head>の直後に挿入
@@ -143,16 +143,7 @@ TiddlyWikiの記事
 </h2>
 
 ●
-</div>
-
-</p>
-
-</section>
-</body>
-</html>
-の直前に
-
-responsive_ja
+★★★responsive_ja★★★
 ----
 
 <script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
@@ -166,7 +157,7 @@ responsive_ja
 (adsbygoogle = window.adsbygoogle || []).push({});
 </script>
 
-responsive_en
+★★★responsive_en★★★
 ----
 
 <script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
@@ -180,24 +171,3 @@ responsive_en
 (adsbygoogle = window.adsbygoogle || []).push({});
 </script>
 
-●*_en.htmlの修正
-Things to be careful.
-The brief descriptions of plugins.
-Let's try OpenCV from ImageJ.
-Home.
-ImageJ articles.
-HowTo.
-How to install created plugins.
-How to create a jar file for Fiji etc.
-How to use OpenCV from ImageJ Part2.
-How to use OpenCV from ImageJ.
-OCV_WarpAffine
-The class libraries that the prefix word is "WK_RoiMan".
-The class libraries that the prefix word is "OCV_".
-WK_RoiMan_LinearFitting
-WK_HuMoments
-WK_HoughCircles
-OCV_GrabCut
-OCV_ConnectedComponentsWithStats
-Let's check the operation of ExtendedPlugInFilter !
-Contact me.
