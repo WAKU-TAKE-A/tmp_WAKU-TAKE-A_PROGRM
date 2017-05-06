@@ -44,7 +44,7 @@ ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF S
 DAMAGE.
 " />
 <link id="faviconLink" rel="shortcut icon" href="favicon.ico">
-<title>My TiddlyWiki — a non-linear personal web notebook</title>
+<title>My ~TiddlyWiki — a non-linear personal web notebook</title>
 <!--~~ This is a Tiddlywiki file. The points of interest in the file are marked with this pattern ~~--><!--~~ Raw markup ~~-->
 
 </head>
@@ -119,15 +119,25 @@ Error message and password prompt
 
 <p>This <a class="tc-tiddlylink-external" href="http://tiddlywiki.com" rel="noopener noreferrer" target="_blank">TiddlyWiki</a> contains the following tiddlers:</p><p><ul>
 
+<li>$:/config/WikiParserRules/Inline/wikilink</li>
+
 <li>$:/core</li>
 
 <li>$:/DefaultTiddlers</li>
+
+<li>$:/Import</li>
 
 <li>$:/isEncrypted</li>
 
 <li>$:/plugins/tiddlywiki/markdown</li>
 
+<li>$:/state/tab--1963855381</li>
+
+<li>$:/state/tab--2112689675</li>
+
 <li>$:/state/tab-1749438307</li>
+
+<li>$:/state/tab/sidebar--1835078512</li>
 
 <li>$:/StoryList</li>
 
@@ -253,6 +263,8 @@ Error message and password prompt
 
 <li>Re-ImageJで学ぶ！</li>
 
+<li>ReadMe</li>
+
 </ul>
 </p>
 
@@ -263,6 +275,9 @@ Error message and password prompt
 <!--~~ Ordinary tiddlers ~~-->
 
 <div id="storeArea" style="display:none;">
+<div created="20170408072527489" modified="20170408072527489" title="$:/config/WikiParserRules/Inline/wikilink">
+<pre>disable</pre>
+</div>
 <div author="JeremyRuston" core-version="&gt;=5.0.0" dependents="" description="TiddlyWiki5 core" list="readme" plugin-priority="0" plugin-type="plugin" title="$:/core" type="application/json" version="5.1.13">
 <pre>{
     &quot;tiddlers&quot;: {
@@ -7916,6 +7931,16 @@ Error message and password prompt
 GettingStarted
 </pre>
 </div>
+<div plugin-type="import" status="pending" title="$:/Import" type="application/json">
+<pre>{
+    &quot;tiddlers&quot;: {
+        &quot;Untitled&quot;: {
+            &quot;text&quot;: &quot;#&quot;,
+            &quot;title&quot;: &quot;Untitled&quot;
+        }
+    }
+}</pre>
+</div>
 <div title="$:/isEncrypted">
 <pre>no</pre>
 </div>
@@ -8100,10 +8125,19 @@ GettingStarted
     }
 }</pre>
 </div>
-<div created="20160929132838762" modified="20160929132838762" title="$:/state/tab-1749438307">
-<pre>$:/core/ui/ControlPanel/Plugins</pre>
+<div created="20170408072513919" modified="20170408072513919" title="$:/state/tab--1963855381">
+<pre>$:/themes/tiddlywiki/vanilla/themetweaks</pre>
 </div>
-<div list="Re-ImageJで学ぶ！ GettingStarted" title="$:/StoryList">
+<div created="20170408072509540" modified="20170408072509540" title="$:/state/tab--2112689675">
+<pre>$:/core/ui/ControlPanel/Advanced</pre>
+</div>
+<div created="20160929132838762" modified="20170408072522608" title="$:/state/tab-1749438307">
+<pre>$:/core/ui/ControlPanel/Settings</pre>
+</div>
+<div created="20170408072612660" modified="20170408072612660" title="$:/state/tab/sidebar--1835078512">
+<pre>$:/core/ui/SideBar/Recent</pre>
+</div>
+<div list="ReadMe Re-ImageJで学ぶ！ GettingStarted" title="$:/StoryList">
 <pre></pre>
 </div>
 <div plugin-type="info" title="$:/temp/info-plugin" type="application/json">
@@ -8622,6 +8656,52 @@ This plugin contains tools to help slice up long texts into individual tiddlers.
 
 
 
+</pre>
+</div>
+<div created="20170408072053241" modified="20170408072933126" tags="" title="ReadMe" type="text/vnd.tiddlywiki">
+<pre>! 日本語の説明
+以下のバイナリを作成しました。
+
+* for Windows 32bit, Java1.6.0.24
+* for Windows 64bit, Java1.6.0.24
+* for Windows 64bit, Java1.8.0.112
+
+!! OpenCVのダウンロード
+OpenCVのホームページは、大きく変更することがあります。
+
+[[GitHubのOpenCVのページ|https://github.com/opencv/opencv]]
+のreleaseからダウンロードするのが良いかもしれません。
+
+現状、プラグインは3.1をベースに作成していますので、`opencv-3.1.0.exe`をダウンロードしてください。
+
+!! 適切なフォルダへコピー
+* `IJToolsUsingOpenCV_0.9.17.0.zip`
+** 展開して、`OpenCV`と`Waku`フォルダを、ImageJの`plugins`フォルダにコピーしてください。
+
+* `opencv-3.1.0.exe`
+** 展開して、opencv_java310.dllを、`ImageJ.exe`があるフォルダにコピーしてください。もし、ImageJがdllを見つけることができない場合には、[[WK_GetPropertyプラグイン|https://waku-take-a.github.io/WK_GetProperty%25E3%2583%2597%25E3%2583%25A9%25E3%2582%25B0%25E3%2582%25A4%25E3%2583%25B3.html]]を見てください。
+
+! The english description
+I maked the following binaries. 
+
+* for Windows 32bit, Java1.6.0.24
+* for Windows 64bit, Java1.6.0.24
+* for Windows 64bit, Java1.8.0.112
+
+!! Download OpenCV
+The OpenCV homepage may change greatly.
+
+[[OpenCV page of GitHub|https://github.com/opencv/opencv]]
+It may be better to download from the release.
+
+Currently plug-ins are based on 3.1, please download `opencv-3.1.0.exe`.
+
+!! Copy to appropriate folder
+* `IJToolsUsingOpenCV_0.9.17.0.zip`
+** Please expand and copy the `OpenCV` and` Waku` folders to `plugins` folder of ImageJ.
+
+* `opencv-3.1.0.exe`
+** Expand and copy opencv_java310.dll to the folder where `ImageJ.exe`. Please look at [[WK_GetProperty|https://waku-take-a.github.io/WK_GetProperty.html]] if ImageJ can not find the dll.
 </pre>
 </div>
 

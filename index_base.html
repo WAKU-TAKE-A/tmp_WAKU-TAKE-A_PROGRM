@@ -125,6 +125,10 @@ Error message and password prompt
 
 <li>（03）C#から、C++の関数の実行（関数）</li>
 
+<li>（04）C#から、C++の関数の実行（クラス）</li>
+
+<li>（05）C#から、C++の関数の実行（いろいろな例）</li>
+
 <li>$:/config/AutoSave</li>
 
 <li>$:/config/NewJournal/Title</li>
@@ -349,10 +353,6 @@ Error message and password prompt
 
 <li>Dialog Creation Example</li>
 
-<li>Draft of 'How to debug a macro'</li>
-
-<li>Draft of 'Pixel Inspector Built-in Tool'</li>
-
 <li>ExtendedPluginFilterの動作を確認しよう！</li>
 
 <li>How To</li>
@@ -425,6 +425,8 @@ Error message and password prompt
 
 <li>OCV_WarpAffineプラグイン</li>
 
+<li>OCV_Watershedプラグイン</li>
+
 <li>OCVが先頭に付くライブラリ</li>
 
 <li>One dimensional array</li>
@@ -449,9 +451,35 @@ Error message and password prompt
 
 <li>Standard prepared dialogs</li>
 
-<li>Tag</li>
+<li>tab_2_cli</li>
 
-<li>test_adsense</li>
+<li>tab_2_method</li>
+
+<li>tab_3_cli</li>
+
+<li>tab_3_method</li>
+
+<li>tab_4_cli</li>
+
+<li>tab_4_cs</li>
+
+<li>tab_4_method</li>
+
+<li>tab_5_cli</li>
+
+<li>tab_5_method</li>
+
+<li>tab_6_cli</li>
+
+<li>tab_6_method</li>
+
+<li>tab_7_cli</li>
+
+<li>tab_7_cs</li>
+
+<li>tab_7_method</li>
+
+<li>tab_8_method</li>
 
 <li>The brief descriptions of plugins</li>
 
@@ -503,6 +531,8 @@ Error message and password prompt
 
 <li>WK_RoiManが先頭に付くプラグイン</li>
 
+<li>WPFについて</li>
+
 <li>いろいろなリセット</li>
 
 <li>ゼロパディング</li>
@@ -541,8 +571,6 @@ Error message and password prompt
 
 <li>再帰的ファイルリスト取得マクロ</li>
 
-<li>作成したプラグインのインストール方法</li>
-
 <li>作成したプラグインの置き場所</li>
 
 <li>参考になるサイト</li>
@@ -567,40 +595,42 @@ Error message and password prompt
 <!--~~ Ordinary tiddlers ~~-->
 
 <div id="storeArea" style="display:none;">
-<div created="20170112150904595" modified="20170325133752369" tags="ProgCs" title="（01）C#から、C++の関数の実行（概要）" type="text/vnd.tiddlywiki">
-<pre>C#は、GUIの作成や.NET Frameworkを利用したプログラミングにおいて、便利な言語です。&lt;br&gt;
-しかし、処理速度の面でC++に劣ります。
+<div created="20170112150904595" modified="20170415081843063" tags="ProgCs" title="（01）C#から、C++の関数の実行（概要）" type="text/vnd.tiddlywiki">
+<pre>C#は、GUIの作成や.NET Frameworkを利用したプログラミングにおいて、便利な言語です。しかし、処理速度の面でC++に劣ります。
 
 C#からC++の関数を実行することで、この処理速度におけるデメリットを補うことができます。
 
-DllImport属性を使って実行する方法や、C++/CLI（※1）でラッピングする方法などがあります。&lt;br&gt;
-ここでは後者を試してみます。 
+* DllImport属性を使って実行する方法
+* C++/CLI（※1）でラッピングする方法
 
-C++/CLIでラッピングする方法は、C++の基本型（プリミティブ型）だけでなくクラスや構造体（※2）も、C#で利用することができます。&lt;br&gt;
-（DllImport属性では、C++のクラスをやりとりすることは出来ません）
+などがあります。ここでは後者を試してみます。 
 
-やり方としてはC++/CLIのマネージ拡張機能を使って、C#とC++の橋渡し（マーシャリング※3）を行います。&lt;br&gt;
-マネージ拡張機能とは、同じモジュール内でアンマネージ・コード（※4）とマネージ・コードを混在させることを可能にする機能です。
+C++/CLIでラッピングする方法は、C++の基本型（プリミティブ型）だけでなくクラスや構造体（※2）も、C#で利用することができます。（DllImport属性では、C++のクラスをやりとりすることは出来ません）
+
+やり方としては、C++/CLIのマネージ拡張機能を使って、C#とC++の橋渡し（マーシャリング※3）を行います。マネージ拡張機能とは、同じモジュール内でアンマネージ・コード（※4）とマネージ・コードを混在させることを可能にする機能です。
 
 C#からC++を利用するのを前提として話を進めます。
 
-!! __アンマネージコードとマネージコードの違いとCLIによる橋渡しについて__
-C++/CLIは、先ほども述べたように同じモジュール内でアンマネージ・コードとマネージ・コードを混在させることが可能です。&lt;br&gt;
+!! アンマネージコードとマネージコードの違いとC++/CLIによる橋渡しについて
+
+C++/CLIは、先ほども述べたように同じモジュール内でアンマネージ・コードとマネージ・コードを混在させることが可能です。
+
 C#側からは、クラスライブラリとして利用することができます。
 
 [img[img/Wrapper00_03.png]]
 
-しかしここで問題があります。&lt;br&gt;
-C#（マネージ・コード）の変数とC++（アンマネージ・コード）の変数はメモリへの配置が、基本型以外異なっており、単純にC#からC++に渡すことができません。
+しかしここで問題があります。C#（マネージ・コード）の変数とC++（アンマネージ・コード）の変数は、メモリへの配置が基本型以外異なっており、単純にC#からC++に渡すことができません。
 
 [img[img/Wrapper00_01.png]]
 
 そこで基本型以外の変数については、C++/CLIにおいて、「値をコピーする」もしくは「ポインタを駆使する」などの型変換なども同時に行う必要があります。
 
-うまくC++/CLIのラッパーを作成できれば、C#側において、通常の関数を使うようにC++の関数を使うことが可能になります。
+うまくC++/CLIの橋渡しができれば、通常の関数を使うようにC++の関数を、C#側から使うことが可能になります。
 
-!! __ポインタを駆使する方法の概要__
-ヒープ領域の実体部分の構造が同じ変数なら、pin_ptrやGCHandleを利用して、ポインタを抽出してマーシャリングが可能になります。&lt;br&gt;
+!! ポインタを駆使する方法の概要
+
+ヒープ領域の実体部分の構造が同じ変数なら、pin_ptrやGCHandleを利用して、ポインタを抽出してマーシャリングが可能になります。ポインタは、ヒープ領域に確保されたメモリの先頭アドレスです。
+
 「値をコピーする」処理は遅いので、できるだけ「ポインタを駆使する」処理を利用してラッパーを作成します。
 
 [img[img/Wrapper00_02.png]]
@@ -630,37 +660,40 @@ http://social.msdn.microsoft.com/Forums/ja/vcgeneralja/thread/26516067-fb42-4939
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20170114023645045" modified="20170325133808071" tags="ProgCs" title="（02）C#から、C++の関数の実行（簡単な例）" type="text/vnd.tiddlywiki">
-<pre>Visual Studio Community 2015を使います。&lt;br&gt;
-Visual Studio C++ 2015 を使えるようにしてください（※1）。
+<div created="20170114023645045" modified="20170505082915910" tags="ProgCs" title="（02）C#から、C++の関数の実行（簡単な例）" type="text/vnd.tiddlywiki">
+<pre>Visual Studio Community 2015を使います。Visual Studio C++ 2015 を使えるようにしてください（※1）。
 
-!! __C#で、C++のstring.hに定義されているmemcpyを使ってみます__
-C++のstring.hに定義されているmemcpyを利用するラッパーを作成します。&lt;br&gt;
-C++のdllを作る手間が無い分、コード作成は簡単になります。
+!! C#でC++のmemcpy
+
+C++のstring.hに定義されているmemcpyを利用するC++/CLIラッパーを作成します。C++のdllを作る手間が無い分、コード作成は簡単になります。
 
 ポイントは、マネージドな配列をマーシャリングする部分です。
 
-下の手順で作成されたソリューションは、[ext[ここに|img/test01.zip]]あります（※2）。参考にしてください。
+サンプルソリューションを[ext[ここに|img/test01.zip]]置いておきますので、参考にしてください（※2）。
 
-!!!【準備】
+!! 手順
+
+!!!__1. 準備__
+
 * ''C#プロジェクトの新規作成''
 *# ファイル → 新規作成 → プロジェクト → Visual C# → Windows → Windowsフォームアプリケーション
 *#* 例として名前は「test01」としてください&lt;br&gt;&lt;br&gt;
 
-* ''C++/CLRプロジェクトの新規作成''
+* ''C++/CLI(CLR)プロジェクトの新規作成''
 *# ソリューションエクスプローラーのソリューションを右クリック → 追加 → 新しいプロジェクト → Visual C++（※2） → CLR → クラスライブラリ
 *#* 例として名前は「WrapperClass」としてください&lt;br&gt;&lt;br&gt;
 
 * ''依存関係の設定など''
-*#  ソリューションエクスプローラーのソリューションを右クリック→ プロバティ → プロジェクトの依存関係
-*#* コンボボックスのtest01を選択 → WrapperClassにチェック
-*# test01の参照設定 右クリック → 参照の追加 → プロジェクト → ソリューション
-*#* WrapperClassにチェック
+*#  ソリューションエクスプローラーのソリューションを右クリック→ プロジェクトの依存関係
+*#* コンボボックスの「test01」を選択 → 「WrapperClass」にチェック
+*# ソリューションエクスプローラーの「test01」の参照を右クリック → 参照の追加 → プロジェクト → ソリューション
+*#* 「WrapperClass」にチェック
 *# ビルド → 構成マネージャ
 *#* すべてのプロジェクトにチェックがついていることを確認
 *#* DebugとReleaseの両方を確認すること
 
-!!! 【C++/CLRラッパークラスのコード】
+!!!__2. C++/CLI(CLR)ラッパークラスのコード__
+
 *WrapperClass.hの内容を、以下に置き換えます。
 
 ```cpp
@@ -711,8 +744,8 @@ int Wrapper::WrapperClass::MemCopy(array&lt;int&gt;^ src, array&lt;int&gt;^ dst,
 @@
 @@
 
-
-!!! 【C#のForm1クラスで試してみます】
+!!!__2. C#のコード__
+C#のForm1クラスで試します。Form1.csの内容を、以下に置き換えます。
 
 ```cs
 using System;
@@ -753,7 +786,7 @@ namespace test01
 }
 ```
 
-!! __結果__
+!! 結果
 実行ファイルは、``.\test01\bin\Debug``と``.\test01\bin\Release``にあります。
 
 処理前、[img[img/test01_01.png]]
@@ -770,57 +803,67 @@ C++の関数で値が書き変わっています。
 Visual C++ 2015 Tools for Windows Desktopをインストール&lt;br&gt;
 [img[img/install_cpp.png]]&lt;br&gt;
 と表示される場合は、Visual C++がインストールされていません。&lt;br&gt;
-インストールを実行してください。
+インストールを実行してください。&lt;br&gt;
 ※2&lt;br&gt;
-構成マネージャを少しいじっています。（x86以外は削除しました）&lt;br&gt;
+上の手順で作成すると「warning MSB3270」が発生しますが実行可能です。&lt;br&gt;
+警告を出さないようにするには、全てのプロジェクトを「ｘ86」か「ｘ64」で統一します。&lt;br&gt;
+ちなみに本サンプルでは、構成マネージャで「ｘ86」に統一しています。&lt;br&gt;
 
 ----
 {{プログラミングのフッター}}
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20170125143915947" modified="20170325133826729" tags="ProgCs" title="（03）C#から、C++の関数の実行（関数）" type="text/vnd.tiddlywiki">
-<pre>!! __C++の自作関数を、C#で利用します__
-関数は、「配列の最大値を検索し、インデックスと最大値を返す」という機能のものです。
+<div created="20170125143915947" modified="20170504134848045" tags="ProgCs" title="（03）C#から、C++の関数の実行（関数）" type="text/vnd.tiddlywiki">
+<pre>!! C++の関数を、C#で利用します
 
-手順は[[（02）C#から、C++の関数の実行（簡単な例）]]と比べてややこしくなりますが、基本は変わりません。
+C++の関数は例として、「配列の最大値を検索し、インデックスと最大値を返す」というものを作成してみます。
+
+基本の手順は[[（02）C#から、C++の関数の実行（簡単な例）]]と変わりませんが、C++プロジェクトも作成するので少し複雑になります。
 
 下の手順で作成されたソリューションは、[ext[ここに|img/test02.zip]]あります（※1）。参考にしてください。
 
-!!! 【準備】
+!!!__1. 準備__
+
 * ''C#プロジェクトの新規作成''
 *# ファイル → 新規作成 → プロジェクト → Visual C# → Windows → Windowsフォームアプリケーション
-*#* 例として名前は「test02」としてください
-*# 出力先を変更します''``必須！``''
-*#* プロバティ → ビルド → 出力パス（※2）
-*#** Debugにおいては「bin\Debug\」を「..\Debug\」に変更します
-*#** Releaseにおいては「bin\Release\」を「..\Release\」に変更します
-*#* 今回の例では、C++の出力先と同じになるように変更しました&lt;br&gt;&lt;br&gt;
+*#* 例として名前は「test02」とする&lt;br&gt;&lt;br&gt;
 
 * ''C++プロジェクトの新規作成''
-*#  ソリューションエクスプローラーのソリューションを右クリック → 追加 → 新しいプロジェクト → Visual C++ → Win32 → Win32 プロジェクト
+*#  ソリューションエクスプローラーのソリューションを右クリック → 追加 → 新しいプロジェクト → Visual C++ → Win32 プロジェクト
 *#* 例として名前は「NativeFunc」
 *#* アプリケーションの種類は「DLL」
-*#* シンボルのエクスポートにチェック&lt;br&gt;&lt;br&gt;
+*#* シンボルのエクスポートにチェック&lt;br&gt;[img[img/test02_03.jpg]]&lt;br&gt;&lt;br&gt;
 
-* ''C++/CLRラッパークラスの新規作成''
+* ''C++/CLR(CLI)ラッパークラスの新規作成''
 *#  ソリューションエクスプローラーのソリューションを右クリック → 追加 → 新しいプロジェクト → Visual C++ → CLR → クラスライブラリ
 *#* 例として名前は「WrapperClass」
-*# WrapperClass 右クリック → リンカー → 入力 →追加の依存ファイル
-*#* $(OutDir)NativeFunc.lib''``必須！``''
-*#* 「すべての構成」にしておくこと&lt;br&gt;&lt;br&gt;
+*# ソリューションエクスプローラーの「WrapperClass」を右クリック → プロバティ → リンカー → 入力 →追加の依存ファイル
+*#* $(OutDir)NativeFunc.lib
+*#* 「すべての構成」にしておくこと&lt;br&gt;[img[img/test02_04.jpg]]&lt;br&gt;&lt;br&gt;
 
 * ''依存関係の設定など''
-*#  ソリューションエクスプローラーのソリューションを右クリック → プロバティ → プロジェクト依存関係
-*#* コンボボックスのtest02を選択 → WrapperClassにチェック
-*#* コンボボックスのWrapperClassを選択 → NativeFuncにチェック
-*# test02の参照設定 右クリック → 参照の追加
-*#* WrapperClassを追加する
-*# ビルド → 構成マネージャ
-*#* すべてのプロジェクトにチェックがついていることを確認
-*#* DebugとReleaseの両方を確認すること
+*#  ソリューションエクスプローラーのソリューションを右クリック → プロジェクト依存関係
+*#* コンボボックスの「test02」を選択 → 「WrapperClass」にチェック
+*#* コンボボックスの「WrapperClass」を選択 → 「NativeFunc」にチェック&lt;br&gt;[img[img/test02_05.gif]]
+*# ソリューションエクスプローラーの「test02」を左クリック → 参照を右クリック → 参照の追加
+*#* 「WrapperClass」を追加する&lt;br&gt;&lt;br&gt;
 
-!!! 【C++自作関数のコード】
+* ''構成マネージャの設定''
+*#  ビルド → 構成マネージャ
+*#* アクティブ ソリューション プラットフォームをx86に設定する
+*#* 「test02」のプラットフォームのAny CPUをクリック → 新規作成 → 新しいプラットフォームをX86 → OK
+*#* すべてのプロジェクトのビルドにチェックがついていることを確認する
+*#* DebugとReleaseの両方を設定する&lt;br&gt;[img[img/test02_07.jpg]]&lt;br&gt;&lt;br&gt;
+
+* ''C++プロジェクトの出力先の変更''
+*#  ソリューションエクスプローラーの「test02」を右クリック → プロバティ → ビルド → 出力パス（※2）
+*#* Debugにおいては「bin\x86\Debug\」を「..\Debug\」に変更する
+*#* Releaseにおいては「bin\x86\Release\」を「..\Release\」に変更する
+*#* 今回の例では、C++のプロジェクトである「NativeFunc」の出力先と同じになるように変更しました&lt;br&gt;[img[img/test02_06.gif]]&lt;br&gt;&lt;br&gt;
+
+!!! __2. C++のコード__
+
 * NativeFunc.hの内容を、以下に置き換えます。
 
 ```cpp
@@ -861,7 +904,8 @@ NATIVEFUNC_API void Native::Max(int* src, int num, int* mx, int* mxIndex)
 
 *ポイントは特にありません。普通にコーディングします。
 
-!!! 【C++/CLRラッパークラスのコード】
+!!!__3. C++/CLR(CLI)ラッパークラスのコード__
+
 * WrapperClass.hの内容を、以下に置き換えます。
 
 ```cpp
@@ -912,10 +956,11 @@ void Wrapper::WrapperClass::Max(array&lt;int&gt;^ src, int num, int% mx, int% mx
 @@
 @@
 
-!!!【C#のForm1クラスで試してみます】
+!!!__4. C#のコード__
+
 *Form1.csの内容を、以下に置き換えます。
 
-```
+```cs
 using System;
 using System.ComponentModel;
 using System.Data;
@@ -952,7 +997,8 @@ namespace test02
 }
 ```
 
-!! __結果__
+!! 結果
+
 ``int[] a = { 1, 2, 3, 4, 5, 6, 5, 4, 3, 2 }``
 から最大値と最大値のインデックスを取得し表示します。
 
@@ -970,6 +1016,293 @@ namespace test02
 ｘ64を選択した場合には、変更する必要があります。&lt;br&gt;
 ※&lt;br&gt;
 C++自作関数内でブレークポイントを設定したい時は、test02プロジェクトのプロバティ → デバッグ →　ネイティブ コードのデバッグを有効にするにチェックを入れてください（無料でこれができるなんて感動ものです）
+
+----
+{{プログラミングのフッター}}
+
+★★★responsive_ja★★★</pre>
+</div>
+<div created="20170415130227199" modified="20170503150747908" tags="ProgCs" title="（04）C#から、C++の関数の実行（クラス）" type="text/vnd.tiddlywiki">
+<pre>!! C++のクラスを、C#で利用します
+
+「num個のint配列srcから最大値のインデックスと最大値を探すメソッド」という機能のメソッドを含む、「FuncClass」というC++のクラスを、C#から利用します。
+
+「マネージドコードのクラスが、そのメンバにアンマネージドコードのクラスを持つことは許されていない」というルールがあるので、それをどう解決するかがポイントとなります。
+
+!!!__1. 準備__
+C#、C++/CLR（CLI）、C++の各プロジェクトは、[[（03）C#から、C++の関数の実行（関数）]]と同様に作ります。
+
+C#のクラスを「test03」などとした場合は、「test02」の部分を「test03」としてください。
+
+!!!__2. C++のコード__
+
+* NativeFunc.hの内容を、以下に置き換えます。
+
+```cpp
+#ifdef NATIVEFUNC_EXPORTS
+#define NATIVEFUNC_API __declspec(dllexport)
+#else
+#define NATIVEFUNC_API __declspec(dllimport)
+#endif
+
+namespace Native
+{
+	class NATIVEFUNC_API FuncClass
+	{
+	public:
+		// num個のint配列srcから、最大値とそのインデックスを探す関数です
+		void Max(int* src, int num, int* mx, int* mxIndex);
+	};
+}
+```
+
+* NativeFunc.cppの内容を、以下に置き換えます。
+
+```cpp
+#include &quot;stdafx.h&quot;
+#include &quot;NativeFunc.h&quot;
+
+void Native::FuncClass::Max(int* src, int num, int* mx, int* mxIndex)
+{
+	*mx = src[0];
+	*mxIndex = 0;
+
+	for (int i = 0; i &lt; num; i++) {
+		if (src[i] &gt; *mx) {
+			*mxIndex = i;
+			*mx = src[i];
+		}
+	}
+}
+```
+
+* ポイントは特にありません。
+
+!!!__3. C++/CLR(CLI)ラッパークラスのコード__
+
+* WrapperClass.hの内容を、以下に置き換えます。
+
+```cpp
+#pragma once
+#include &quot;..\NativeFunc\NativeFunc.h&quot;
+using namespace System;
+using namespace System::Runtime::InteropServices;
+using namespace System::Collections::Generic;
+
+namespace Wrapper
+{
+	public ref class WrapperClass
+	{
+	private:
+		Native::FuncClass* _na0; //★ここがポイント
+	public:
+		WrapperClass();
+		~WrapperClass();
+		!WrapperClass();
+		void Max(array&lt;int&gt;^ src, int num, int% mx, int% mxIndex);
+	}; //end class
+} //end namespace
+```
+
+* WrapperClass.cppの内容を、以下に置き換えます。
+
+```cpp
+#include &quot;stdafx.h&quot;
+#include &quot;WrapperClass.h&quot;
+
+//★ここがポイント
+Wrapper::WrapperClass::WrapperClass()
+{
+	_na0 = new Native::FuncClass();
+}
+
+//★ここがポイント
+Wrapper::WrapperClass::~WrapperClass()
+{
+	delete _na0; _na0 = nullptr;
+}
+
+//★ここがポイント
+Wrapper::WrapperClass::!WrapperClass()
+{
+	this-&gt;~WrapperClass();
+}
+
+void Wrapper::WrapperClass::Max(array&lt;int&gt;^ src, int num, int% mx, int% mxIndex)
+{
+	// 実行中、ガベージコレクションされないように、pin_ptrを使って固定する
+	pin_ptr&lt;int&gt; p_src = &amp;src[0];
+	pin_ptr&lt;int&gt; p_mx = &amp;mx;
+	pin_ptr&lt;int&gt; p_mxIndex = &amp;mxIndex;
+
+	// 自作関数実行
+	_na0-&gt;Max(p_src, num, p_mx, p_mxIndex);
+
+	// 固定解除
+	p_src = nullptr;
+	p_mx = nullptr;
+	p_mxIndex = nullptr;
+}
+```
+
+@@color:red;
+@@font-weight:bold;
+* ポイント
+** `Native::FuncClass* _na0`で、FuncClassクラスを呼び出します
+*** 「マネージドコードのクラスが、そのメンバにアンマネージドコードのクラスを持つことは許されていない」というルールは、ポインタを利用して回避します
+** コンストラクタ、デストラクタ、ファイナライザを定義します
+*** コンストラクタで、FuncClassクラスのインスタンスを作成します
+*** デストラクタやファイナライザで、インスタンスを破棄します
+*** ちなみに、.NETではデストラクタは必ず呼び出されるとは限りません
+@@
+@@
+
+!!!__4. C#のコード__
+
+*Form1.csの内容を、以下に置き換えます。
+
+```cs
+using System;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Windows.Forms;
+using Wrapper;
+
+namespace test03
+{
+    public partial class Form1 : Form
+    {
+        WrapperClass wr = new WrapperClass(); //WrapperClassのインスタンスを作成
+
+        public Form1()
+        {
+            InitializeComponent();
+
+            int[] src = { 1, 2, 3, 4, 5, 6, 5, 4, 3, 2 };
+            int mx = 0;
+            int mxIndex = 0;
+            int num = 10;
+
+            MessageBox.Show(&quot;int[] a = { 1, 2, 3, 4, 5, 6, 5, 4, 3, 2 }&quot;);
+
+            wr.Max(src, num, ref mx, ref mxIndex); //処理実行
+
+            MessageBox.Show(&quot;Max = &quot; + mx.ToString() + &quot;, MaxIndex=&quot; + mxIndex.ToString());
+
+            Environment.Exit(0);
+        }
+    }
+}
+```
+
+!! 結果
+
+結果は、[[（03）C#から、C++の関数の実行（関数）]]と同じですので省略します。
+
+上の手順で作成されたソリューションは、[ext[ここに|img/test03.zip]]にあります（※1）。参考にしてください。
+&lt;br&gt;
+&lt;br&gt;
+&lt;br&gt;
+※1&lt;br&gt;
+構成マネージャを少しいじっています。（x86以外は削除しました）
+
+----
+{{プログラミングのフッター}}
+
+★★★responsive_ja★★★</pre>
+</div>
+<div created="20170415234414531" modified="20170416132321946" tags="ProgCs" title="（05）C#から、C++の関数の実行（いろいろな例）" type="text/vnd.tiddlywiki">
+<pre>! 概要
+* [[（02）C#から、C++の関数の実行（簡単な例）]]
+* [[（03）C#から、C++の関数の実行（関数）]]
+* [[（04）C#から、C++の関数の実行（クラス）]]
+
+において、C#から、C++の標準関数、自作関数、自作クラスを利用する例を説明しました。
+
+以下の模式図を見てください。C++のクラス「NativeClass」の「NativeFunction」メソッドをC#で利用する例の模式図です。
+
+[img[img/Wrapper04.png]]
+
+ポイントになるのは、
+
+`「様々な引数を、どのようにC#とC++間で橋渡し（マーシャリング）をするのか？」`
+
+です。
+
+! いろいろな例
+
+以下のような引数の橋渡し方法を考えてみます。
+
+# 基本型
+# 基本型のポインタ参照
+# 基本型1次元配列
+# 基本型の配列の配列
+# 構造体型のポインタ参照
+# 構造体型1次元配列
+# 構造体型の配列の配列
+# 文字列型（System::string → char*）
+
+なるべくポインタを駆使することを心がけて、橋渡し方法を考えました。当然、これ以外にもいろいろ方法があると思います。
+
+| !No | !C#での引数 | !C++/CLIでの引数（☆1） | !マーシャリング方法（☆2） | !C++での引数（☆3） |
+| 1 | int op | int op |何もしなくて良い | int op |
+| 2 | ref int op | {{tab_2_cli}} |{{tab_2_method}} | int* ptrOp |
+| 3 | int[] op | {{tab_3_cli}} |{{tab_3_method}} | int* ptrOp |
+| 4 | {{tab_4_cs}} | {{tab_4_cli}} |{{tab_4_method}} | int** ptrOp |
+| 5 | ref WrStruct op | {{tab_5_cli}} |{{tab_5_method}} | Struct* ptrOp |
+| 6 | WrStruct[] op | {{tab_6_cli}} |{{tab_6_method}} | Struct* ptrOp |
+| 7 | {{tab_7_cs}} | {{tab_7_cli}} |{{tab_7_method}} | Struct** ptrOp |
+
+★★★responsive_ja★★★
+
+!!!__注意点__
+
+* 上の表では省略していますが、pin_ptr、GCHandleはロック解除を忘れないでください
+
+```
+pin_ptrの場合、
+    pin_op = nullptr;
+GCHandleの場合、
+    pin_op.Free();
+```
+
+* 配列の配列からポインタを取り出すイメージ。&lt;br&gt;[img[img/DoublePointer01.png]]
+
+* 構造体は、「C++」と「C#／C++/CLI」のパッキングのサイズを一致させることを忘れないようにしてください。
+
+```
+例：
+C++の構造体：
+    #pragma pack(4)
+    typedef struct tagStruct
+    {
+	int a;
+	int b;
+    }Struct;
+    #pragma pack()
+
+C++/CLIの構造体：
+    [StructLayoutAttribute(LayoutKind::Sequential, Pack = 4)]
+    public value struct WrStruct
+    {
+        int a;
+        int b;
+    };
+
+C#の構造体：
+    [StructLayout(LayoutKind.Sequential, Pack = 4)]
+    unsafe public struct WrStruct
+    {
+        public int a;
+        public int b;
+    };
+```
+
+* 配列を要素に持つ構造体を扱う場合は、マーシャリングはさらに難しくなります。
+** 配列を要素に持つ構造体を扱う場合、&lt;br&gt;[[[C++/CLI]配列を含む構造体のpin_ptrによるメモリ受け渡し|http://social.msdn.microsoft.com/Forums/ja/vcgeneralja/thread/26516067-fb42-4939-9aeb-bcf6d62e68da]]&lt;br&gt;を参照してください。&lt;br&gt;C++/CLIでは実現できません。C#のクラスライブラリを作成し、C++/CLIで読み込みます。
 
 ----
 {{プログラミングのフッター}}
@@ -8661,8 +8994,9 @@ C++自作関数内でブレークポイントを設定したい時は、test02�
 <pre>{
     &quot;tiddlers&quot;: {
         &quot;Untitled&quot;: {
-            &quot;text&quot;: &quot;いろいろなリセット&quot;,
-            &quot;title&quot;: &quot;Untitled&quot;
+            &quot;title&quot;: &quot;Untitled&quot;,
+            &quot;text&quot;: &quot;いろいろな例&quot;,
+            &quot;type&quot;: &quot;text/plain&quot;
         }
     }
 }</pre>
@@ -9010,7 +9344,7 @@ C++自作関数内でブレークポイントを設定したい時は、test02�
 <div created="20160821083712464" modified="20160821083712464" title="$:/state/tabs/controlpanel/toolbars-1345989671">
 <pre>$:/core/ui/ControlPanel/Toolbars/PageControls</pre>
 </div>
-<div list="プログラミングのフッター index index_en" title="$:/StoryList">
+<div list="index Programming （02）C#から、C++の関数の実行（簡単な例）" title="$:/StoryList">
 <pre></pre>
 </div>
 <div created="20160821083642472" modified="20160821083642472" title="$:/temp/HidePluginWarning">
@@ -9363,7 +9697,7 @@ This plugin contains tools to help slice up long texts into individual tiddlers.
 <div author="JeremyRuston" core-version="&gt;=5.0.0" created="20160821083617117" dependents="" description="Basic theme" modified="20160821083617117" name="Vanilla" original-plugin-type="theme" original-tags="" original-title="$:/themes/tiddlywiki/vanilla" original-type="application/json" server-url="http://tiddlywiki.com/library/v5.1.13/index.html" tags="$:/tags/RemoteAssetInfo" title="$:/temp/RemoteAssetInfo/http://tiddlywiki.com/library/v5.1.13/index.html/$:/themes/tiddlywiki/vanilla" type="text/vnd.tiddlywiki" version="5.1.13">
 <pre></pre>
 </div>
-<div created="20160902230015101" modified="20170325133620389" title="$:/temp/search">
+<div created="20160902230015101" modified="20170430141026464" title="$:/temp/search">
 <pre></pre>
 </div>
 <div created="20170120141025428" modified="20170120141025428" tags="$:/tags/ServerConnection" title="$:/temp/ServerConnection/http://tiddlywiki.com/library/v5.1.13/index.html" url="http://tiddlywiki.com/library/v5.1.13/index.html">
@@ -9704,55 +10038,6 @@ Let's keep in mind how to create a Dialog in the ImageJ API (Java) as well.
 ★★★responsive_en★★★
 </pre>
 </div>
-<div created="20170301111110530" modified="20170301111110530" title="Draft of 'How to debug a macro'">
-<pre>When you get used to building macros, you will begin to create complex macros that use if statements, for statements, and so on.
-
-Then, in most cases, a bug occurs. This cause investigation can be done efficiently by using the Debug menu.
-
-! Debug menu
-
-;Debug Macro
-:Start Debug mode. The first line is highlighted and the &quot;Debug&quot; window is launched. I do not know what timing, but the window may not start. Executing Step may start it. When it is impossible for any reason, I restart &quot;ImageJ&quot;.&lt;br&gt;[img[img/debug_macro_01.jpg]]
-;Step
-:The next line is executed. The highlight also moves to the next line.
-;Trace
-:While the &quot;Debug&quot; window is updated, it will run to the end.
-;Fast Trace
-:Trace's fast version.
-;Run
-:I will carry it to the end. The &quot;Debug&quot; window will not be updated.
-;Run to Insertion Point
-:Execute up to the line just before the line clicked with the mouse. 
-;Abort
-:Exit the debug mode.
-
-----
-{{The footer of ImageJ}}
-★★★responsive_en★★★</pre>
-</div>
-<div created="20170312212050991" draft.of="Pixel Inspector Built-in Tool" draft.title="Pixel Inspector Built-in Tool" modified="20170318224741941" tags="" title="Draft of 'Pixel Inspector Built-in Tool'" type="text/vnd.tiddlywiki">
-<pre>[[Pixel Inspection Tool|https://imagej.nih.gov/ij/plugins/pixel-tool/index.html]]
-
-I thought that I wanted this function long ago.&lt;br&gt;
-After &quot;ImageJ 1.46h&quot;, it seems to be used as standard.
-
-Plugin ⇒ Macro ⇒ StartupMacros ...&lt;br&gt;
-It can be used by adding the following.
-
-```java
-Macro &quot;Pixel inspector built-in tool&quot; {}
-```
-
-When &quot;ImageJ&quot; is restarted, the buttons written as &quot;PX&quot; is increased.&lt;br&gt;
-It may not be a well-known function.
-
-[img[img/pixel-inspector.jpg]]
-
-----
-&lt;$link to=&quot;index_en&quot;&gt;{{$:/core/images/home-button}}Home&lt;/$link&gt;
-
-★★★responsive_en★★★</pre>
-</div>
 <div created="20160626132343935" modified="20170325124220526" title="ExtendedPluginFilterの動作を確認しよう！" type="text/vnd.tiddlywiki">
 <pre>ExtendedPluginFilterは、ImageJにおいて非常に重要なインターフェースです。&lt;br&gt;
 他にもインターフェースはありますが、とりあえずこれを覚えておけば、他のものは推測できると思います。&lt;br&gt;
@@ -9982,13 +10267,13 @@ Sample programs and the sample image are located in the following.
 
 ★★★responsive_en★★★</pre>
 </div>
-<div created="20170120142107794" modified="20170215133737398" title="HowTo" type="text/vnd.tiddlywiki">
+<div created="20170120142107794" modified="20170328105904925" title="HowTo" type="text/vnd.tiddlywiki">
 <pre>* [[ImageJからOpenCVを利用する方法について]]
 * [[ImageJからOpenCVを利用する方法について Part2]]
 * [[ExtendedPluginFilterの動作を確認しよう！]]
+* [[作成したプラグインの置き場所]]
 * [[画像データの変換例]]
 * [[画像データの変換例2]]
-* [[作成したプラグインのインストール方法]]
 * [[jarファイルの作り方（例えばFiji用）]]</pre>
 </div>
 <div created="20160607101906843" list="" modified="20170325123902936" tags="" title="ImageJ" type="text/vnd.tiddlywiki">
@@ -10846,7 +11131,7 @@ Because red lines is drawn, the work becomes easy.
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20170123204815220" modified="20170325134208711" title="OCV_WarpAffine" type="text/vnd.tiddlywiki">
+<div created="20170123204815220" modified="20170410131557718" title="OCV_WarpAffine" type="text/vnd.tiddlywiki">
 <pre>!! __ A brief Description__
 Applies an affine transformation to an image using 2×3 matrix,
 
@@ -10864,21 +11149,25 @@ It's as follows as related plugins.
 !! __ Sample__
 The sample was prepared. Please try it in the following procedures.
 
-OCV_WarpAffine and OCV_InvertAffineTransform read data of ResultsTable as character string, and convert into numerical values.&lt;br&gt;
-Quotation marks that are ``&quot;`` and ``'`` are ignored.
-
 * Download the zip file from [[here|https://github.com/WAKU-TAKE-A/IJSampleProgram/blob/master/Sample_Affine.zip]].
 * Unzip the file.
-* Open ``src.png``, ``RoiSet.zip`` and ``Affine_Macro.txt``.
+* Open ``src.png``, ``RoiSet.zip`` and ``Affine_Macro.txt`` with &quot;File -&gt; Open&quot;.
 * Run ``OCV__LoadLibrary``.
-* Run ``Affine_Macro.txt``. (Macros -&gt; Run Macro)
+* Run ``Affine_Macro.txt`` with Macros -&gt; Run Macro.
+
+The two ROIs that are in RoiManager, It is position data of three points of the original image and corresponding three points after affine transformation.
+
+[img[https://waku-take-a.github.io/img/RoiSet01.png]]
+
+OCV_WarpAffine and OCV_InvertAffineTransform read data of ResultsTable as character string, and convert into numerical values.&lt;br&gt;
+Quotation marks that are ``&quot;`` and ``'`` are ignored.
 
 ----
 {{The footer of ImageJ}}
 
 ★★★responsive_en★★★</pre>
 </div>
-<div created="20170121065458268" modified="20170325124558160" title="OCV_WarpAffineプラグイン">
+<div created="20170121065458268" modified="20170430140804029" title="OCV_WarpAffineプラグイン">
 <pre>!! __簡単な説明__
 計算で導出した、もしくはファイルから読み込んだ2×3行列でアフィン変換します。
 
@@ -10895,13 +11184,52 @@ dst(x,y) = src(M&lt;sub&gt;11&lt;/sub&gt;x + M&lt;sub&gt;12&lt;/sub&gt;y + M&lt;
 
 !! __サンプル__
 サンプルマクロを用意しました。以下の手順で試してください。  
-``OCV_WarpAffine``や``OCV_InvertAffineTransform``は、ResultsTableのデータを文字列として読み込み数値に変換します。その際に、``&quot;``や``'``がある場合は無視して取り込みます。
 
 * [[こちら|https://github.com/WAKU-TAKE-A/IJSampleProgram/blob/master/Sample_Affine.zip]]からzipファイルをダウンロードしてください。
 * 全て展開します。
-* ``src.pngとRoiSet.zip``と``Affine_Macro.txt``を開きます。
+* ``src.pngとRoiSet.zip``と``Affine_Macro.txt``、「File -&gt; Open」で開きます。
 * ``OCV__LoadLibrary``を実行します。
-* ``Affine_Macro.txt``を実行（Macros -&gt; Run Macro）してください。
+* ``Affine_Macro.txt``を、「Macros -&gt; Run Macro」で実行してください。
+
+RoiManagerに入っている2つのROIは、元画像の3点と、アフィン変換後の対応する3点の位置データです。
+
+[img[https://waku-take-a.github.io/img/RoiSet01.png]]
+
+``OCV_WarpAffine``や``OCV_InvertAffineTransform``は、ResultsTableのデータを文字列として読み込み数値に変換します。&lt;br&gt;
+その際に、``&quot;``や``'``がある場合は無視して取り込みます。
+
+----
+{{ImageJのフッター}}
+
+★★★responsive_ja★★★</pre>
+</div>
+<div created="20170425121638797" modified="20170430133016508" tags="" title="OCV_Watershedプラグイン" type="text/vnd.tiddlywiki">
+<pre>原理の説明、サンプルマクロの画像と画像処理アルゴリズムは、[[Image Segmentation with Watershed Algorithm|http://docs.opencv.org/3.1.0/d3/db4/tutorial_py_watershed.html]]を参考※1にしています。
+
+!! __「Watershedアルゴリズム」の原理の説明__
+グレースケール画像は、高輝度ピクセルは山頂や丘を、低輝度ピクセルは谷を、示す地形図として見ることができます。
+
+孤立したすべての谷（領域の最小輝度ピクセル）に異なる色の水（ラベル）を塗りつぶし始めます。近くの山（勾配）に応じて、水位が上がるにつれて、異なる色の異なる谷の水が合流し始めます。それを避けるために、水が合流する場所に壁を作ります。
+
+すべてのピークが水面に達するまで、壁を埋める作業を続けます。作成した壁によって地形図（画像）を分割することができます。これが「Watershedアルゴリズム」です。（[[the CMM Homepage|http://cmm.ensmp.fr/~beucher/wtshed.html]]のアニメーションGIFを見ると理解しやすいと思います。）
+
+ただし、画像内のノイズやその他の不規則性により、セグメント化が失敗する場合（過分割など）があります。 
+
+そこで、OpenCVはマーカーベースの「Watershedアルゴリズム」を実装しています。マーカーは、すべての谷の位置がマージされるかどうかを指定します。
+
+具体的には、それぞれの谷に異なるラベルを与えます。フォアグラウンドであると確定している各領域と、背景であると確定している領域にラベルを付けます。そして、不確定な領域を0でラベル付けします。OpenCVの「Watershedアルゴリズム」を適用すると、マーカーは与えられたラベルで更新され、オブジェクトの境界は-1の値になります。
+
+!! __サンプル__
+サンプルマクロを用意しました。以下の手順で試してください。
+
+* [[こちら|https://github.com/WAKU-TAKE-A/IJSampleProgram/blob/master/Sample_OCV_Watershed.zip]]からzipファイルをダウンロードしてください。
+* 全て展開します。
+* `water_coins.png`と`OCV_Watershed_Macro.txt`、「File -&gt; Open」で開きます。
+* `OCV__LoadLibrary`を実行します。
+* `OCV_Watershed_Macro.txt`を、「Macros -&gt; Run Macro」で実行してください。
+
+※1&lt;br&gt;
+というか、ほぼコピーです。
 
 ----
 {{ImageJのフッター}}
@@ -10968,7 +11296,7 @@ macro &quot;Pixel Inspector Built-in Tool&quot; {}
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20170312212050991" modified="20170312212906123" tags="" title="Pixel Inspector Built-in Tool" type="text/vnd.tiddlywiki">
+<div created="20170312212050991" modified="20170430140847042" tags="" title="Pixel Inspector Built-in Tool" type="text/vnd.tiddlywiki">
 <pre>[[Pixel Inspection Tool|https://imagej.nih.gov/ij/plugins/pixel-tool/index.html]]
 
 I thought that I wanted this function long ago.&lt;br&gt;
@@ -10991,7 +11319,7 @@ It may not be a well-known function.
 
 ★★★responsive_en★★★</pre>
 </div>
-<div created="20161228155726526" modified="20170118135046920" title="Programming" type="text/vnd.tiddlywiki">
+<div created="20161228155726526" modified="20170505082355076" title="Programming" type="text/vnd.tiddlywiki">
 <pre>ここでは、プログラミングに関する記事をとりとめなく書いていこうと思います。
 
 !! __C#関連__
@@ -11299,19 +11627,73 @@ write.cl(b,header=FALSE)とすればオブジェクトbをヘッダーなしで�
 
 ★★★responsive_en★★★</pre>
 </div>
-<div created="20160726134005400" modified="20160726134055269" tags="$:/tags/SideBar" title="Tag">
-<pre>&lt;$list filter={{$:/core/Filters/AllTags!!filter}}&gt;
-
-&lt;$transclude tiddler=&quot;$:/core/ui/TagTemplate&quot;/&gt;
-
-&lt;/$list&gt;
-
-&lt;hr class=&quot;tc-untagged-separator&quot;&gt;
-
-{{$:/core/ui/UntaggedTemplate}}</pre>
+<div created="20170416021325436" modified="20170416100206950" tags="" title="tab_2_cli" type="text/vnd.tiddlywiki">
+<pre>int% op</pre>
 </div>
-<div created="20170118132846193" modified="20170118133022663" tags="" title="test_adsense" type="text/vnd.tiddlywiki">
-<pre>test</pre>
+<div created="20170416021519183" modified="20170416100146446" tags="" title="tab_2_method" type="text/vnd.tiddlywiki">
+<pre>pin_ptr&amp;lt;int&amp;gt; ptrOp = &amp;op;</pre>
+</div>
+<div created="20170416022815023" modified="20170416100308545" tags="" title="tab_3_cli" type="text/vnd.tiddlywiki">
+<pre>array&amp;lt;int&amp;gt;^ op</pre>
+</div>
+<div created="20170416022603047" modified="20170416100241846" tags="" title="tab_3_method" type="text/vnd.tiddlywiki">
+<pre>pin_ptr&amp;lt;int&amp;gt; ptrOp = &amp;op[0];</pre>
+</div>
+<div created="20170416023127030" modified="20170416100353767" tags="" title="tab_4_cli" type="text/vnd.tiddlywiki">
+<pre>List&amp;lt;array&amp;lt;int&amp;gt;^&amp;gt;^ op</pre>
+</div>
+<div created="20170416094410652" modified="20170416100417179" tags="" title="tab_4_cs" type="text/vnd.tiddlywiki">
+<pre>List&amp;lt;int[]&amp;gt; op</pre>
+</div>
+<div created="20170416023233465" modified="20170416102920130" tags="" title="tab_4_method" type="text/vnd.tiddlywiki">
+<pre>int num = op-&gt;Count;&lt;br&gt;
+array&amp;lt;GCHandle&amp;gt;^ pin_op =&lt;br&gt;
+&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;gcnew array&amp;lt;GCHandle&amp;gt;(num);&lt;br&gt;
+int** ptrOp = new int*[num];&lt;br&gt;&lt;br&gt;
+for (int i = 0; i &lt; num; i++)&lt;br&gt;
+{&lt;br&gt;
+&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;pin_op[i] =&lt;br&gt;
+&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;GCHandle::Alloc(op[i], GCHandleType::Pinned);&lt;br&gt;
+&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;ptrOp[i] =&lt;br&gt;
+&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;(int*)pin_op[i].AddrOfPinnedObject().ToPointer();&lt;br&gt;
+}</pre>
+</div>
+<div created="20170416094959438" modified="20170416100733214" tags="" title="tab_5_cli" type="text/vnd.tiddlywiki">
+<pre>WrStruct% op</pre>
+</div>
+<div created="20170416095051777" modified="20170416100806059" tags="" title="tab_5_method" type="text/vnd.tiddlywiki">
+<pre>pin_ptr&amp;lt;WrStruct&amp;gt; pin_op = &amp;op;&lt;br&gt;
+Struct* ptrOp = reinterpret_cast&amp;lt;Struct*&amp;gt;(pin_op);</pre>
+</div>
+<div created="20170416095540224" modified="20170416100018545" tags="" title="tab_6_cli" type="text/vnd.tiddlywiki">
+<pre>array &amp;lt;WrStruct&amp;gt;^ op</pre>
+</div>
+<div created="20170416102221778" modified="20170416102318157" tags="" title="tab_6_method" type="text/vnd.tiddlywiki">
+<pre>pin_ptr&amp;lt;WrStruct&amp;gt; pin_op = &amp;op[0];&lt;br&gt;
+Struct* ptrOp = reinterpret_cast&amp;lt;Struct*&amp;gt;(pin_op);</pre>
+</div>
+<div created="20170416101212367" modified="20170416101253687" tags="" title="tab_7_cli" type="text/vnd.tiddlywiki">
+<pre>List&amp;lt;array&amp;lt;WrStruct&amp;gt;^&amp;gt;^ op</pre>
+</div>
+<div created="20170416101116817" modified="20170416101147618" tags="" title="tab_7_cs" type="text/vnd.tiddlywiki">
+<pre>List&amp;lt;WrStruct[]&amp;gt; op</pre>
+</div>
+<div created="20170416101811038" modified="20170416104033202" tags="" title="tab_7_method" type="text/vnd.tiddlywiki">
+<pre>int num = op-&gt;Count;&lt;br&gt;
+array&amp;lt;GCHandle&amp;gt;^ pin_op = &lt;br&gt;
+&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;gcnew array&amp;lt;GCHandle&amp;gt;(num);&lt;br&gt;
+Struct** ptrOp = new Struct*[num];&lt;br&gt;&lt;br&gt;
+for (int i = 0; i &lt; num; i++)&lt;br&gt;
+{&lt;br&gt;
+&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;pin_op[i] =&lt;br&gt;
+&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;GCHandle::Alloc(op[i], GCHandleType::Pinned);&lt;br&gt;
+&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;ptrOp[i] =&lt;br&gt;
+&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;(Struct*)pin_op[i].AddrOfPinnedObject().ToPointer();&lt;br&gt;
+}</pre>
+</div>
+<div created="20170416102748069" modified="20170416102822343" tags="" title="tab_8_method" type="text/vnd.tiddlywiki">
+<pre>char* ptrOp =&lt;br&gt;
+&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;(char*)Marshal::StringToHGlobalAnsi(op).ToPointer();</pre>
 </div>
 <div created="20170122134437778" modified="20170320130804564" title="The brief descriptions of plugins" type="text/vnd.tiddlywiki">
 <pre>* [[Class libraries that the prefix word is &quot;OCV_&quot;]]
@@ -11770,6 +12152,73 @@ RoiManagerに登録されているROIから座標を抽出し、最小二乗法�
 
 ★★★responsive_ja★★★</pre>
 </div>
+<div created="20170406150048487" modified="20170406150611568" tags="" title="WPFについて" type="text/vnd.tiddlywiki">
+<pre>&gt; Windows Presentation Foundation (WPF) はマイクロソフトが開発した、.NET Framework 3.0以降に含まれるユーザインタフェースサブシステムである。
+&gt; [[Wikipediaより|https://ja.wikipedia.org/wiki/Windows_Presentation_Foundation]]
+
+[[Windows Forms|https://ja.wikipedia.org/wiki/Windows_Forms]]と比較しながら、特徴を見ていきます。
+
+! グラフィックス
+; 「WPF」は、`Direct3D`
+; * GPUアクセラレーションの活用が可能です。
+: * 3Dモデルのレンダリングをサポートします。
+: * 時間ベースのアニメーションをサポートします。
+: * 単位は、DIP（デバイス非依存ピクセル、”論理”インチの1/96と定義）。
+
+; 「Windows Forms」は、`GDI/GDI+`
+: * GPUアクセラレーションの活用はできません。
+: * 3Dモデルのレンダリングをサポートしていません。
+: * アニメーションは苦手です。
+: * 単位はピクセル。※1
+
+! ユーザインタフェースの作成
+; 「WPF」は、`XAML`
+: * XMLベースのマークアップ言語で記述します。
+: * `XAML デザイナー`もありますが、記述は多かれ少なかれ必要です。
+
+; 「Windows Forms」は、`Windows フォーム デザイナー（以下デザイナー）`
+: * デザイナーでほぼ完結します。
+: * 初心者に優しいです。
+
+! プログラミングについて
+; 「WPF」のコードビハインド※2
+: * xamlファイル（ユーザインターフェイス部分、以下UI部分） ＋ 分離コード（ロジック部分、xaml.csファイル）。
+: * 分離コードを多用すると、テストやリファクタリングが困難になりがちです。
+: * 更にMVVMパターン（Model-View-ViewModel）を使うことが多いです。
+: * データバインディングなど、便利な機能が用意されています。
+
+; 「Windows Forms」のコードビハインド
+: * designer.csファイル（UI部分） ＋ 分離コード（ロジック部分、対になるcsファイル）。
+: * 分離コードを多用することが多く、大規模なプログラムになるとテストやリファクタリングが困難になりがちです。
+
+! 考察
+!!! 「WPF」のメリット
+
+* UIリッチなアプリケーションが作成可能。
+* アニメーションや3Dの活用が可能。
+
+以下、MVVMパターン必須
+
+* UI部分、ロジック部分を別々のメンバーで開発することが容易。
+* UI（View）からの操作無しに、ViewModel内のメンバを呼び出すことが可能なので、UI部分を除いてテスト可能。
+
+!!! 「WPF」のデメリット
+
+* 初心者に敷居が高い。
+* アプリケーションの規模が小さい場合には、「Windows Forms」より余計に時間がかかる。
+
+「WPF」を採用する場合、MVVMパターンも採用する方がメリットがあると思います。
+
+あと、アプリケーションの規模、納期によっては、「Windows Forms」の方が良い場合もあると思います。
+
+※1&lt;br&gt;
+単位がピクセルだと、画像処理などのアプリケーションにおいては、分かりやすいです。&lt;br&gt;
+※2&lt;br&gt;
+コードビハインドとは、ユーザインターフェイス部分とロジック部分を分離する技術です。&lt;br&gt;
+（[[Wikitionaryより|https://en.wiktionary.org/wiki/code-behind]]）
+C#においてロジック部分は、パーシャルクラスを利用します。&lt;br&gt;
+</pre>
+</div>
 <div created="20160705133407647" modified="20170302141904741" title="いろいろなリセット" type="text/vnd.tiddlywiki">
 <pre>リセットに関しては、統一された記述がないので、はっきり言って覚えきれません。
 
@@ -11899,12 +12348,13 @@ setBatchMode(&quot;exit and display&quot;); //バッチモードをOFFにして�
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20170120142416358" modified="20170215133821527" title="プラグインの簡単な説明" type="text/vnd.tiddlywiki">
+<div created="20170120142416358" modified="20170425121724704" title="プラグインの簡単な説明" type="text/vnd.tiddlywiki">
 <pre>* [[OCVが先頭に付くライブラリ]]
 * [[WK_RoiManが先頭に付くプラグイン]]
 * [[OCV_ConnectedComponentsWithStatsプラグイン]]
 * [[OCV_GrabCutプラグイン]]
 * [[OCV_WarpAffineプラグイン]]
+* [[OCV_Watershedプラグイン]]
 * [[WK_GetPropertyプラグイン]]
 * [[WK_HoughCirclesプラグイン]]
 * [[WK_HuMomentsプラグイン]]
@@ -12154,40 +12604,6 @@ dir = getDirectory(&quot;select dir&quot;);
 lst_fnms = getFileListRecursively(dir, lst_fnms);
 Array.show(lst_fnms);
 ```
-
-----
-{{ImageJのフッター}}
-
-★★★responsive_ja★★★</pre>
-</div>
-<div created="20170120163448460" modified="20170325124308688" title="作成したプラグインのインストール方法" type="text/vnd.tiddlywiki">
-<pre>作成したプラグインや参照するライブラリは、&quot;ImageJ&quot;の適切なフォルダにコピーする必要があります。
-
-;作成したプラグイン
-:・classファイル（プラグインのバイナリー）や、jarアーカイブファイル（classファイルなどを一つにまとめたファイル）です
-:・pluginsフォルダ内（サブディレクトリでも構わない）に設置します
-;参照するライブラリであるjarアーカイブファイル
-:・opencv-***.jarなど
-:・pluginsフォルダ直下（サブディレクトリはだめ）に設置します
-;参照するdllファイル
-:・opencv_java***.dllなど
-:・&quot;ImageJ&quot;のルートフォルダに設置します
-
-ImageJ&quot;のルートフォルダに&quot;ImageJ.cfg&quot;があります。この中に、起動時の設定が書かれています。
-
-```
-.
-jre\bin\javaw.exe
--Xmx2993m -cp ij.jar ij.ImageJ
-```
-
-1行目は、作業フォルダの設定&lt;br&gt;
-2行目は、使用するJavaの設定（上の場合は、&quot;ImageJ&quot;フォルダにバンドルされたJavaを使うことを示しています）&lt;br&gt;
-3行目は、さまざまなオプション設定
-
-``-cp``はクラスパスの設定です。ここに、jarファイルのパスを追加すれば良いような気がしますが、うまくいきません。&lt;br&gt;
-調べたところ、複数設定することは出来ないようです。残念。&lt;br&gt;
-（[[参考情報|http://imagej.1557.x6.nabble.com/Launcher-problem-td5006499.html]]）
 
 ----
 {{ImageJのフッター}}
