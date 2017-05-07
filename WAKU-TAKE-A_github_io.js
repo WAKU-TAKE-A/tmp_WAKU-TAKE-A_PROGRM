@@ -78,11 +78,14 @@ WSHShell.Popup("TiddlyWiki.html_1", 0, "WaitPopup", 0);
 GrepReplace('<h2 class=\"tc-title\">TiddlyWiki</h2>', '<h2 class=\"tc-title\">TiddlyWikiの記事</h2>', 'TiddlyWiki.html', 'C:\\Users\\nishida\\Desktop\\GIT\\WAKU-TAKE-A.github.io', 287548, 99);
 WSHShell.Popup("TiddlyWiki.html_2", 0, "WaitPopup", 0);
 
+// Adsense
 GrepReplace('★★★responsive_ja★★★', '<script async src=\"//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js\"></script><!-- responsive_ja --><ins class=\"adsbygoogle\"     style=\"display:block\"     data-ad-client=\"ca-pub-6163695023100481\"     data-ad-slot=\"5149997050\"     data-ad-format=\"auto\"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script>', '*.html', 'C:\\Users\\nishida\\Desktop\\GIT\\WAKU-TAKE-A.github.io', 287548, 99);
 WSHShell.Popup("responsive_ja", 0, "WaitPopup", 0);
 
 GrepReplace('★★★responsive_en★★★', '<script async src=\"//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js\"></script><!-- responsive_en --><ins class=\"adsbygoogle\"     style=\"display:block\"     data-ad-client=\"ca-pub-6163695023100481\"     data-ad-slot=\"3267161056\"     data-ad-format=\"auto\"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script>', '*.html', 'C:\\Users\\nishida\\Desktop\\GIT\\WAKU-TAKE-A.github.io', 287548, 99);
 WSHShell.Popup("responsive_en", 0, "WaitPopup", 0);
 
+// Subtitle
+GrepReplace(' \d+?th [A-Za-z]+? 20\d+? at \d+?:\d+?.m', 'Tips of ImageJ, TiddlyWiki, and so on', 'index*.html', 'C:\\Users\\nishida\\Desktop\\GIT\\WAKU-TAKE-A.github.io', 287548, 99);
 WSHShell.Popup("Finish!", 0, "WaitPopup", 0);
 
