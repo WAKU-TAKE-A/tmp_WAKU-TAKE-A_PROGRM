@@ -535,6 +535,8 @@ Error message and password prompt
 
 <li>いろいろなリセット</li>
 
+<li>サンプルプログラムにおける警告について</li>
+
 <li>ゼロパディング</li>
 
 <li>ダイアログ作成の例</li>
@@ -660,16 +662,16 @@ http://social.msdn.microsoft.com/Forums/ja/vcgeneralja/thread/26516067-fb42-4939
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20170114023645045" modified="20170505082915910" tags="ProgCs" title="（02）C#から、C++の関数の実行（簡単な例）" type="text/vnd.tiddlywiki">
+<div created="20170114023645045" modified="20170602141054172" tags="ProgCs" title="（02）C#から、C++の関数の実行（簡単な例）" type="text/vnd.tiddlywiki">
 <pre>Visual Studio Community 2015を使います。Visual Studio C++ 2015 を使えるようにしてください（※1）。
 
 !! C#でC++のmemcpy
 
-C++のstring.hに定義されているmemcpyを利用するC++/CLIラッパーを作成します。C++のdllを作る手間が無い分、コード作成は簡単になります。
+C++のstring.hに定義されているmemcpyを利用するC++/CLIラッパーを作成します。C++のdllを作成しないので、プロジェクトの設定やプログラミングは簡単になります。
 
-ポイントは、マネージドな配列をマーシャリングする部分です。
+今回の一番のポイントは、マネージドな配列をマーシャリングする部分です。
 
-サンプルソリューションを[ext[ここに|img/test01.zip]]置いておきますので、参考にしてください（※2）。
+サンプルソリューションを[ext[ここに|img/test01.zip]]置いておきますので、参考にしてください（[[サンプルプログラムにおける警告について]]）。
 
 !! 手順
 
@@ -804,24 +806,20 @@ Visual C++ 2015 Tools for Windows Desktopをインストール&lt;br&gt;
 [img[img/install_cpp.png]]&lt;br&gt;
 と表示される場合は、Visual C++がインストールされていません。&lt;br&gt;
 インストールを実行してください。&lt;br&gt;
-※2&lt;br&gt;
-上の手順で作成すると「warning MSB3270」が発生しますが実行可能です。&lt;br&gt;
-警告を出さないようにするには、全てのプロジェクトを「ｘ86」か「ｘ64」で統一します。&lt;br&gt;
-ちなみに本サンプルでは、構成マネージャで「ｘ86」に統一しています。&lt;br&gt;
 
 ----
 {{プログラミングのフッター}}
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20170125143915947" modified="20170504134848045" tags="ProgCs" title="（03）C#から、C++の関数の実行（関数）" type="text/vnd.tiddlywiki">
+<div created="20170125143915947" modified="20170602135406660" tags="ProgCs" title="（03）C#から、C++の関数の実行（関数）" type="text/vnd.tiddlywiki">
 <pre>!! C++の関数を、C#で利用します
 
 C++の関数は例として、「配列の最大値を検索し、インデックスと最大値を返す」というものを作成してみます。
 
 基本の手順は[[（02）C#から、C++の関数の実行（簡単な例）]]と変わりませんが、C++プロジェクトも作成するので少し複雑になります。
 
-下の手順で作成されたソリューションは、[ext[ここに|img/test02.zip]]あります（※1）。参考にしてください。
+下の手順で作成されたソリューションは、[ext[ここに|img/test02.zip]]あります（[[サンプルプログラムにおける警告について]]）。
 
 !!!__1. 準備__
 
@@ -856,11 +854,11 @@ C++の関数は例として、「配列の最大値を検索し、インデッ�
 *#* すべてのプロジェクトのビルドにチェックがついていることを確認する
 *#* DebugとReleaseの両方を設定する&lt;br&gt;[img[img/test02_07.jpg]]&lt;br&gt;&lt;br&gt;
 
-* ''C++プロジェクトの出力先の変更''
-*#  ソリューションエクスプローラーの「test02」を右クリック → プロバティ → ビルド → 出力パス（※2）
-*#* Debugにおいては「bin\x86\Debug\」を「..\Debug\」に変更する
-*#* Releaseにおいては「bin\x86\Release\」を「..\Release\」に変更する
-*#* 今回の例では、C++のプロジェクトである「NativeFunc」の出力先と同じになるように変更しました&lt;br&gt;[img[img/test02_06.gif]]&lt;br&gt;&lt;br&gt;
+* ''C#プロジェクトの出力先の変更''
+*#  ソリューションエクスプローラーの「test02」を右クリック → プロバティ → ビルド → 出力パス（※1）
+*#* Debugにおいて、「bin\x86\Debug\」を「..\Debug\」に変更する
+*#* Releaseにおいて、「bin\x86\Release\」を「..\Release\」に変更する
+*#* 今回の例では、C++の出力先と同じになるように変更しました&lt;br&gt;[img[img/test02_06.gif]]&lt;br&gt;&lt;br&gt;
 
 !!! __2. C++のコード__
 
@@ -1011,9 +1009,7 @@ namespace test02
 &lt;br&gt;
 &lt;br&gt;
 ※1&lt;br&gt;
-構成マネージャを少しいじっています。（x86以外は削除しました）&lt;br&gt;
-※2&lt;br&gt;
-ｘ64を選択した場合には、変更する必要があります。&lt;br&gt;
+ｘ64を選択した場合には、「..\x64\Debug（とRelease）」にします。&lt;br&gt;
 ※&lt;br&gt;
 C++自作関数内でブレークポイントを設定したい時は、test02プロジェクトのプロバティ → デバッグ →　ネイティブ コードのデバッグを有効にするにチェックを入れてください（無料でこれができるなんて感動ものです）
 
@@ -1022,7 +1018,7 @@ C++自作関数内でブレークポイントを設定したい時は、test02�
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20170415130227199" modified="20170503150747908" tags="ProgCs" title="（04）C#から、C++の関数の実行（クラス）" type="text/vnd.tiddlywiki">
+<div created="20170415130227199" modified="20170509072051926" tags="ProgCs" title="（04）C#から、C++の関数の実行（クラス）" type="text/vnd.tiddlywiki">
 <pre>!! C++のクラスを、C#で利用します
 
 「num個のint配列srcから最大値のインデックスと最大値を探すメソッド」という機能のメソッドを含む、「FuncClass」というC++のクラスを、C#から利用します。
@@ -1202,12 +1198,7 @@ namespace test03
 
 結果は、[[（03）C#から、C++の関数の実行（関数）]]と同じですので省略します。
 
-上の手順で作成されたソリューションは、[ext[ここに|img/test03.zip]]にあります（※1）。参考にしてください。
-&lt;br&gt;
-&lt;br&gt;
-&lt;br&gt;
-※1&lt;br&gt;
-構成マネージャを少しいじっています。（x86以外は削除しました）
+上の手順で作成されたソリューションは、[ext[ここに|img/test03.zip]]にあります（[[サンプルプログラムにおける警告について]]）。
 
 ----
 {{プログラミングのフッター}}
@@ -9344,7 +9335,7 @@ C#の構造体：
 <div created="20160821083712464" modified="20160821083712464" title="$:/state/tabs/controlpanel/toolbars-1345989671">
 <pre>$:/core/ui/ControlPanel/Toolbars/PageControls</pre>
 </div>
-<div list="index ImageJ HowTo [[NetBeansでプラグイン（Hello World）]] NetBeansのインストールについて NetBeansによるPlugin作成 ImageJマクロのあれこれ [[Pixel Inspection Tool]]" title="$:/StoryList">
+<div list="index Programming （02）C#から、C++の関数の実行（簡単な例） サンプルプログラムにおける警告について" title="$:/StoryList">
 <pre></pre>
 </div>
 <div created="20160821083642472" modified="20160821083642472" title="$:/temp/HidePluginWarning">
@@ -12237,6 +12228,25 @@ C#においてロジック部分は、パーシャルクラスを利用します
 
 ★★★responsive_ja★★★</pre>
 </div>
+<div created="20170509071144087" modified="20170602141922842" tags="" title="サンプルプログラムにおける警告について" type="text/vnd.tiddlywiki">
+<pre>!!__「warning MSB3270」が発生する場合__
+実行は可能ですが、警告を出さないようにするには、全てのプロジェクトを「ｘ86」か「ｘ64」で統一します。
+
+!!__「信頼性の高い発行元からのプロジェクトのみを開くようにしてください。プロジェクトファイル xxxx は、完全に信頼された発行元からのファイルではない可能性があります。・・・」という警告が出る場合__
+私が、プロジェクトにコード証明書を入れておけば発生しません。しかしコード証明書は買わなくてはなりません。年間費用もそこそこするので、サンプルプログラムには、残念ながらコード証明書は入っていません。心配な方は、コードはテキストエディタなどで確認してもらって、ビルドはしないようにして頂けると助かります。
+
+!!__サンプルプログラムの実行において、「モジュールの&quot;***&quot;のシンボルが読み込まれませんでした。」という警告が出る場合__
+C#のデフォルトでは、「NuGet Package」や「.NET Frameworkのアセンブリ」にステップインすることが無いように設定されています。これは、「マイコード」かどうかで判断しています。
+
+警告は、サンプルプログラムのdllが、「マイコード」では無いと判断されていることを示しています。以下の方法で解除できます。
+
+#  [ツール]メニューの[オプション]をクリックします。
+#  [デバッグ]ノードを展開し、[全般]をクリックします。
+#  [マイ コードのみを有効にする]をオフにします。
+
+ただし、シンボルの読み込みに非常に時間がかかる場合があるので、注意してください。その場合は、 [マイ コードのみを有効にする]をオンにしてください。
+</pre>
+</div>
 <div created="20160614103810317" modified="20170113225721553" tags="" title="ゼロパディング" type="text/vnd.tiddlywiki">
 <pre>0では無く、平均値をパディングする場合もあります。
 
@@ -12662,14 +12672,14 @@ jre\bin\javaw.exe
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20160701035209792" modified="20170325133007240" title="私の好きな保存方法" type="text/vnd.tiddlywiki">
+<div created="20160701035209792" modified="20170513145501389" title="私の好きな保存方法" type="text/vnd.tiddlywiki">
 <pre>Tiddlerの編集後の保存方法は、以下のやり方を好んで使います。
 
 必要なアプリケーションは、「[[Gecko系のブラウザ|https://ja.wikipedia.org/wiki/Gecko]]」と「テキスト編集ソフト」です。
 
 以下の説明では、Gecko系のブラウザは「[[Waterfox|https://www.waterfoxproject.org/]]」、テキスト編集ソフトは「[[サクラエディタ|http://sakura-editor.sourceforge.net/index.html.ja]]」とします。
 
-まず、TIｄｄｌｙWikiのファイルをGecko系のブラウザで開きます。編集後、[img[img/save_button.jpg]]クリックします。
+まず、TiddlyWikiのファイルをGecko系のブラウザで開きます。編集後、[img[img/save_button.jpg]]クリックします。
 
 [img[img/my_save_01.jpg]]
 図1

@@ -86,6 +86,6 @@ GrepReplace('★★★responsive_en★★★', '<script async src=\"//pagead2.go
 WSHShell.Popup("responsive_en", 0, "WaitPopup", 0);
 
 // Subtitle
-GrepReplace(' \d+?th [A-Za-z]+? 20\d+? at \d+?:\d+?.m', 'Tips of ImageJ, TiddlyWiki, and so on', 'index*.html', 'C:\\Users\\nishida\\Desktop\\GIT\\WAKU-TAKE-A.github.io', 287548, 99);
+GrepReplace(' \\d+?th [A-Za-z]+? 20\\d+? at \\d+?:\\d+?.m', 'Tips of ImageJ, TiddlyWiki, and so on', 'index*.html', 'C:\\Users\\nishida\\Desktop\\GIT\\WAKU-TAKE-A.github.io', 287548, 99);
 WSHShell.Popup("Finish!", 0, "WaitPopup", 0);
 
