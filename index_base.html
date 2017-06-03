@@ -129,6 +129,8 @@ Error message and password prompt
 
 <li>（05）C#から、C++の関数の実行（いろいろな例）</li>
 
+<li>（06）C#から、C++の関数の実行（文字列のマーシャリング）</li>
+
 <li>$:/config/AutoSave</li>
 
 <li>$:/config/NewJournal/Title</li>
@@ -450,36 +452,6 @@ Error message and password prompt
 <li>Rを試してみよう！</li>
 
 <li>Standard prepared dialogs</li>
-
-<li>tab_2_cli</li>
-
-<li>tab_2_method</li>
-
-<li>tab_3_cli</li>
-
-<li>tab_3_method</li>
-
-<li>tab_4_cli</li>
-
-<li>tab_4_cs</li>
-
-<li>tab_4_method</li>
-
-<li>tab_5_cli</li>
-
-<li>tab_5_method</li>
-
-<li>tab_6_cli</li>
-
-<li>tab_6_method</li>
-
-<li>tab_7_cli</li>
-
-<li>tab_7_cs</li>
-
-<li>tab_7_method</li>
-
-<li>tab_8_method</li>
 
 <li>The brief descriptions of plugins</li>
 
@@ -1205,7 +1177,7 @@ namespace test03
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20170415234414531" modified="20170416132321946" tags="ProgCs" title="（05）C#から、C++の関数の実行（いろいろな例）" type="text/vnd.tiddlywiki">
+<div created="20170415234414531" modified="20170603134102148" tags="ProgCs" title="（05）C#から、C++の関数の実行（いろいろな例）" type="text/vnd.tiddlywiki">
 <pre>! 概要
 * [[（02）C#から、C++の関数の実行（簡単な例）]]
 * [[（03）C#から、C++の関数の実行（関数）]]
@@ -1234,18 +1206,11 @@ namespace test03
 # 構造体型のポインタ参照
 # 構造体型1次元配列
 # 構造体型の配列の配列
-# 文字列型（System::string → char*）
+# 文字列（[[こちら|（06）C#から、C++の関数の実行（文字列のマーシャリング）]]も読んでみてください）
 
 なるべくポインタを駆使することを心がけて、橋渡し方法を考えました。当然、これ以外にもいろいろ方法があると思います。
 
-| !No | !C#での引数 | !C++/CLIでの引数（☆1） | !マーシャリング方法（☆2） | !C++での引数（☆3） |
-| 1 | int op | int op |何もしなくて良い | int op |
-| 2 | ref int op | {{tab_2_cli}} |{{tab_2_method}} | int* ptrOp |
-| 3 | int[] op | {{tab_3_cli}} |{{tab_3_method}} | int* ptrOp |
-| 4 | {{tab_4_cs}} | {{tab_4_cli}} |{{tab_4_method}} | int** ptrOp |
-| 5 | ref WrStruct op | {{tab_5_cli}} |{{tab_5_method}} | Struct* ptrOp |
-| 6 | WrStruct[] op | {{tab_6_cli}} |{{tab_6_method}} | Struct* ptrOp |
-| 7 | {{tab_7_cs}} | {{tab_7_cli}} |{{tab_7_method}} | Struct** ptrOp |
+[img[img/marshalling_method_01.png]]
 
 ★★★responsive_ja★★★
 
@@ -1299,6 +1264,69 @@ C#の構造体：
 {{プログラミングのフッター}}
 
 ★★★responsive_ja★★★</pre>
+</div>
+<div created="20170603060242787" modified="20170603134921663" tags="ProgCs" title="（06）C#から、C++の関数の実行（文字列のマーシャリング）" type="text/vnd.tiddlywiki">
+<pre>! 文字列のマーシャリングについて
+文字列型のマーシャリングには、`Marshal::StringToHGlobalAnsi()`を使う事ができます
+
+しかし、一方通行であり、汎用性が今ひとつに感じていました。頭を整理してみました。
+
+C++では文字列は、たいてい`char`（マルチバイト文字列※1）もしくは、`wchar_t`（世界標準のワイド文字列※1）で処理されます。&lt;br&gt;
+これらは、C++のプリミティブ型1次元配列でです。
+
+なので、この二つの型（`char`、`wchar_t`）に対するC#の型があれば、やり取りできるはずです。
+
+|!C#|!C++/CLI|!C++|!備考|
+|signed char|sbyte|String::SByte|8ビット符号付整数|
+|char|String::Char|wchar_t|C#でのcharは16ビット（2バイト）。&lt;br&gt;インテリセンスでは、&lt;br&gt;「Unicode文字を表します」と表示されます。|
+
+C#で文字列を扱うのに一般的な`string`を、c#の`char`や`sbyte`に変換できれば、`pin_ptr`や`GCHandle`を使って、ポインタ渡しでC#とC++間のやり取りを行うことができます。
+
+私は、`string`におけるToCharArray()メソッドを利用します。
+
+! string⇔char
+以降の説明で重要になるのは、文字コードです。
+C#とC++ともにUnicodeの場合は簡単で、
+
+```
+//string⇒char[]
+string str = &quot;abcdef&quot;;
+char[] chr = str.ToCharArray();
+
+//char[]⇒string
+char[] chr2 = new char[6] { 'a' ,'b', 'c', 'd', 'e', 'f' };
+string str2 = new string(chr2);
+```
+
+文字列が、ファイルなどから読み込まれ、Unicodeでない場合は少し複雑になります。
+
+```
+//string⇒char[]
+string strに、Sift-JISの文字列が入っているとします
+char[] chr;
+
+str = System.Text.Encoding.GetEncoding(932).GetString(str); //Unicodeへ変換
+chr = str.ToCharArray();
+
+//char[]⇒string
+char[] chr2に、Sift-JISが入っているとします
+string str2;
+
+str2 = new string(chr2);
+str2 = System.Text.Encoding.GetEncoding(932).GetString(str); //Unicodeへ変換
+```
+
+----
+
+※1
+
+;マルチバイト文字列とは
+:場合によって文字を1バイトで表したり、2バイトで表したりする文字列です。&lt;br&gt;`Shift-JIS`は、英字を1バイト、日本語文字を2バイトで表現します。&lt;br&gt;
+
+;ワイド文字列とは
+:基本すべて1文字を2バイトで表す文字列です。&lt;br&gt;`Unicode`文字列は、英字・日本語文字にかかわらず、基本1字2バイトで表現します。
+
+VisualStudioの文字セットの設定が非常に重要になってきます。</pre>
 </div>
 <div created="20160821083733011" modified="20160821083733011" title="$:/config/AutoSave">
 <pre>no</pre>
@@ -9335,7 +9363,7 @@ C#の構造体：
 <div created="20160821083712464" modified="20160821083712464" title="$:/state/tabs/controlpanel/toolbars-1345989671">
 <pre>$:/core/ui/ControlPanel/Toolbars/PageControls</pre>
 </div>
-<div list="index Programming （02）C#から、C++の関数の実行（簡単な例） サンプルプログラムにおける警告について" title="$:/StoryList">
+<div list="index" title="$:/StoryList">
 <pre></pre>
 </div>
 <div created="20160821083642472" modified="20160821083642472" title="$:/temp/HidePluginWarning">
@@ -9688,7 +9716,7 @@ This plugin contains tools to help slice up long texts into individual tiddlers.
 <div author="JeremyRuston" core-version="&gt;=5.0.0" created="20160821083617117" dependents="" description="Basic theme" modified="20160821083617117" name="Vanilla" original-plugin-type="theme" original-tags="" original-title="$:/themes/tiddlywiki/vanilla" original-type="application/json" server-url="http://tiddlywiki.com/library/v5.1.13/index.html" tags="$:/tags/RemoteAssetInfo" title="$:/temp/RemoteAssetInfo/http://tiddlywiki.com/library/v5.1.13/index.html/$:/themes/tiddlywiki/vanilla" type="text/vnd.tiddlywiki" version="5.1.13">
 <pre></pre>
 </div>
-<div created="20160902230015101" modified="20170506165319933" title="$:/temp/search">
+<div created="20160902230015101" modified="20170603141050819" title="$:/temp/search">
 <pre></pre>
 </div>
 <div created="20170120141025428" modified="20170120141025428" tags="$:/tags/ServerConnection" title="$:/temp/ServerConnection/http://tiddlywiki.com/library/v5.1.13/index.html" url="http://tiddlywiki.com/library/v5.1.13/index.html">
@@ -11613,74 +11641,6 @@ write.cl(b,header=FALSE)とすればオブジェクトbをヘッダーなしで�
 {{The footer of ImageJ}}
 
 ★★★responsive_en★★★</pre>
-</div>
-<div created="20170416021325436" modified="20170416100206950" tags="" title="tab_2_cli" type="text/vnd.tiddlywiki">
-<pre>int% op</pre>
-</div>
-<div created="20170416021519183" modified="20170416100146446" tags="" title="tab_2_method" type="text/vnd.tiddlywiki">
-<pre>pin_ptr&amp;lt;int&amp;gt; ptrOp = &amp;op;</pre>
-</div>
-<div created="20170416022815023" modified="20170416100308545" tags="" title="tab_3_cli" type="text/vnd.tiddlywiki">
-<pre>array&amp;lt;int&amp;gt;^ op</pre>
-</div>
-<div created="20170416022603047" modified="20170416100241846" tags="" title="tab_3_method" type="text/vnd.tiddlywiki">
-<pre>pin_ptr&amp;lt;int&amp;gt; ptrOp = &amp;op[0];</pre>
-</div>
-<div created="20170416023127030" modified="20170416100353767" tags="" title="tab_4_cli" type="text/vnd.tiddlywiki">
-<pre>List&amp;lt;array&amp;lt;int&amp;gt;^&amp;gt;^ op</pre>
-</div>
-<div created="20170416094410652" modified="20170416100417179" tags="" title="tab_4_cs" type="text/vnd.tiddlywiki">
-<pre>List&amp;lt;int[]&amp;gt; op</pre>
-</div>
-<div created="20170416023233465" modified="20170416102920130" tags="" title="tab_4_method" type="text/vnd.tiddlywiki">
-<pre>int num = op-&gt;Count;&lt;br&gt;
-array&amp;lt;GCHandle&amp;gt;^ pin_op =&lt;br&gt;
-&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;gcnew array&amp;lt;GCHandle&amp;gt;(num);&lt;br&gt;
-int** ptrOp = new int*[num];&lt;br&gt;&lt;br&gt;
-for (int i = 0; i &lt; num; i++)&lt;br&gt;
-{&lt;br&gt;
-&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;pin_op[i] =&lt;br&gt;
-&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;GCHandle::Alloc(op[i], GCHandleType::Pinned);&lt;br&gt;
-&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;ptrOp[i] =&lt;br&gt;
-&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;(int*)pin_op[i].AddrOfPinnedObject().ToPointer();&lt;br&gt;
-}</pre>
-</div>
-<div created="20170416094959438" modified="20170416100733214" tags="" title="tab_5_cli" type="text/vnd.tiddlywiki">
-<pre>WrStruct% op</pre>
-</div>
-<div created="20170416095051777" modified="20170416100806059" tags="" title="tab_5_method" type="text/vnd.tiddlywiki">
-<pre>pin_ptr&amp;lt;WrStruct&amp;gt; pin_op = &amp;op;&lt;br&gt;
-Struct* ptrOp = reinterpret_cast&amp;lt;Struct*&amp;gt;(pin_op);</pre>
-</div>
-<div created="20170416095540224" modified="20170416100018545" tags="" title="tab_6_cli" type="text/vnd.tiddlywiki">
-<pre>array &amp;lt;WrStruct&amp;gt;^ op</pre>
-</div>
-<div created="20170416102221778" modified="20170416102318157" tags="" title="tab_6_method" type="text/vnd.tiddlywiki">
-<pre>pin_ptr&amp;lt;WrStruct&amp;gt; pin_op = &amp;op[0];&lt;br&gt;
-Struct* ptrOp = reinterpret_cast&amp;lt;Struct*&amp;gt;(pin_op);</pre>
-</div>
-<div created="20170416101212367" modified="20170416101253687" tags="" title="tab_7_cli" type="text/vnd.tiddlywiki">
-<pre>List&amp;lt;array&amp;lt;WrStruct&amp;gt;^&amp;gt;^ op</pre>
-</div>
-<div created="20170416101116817" modified="20170416101147618" tags="" title="tab_7_cs" type="text/vnd.tiddlywiki">
-<pre>List&amp;lt;WrStruct[]&amp;gt; op</pre>
-</div>
-<div created="20170416101811038" modified="20170416104033202" tags="" title="tab_7_method" type="text/vnd.tiddlywiki">
-<pre>int num = op-&gt;Count;&lt;br&gt;
-array&amp;lt;GCHandle&amp;gt;^ pin_op = &lt;br&gt;
-&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;gcnew array&amp;lt;GCHandle&amp;gt;(num);&lt;br&gt;
-Struct** ptrOp = new Struct*[num];&lt;br&gt;&lt;br&gt;
-for (int i = 0; i &lt; num; i++)&lt;br&gt;
-{&lt;br&gt;
-&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;pin_op[i] =&lt;br&gt;
-&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;GCHandle::Alloc(op[i], GCHandleType::Pinned);&lt;br&gt;
-&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;ptrOp[i] =&lt;br&gt;
-&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;(Struct*)pin_op[i].AddrOfPinnedObject().ToPointer();&lt;br&gt;
-}</pre>
-</div>
-<div created="20170416102748069" modified="20170416102822343" tags="" title="tab_8_method" type="text/vnd.tiddlywiki">
-<pre>char* ptrOp =&lt;br&gt;
-&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;(char*)Marshal::StringToHGlobalAnsi(op).ToPointer();</pre>
 </div>
 <div created="20170122134437778" modified="20170320130804564" title="The brief descriptions of plugins" type="text/vnd.tiddlywiki">
 <pre>* [[Class libraries that the prefix word is &quot;OCV_&quot;]]
