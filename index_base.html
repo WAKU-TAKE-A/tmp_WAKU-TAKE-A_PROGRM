@@ -1177,7 +1177,7 @@ namespace test03
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20170415234414531" modified="20170603134102148" tags="ProgCs" title="（05）C#から、C++の関数の実行（いろいろな例）" type="text/vnd.tiddlywiki">
+<div created="20170415234414531" modified="20170606150831569" tags="ProgCs" title="（05）C#から、C++の関数の実行（いろいろな例）" type="text/vnd.tiddlywiki">
 <pre>! 概要
 * [[（02）C#から、C++の関数の実行（簡単な例）]]
 * [[（03）C#から、C++の関数の実行（関数）]]
@@ -1265,7 +1265,7 @@ C#の構造体：
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20170603060242787" modified="20170603134921663" tags="ProgCs" title="（06）C#から、C++の関数の実行（文字列のマーシャリング）" type="text/vnd.tiddlywiki">
+<div created="20170603060242787" modified="20170606150846068" tags="ProgCs" title="（06）C#から、C++の関数の実行（文字列のマーシャリング）" type="text/vnd.tiddlywiki">
 <pre>! 文字列のマーシャリングについて
 文字列型のマーシャリングには、`Marshal::StringToHGlobalAnsi()`を使う事ができます
 
@@ -1285,10 +1285,9 @@ C#で文字列を扱うのに一般的な`string`を、c#の`char`や`sbyte`に�
 私は、`string`におけるToCharArray()メソッドを利用します。
 
 ! string⇔char
-以降の説明で重要になるのは、文字コードです。
-C#とC++ともにUnicodeの場合は簡単で、
+以降の説明で重要になるのは、文字コードです。Unicodeの場合は簡単です。
 
-```
+```cs
 //string⇒char[]
 string str = &quot;abcdef&quot;;
 char[] chr = str.ToCharArray();
@@ -1300,23 +1299,19 @@ string str2 = new string(chr2);
 
 文字列が、ファイルなどから読み込まれ、Unicodeでない場合は少し複雑になります。
 
-```
+```cs
 //string⇒char[]
 string strに、Sift-JISの文字列が入っているとします
-char[] chr;
 
 str = System.Text.Encoding.GetEncoding(932).GetString(str); //Unicodeへ変換
-chr = str.ToCharArray();
+char[] chr = str.ToCharArray();
 
 //char[]⇒string
 char[] chr2に、Sift-JISが入っているとします
-string str2;
 
 str2 = new string(chr2);
-str2 = System.Text.Encoding.GetEncoding(932).GetString(str); //Unicodeへ変換
+string str2 = System.Text.Encoding.GetEncoding(932).GetString(str); //Unicodeへ変換
 ```
-
-----
 
 ※1
 
@@ -1326,7 +1321,12 @@ str2 = System.Text.Encoding.GetEncoding(932).GetString(str); //Unicodeへ変換
 ;ワイド文字列とは
 :基本すべて1文字を2バイトで表す文字列です。&lt;br&gt;`Unicode`文字列は、英字・日本語文字にかかわらず、基本1字2バイトで表現します。
 
-VisualStudioの文字セットの設定が非常に重要になってきます。</pre>
+VisualStudioの文字セットの設定が非常に重要になってきます。
+
+----
+{{プログラミングのフッター}}
+
+★★★responsive_ja★★★</pre>
 </div>
 <div created="20160821083733011" modified="20160821083733011" title="$:/config/AutoSave">
 <pre>no</pre>
@@ -9363,7 +9363,7 @@ VisualStudioの文字セットの設定が非常に重要になってきます�
 <div created="20160821083712464" modified="20160821083712464" title="$:/state/tabs/controlpanel/toolbars-1345989671">
 <pre>$:/core/ui/ControlPanel/Toolbars/PageControls</pre>
 </div>
-<div list="index" title="$:/StoryList">
+<div list="index ImageJ TiddlyWiki Node.js上のTiddlyWikiで静的サイトを生成する方法 Node.js上のTiddlyWikiで静的サイトを生成する方法2" title="$:/StoryList">
 <pre></pre>
 </div>
 <div created="20160821083642472" modified="20160821083642472" title="$:/temp/HidePluginWarning">
@@ -10435,7 +10435,7 @@ Sample programs and the sample image are located in the following.
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20160802115225866" modified="20170507030847707" title="ImageJについて" type="text/vnd.tiddlywiki">
+<div created="20160802115225866" modified="20170606151018498" title="ImageJについて" type="text/vnd.tiddlywiki">
 <pre>画像処理を行う時に、画像処理ライブラリや画像処理ソフトは役に立つツールです。
 
 「[[HALCON|http://linx.jp/product/mvtec/halcon/]]」、「[[Matrox Imaging Library|https://ja.wikipedia.org/wiki/Matrox_Imaging_Library]]」、「[[OpenCV|https://ja.wikipedia.org/wiki/OpenCV]]」、「[[ImageMagick|https://ja.wikipedia.org/wiki/ImageMagick]]」などは、画像処理ライブラリです。&lt;br&gt;
@@ -10944,7 +10944,7 @@ Google検索「netbeans」&lt;br&gt;
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20161105033316159" modified="20170325133216595" title="Node.js上のTiddlyWikiで静的サイトを生成する方法" type="text/vnd.tiddlywiki">
+<div created="20161105033316159" modified="20170606151052485" title="Node.js上のTiddlyWikiで静的サイトを生成する方法" type="text/vnd.tiddlywiki">
 <pre>TiddlyWikiは単一のHTMLファイルで動きます。&lt;br&gt;
 あたかも、一つのサイトのように振る舞うので、このファイルをサーバーにアップロードするだけでサイトを構築することができます。
 
@@ -11000,11 +11000,11 @@ tiddlywiki --build
 &lt;$link to=&quot;https://youtu.be/KHK1kEshTIE&quot; tooltip=&quot;How to generate a static site with TiddlyWiki on Node js&quot;&gt;[img[img/How_to_generate_a_static_site_with_TiddlyWiki_on_Node_js.png]]&lt;/$link&gt;
 
 ----
-{{TiddlyWikiのフッター}}
+{{TiddlyWikiのフッター}}　{{$:/core/images/right-arrow}}[[Node.js上のTiddlyWikiで静的サイトを生成する方法2]]
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20170114132527017" modified="20170325133228502" title="Node.js上のTiddlyWikiで静的サイトを生成する方法2" type="text/vnd.tiddlywiki">
+<div created="20170114132527017" modified="20170606150738201" title="Node.js上のTiddlyWikiで静的サイトを生成する方法2" type="text/vnd.tiddlywiki">
 <pre>日々の更新ごとに、[[Node.js上の~生成する方法|Node.js上のTiddlyWikiで静的サイトを生成する方法]]と同じ手順を行うのは、少々面倒になってきました。
 
 もう少し、簡略化できないか考えてみました。
@@ -11017,7 +11017,8 @@ tiddlywiki --build
 !!!__''nodevars.batのコピーと編集''__
 # ``C:\Program Files\nodejs``の``nodevars.bat``をコピーして、``nodevars_mysite.bat``などとしてください&lt;br&gt;&lt;br&gt;
 # メモ帳などで``nodevars_mysite.bat``を開き、以下を末尾に追記し、保存してください
-```
+
+```bat
 cd /d c:\tmp\mysite
 tiddlywiki . --server
 ```
@@ -11026,13 +11027,14 @@ tiddlywiki . --server
 # スタートメニューの``Node.js``の``Node.js command prompt``を右クリックして、「ファイルの場所を開く」を実行してください&lt;br&gt;&lt;br&gt;
 # ``Node.js command prompt``をコピーして、``Node.js command prompt_mysite``などとしてください&lt;br&gt;&lt;br&gt;
 # ``Node.js command prompt_mysite``を右クリックして、プロバティを実行し、リンク先を以下のように変更してください
-```
+
+```bat
 C:\Windows\System32\cmd.exe /k &quot;C:\Program Files\nodejs\nodevars.bat&quot;
 ```
 
 ↓
 
-```
+```bat
 C:\Windows\System32\cmd.exe /k &quot;C:\Program Files\nodejs\nodevars_mysite.bat&quot;
 ```
 
@@ -11041,7 +11043,7 @@ C:\Windows\System32\cmd.exe /k &quot;C:\Program Files\nodejs\nodevars_mysite.bat
 !!!__''あとは、、、''__
 # ``Node.js command prompt_mysite``でサーバーを起動します&lt;br&gt;&lt;br&gt;
 # ブラウザを起動して、127.0.0.1:8080を開き、TiddlyWikiファイルをインポートします
-#* ブックマークに登録しておけば、入力をしなくても良いです&lt;br&gt;&lt;br&gt;
+#* ブックマークに登録しておけば、入力をしなくても良いので便利かもしれません&lt;br&gt;&lt;br&gt;
 # サーバーを終了し（Ctrl+C ⇒ Y）、``tiddlywiki --build``を実行すれば、完了
 
 コマンドを入力するのは、``tiddlywiki --build``だけなので、少し楽になります。
