@@ -131,6 +131,8 @@ Error message and password prompt
 
 <li>（06）C#から、C++の関数の実行（文字列のマーシャリング）</li>
 
+<li>（07）C#から、C++の関数の実行（Bitmapのマーシャリング）</li>
+
 <li>$:/config/AutoSave</li>
 
 <li>$:/config/NewJournal/Title</li>
@@ -784,7 +786,7 @@ Visual C++ 2015 Tools for Windows Desktopをインストール&lt;br&gt;
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20170125143915947" modified="20170602135406660" tags="ProgCs" title="（03）C#から、C++の関数の実行（関数）" type="text/vnd.tiddlywiki">
+<div created="20170125143915947" modified="20170608135914929" tags="ProgCs" title="（03）C#から、C++の関数の実行（関数）" type="text/vnd.tiddlywiki">
 <pre>!! C++の関数を、C#で利用します
 
 C++の関数は例として、「配列の最大値を検索し、インデックスと最大値を返す」というものを作成してみます。
@@ -1265,9 +1267,8 @@ C#の構造体：
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20170603060242787" modified="20170606150846068" tags="ProgCs" title="（06）C#から、C++の関数の実行（文字列のマーシャリング）" type="text/vnd.tiddlywiki">
-<pre>! 文字列のマーシャリングについて
-文字列型のマーシャリングには、`Marshal::StringToHGlobalAnsi()`を使う事ができます
+<div created="20170603060242787" modified="20170608123032223" tags="ProgCs" title="（06）C#から、C++の関数の実行（文字列のマーシャリング）" type="text/vnd.tiddlywiki">
+<pre>文字列型のマーシャリングには、`Marshal::StringToHGlobalAnsi()`を使う事ができます
 
 しかし、一方通行であり、汎用性が今ひとつに感じていました。頭を整理してみました。
 
@@ -1322,6 +1323,120 @@ string str2 = System.Text.Encoding.GetEncoding(932).GetString(str); //Unicodeへ
 :基本すべて1文字を2バイトで表す文字列です。&lt;br&gt;`Unicode`文字列は、英字・日本語文字にかかわらず、基本1字2バイトで表現します。
 
 VisualStudioの文字セットの設定が非常に重要になってきます。
+
+----
+{{プログラミングのフッター}}
+
+★★★responsive_ja★★★</pre>
+</div>
+<div created="20170606204426250" modified="20170608135934154" tags="ProgCs" title="（07）C#から、C++の関数の実行（Bitmapのマーシャリング）" type="text/vnd.tiddlywiki">
+<pre>`Bitmapクラス`には、オブジェクトを固定するメンバ関数`LockBits()`があります。
+
+そして、固定時には、`IntPtr`（ポインタ情報）を得ることができます。
+
+これを利用すれば、`Bitmapクラス` → ポインタ（`unsigned char`配列）のマーシャリングを行うことが可能です。
+
+まず、C++/CLIにて以下のような`Bitmapクラス`を固定するためのクラスを作成します。
+
+```cs
+#pragma once
+
+using namespace System;
+
+namespace MyApp
+{
+	public ref class lockBitmap
+	{
+	private:
+		System::Drawing::Bitmap^ mSrc;
+		System::Drawing::Imaging::BitmapData^ mSrcData;
+		System::Drawing::Imaging::PixelFormat mPxFrmt;
+		int mWidth;
+		int mHeight;
+		IntPtr mPtr;
+	
+	public:
+		//コンストラクタ
+		lockBitmap(System::Drawing::Bitmap^ ini)
+		{
+			if(ini == nullptr)
+				return;
+
+			if(mSrc != nullptr)
+				this-&gt;Free();
+
+			mSrc = ini;
+			mWidth = mSrc-&gt;Width;
+			mHeight = mSrc-&gt;Height;
+			mPxFrmt = mSrc-&gt;PixelFormat;
+
+			//Bitmapクラスのロック
+			System::Drawing::Rectangle rect = System::Drawing::Rectangle(0, 0, mWidth, mHeight);
+			mSrcData = mSrc-&gt;LockBits(rect, System::Drawing::Imaging::ImageLockMode::ReadOnly, mPxFrmt);
+
+			mPtr = mSrcData-&gt;Scan0;
+		}
+
+		//ロック解除
+		void Free()
+		{
+			if(mSrc == nullptr)
+				return;
+			
+			//Bitmapクラスのロック解除
+			mSrc-&gt;UnlockBits(mSrcData);
+
+			mSrc = nullptr;
+			mWidth = 0;
+			mHeight = 0;
+			mPtr = IntPtr::Zero;
+		}
+
+		//ポインタ取得
+		property IntPtr Ptr
+		{
+			IntPtr get()
+			{
+				return mPtr;
+			}
+		}
+	};
+}
+```
+
+このクラスを使えば、C++/CLI内で簡単にポインタを取り出すことができます。
+
+```cpp
+// ------------------------------------------------
+// Bitmapクラス&quot;img&quot;から、ポインタ&quot;ptr_Img&quot;を取り出す例
+// ------------------------------------------------
+
+System::Drawing::Bitmap^ img;
+
+・・・
+
+// ロックする
+MyApp::lockBitmap^ pinImg = gcnew MyApp::lockBitmap(img);
+
+// ポインタの取り出し
+unsigned char* ptr_Img = (unsigned char*)pinImg -&gt;Ptr.ToPointer();
+
+・・・アンマネージドな関数の引数として使う
+
+//ロック解除
+pinImg .Free();
+```
+
+※ System::Drawingの参照の追加が必要です。&lt;br&gt;
+※ 処理が終わったら、Free()を必ず実行すること。
+
+! 試してみます
+
+[[（03）C#から、C++の関数の実行（関数）]]の手順で、配列を逆転する関数を作成します。
+
+C#で読み込んだ画像から配列を取り出して、配列を逆転する関数に入れてみます。
+
+私が作ってみたソリューションは、[ext[ここに|img/test04.zip]]あります。（[[サンプルプログラムにおける警告について]]）
 
 ----
 {{プログラミングのフッター}}
@@ -9363,7 +9478,7 @@ VisualStudioの文字セットの設定が非常に重要になってきます�
 <div created="20160821083712464" modified="20160821083712464" title="$:/state/tabs/controlpanel/toolbars-1345989671">
 <pre>$:/core/ui/ControlPanel/Toolbars/PageControls</pre>
 </div>
-<div list="index ImageJ TiddlyWiki Node.js上のTiddlyWikiで静的サイトを生成する方法 Node.js上のTiddlyWikiで静的サイトを生成する方法2" title="$:/StoryList">
+<div list="（07）C#から、C++の関数の実行（Bitmapのマーシャリング）" title="$:/StoryList">
 <pre></pre>
 </div>
 <div created="20160821083642472" modified="20160821083642472" title="$:/temp/HidePluginWarning">
