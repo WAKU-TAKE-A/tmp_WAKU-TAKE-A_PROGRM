@@ -401,6 +401,8 @@ Error message and password prompt
 
 <li>jarファイルの作り方（例えばFiji用）</li>
 
+<li>jupyter</li>
+
 <li>Let's check the operation of ExtendedPlugInFilter !</li>
 
 <li>Let's try OpenCV from ImageJ</li>
@@ -481,7 +483,9 @@ Error message and password prompt
 
 <li>TopThumbnail_3_R</li>
 
-<li>TopThumbnail_4_Prog</li>
+<li>TopThumbnail_4_jupyter</li>
+
+<li>TopThumbnail_5_Prog</li>
 
 <li>Various reset</li>
 
@@ -571,7 +575,7 @@ Error message and password prompt
 <!--~~ Ordinary tiddlers ~~-->
 
 <div id="storeArea" style="display:none;">
-<div created="20170112150904595" modified="20170415081843063" tags="ProgCs" title="（01）C#から、C++の関数の実行（概要）" type="text/vnd.tiddlywiki">
+<div created="20170112150904595" modified="20170608144223363" tags="ProgCs" title="（01）C#から、C++の関数の実行（概要）" type="text/vnd.tiddlywiki">
 <pre>C#は、GUIの作成や.NET Frameworkを利用したプログラミングにおいて、便利な言語です。しかし、処理速度の面でC++に劣ります。
 
 C#からC++の関数を実行することで、この処理速度におけるデメリットを補うことができます。
@@ -636,7 +640,7 @@ http://social.msdn.microsoft.com/Forums/ja/vcgeneralja/thread/26516067-fb42-4939
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20170114023645045" modified="20170602141054172" tags="ProgCs" title="（02）C#から、C++の関数の実行（簡単な例）" type="text/vnd.tiddlywiki">
+<div created="20170114023645045" modified="20170709012909419" tags="ProgCs" title="（02）C#から、C++の関数の実行（簡単な例）" type="text/vnd.tiddlywiki">
 <pre>Visual Studio Community 2015を使います。Visual Studio C++ 2015 を使えるようにしてください（※1）。
 
 !! C#でC++のmemcpy
@@ -1267,7 +1271,7 @@ C#の構造体：
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20170603060242787" modified="20170608123032223" tags="ProgCs" title="（06）C#から、C++の関数の実行（文字列のマーシャリング）" type="text/vnd.tiddlywiki">
+<div created="20170603060242787" modified="20170610042856691" tags="ProgCs" title="（06）C#から、C++の関数の実行（文字列のマーシャリング）" type="text/vnd.tiddlywiki">
 <pre>文字列型のマーシャリングには、`Marshal::StringToHGlobalAnsi()`を使う事ができます
 
 しかし、一方通行であり、汎用性が今ひとつに感じていました。頭を整理してみました。
@@ -1285,7 +1289,7 @@ C#で文字列を扱うのに一般的な`string`を、c#の`char`や`sbyte`に�
 
 私は、`string`におけるToCharArray()メソッドを利用します。
 
-! string⇔char
+! C#におけるstring⇔char
 以降の説明で重要になるのは、文字コードです。Unicodeの場合は簡単です。
 
 ```cs
@@ -1329,7 +1333,7 @@ VisualStudioの文字セットの設定が非常に重要になってきます�
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20170606204426250" modified="20170608135934154" tags="ProgCs" title="（07）C#から、C++の関数の実行（Bitmapのマーシャリング）" type="text/vnd.tiddlywiki">
+<div created="20170606204426250" modified="20170610043836521" tags="ProgCs" title="（07）C#から、C++の関数の実行（Bitmapのマーシャリング）" type="text/vnd.tiddlywiki">
 <pre>`Bitmapクラス`には、オブジェクトを固定するメンバ関数`LockBits()`があります。
 
 そして、固定時には、`IntPtr`（ポインタ情報）を得ることができます。
@@ -1354,15 +1358,15 @@ namespace MyApp
 		int mWidth;
 		int mHeight;
 		IntPtr mPtr;
-	
+
 	public:
-		//コンストラクタ
+		// コンストラクタ
 		lockBitmap(System::Drawing::Bitmap^ ini)
 		{
-			if(ini == nullptr)
+			if (ini == nullptr)
 				return;
 
-			if(mSrc != nullptr)
+			if (mSrc != nullptr)
 				this-&gt;Free();
 
 			mSrc = ini;
@@ -1370,20 +1374,20 @@ namespace MyApp
 			mHeight = mSrc-&gt;Height;
 			mPxFrmt = mSrc-&gt;PixelFormat;
 
-			//Bitmapクラスのロック
+			// Bitmapクラスのロック
 			System::Drawing::Rectangle rect = System::Drawing::Rectangle(0, 0, mWidth, mHeight);
 			mSrcData = mSrc-&gt;LockBits(rect, System::Drawing::Imaging::ImageLockMode::ReadOnly, mPxFrmt);
 
 			mPtr = mSrcData-&gt;Scan0;
 		}
 
-		//ロック解除
+		// ロック解除
 		void Free()
 		{
-			if(mSrc == nullptr)
+			if (mSrc == nullptr)
 				return;
-			
-			//Bitmapクラスのロック解除
+
+			// Bitmapクラスのロック解除
 			mSrc-&gt;UnlockBits(mSrcData);
 
 			mSrc = nullptr;
@@ -1392,13 +1396,10 @@ namespace MyApp
 			mPtr = IntPtr::Zero;
 		}
 
-		//ポインタ取得
-		property IntPtr Ptr
+		// ポインタ取得
+		unsigned char* GetPointer()
 		{
-			IntPtr get()
-			{
-				return mPtr;
-			}
+			return (unsigned char*)mPtr.ToPointer();
 		}
 	};
 }
@@ -1419,7 +1420,7 @@ System::Drawing::Bitmap^ img;
 MyApp::lockBitmap^ pinImg = gcnew MyApp::lockBitmap(img);
 
 // ポインタの取り出し
-unsigned char* ptr_Img = (unsigned char*)pinImg -&gt;Ptr.ToPointer();
+unsigned char* ptr_Img = pinImg-&gt;GetPointer();
 
 ・・・アンマネージドな関数の引数として使う
 
@@ -1434,9 +1435,11 @@ pinImg .Free();
 
 [[（03）C#から、C++の関数の実行（関数）]]の手順で、配列を逆転する関数を作成します。
 
-C#で読み込んだ画像から配列を取り出して、配列を逆転する関数に入れてみます。
+C#で読み込んだ画像から、上の`lockBitmap`を使って配列を取り出して、配列を逆転する関数に入れます。
 
-私が作ってみたソリューションは、[ext[ここに|img/test04.zip]]あります。（[[サンプルプログラムにおける警告について]]）
+私が作ったサンプルプログラムは、[ext[ここに|img/test04.zip]]あります。（[[サンプルプログラムにおける警告について]]）
+
+[img[img/reverse.jpg]]
 
 ----
 {{プログラミングのフッター}}
@@ -9472,13 +9475,13 @@ C#で読み込んだ画像から配列を取り出して、配列を逆転する
 <div created="20161104125739420" modified="20170122032345564" title="$:/state/tab/moresidebar-401116514">
 <pre>$:/core/ui/MoreSideBar/Shadows</pre>
 </div>
-<div created="20160821084012278" modified="20170228130703090" title="$:/state/tab/sidebar--1835078512">
+<div created="20160821084012278" modified="20170709012133460" title="$:/state/tab/sidebar--1835078512">
 <pre>$:/core/ui/SideBar/Recent</pre>
 </div>
 <div created="20160821083712464" modified="20160821083712464" title="$:/state/tabs/controlpanel/toolbars-1345989671">
 <pre>$:/core/ui/ControlPanel/Toolbars/PageControls</pre>
 </div>
-<div list="（07）C#から、C++の関数の実行（Bitmapのマーシャリング）" title="$:/StoryList">
+<div list="index" title="$:/StoryList">
 <pre></pre>
 </div>
 <div created="20160821083642472" modified="20160821083642472" title="$:/temp/HidePluginWarning">
@@ -9831,7 +9834,7 @@ This plugin contains tools to help slice up long texts into individual tiddlers.
 <div author="JeremyRuston" core-version="&gt;=5.0.0" created="20160821083617117" dependents="" description="Basic theme" modified="20160821083617117" name="Vanilla" original-plugin-type="theme" original-tags="" original-title="$:/themes/tiddlywiki/vanilla" original-type="application/json" server-url="http://tiddlywiki.com/library/v5.1.13/index.html" tags="$:/tags/RemoteAssetInfo" title="$:/temp/RemoteAssetInfo/http://tiddlywiki.com/library/v5.1.13/index.html/$:/themes/tiddlywiki/vanilla" type="text/vnd.tiddlywiki" version="5.1.13">
 <pre></pre>
 </div>
-<div created="20160902230015101" modified="20170603141050819" title="$:/temp/search">
+<div created="20160902230015101" modified="20170709012914281" title="$:/temp/search">
 <pre></pre>
 </div>
 <div created="20170120141025428" modified="20170120141025428" tags="$:/tags/ServerConnection" title="$:/temp/ServerConnection/http://tiddlywiki.com/library/v5.1.13/index.html" url="http://tiddlywiki.com/library/v5.1.13/index.html">
@@ -10410,7 +10413,7 @@ Sample programs and the sample image are located in the following.
 * [[画像データの変換例2]]
 * [[jarファイルの作り方（例えばFiji用）]]</pre>
 </div>
-<div created="20160607101906843" list="" modified="20170325123902936" tags="" title="ImageJ" type="text/vnd.tiddlywiki">
+<div created="20160607101906843" list="" modified="20170709012301964" tags="" title="ImageJ" type="text/vnd.tiddlywiki">
 <pre>[img[img/ImageJ_icon.png]]
 
 # [[ImageJについて]]
@@ -10731,7 +10734,7 @@ public class ABCD implements ExtendedPlugInFilter
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20160606033753913" modified="20170325123455924" title="index" type="text/vnd.tiddlywiki">
+<div created="20160606033753913" modified="20170709011658056" title="index" type="text/vnd.tiddlywiki">
 <pre>&lt;div align=center style=&quot;width:300px;&quot;&gt;
 &lt;&lt;list-thumbnails filter:&quot;[tag[TopThumbnail]]&quot; width:&quot;285&quot; height:&quot;75&quot;&gt;&gt;
 &lt;/div&gt;
@@ -10795,6 +10798,17 @@ jarファイルを作る方法を以下の動画にて説明します。
 
 ----
 {{ImageJのフッター}}
+
+★★★responsive_ja★★★</pre>
+</div>
+<div created="20170709012622906" modified="20170709013632485" title="jupyter" type="text/vnd.tiddlywiki">
+<pre>[img[img/jupyter_icon.png]]
+
+# [ext[jupyterとは|jupyter/What_is_jupyter.html]]
+# [ext[Python3にOpenCVを入れる|jupyter/Install_OpenCV_on_Python3_system.html]]
+
+----
+&lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;
 
 ★★★responsive_ja★★★</pre>
 </div>
@@ -11451,7 +11465,7 @@ It may not be a well-known function.
 
 ★★★responsive_en★★★</pre>
 </div>
-<div created="20161228155726526" modified="20170505082355076" title="Programming" type="text/vnd.tiddlywiki">
+<div created="20161228155726526" modified="20170608144238443" title="Programming" type="text/vnd.tiddlywiki">
 <pre>ここでは、プログラミングに関する記事をとりとめなく書いていこうと思います。
 
 !! __C#関連__
@@ -11461,7 +11475,9 @@ It may not be a well-known function.
 &lt;br&gt;
 
 ----
-&lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;</pre>
+&lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;
+
+★★★responsive_ja★★★</pre>
 </div>
 <div created="20160804120608452" modified="20170122034842527" title="R" type="text/vnd.tiddlywiki">
 <pre>[img[img/R_icon.png]]
@@ -11900,7 +11916,10 @@ http://tiddlywiki.com/#WikiText
 <div background-color="#EDB431" caption="統計解析Rの記事" color="#fff" created="20160804120402058" image="logo_R.gif" link="R" modified="20161112020254685" tags="TopThumbnail" title="TopThumbnail_3_R">
 <pre></pre>
 </div>
-<div background-color="#EDB431" caption="プログラミングの記事" color="#fff" created="20161228155343578" image="programming.gif" link="Programming" modified="20170112150312006" tags="TopThumbnail" title="TopThumbnail_4_Prog">
+<div background-color="#EDB431" caption="jupyterの記事" color="#fff" created="20170709011553218" image="jupyter.gif" link="jupyter" modified="20170709012116971" tags="TopThumbnail" title="TopThumbnail_4_jupyter">
+<pre></pre>
+</div>
+<div background-color="#EDB431" caption="プログラミングの記事" color="#fff" created="20161228155343578" image="programming.gif" link="Programming" modified="20170709012145718" tags="TopThumbnail" title="TopThumbnail_5_Prog">
 <pre></pre>
 </div>
 <div created="20170302142054379" modified="20170302142301307" tags="" title="Various reset" type="text/vnd.tiddlywiki">
@@ -12305,9 +12324,14 @@ C#においてロジック部分は、パーシャルクラスを利用します
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20170509071144087" modified="20170602141922842" tags="" title="サンプルプログラムにおける警告について" type="text/vnd.tiddlywiki">
+<div created="20170509071144087" modified="20170610052622692" tags="" title="サンプルプログラムにおける警告について" type="text/vnd.tiddlywiki">
 <pre>!!__「warning MSB3270」が発生する場合__
 実行は可能ですが、警告を出さないようにするには、全てのプロジェクトを「ｘ86」か「ｘ64」で統一します。
+
+!!__「warning MSB8030」が発生する場合__
+恐らく、C++/CLIで発生していると思います。以下のようにサブシステムを「Windows」に設定してみてください。
+
+ソリューション エクスプローラー ⇒ 該当のプロジェクトの右クリック ⇒ プロパティ ⇒ リンカー ⇒ システム ⇒ サブシステム ⇒ Windows (/SUBSYSTEM:WINDOWS)
 
 !!__「信頼性の高い発行元からのプロジェクトのみを開くようにしてください。プロジェクトファイル xxxx は、完全に信頼された発行元からのファイルではない可能性があります。・・・」という警告が出る場合__
 私が、プロジェクトにコード証明書を入れておけば発生しません。しかしコード証明書は買わなくてはなりません。年間費用もそこそこするので、サンプルプログラムには、残念ながらコード証明書は入っていません。心配な方は、コードはテキストエディタなどで確認してもらって、ビルドはしないようにして頂けると助かります。
@@ -12322,6 +12346,11 @@ C#のデフォルトでは、「NuGet Package」や「.NET Frameworkのアセン
 #  [マイ コードのみを有効にする]をオフにします。
 
 ただし、シンボルの読み込みに非常に時間がかかる場合があるので、注意してください。その場合は、 [マイ コードのみを有効にする]をオンにしてください。
+
+!!__.Netのバージョンの不整合__
+C++/CLIのプロジェクトについては、開いた際に.Netのバージョンを上げるかどうかのダイアログが表示されることがあります。
+
+この時は注意です。C#のプロジェクトは自分で.Netのバージョンを変更しないといけません。
 </pre>
 </div>
 <div created="20160614103810317" modified="20170113225721553" tags="" title="ゼロパディング" type="text/vnd.tiddlywiki">
