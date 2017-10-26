@@ -133,6 +133,8 @@ Error message and password prompt
 
 <li>（07）C#から、C++の関数の実行（Bitmapのマーシャリング）</li>
 
+<li>[ext[https://github.com/WAKU-TAKE-A/RTips/blob/master/README.md]]</li>
+
 <li>$:/config/AutoSave</li>
 
 <li>$:/config/NewJournal/Title</li>
@@ -389,9 +391,9 @@ Error message and password prompt
 
 <li>ImageJのフッター</li>
 
-<li>ImageJの導入方法と使い方</li>
-
 <li>ImageJの便利なインターフェースについて</li>
+
+<li>ImageJの導入方法と使い方</li>
 
 <li>ImageJマクロのあれこれ</li>
 
@@ -400,8 +402,6 @@ Error message and password prompt
 <li>index_en</li>
 
 <li>jarファイルの作り方（例えばFiji用）</li>
-
-<li>jupyter</li>
 
 <li>Let's check the operation of ExtendedPlugInFilter !</li>
 
@@ -443,13 +443,9 @@ Error message and password prompt
 
 <li>Programming</li>
 
-<li>R</li>
-
 <li>Results table</li>
 
 <li>Resultsテーブル</li>
-
-<li>Rについて</li>
 
 <li>Rのフッター</li>
 
@@ -469,9 +465,9 @@ Error message and password prompt
 
 <li>TiddlyWikiのフッター</li>
 
-<li>TiddlyWikiの機能</li>
-
 <li>TiddlyWikiの導入方法と新しいTiddlerの作り方</li>
+
+<li>TiddlyWikiの機能</li>
 
 <li>Tips of the ImageJ macro</li>
 
@@ -523,8 +519,6 @@ Error message and password prompt
 
 <li>どんな場面で使うのか</li>
 
-<li>パッケージ作成スクリプト</li>
-
 <li>バッチモード</li>
 
 <li>プラグインの簡単な説明</li>
@@ -541,27 +535,25 @@ Error message and password prompt
 
 <li>ようこそ（続き）</li>
 
+<li>作成したプラグインの置き場所</li>
+
+<li>再帰的ファイルリスト取得マクロ</li>
+
+<li>標準ダイアログについて</li>
+
+<li>注意点！！</li>
+
 <li>画像データの変換例</li>
 
 <li>画像データの変換例2</li>
 
 <li>画像処理のあれこれ</li>
 
-<li>記法について</li>
-
-<li>再帰的ファイルリスト取得マクロ</li>
-
-<li>作成したプラグインの置き場所</li>
-
-<li>参考になるサイト</li>
-
 <li>私の好きな保存方法</li>
-
-<li>注意点！！</li>
 
 <li>背景除去について</li>
 
-<li>標準ダイアログについて</li>
+<li>記法について</li>
 
 <li>連絡先</li>
 
@@ -1271,7 +1263,7 @@ C#の構造体：
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20170603060242787" modified="20170610042856691" tags="ProgCs" title="（06）C#から、C++の関数の実行（文字列のマーシャリング）" type="text/vnd.tiddlywiki">
+<div created="20170603060242787" modified="20171026055238347" tags="ProgCs" title="（06）C#から、C++の関数の実行（文字列のマーシャリング）" type="text/vnd.tiddlywiki">
 <pre>文字列型のマーシャリングには、`Marshal::StringToHGlobalAnsi()`を使う事ができます
 
 しかし、一方通行であり、汎用性が今ひとつに感じていました。頭を整理してみました。
@@ -1290,43 +1282,29 @@ C#で文字列を扱うのに一般的な`string`を、c#の`char`や`sbyte`に�
 私は、`string`におけるToCharArray()メソッドを利用します。
 
 ! C#におけるstring⇔char
-以降の説明で重要になるのは、文字コードです。Unicodeの場合は簡単です。
 
-```cs
-//string⇒char[]
-string str = &quot;abcdef&quot;;
-char[] chr = str.ToCharArray();
+```
+// string ⇒ char[]
+string str = &quot;abcあいう漢字&quot;;
+char[] chrs = str.ToCharArray();
 
-//char[]⇒string
-char[] chr2 = new char[6] { 'a' ,'b', 'c', 'd', 'e', 'f' };
-string str2 = new string(chr2);
+// char[] ⇒ string
+char[] chrs2 = new char[] { 'a', 'b', 'c', 'あ', 'い', 'う', '漢', '字' };
+string str2 = new string(chrs2);
 ```
 
-文字列が、ファイルなどから読み込まれ、Unicodeでない場合は少し複雑になります。
+これだけで良いのです。
 
-```cs
-//string⇒char[]
-string strに、Sift-JISの文字列が入っているとします
+私はずいぶん長い間、stringやchar[]にも、文字コードがあると、大勘違いしてきました。（このページも長らく間違えた記載いをしていました。すいません。）
 
-str = System.Text.Encoding.GetEncoding(932).GetString(str); //Unicodeへ変換
-char[] chr = str.ToCharArray();
+C#におけるstringとchar[]は、Unicode（UTF-16）なのです。つまり、stringとchar[]間の変換においては、文字コードについて考える必要はないのです。
 
-//char[]⇒string
-char[] chr2に、Sift-JISが入っているとします
+C++においては、プロパティの全般の文字セットをUnicodeに設定する必要があります。
 
-str2 = new string(chr2);
-string str2 = System.Text.Encoding.GetEncoding(932).GetString(str); //Unicodeへ変換
-```
+[img[img/test_string_001.jpg]]
 
-※1
-
-;マルチバイト文字列とは
-:場合によって文字を1バイトで表したり、2バイトで表したりする文字列です。&lt;br&gt;`Shift-JIS`は、英字を1バイト、日本語文字を2バイトで表現します。&lt;br&gt;
-
-;ワイド文字列とは
-:基本すべて1文字を2バイトで表す文字列です。&lt;br&gt;`Unicode`文字列は、英字・日本語文字にかかわらず、基本1字2バイトで表現します。
-
-VisualStudioの文字セットの設定が非常に重要になってきます。
+! サンプルプログラム
+サンプルソリューションを[ext[ここに|img/test_string.zip]]置いておきますので、参考にしてください（[[サンプルプログラムにおける警告について]]）。
 
 ----
 {{プログラミングのフッター}}
@@ -1445,6 +1423,9 @@ C#で読み込んだ画像から、上の`lockBitmap`を使って配列を取り
 {{プログラミングのフッター}}
 
 ★★★responsive_ja★★★</pre>
+</div>
+<div created="20171026061854334" modified="20171026061854334" title="[ext[https://github.com/WAKU-TAKE-A/RTips/blob/master/README.md]]">
+<pre></pre>
 </div>
 <div created="20160821083733011" modified="20160821083733011" title="$:/config/AutoSave">
 <pre>no</pre>
@@ -9481,7 +9462,7 @@ C#で読み込んだ画像から、上の`lockBitmap`を使って配列を取り
 <div created="20160821083712464" modified="20160821083712464" title="$:/state/tabs/controlpanel/toolbars-1345989671">
 <pre>$:/core/ui/ControlPanel/Toolbars/PageControls</pre>
 </div>
-<div list="index" title="$:/StoryList">
+<div list="TopThumbnail_4_jupyter TopThumbnail_3_R index" title="$:/StoryList">
 <pre></pre>
 </div>
 <div created="20160821083642472" modified="20160821083642472" title="$:/temp/HidePluginWarning">
@@ -9834,7 +9815,7 @@ This plugin contains tools to help slice up long texts into individual tiddlers.
 <div author="JeremyRuston" core-version="&gt;=5.0.0" created="20160821083617117" dependents="" description="Basic theme" modified="20160821083617117" name="Vanilla" original-plugin-type="theme" original-tags="" original-title="$:/themes/tiddlywiki/vanilla" original-type="application/json" server-url="http://tiddlywiki.com/library/v5.1.13/index.html" tags="$:/tags/RemoteAssetInfo" title="$:/temp/RemoteAssetInfo/http://tiddlywiki.com/library/v5.1.13/index.html/$:/themes/tiddlywiki/vanilla" type="text/vnd.tiddlywiki" version="5.1.13">
 <pre></pre>
 </div>
-<div created="20160902230015101" modified="20170709012914281" title="$:/temp/search">
+<div created="20160902230015101" modified="20171026061625432" title="$:/temp/search">
 <pre></pre>
 </div>
 <div created="20170120141025428" modified="20170120141025428" tags="$:/tags/ServerConnection" title="$:/temp/ServerConnection/http://tiddlywiki.com/library/v5.1.13/index.html" url="http://tiddlywiki.com/library/v5.1.13/index.html">
@@ -10587,35 +10568,6 @@ Javaによる機能拡張ができるので、自作ライブラリを作成し�
 <div created="20170227134132334" modified="20170325132640682" tags="footer" title="ImageJのフッター" type="text/vnd.tiddlywiki">
 <pre>&lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;ImageJ&quot;&gt;{{$:/core/images/up-arrow}}ImageJの記事Topへ&lt;/$link&gt;</pre>
 </div>
-<div created="20160530114516260" modified="20170507031936245" title="ImageJの導入方法と使い方" type="text/vnd.tiddlywiki">
-<pre>世の中には、良心的なサイトが数多くあります。
-
-&quot;ImageJ&quot;の導入方法や使用方法について、私がわざわざ説明するよりも、すでに以下のような素晴らしいサイトがあります。
-
-*[[ImageJの使い方（導入） - 宮城教育大学|http://tec.miyakyo-u.ac.jp/hoshi/imagej2014/index.htm]]
-**非常に分かりやすく導入部分を教えてくれます
-*[[ImageJ日本語情報|http://seesaawiki.jp/w/imagej/]]
-**これを読めば、基本操作はばっちり
-
-[[ImageJの本家HP|https://imagej.nih.gov/ij/]]に行ってみるのも良いと思います。&lt;br&gt;
-記述は英語になりますが、上のサイトを見た後なら英語が苦手でも何となく分かるのではないでしょうか。
-
-[[&quot;Documentation&quot;|https://imagej.nih.gov/ij/docs/index.html]]には、マニュアルなどがあります&lt;br&gt;
-&quot;Documentation&quot;の和訳が、上記の[[&quot;ImageJ日本語情報&quot;|http://seesaawiki.jp/w/imagej/]]にあります。&lt;br&gt;
-&quot;Documentation&quot;の[[&quot;ImageJ User Guide (download PDF) &quot;|https://imagej.nih.gov/ij/docs/guide/user-guide.pdf]]は英語ですが、参考書として役にたちます。&lt;br&gt;
-
-[[&quot;Developer Resources&quot;|https://imagej.nih.gov/ij/developer/index.html]]には、高度な内容の記述があります。&lt;br&gt;
-マクロやプラグインを作成する際には、たびたびお世話になるのではないでしょうか。
-
-ちなみに、&lt;br&gt;
-&quot;ImageJ&quot;のメニュー ⇒ Help ⇒ ImageJ Website&lt;br&gt;
-を実行すると、本家のHPへアクセスすることができます。
-
-----
-&lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;ImageJ&quot;&gt;{{$:/core/images/up-arrow}}ImageJの記事Topへ&lt;/$link&gt;
-
-★★★responsive_ja★★★</pre>
-</div>
 <div created="20160604123837942" modified="20170325124148626" title="ImageJの便利なインターフェースについて" type="text/vnd.tiddlywiki">
 <pre>ImageJプラグインを作成する際に、以下の3つの重要なインターフェースがあります。
 
@@ -10717,6 +10669,35 @@ public class ABCD implements ExtendedPlugInFilter
 
 ★★★responsive_ja★★★</pre>
 </div>
+<div created="20160530114516260" modified="20170507031936245" title="ImageJの導入方法と使い方" type="text/vnd.tiddlywiki">
+<pre>世の中には、良心的なサイトが数多くあります。
+
+&quot;ImageJ&quot;の導入方法や使用方法について、私がわざわざ説明するよりも、すでに以下のような素晴らしいサイトがあります。
+
+*[[ImageJの使い方（導入） - 宮城教育大学|http://tec.miyakyo-u.ac.jp/hoshi/imagej2014/index.htm]]
+**非常に分かりやすく導入部分を教えてくれます
+*[[ImageJ日本語情報|http://seesaawiki.jp/w/imagej/]]
+**これを読めば、基本操作はばっちり
+
+[[ImageJの本家HP|https://imagej.nih.gov/ij/]]に行ってみるのも良いと思います。&lt;br&gt;
+記述は英語になりますが、上のサイトを見た後なら英語が苦手でも何となく分かるのではないでしょうか。
+
+[[&quot;Documentation&quot;|https://imagej.nih.gov/ij/docs/index.html]]には、マニュアルなどがあります&lt;br&gt;
+&quot;Documentation&quot;の和訳が、上記の[[&quot;ImageJ日本語情報&quot;|http://seesaawiki.jp/w/imagej/]]にあります。&lt;br&gt;
+&quot;Documentation&quot;の[[&quot;ImageJ User Guide (download PDF) &quot;|https://imagej.nih.gov/ij/docs/guide/user-guide.pdf]]は英語ですが、参考書として役にたちます。&lt;br&gt;
+
+[[&quot;Developer Resources&quot;|https://imagej.nih.gov/ij/developer/index.html]]には、高度な内容の記述があります。&lt;br&gt;
+マクロやプラグインを作成する際には、たびたびお世話になるのではないでしょうか。
+
+ちなみに、&lt;br&gt;
+&quot;ImageJ&quot;のメニュー ⇒ Help ⇒ ImageJ Website&lt;br&gt;
+を実行すると、本家のHPへアクセスすることができます。
+
+----
+&lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;ImageJ&quot;&gt;{{$:/core/images/up-arrow}}ImageJの記事Topへ&lt;/$link&gt;
+
+★★★responsive_ja★★★</pre>
+</div>
 <div created="20170122032823651" modified="20170325123946403" title="ImageJマクロのあれこれ" type="text/vnd.tiddlywiki">
 <pre>&quot;ImageJ&quot;に関する豆知識的な記事を書いていきます。
 
@@ -10798,17 +10779,6 @@ jarファイルを作る方法を以下の動画にて説明します。
 
 ----
 {{ImageJのフッター}}
-
-★★★responsive_ja★★★</pre>
-</div>
-<div created="20170709012622906" modified="20170709013632485" title="jupyter" type="text/vnd.tiddlywiki">
-<pre>[img[img/jupyter_icon.png]]
-
-# [ext[jupyterとは|jupyter/What_is_jupyter.html]]
-# [ext[Python3にOpenCVを入れる|jupyter/Install_OpenCV_on_Python3_system.html]]
-
-----
-&lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;
 
 ★★★responsive_ja★★★</pre>
 </div>
@@ -11479,18 +11449,6 @@ It may not be a well-known function.
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20160804120608452" modified="20170122034842527" title="R" type="text/vnd.tiddlywiki">
-<pre>[img[img/R_icon.png]]
-
-# [[Rについて]]
-#* [[Rを試してみよう！]]
-#* [[参考になるサイト]]
-#[[パッケージ作成スクリプト]]
-&lt;br&gt;
-
-----
-&lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;</pre>
-</div>
 <div created="20170302135903490" modified="20170302142336794" tags="" title="Results table">
 <pre>A macro about the Results table. I often forget about the difference between the macro to get the number and the macro to get the string.
 
@@ -11536,28 +11494,6 @@ It may not be a well-known function.
 
 ----
 {{ImageJのフッター}}
-
-★★★responsive_ja★★★</pre>
-</div>
-<div created="20160803110036466" modified="20170325133409499" title="Rについて" type="text/vnd.tiddlywiki">
-<pre>まずは、私が語るより、こちらを参照してください。
-
-[[Wikipediaの「R言語」|http://ja.wikipedia.org/wiki/R%E8%A8%80%E8%AA%9E]]
-
-なんか凄いアプリケーションだ！と感じません？
-
-一応簡単にまとめてみます。
-
-# 統計計算とグラフィックスのための言語・環境
-# 行列演算が可能
-# 統計関数が豊富
-# C言語に近い記述でプログラミングが可能
-# CUI（Commande User Interface）で敷居が高い
-
-「コマンド形式版のEXCEL」と言ってもよいかもしれません。
-
-----
-{{Rのフッター}}　{{$:/core/images/right-arrow}}[[Rを試してみよう！]]
 
 ★★★responsive_ja★★★</pre>
 </div>
@@ -11850,23 +11786,6 @@ TiddlyWikiの1つのHTMLファイルは、複数の「Tiddler」で構成され�
 <div created="20170325132619347" modified="20170325132719712" tags="footer" title="TiddlyWikiのフッター" type="text/vnd.tiddlywiki">
 <pre>&lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;TiddlyWiki&quot;&gt;{{$:/core/images/up-arrow}}TiddlyWikiの記事Topへ&lt;/$link&gt;</pre>
 </div>
-<div created="20160706055103669" modified="20170325133204587" title="TiddlyWikiの機能" type="text/vnd.tiddlywiki">
-<pre>TiddlyWikiのマクロやウィジェットなどの機能の説明は、
-
-http://tiddlywiki.com/#WikiText 
-
-にありますが、後半の「Macros」「Transclusion」「Variables」「Widgets」などの部分は、かなり難解です。
-
-[[こちら|https://waku-take-a.github.io/img/study_the_tiddlywiki.html]]に、（私の）練習的なページを作りました。
-
-簡単に新規Tiddlerの作成や保存が可能ですので、よろしければ、いろいろ試してみてください。&lt;br&gt;
-ローカルPCに保存することも可能です。
-
-----
-{{TiddlyWikiのフッター}}
-
-★★★responsive_ja★★★</pre>
-</div>
 <div created="20160628123056371" modified="20170325132844203" title="TiddlyWikiの導入方法と新しいTiddlerの作り方" type="text/vnd.tiddlywiki">
 <pre>導入方法や使い方（複雑なテクニックを使わなければ）は、いたって簡単です。まず以下にアクセスしてください。
 
@@ -11884,6 +11803,23 @@ http://tiddlywiki.com/#WikiText
 
 ----
 {{TiddlyWikiのフッター}}　{{$:/core/images/right-arrow}}[[私の好きな保存方法]]
+
+★★★responsive_ja★★★</pre>
+</div>
+<div created="20160706055103669" modified="20170325133204587" title="TiddlyWikiの機能" type="text/vnd.tiddlywiki">
+<pre>TiddlyWikiのマクロやウィジェットなどの機能の説明は、
+
+http://tiddlywiki.com/#WikiText 
+
+にありますが、後半の「Macros」「Transclusion」「Variables」「Widgets」などの部分は、かなり難解です。
+
+[[こちら|https://waku-take-a.github.io/img/study_the_tiddlywiki.html]]に、（私の）練習的なページを作りました。
+
+簡単に新規Tiddlerの作成や保存が可能ですので、よろしければ、いろいろ試してみてください。&lt;br&gt;
+ローカルPCに保存することも可能です。
+
+----
+{{TiddlyWikiのフッター}}
 
 ★★★responsive_ja★★★</pre>
 </div>
@@ -11913,10 +11849,10 @@ http://tiddlywiki.com/#WikiText
 <div background-color="#EDB431" caption="TiddlyWikiの記事" color="#fff" created="20160628093411546" image="powerd_by_tiddlywiki.gif" link="TiddlyWiki" modified="20161112020237109" tags="TopThumbnail" title="TopThumbnail_2_TiddlyWiki">
 <pre></pre>
 </div>
-<div background-color="#EDB431" caption="統計解析Rの記事" color="#fff" created="20160804120402058" image="logo_R.gif" link="R" modified="20161112020254685" tags="TopThumbnail" title="TopThumbnail_3_R">
+<div background-color="#EDB431" caption="統計解析Rの記事" color="#fff" created="20160804120402058" image="logo_R.gif" link="★★★R★★★" modified="20171026072322164" tags="TopThumbnail" title="TopThumbnail_3_R">
 <pre></pre>
 </div>
-<div background-color="#EDB431" caption="jupyterの記事" color="#fff" created="20170709011553218" image="jupyter.gif" link="jupyter" modified="20170709012116971" tags="TopThumbnail" title="TopThumbnail_4_jupyter">
+<div background-color="#EDB431" caption="jupyterの記事" color="#fff" created="20170709011553218" image="jupyter.gif" link="★★★jupyter★★★" modified="20171026072340471" tags="TopThumbnail" title="TopThumbnail_4_jupyter">
 <pre></pre>
 </div>
 <div background-color="#EDB431" caption="プログラミングの記事" color="#fff" created="20161228155343578" image="programming.gif" link="Programming" modified="20170709012145718" tags="TopThumbnail" title="TopThumbnail_5_Prog">
@@ -12431,19 +12367,6 @@ File ⇒ Open Next (Ctrl + Shit + O(ｵｰ))&lt;br&gt;
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20160804124337646" modified="20170325133603024" title="パッケージ作成スクリプト" type="text/vnd.tiddlywiki">
-<pre>統計解析Rに使いなれてくるとMy関数が増えてきて、パッケージ化したくなると思います。&lt;br&gt;
-でもRのパッケージを作るのは、なかなか難しいです。
-
-パッケージを簡単に作成するためのスクリプトを作成しましたので、公開します。
-
-{{$:/core/images/github}}[[RMakePackage|https://github.com/WAKU-TAKE-A/RMakePackage]]
-
-----
-{{Rのフッター}}
-
-★★★responsive_ja★★★</pre>
-</div>
 <div created="20160705111213199" modified="20170302140658656" title="バッチモード" type="text/vnd.tiddlywiki">
 <pre>表示の更新を止めることで、マクロを高速化することができます。（20倍近い）正常に動作しないマクロ関数があるので注意が必要です。
 
@@ -12563,6 +12486,132 @@ ImageJマクロの特徴としては以下の通りです。（[ext[こちら|ht
 
 [img[img/maneki-neko_lefthand.png]]</pre>
 </div>
+<div created="20160604135230758" modified="20170325124050885" title="作成したプラグインの置き場所" type="text/vnd.tiddlywiki">
+<pre>作成したプラグイン（``classファイル``）、関連する``jarファイル``や``dllファイル``は、ImageJの適切なフォルダに設置する必要があります。
+
+* ``classファイル``
+** ``pluginsフォルダ``
+** サブフォルダでも構いません&lt;br&gt;&lt;br&gt;
+* 関連する``jarファイル``
+** ``pluginsフォルダ直下``&lt;br&gt;&lt;br&gt;
+* 関連する``dllファイル``
+** JAVAのシステムプロバティの``java.library.path``に設定されているパス&lt;br&gt;（[[WK_GetPropertyプラグイン]]を使って調べてください）
+** 私の環境では、``lib\win64フォルダ``でした（※1）&lt;br&gt;[img[img/WK_GetProperty_02.jpg]]
+
+上記のように設置すると正常動作します。
+
+ちなみに、``ImageJフォルダ``に``ImageJ.cfg``があります。この中に、起動時の設定が書かれています。
+
+```
+.
+jre\bin\javaw.exe
+-Xmx2993m -cp ij.jar ij.ImageJ
+```
+1行目は、作業フォルダの設定&lt;br&gt;
+2行目は、使用するJavaの設定&lt;br&gt;
+（上の場合は、&quot;ImageJ&quot;フォルダにバンドルされたJavaを使うことを示しています）&lt;br&gt;
+3行目は、さまざまなオプション設定
+
+``-cp``はクラスパスの設定です。ここに、jarファイルのパスを追加すれば良いような気がしますが、うまくいきません。&lt;br&gt;
+調べたところ、複数設定することは出来ないようです。残念。&lt;br&gt;
+（[[参考情報|http://imagej.1557.x6.nabble.com/Launcher-problem-td5006499.html]]）
+&lt;br&gt;&lt;br&gt;
+※1&lt;br&gt;
+以前の記事では、``ImageJフォルダ直下``と書きましたが、動かない環境があることが分かりました。
+
+----
+{{ImageJのフッター}}
+
+★★★responsive_ja★★★</pre>
+</div>
+<div created="20160605135717453" modified="20170318225020210" title="再帰的ファイルリスト取得マクロ" type="text/vnd.tiddlywiki">
+<pre>サブフォルダも含めて、全てのファイルリストを取得したい場合があります。
+
+&quot;getFileList()&quot;は、直下のファイルリストしか取得することができません。
+
+[[&quot;getFileList()&quot;の説明|https://imagej.nih.gov/ij/developer/macro/functions.html#getFileList]]に、[[the ListFilesRecursively macro|https://imagej.nih.gov/ij/macros/ListFilesRecursively.txt]]のリンク先があります。
+
+それに少し手を加えたものを下にあげます。
+
+```java
+function getFileListRecursively(dir, lst_fnms)
+{
+	list = getFileList(dir);
+	
+	for(i = 0; i &lt; list.length; i++)
+	{
+		if(endsWith(list[i], &quot;/&quot;))
+		{
+			lst_fnms = getFileListRecursively(&quot;&quot; + dir + list[i], lst_fnms);
+		}
+		else
+		{
+			lst_fnms = Array.concat(lst_fnms,dir + list[i]);
+		}
+	}
+	
+	return lst_fnms;
+}
+```
+
+使い方としては、以下のようになります。``lst_fnms``にファイルリストの結果が出力されます。
+
+```java
+lst_fnms = newArray();
+dir = getDirectory(&quot;select dir&quot;);
+lst_fnms = getFileListRecursively(dir, lst_fnms);
+Array.show(lst_fnms);
+```
+
+----
+{{ImageJのフッター}}
+
+★★★responsive_ja★★★</pre>
+</div>
+<div created="20160705111939722" modified="20170302132317844" title="標準ダイアログについて" type="text/vnd.tiddlywiki">
+<pre>標準で用意されているダイアログです。
+
+#``File.openDialog(title)``
+#*ファイル選択ダイアログ&lt;br&gt;　
+#``getDirectory(title)``
+#*フォルダ選択ダイアログ&lt;br&gt;　
+#``showMessage(string)``
+#*モーダルなメッセージボックス（ダイアログが表示されている間、他の操作はできない）&lt;br&gt;　
+#``waitForUser(string)``
+#*モードレスなメッセージボックス（ダイアログが表示されている間も、他の操作を行うことができる）&lt;br&gt;　
+#``exit(&quot;error message&quot;)``
+#*エラー表示用メッセージボックス、閉じたらマクロを終了する
+
+----
+{{ImageJのフッター}}
+
+★★★responsive_ja★★★</pre>
+</div>
+<div created="20160606040621838" modified="20170228134045922" tags="はじめに" title="注意点！！" type="text/vnd.tiddlywiki">
+<pre>!! __プログラムのライセンスについて__
+
+当サイトではプログラムを公開しています。できる限り正確なプログラムを公開したいと思っています。
+
+ライセンスは、MIT Licenseとします。重要なのは、「作者または著作権者は、ソフトウェアに関してなんら責任を負わない。」の部分です。人の健康や人命にかかわるソフトウェアには使わないでください。
+
+!! __アクセスログの収集について__
+
+当サイトに訪れた方々のアクセスを、ログとして収集しています。アクセスログは、より良いサイトを作るための参考情報として利用します。それ以外の目的で利用されることはありません。
+
+アクセスログの収集には「Google Analytics」を使用しています。Cookieを利用していますが、個人を特定する情報は含んでいません。収集されたログは[ext[Google社のプライバシーポリシー|https://www.google.com/intl/ja/policies/privacy/]]に基づいて管理されます。
+
+!! __広告の配信について__
+
+当サイトでは、第三者配信の広告サービスである「Google AdSense」を利用し、Googleや第三者配信事業者の広告が掲載されます。Cookieを利用して、当サイトに訪れた過去のアクセス情報などに基づき、適切な広告を表示します。
+
+広告を無効にする方法については、[ext[こちらの広告設定|https://www.google.com/settings/u/0/ads/authenticated?hl=ja]]を参照してください。
+
+!! __免責事項__
+
+当サイトの内容について、出来る限り正確な情報を掲載するよう努めていますが、間違いや、情報が古くなっている可能性があります。当サイトに掲載された内容によって生じた損害等の一切の責任を負いかねますので注意してください。
+
+...,,[[戻る|index]],,</pre>
+</div>
 <div created="20160901094941308" modified="20170325124231713" title="画像データの変換例" type="text/vnd.tiddlywiki">
 <pre>ImageJからOpenCVライブラリを利用する際に、ImageJの画像データとOpenCVの画像データの変換が重要となります。
 
@@ -12669,115 +12718,6 @@ image[i] = a + r + g + b;
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20160713123749072" modified="20170325133029777" title="記法について" type="text/vnd.tiddlywiki">
-<pre>基礎的な記法については、以下のサイトを見てください。
-
-[[TiddlyWiki5を使ってみようの「TiddlyWiki5の記法の簡単まとめ」|http://bacchus.ivory.ne.jp/bourbon/?p=378]]
-
-さらに詳しくは、本家のサイトの「[[WikiText|http://tiddlywiki.com/#WikiText]]」を確認しましょう。
-
-----
-{{TiddlyWikiのフッター}}
-
-★★★responsive_ja★★★</pre>
-</div>
-<div created="20160605135717453" modified="20170318225020210" title="再帰的ファイルリスト取得マクロ" type="text/vnd.tiddlywiki">
-<pre>サブフォルダも含めて、全てのファイルリストを取得したい場合があります。
-
-&quot;getFileList()&quot;は、直下のファイルリストしか取得することができません。
-
-[[&quot;getFileList()&quot;の説明|https://imagej.nih.gov/ij/developer/macro/functions.html#getFileList]]に、[[the ListFilesRecursively macro|https://imagej.nih.gov/ij/macros/ListFilesRecursively.txt]]のリンク先があります。
-
-それに少し手を加えたものを下にあげます。
-
-```java
-function getFileListRecursively(dir, lst_fnms)
-{
-	list = getFileList(dir);
-	
-	for(i = 0; i &lt; list.length; i++)
-	{
-		if(endsWith(list[i], &quot;/&quot;))
-		{
-			lst_fnms = getFileListRecursively(&quot;&quot; + dir + list[i], lst_fnms);
-		}
-		else
-		{
-			lst_fnms = Array.concat(lst_fnms,dir + list[i]);
-		}
-	}
-	
-	return lst_fnms;
-}
-```
-
-使い方としては、以下のようになります。``lst_fnms``にファイルリストの結果が出力されます。
-
-```java
-lst_fnms = newArray();
-dir = getDirectory(&quot;select dir&quot;);
-lst_fnms = getFileListRecursively(dir, lst_fnms);
-Array.show(lst_fnms);
-```
-
-----
-{{ImageJのフッター}}
-
-★★★responsive_ja★★★</pre>
-</div>
-<div created="20160604135230758" modified="20170325124050885" title="作成したプラグインの置き場所" type="text/vnd.tiddlywiki">
-<pre>作成したプラグイン（``classファイル``）、関連する``jarファイル``や``dllファイル``は、ImageJの適切なフォルダに設置する必要があります。
-
-* ``classファイル``
-** ``pluginsフォルダ``
-** サブフォルダでも構いません&lt;br&gt;&lt;br&gt;
-* 関連する``jarファイル``
-** ``pluginsフォルダ直下``&lt;br&gt;&lt;br&gt;
-* 関連する``dllファイル``
-** JAVAのシステムプロバティの``java.library.path``に設定されているパス&lt;br&gt;（[[WK_GetPropertyプラグイン]]を使って調べてください）
-** 私の環境では、``lib\win64フォルダ``でした（※1）&lt;br&gt;[img[img/WK_GetProperty_02.jpg]]
-
-上記のように設置すると正常動作します。
-
-ちなみに、``ImageJフォルダ``に``ImageJ.cfg``があります。この中に、起動時の設定が書かれています。
-
-```
-.
-jre\bin\javaw.exe
--Xmx2993m -cp ij.jar ij.ImageJ
-```
-1行目は、作業フォルダの設定&lt;br&gt;
-2行目は、使用するJavaの設定&lt;br&gt;
-（上の場合は、&quot;ImageJ&quot;フォルダにバンドルされたJavaを使うことを示しています）&lt;br&gt;
-3行目は、さまざまなオプション設定
-
-``-cp``はクラスパスの設定です。ここに、jarファイルのパスを追加すれば良いような気がしますが、うまくいきません。&lt;br&gt;
-調べたところ、複数設定することは出来ないようです。残念。&lt;br&gt;
-（[[参考情報|http://imagej.1557.x6.nabble.com/Launcher-problem-td5006499.html]]）
-&lt;br&gt;&lt;br&gt;
-※1&lt;br&gt;
-以前の記事では、``ImageJフォルダ直下``と書きましたが、動かない環境があることが分かりました。
-
-----
-{{ImageJのフッター}}
-
-★★★responsive_ja★★★</pre>
-</div>
-<div created="20160804120914465" modified="20170325133550314" title="参考になるサイト" type="text/vnd.tiddlywiki">
-<pre>統計解析Rに興味が出てきた方は、以下の3つのサイトを見てみると良いと思います。
-
-;[[R-Tips|http://cse.naro.affrc.go.jp/takezawa/r-tips/r.html]]
-:PDF版は今でも私の一番の参考書です。
-;[[RjpWiki|http://www.okadajp.org/RWiki/]]
-:困った時にまず見に来ます。[[リンク集|http://www.okadajp.org/RWiki/?%E3%83%AA%E3%83%B3%E3%82%AF%E9%9B%86]]も見てください。
-;[[CRAN|https://cran.r-project.org/]]
-:最新版のダウンロード、パッケージの追加。
-
-----
-{{Rのフッター}}
-
-★★★responsive_ja★★★</pre>
-</div>
 <div created="20160701035209792" modified="20170513145501389" title="私の好きな保存方法" type="text/vnd.tiddlywiki">
 <pre>Tiddlerの編集後の保存方法は、以下のやり方を好んで使います。
 
@@ -12808,31 +12748,6 @@ Gecko系のブラウザの場合、以下のような画面が開きますので
 {{TiddlyWikiのフッター}}　{{$:/core/images/right-arrow}}[[記法について]]
 
 ★★★responsive_ja★★★</pre>
-</div>
-<div created="20160606040621838" modified="20170228134045922" tags="はじめに" title="注意点！！" type="text/vnd.tiddlywiki">
-<pre>!! __プログラムのライセンスについて__
-
-当サイトではプログラムを公開しています。できる限り正確なプログラムを公開したいと思っています。
-
-ライセンスは、MIT Licenseとします。重要なのは、「作者または著作権者は、ソフトウェアに関してなんら責任を負わない。」の部分です。人の健康や人命にかかわるソフトウェアには使わないでください。
-
-!! __アクセスログの収集について__
-
-当サイトに訪れた方々のアクセスを、ログとして収集しています。アクセスログは、より良いサイトを作るための参考情報として利用します。それ以外の目的で利用されることはありません。
-
-アクセスログの収集には「Google Analytics」を使用しています。Cookieを利用していますが、個人を特定する情報は含んでいません。収集されたログは[ext[Google社のプライバシーポリシー|https://www.google.com/intl/ja/policies/privacy/]]に基づいて管理されます。
-
-!! __広告の配信について__
-
-当サイトでは、第三者配信の広告サービスである「Google AdSense」を利用し、Googleや第三者配信事業者の広告が掲載されます。Cookieを利用して、当サイトに訪れた過去のアクセス情報などに基づき、適切な広告を表示します。
-
-広告を無効にする方法については、[ext[こちらの広告設定|https://www.google.com/settings/u/0/ads/authenticated?hl=ja]]を参照してください。
-
-!! __免責事項__
-
-当サイトの内容について、出来る限り正確な情報を掲載するよう努めていますが、間違いや、情報が古くなっている可能性があります。当サイトに掲載された内容によって生じた損害等の一切の責任を負いかねますので注意してください。
-
-...,,[[戻る|index]],,</pre>
 </div>
 <div created="20160614101644069" modified="20170325124900422" title="背景除去について" type="text/vnd.tiddlywiki">
 <pre>!背景除去について
@@ -12940,22 +12855,15 @@ FFTは奥が深いです。ただし、注意点としては、
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20160705111939722" modified="20170302132317844" title="標準ダイアログについて" type="text/vnd.tiddlywiki">
-<pre>標準で用意されているダイアログです。
+<div created="20160713123749072" modified="20170325133029777" title="記法について" type="text/vnd.tiddlywiki">
+<pre>基礎的な記法については、以下のサイトを見てください。
 
-#``File.openDialog(title)``
-#*ファイル選択ダイアログ&lt;br&gt;　
-#``getDirectory(title)``
-#*フォルダ選択ダイアログ&lt;br&gt;　
-#``showMessage(string)``
-#*モーダルなメッセージボックス（ダイアログが表示されている間、他の操作はできない）&lt;br&gt;　
-#``waitForUser(string)``
-#*モードレスなメッセージボックス（ダイアログが表示されている間も、他の操作を行うことができる）&lt;br&gt;　
-#``exit(&quot;error message&quot;)``
-#*エラー表示用メッセージボックス、閉じたらマクロを終了する
+[[TiddlyWiki5を使ってみようの「TiddlyWiki5の記法の簡単まとめ」|http://bacchus.ivory.ne.jp/bourbon/?p=378]]
+
+さらに詳しくは、本家のサイトの「[[WikiText|http://tiddlywiki.com/#WikiText]]」を確認しましょう。
 
 ----
-{{ImageJのフッター}}
+{{TiddlyWikiのフッター}}
 
 ★★★responsive_ja★★★</pre>
 </div>
