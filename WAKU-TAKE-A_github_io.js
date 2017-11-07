@@ -37,10 +37,10 @@ WSHShell.Popup("index.html_2", 0, "WaitPopup", 0);
 GrepReplace('<h2 class=\"tc-title\">index</h2>', '<h2 class=\"tc-title\">WAKU-TAKE-A PROGRAM</h2>', 'index.html', 'C:\\hp', 287548, 99);
 WSHShell.Popup("index.html_3", 0, "WaitPopup", 0);
 
-GrepReplace('★★★R★★★[.]html', 'https://github.com/WAKU-TAKE-A/RTips/blob/master/README.md', 'index.html', 'C:\\hp', 287548, 99);
+GrepReplace('link_of_TopThumbnail_3_R[.]html', 'https://github.com/WAKU-TAKE-A/RTips/blob/master/README.md', 'index.html', 'C:\\hp', 287548, 99);
 WSHShell.Popup("index.html_4", 0, "WaitPopup", 0);
 
-GrepReplace('★★★jupyter★★★[.]html', 'https://github.com/WAKU-TAKE-A/JupyterTips/blob/master/README.md', 'index.html', 'C:\\hp', 287548, 99);
+GrepReplace('link_of_TopThumbnail_4_jupyter[.]html', 'https://github.com/WAKU-TAKE-A/JupyterTips/blob/master/README.md', 'index.html', 'C:\\hp', 287548, 99);
 WSHShell.Popup("index.html_5", 0, "WaitPopup", 0);
 
 // index_en.html
