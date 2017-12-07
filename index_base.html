@@ -176,6 +176,8 @@ Error message and password prompt
 
 <li>$:/SiteTitle</li>
 
+<li>$:/state/showeditpreview</li>
+
 <li>$:/state/tab/sidebar--1835078512</li>
 
 <li>$:/StoryList</li>
@@ -223,6 +225,8 @@ Error message and password prompt
 <li>Contact me</li>
 
 <li>Dialog Creation Example</li>
+
+<li>Draft of 'OCV_FeatDetが先頭に付くプラグイン'</li>
 
 <li>ExtendedPluginFilterの動作を確認しよう！</li>
 
@@ -289,6 +293,8 @@ Error message and password prompt
 <li>OCV_ConnectedComponentsWithStats</li>
 
 <li>OCV_ConnectedComponentsWithStatsプラグイン</li>
+
+<li>OCV_FeatDetが先頭に付くプラグイン</li>
 
 <li>OCV_GrabCut</li>
 
@@ -9984,10 +9990,13 @@ C#で読み込んだ画像から、上の`lockBitmap`を使って配列を取り
 <div created="20160821083551013" modified="20170124144137187" title="$:/SiteTitle">
 <pre>WAKU-TAKE-A  PROGRAM</pre>
 </div>
+<div created="20171207110049644" modified="20171207121420653" title="$:/state/showeditpreview">
+<pre>no</pre>
+</div>
 <div created="20171105023056264" modified="20171106145459704" title="$:/state/tab/sidebar--1835078512">
 <pre>$:/core/ui/SideBar/More</pre>
 </div>
-<div list="TopThumbnail_4_jupyter TopThumbnail_3_R index" title="$:/StoryList">
+<div list="OCV_FeatDetが先頭に付くプラグイン index ImageJ" title="$:/StoryList">
 <pre></pre>
 </div>
 <div plugin-type="info" title="$:/temp/info-plugin" type="application/json">
@@ -10371,6 +10380,9 @@ Let's keep in mind how to create a Dialog in the ImageJ API (Java) as well.
 ★★★responsive_en★★★
 </pre>
 </div>
+<div modified="20171207130109170" title="Draft of 'OCV_FeatDetが先頭に付くプラグイン'">
+<pre></pre>
+</div>
 <div created="20160626132343935" modified="20171105024655775" tags="ImageJ" title="ExtendedPluginFilterの動作を確認しよう！" type="text/vnd.tiddlywiki">
 <pre>ExtendedPluginFilterは、ImageJにおいて非常に重要なインターフェースです。&lt;br&gt;
 他にもインターフェースはありますが、とりあえずこれを覚えておけば、他のものは推測できると思います。&lt;br&gt;
@@ -10600,18 +10612,27 @@ Sample programs and the sample image are located in the following.
 
 ★★★responsive_en★★★</pre>
 </div>
-<div created="20170120142107794" modified="20171105025043837" tags="ImageJ" title="HowTo" type="text/vnd.tiddlywiki">
-<pre>* [[ImageJからOpenCVを利用する方法について]]
+<div created="20170120142107794" modified="20171107130258041" tags="ImageJ" title="HowTo" type="text/vnd.tiddlywiki">
+<pre>OpenCVを利用するImageJ用プラグインの作成方法を以下に書いておきます。思ったより簡単に出来て、自分でも驚きました。
+
+* [[ImageJからOpenCVを利用する方法について]]
 * [[ImageJからOpenCVを利用する方法について Part2]]
 * [[画像データの変換例]]
 * [[画像データの変換例2]]</pre>
 </div>
-<div created="20170120142416358" modified="20171105024855835" tags="ImageJ" title="IJToolsUsingOpenCVの簡単な説明" type="text/vnd.tiddlywiki">
-<pre>* [[OCVが先頭に付くライブラリ]]
+<div created="20170120142416358" modified="20171207120837528" tags="ImageJ" title="IJToolsUsingOpenCVの簡単な説明" type="text/vnd.tiddlywiki">
+<pre>「[[IJToolsUsingOpenCV|https://github.com/WAKU-TAKE-A/IJToolsUsingOpenCV]]」というOpenCVの関数の一部を利用するImageJ用プラグインを作りました。
+
+手軽に試してみたい方は、作成したプラグインのバイナリー(classファイル)を[[こちら|https://github.com/WAKU-TAKE-A/IJToolsUsingOpenCV/releases]]に置いておきますので、是非使ってみてください。
+
+プラグインについて、簡単な説明を以下に書きます。
+
+* [[OCVが先頭に付くライブラリ]]
 * [[OCV_ConnectedComponentsWithStatsプラグイン]]
 * [[OCV_GrabCutプラグイン]]
 * [[OCV_WarpAffineプラグイン]]
 * [[OCV_Watershedプラグイン]]
+* [[OCV_FeatDetが先頭に付くプラグイン]]
 * [[WK_GetPropertyプラグイン]]
 * [[WK_HoughCirclesプラグイン]]
 * [[WK_HuMomentsプラグイン]]
@@ -10666,14 +10687,10 @@ Sample programs and the sample image are located in the following.
 
 ★★★responsive_en★★★</pre>
 </div>
-<div created="20160802114648553" modified="20171105024948225" tags="ImageJ" title="ImageJからOpenCVを利用しよう！" type="text/vnd.tiddlywiki">
+<div created="20160802114648553" modified="20171107130315472" tags="ImageJ" title="ImageJからOpenCVを利用しよう！" type="text/vnd.tiddlywiki">
 <pre>Windows版OpenCVには、Java用のラッパーが用意されています。
 
-このラッパーを使って、OpenCVの関数を利用するImageJ用プラグインを作成することができます。以下のHowToで説明します。思ったより簡単に出来て、自分でも驚きました。
-
-私も「[[IJToolsUsingOpenCV|https://github.com/WAKU-TAKE-A/IJToolsUsingOpenCV]]」というImageJ用プラグインを作ってみました。リンク先にコードがありますので参考にしてください。
-
-手軽に試してみたい方は、作成したプラグインのバイナリー(classファイル)を[[こちら|https://github.com/WAKU-TAKE-A/IJToolsUsingOpenCV/releases]]に置いておきますので、是非使ってみてください。
+このラッパーを使って、OpenCVの関数を利用するImageJ用プラグインを作成することができます。
 
 !! HowTo
 {{HowTo}}
@@ -11406,6 +11423,69 @@ ROI ManagerのROIは、それぞれのラベルの外周をWandツールで抽�
 
 ★★★responsive_ja★★★</pre>
 </div>
+<div created="20171207120635714" modified="20171207131304769" tags="IJToolsUsingOpenCV" title="OCV_FeatDetが先頭に付くプラグイン" type="text/vnd.tiddlywiki">
+<pre>!! __画像の特徴__
+
+画像の特徴については、「[[特徴量検出と特徴量記述|http://labs.eecs.tottori-u.ac.jp/sd/Member/oyamada/OpenCV/html/py_tutorials/py_feature2d/py_table_of_contents_feature2d/py_table_of_contents_feature2d.html]]」の「[[特徴の理解|http://labs.eecs.tottori-u.ac.jp/sd/Member/oyamada/OpenCV/html/py_tutorials/py_feature2d/py_features_meaning/py_features_meaning.html#features-meaning]]」に概要があります。
+
+&gt;・・・
+
+&gt; 基本的にコーナーは画像中の良い特徴とみなせるわけです(コーナーだけではなく，blobも良い特徴とみなせることもあります)．
+
+&gt;・・・
+
+&gt; 画像中の小領域を見て，その周囲の領域で微小な移動を加えた時に最大の分散を示す領域を見つければ良いと言えます．以降のチュートリアルでこの直観的な説明をコンピュータ言語に置き換えていきます．これらの画像の特徴を見つけることを Feature Detection(特徴検出) と言います．
+
+&gt;・・・
+
+&gt;一度画像中の特徴を見つければ，他の画像中に写る同じ特徴も見つけられないといけません．何をすればいいのでしょうか?特徴の周囲の領域をとり，我々の言葉で”上の方は青い空，下の方は建物があり，建物にはガラスがあって...”といったように説明し，他の画像中に同じような領域があるか探すのです．この記述は Feature Description(特徴量記述) と呼ばれます．
+
+OpenCVにおける特徴検出は，異なるアルゴリズムを容易にスイッチできる共通のインタフェースから扱えるようになっています。以下の3つのクラスがあります。
+
+* `FeatureDetector`
+** 画像のキーポイント（特徴点）を抽出するための抽象基底クラス
+* `DescriptorExtractor`
+** キーポイントに対するディスクリプタ（特徴量記述子）を計算するための抽象基底クラス
+* `DescriptorMatcher`
+** ディスクリプタ同士のマッチングのための抽象基底クラス
+
+アルゴリズムには、`SIFT`、`SURF`、`ORB`、`BRISK`、`AKAZE`などがあります。これらは複数の不変性を持ち、回転不変性しかない[[Harrisのコーナー検出|http://labs.eecs.tottori-u.ac.jp/sd/Member/oyamada/OpenCV/html/py_tutorials/py_feature2d/py_features_harris/py_features_harris.html#harris-corners]]より有利です。
+
+本プラグインにおいては、特許的に問題ない `ORB`、`BRISK`、`AKAZE`を利用しています。
+
+!! __OCV_FeatDetが先頭に付くプラグインの簡単な説明__
+
+* `OCV_FeatDet_1st_SetQuery`
+** 画像のキーポイントとディスクリプタを計算します。
+** 計算するだけでなく、メモリーに計算結果を保持し、'OCV_FeatDet_2nd_Match'で再利用できるようにします。
+* `OCV_FeatDet_2nd_Match`
+** 現在選択されている画像のディスクリプタを計算し、メモリーに保持されたディスクリプタと比較します。
+** クロスチェックを行っています。
+** `enable_detect_query`をONにすると、RANSACを使った[[findHomography()|http://opencv.jp/opencv-2svn/cpp/calib3d_camera_calibration_and_3d_reconstruction.html?highlight=findhomo#findHomography]]を実行し、元画像（メモリーに保持されたディスクリプタ）と現在選択されている画像との間の透視変換を求め、対象画像における元画像と一致する領域を計算します。`RANSAC_Reproj_Threshold`は、RANSACのための閾値です。
+
+!! __サンプル__
+
+サンプルマクロを用意しました。以下の手順で試してください。
+
+* [[こちら|https://github.com/WAKU-TAKE-A/IJSampleProgram/blob/master/Sample_FeatureDetection.zip]]からzipファイルをダウンロードしてください。
+* 全て展開します。
+* `FeatureDetection_Macro_1.txt`と`graf-0.jpg`と`graf-1.jpg`、「File -&gt; Open」で開きます。
+* `OCV__LoadLibrary`を実行します。
+* `FeatureDetection_Macro_1.txt`を、「Macros -&gt; Run Macro」で実行してください。
+
+[img[img/OCV_FeatDet_001.jpg]]
+
+* いったんファイルを閉じます。
+* `FeatureDetection_Macro_2.txt`、`graf-0.jpg`、`graf-1.jpg`、`graf-2.jpg`と`graf-3.jpg`、「File -&gt; Open」で開きます。
+* `FeatureDetection_Macro_2.txt`を、「Macros -&gt; Run Macro」で実行してください。
+
+[img[img/OCV_FeatDet_002.gif]]
+
+----
+{{ImageJのフッター}}
+
+★★★responsive_ja★★★</pre>
+</div>
 <div created="20170123204758895" modified="20170325134157347" title="OCV_GrabCut" type="text/vnd.tiddlywiki">
 <pre>I take notes of how to make a mask for grabCut().
 
@@ -11435,27 +11515,36 @@ Because red lines is drawn, the work becomes easy.
 
 ★★★responsive_en★★★</pre>
 </div>
-<div created="20170121065307408" modified="20171105025454102" tags="IJToolsUsingOpenCV" title="OCV_GrabCutプラグイン" type="text/vnd.tiddlywiki">
-<pre>grabCut()で使うマスクの作り方を、いつも忘れてしまいますので、メモしておきます。
+<div created="20170121065307408" modified="20171207120942735" tags="IJToolsUsingOpenCV" title="OCV_GrabCutプラグイン" type="text/vnd.tiddlywiki">
+<pre>画像の前景領域を抽出するためのGrabCutアルゴリズムを利用するプラグインとして、以下を作成しました。
 
-まずマスク画像において、全領域が0～3までの輝度で形成されている必要があります。 
+* OCV_GrabCut
+* OCV_InteractiveGrabCut
 
-* 0：背景  
-* 1：前景  
-* 2：背景らしい  
-* 3：前景らしい
+`OCV_InteractiveGrabCut`に関しては、
+「[[GrabCutを使った対話的前景領域抽出|http://labs.eecs.tottori-u.ac.jp/sd/Member/oyamada/OpenCV/html/py_tutorials/py_imgproc/py_grabcut/py_grabcut.html]]」や「[[grabcut sample|http://www.youtube.com/watch?v=kAwxLTDDAwU]]」を参考にしており、参考ページにある手順を実行できるようなプラグインになっています。
 
-マスク画像を作成する際、何の工夫もしないと、輝度が低すぎて何処に何を描いたか全くわかりません。&lt;br&gt;
-そんな時の作業方法の一例。
+`OCV_GrabCut`は、`OCV_InteractiveGrabCut`で作成したマスクを画像に適用することが可能なプラグインです。
 
-* 対象画像と同じサイズの8bitの画像（全画素0）を準備する
-* 前景色を2に設定し、背景を塗潰す（Edit -&gt; Fill）
-* Image -&gt; Overlay -&gt; Add Image で元画像をオーバーレイ表示する（透過率は50くらい）
-* 前景色を3に設定する
-* Image -&gt; Adjust -&gt; Threshold で上限閾値と下限閾値を3にする
-* 線を描いていく
+`OCV_InteractiveGrabCut`について、手順を簡単に説明します。
 
-赤色の線で描画されるので作業が楽になります。
+# 元画像の前景領域を含む矩形を選択し、プラグインを実行します。
+# 繰り返し回数や、マスクの編集のため元画像のオーバーレイの透過率などを設定します。
+# `Foregraound color`ボタンや`Background color`ボタンで、筆の色を変更し、前景領域や背景領域に線を描いていきます。
+# `Run`ボタンで、元画像に反映します。
+# 3と4を繰り返し、問題なければ、`Finish`ボタンを押し終了します。
+
+[img[img/grabcut_001.jpg]]
+
+## __サンプル__
+
+`OCV_InteractiveGrabCut`で作成したマスクを画像に適用するサンプルマクロを用意しました。以下の手順で試してください。
+
+* [ext[こちら|https://github.com/WAKU-TAKE-A/IJSampleProgram/blob/master/Sample_GrabCut.zip]]からzipファイルをダウンロードしてください。
+* 全て展開します。
+* `GrabCut_Macro.txt`と`nicholas-2902973_640.jpg`と`nicholas-2902973_640_mask.png`、「File -&gt; Open」で開きます。
+* `OCV__LoadLibrary`を実行します。
+* GrabCut_Macro.txtを、「Macros -&gt; Run Macro」で実行してください。
 
 ----
 {{ImageJのフッター}}
@@ -11498,7 +11587,7 @@ Quotation marks that are ``&quot;`` and ``'`` are ignored.
 
 ★★★responsive_en★★★</pre>
 </div>
-<div created="20170121065458268" modified="20171105025503172" tags="IJToolsUsingOpenCV" title="OCV_WarpAffineプラグイン">
+<div created="20170121065458268" modified="20171207120922295" tags="IJToolsUsingOpenCV" title="OCV_WarpAffineプラグイン">
 <pre>!! __簡単な説明__
 計算で導出した、もしくはファイルから読み込んだ2×3行列でアフィン変換します。
 
@@ -11534,7 +11623,7 @@ RoiManagerに入っている2つのROIは、元画像の3点と、アフィン�
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20170425121638797" modified="20171105025517365" tags="IJToolsUsingOpenCV" title="OCV_Watershedプラグイン" type="text/vnd.tiddlywiki">
+<div created="20170425121638797" modified="20171207125633329" tags="IJToolsUsingOpenCV" title="OCV_Watershedプラグイン" type="text/vnd.tiddlywiki">
 <pre>原理の説明、サンプルマクロの画像と画像処理アルゴリズムは、[[Image Segmentation with Watershed Algorithm|http://docs.opencv.org/3.1.0/d3/db4/tutorial_py_watershed.html]]を参考※1にしています。
 
 !! __「Watershedアルゴリズム」の原理の説明__
@@ -12068,7 +12157,7 @@ http://tiddlywiki.com/#WikiText
 <div background-color="#EDB431" caption="統計解析Rの記事" color="#fff" created="20160804120402058" image="logo_R.gif" link="link_of_TopThumbnail_3_R" modified="20171106145612312" tags="TopThumbnail" title="TopThumbnail_3_R">
 <pre></pre>
 </div>
-<div background-color="#EDB431" caption="jupyterの記事" color="#fff" created="20170709011553218" image="jupyter.gif" link="link_of_TopThumbnail_4_jupyter" modified="20171106145628356" tags="TopThumbnail" title="TopThumbnail_4_jupyter">
+<div background-color="#EDB431" caption="jupyterの記事" color="#fff" created="20170709011553218" image="jupyter.gif" link="link_of_TopThumbnail_4_jupyter" modified="20171207105846820" tags="TopThumbnail" title="TopThumbnail_4_jupyter">
 <pre></pre>
 </div>
 <div background-color="#EDB431" caption="プログラミングの記事" color="#fff" created="20161228155343578" image="programming.gif" link="Programming" modified="20170709012145718" tags="TopThumbnail" title="TopThumbnail_5_Prog">
