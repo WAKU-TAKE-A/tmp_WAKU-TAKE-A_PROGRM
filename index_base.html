@@ -9996,7 +9996,7 @@ C#で読み込んだ画像から、上の`lockBitmap`を使って配列を取り
 <div created="20171105023056264" modified="20171106145459704" title="$:/state/tab/sidebar--1835078512">
 <pre>$:/core/ui/SideBar/More</pre>
 </div>
-<div list="OCV_FeatDetが先頭に付くプラグイン index ImageJ" title="$:/StoryList">
+<div list="index TiddlyWiki TiddlyWikiの機能 ImageJ IJToolsUsingOpenCVの簡単な説明 OCV_Watershedプラグイン" title="$:/StoryList">
 <pre></pre>
 </div>
 <div plugin-type="info" title="$:/temp/info-plugin" type="application/json">
@@ -10620,7 +10620,7 @@ Sample programs and the sample image are located in the following.
 * [[画像データの変換例]]
 * [[画像データの変換例2]]</pre>
 </div>
-<div created="20170120142416358" modified="20171207120837528" tags="ImageJ" title="IJToolsUsingOpenCVの簡単な説明" type="text/vnd.tiddlywiki">
+<div created="20170120142416358" modified="20171209163709345" tags="ImageJ" title="IJToolsUsingOpenCVの簡単な説明" type="text/vnd.tiddlywiki">
 <pre>「[[IJToolsUsingOpenCV|https://github.com/WAKU-TAKE-A/IJToolsUsingOpenCV]]」というOpenCVの関数の一部を利用するImageJ用プラグインを作りました。
 
 手軽に試してみたい方は、作成したプラグインのバイナリー(classファイル)を[[こちら|https://github.com/WAKU-TAKE-A/IJToolsUsingOpenCV/releases]]に置いておきますので、是非使ってみてください。
@@ -10629,15 +10629,16 @@ Sample programs and the sample image are located in the following.
 
 * [[OCVが先頭に付くライブラリ]]
 * [[OCV_ConnectedComponentsWithStatsプラグイン]]
+* [[OCV_FeatDetが先頭に付くプラグイン]]
 * [[OCV_GrabCutプラグイン]]
 * [[OCV_WarpAffineプラグイン]]
 * [[OCV_Watershedプラグイン]]
-* [[OCV_FeatDetが先頭に付くプラグイン]]
 * [[WK_GetPropertyプラグイン]]
 * [[WK_HoughCirclesプラグイン]]
 * [[WK_HuMomentsプラグイン]]
 * [[WK_RoiManが先頭に付くプラグイン]]
-* [[WK_RoiMan_LinearFittingプラグイン]]</pre>
+* [[WK_RoiMan_LinearFittingプラグイン]]
+</pre>
 </div>
 <div created="20160607101906843" list="" modified="20171105025950750" tags="" title="ImageJ" type="text/vnd.tiddlywiki">
 <pre>[img[img/ImageJ_icon.png]]
@@ -11404,7 +11405,7 @@ As shown, the contents require attention about the hollow figure.
 
 ★★★responsive_en★★★</pre>
 </div>
-<div created="20170121070009587" modified="20171105025444849" tags="IJToolsUsingOpenCV" title="OCV_ConnectedComponentsWithStatsプラグイン" type="text/vnd.tiddlywiki">
+<div created="20170121070009587" modified="20171209164111336" tags="IJToolsUsingOpenCV" title="OCV_ConnectedComponentsWithStatsプラグイン" type="text/vnd.tiddlywiki">
 <pre>下図は、``OCV_ConnectedComponentsWithStats()``を実行した際の画面です。
 
 [img[img/connected_01.jpg]]
@@ -11414,16 +11415,26 @@ As shown, the contents require attention about the hollow figure.
 ROI ManagerのROIは、それぞれのラベルの外周をWandツールで抽出したものです。&lt;br&gt;
 図のように中身が中空の図形については注意が必要です。
 
-あと、0.9.7.5より、``connectedComponentsWithStats()``の第6引数（int ltype）を、CV_16UからCV_32Sに変更し、ImageJにおける``Labeled image``も16bitから32bitに変更しました。
+0.9.7.5より、``connectedComponentsWithStats()``の第6引数（int ltype）を、CV_16UからCV_32Sに変更し、ImageJにおける``Labeled image``も16bitから32bitに変更しました。
 
 ラベリングできる数が増えました。
+
+!! __サンプル__
+
+サンプルマクロを用意しました。以下の手順で試してください。
+
+* [[こちら|https://github.com/WAKU-TAKE-A/IJSampleProgram/blob/master/Sample_ConnectedComponentsWithStats.zip]]からzipファイルをダウンロードしてください。
+* 全て展開します。
+* `ConnectedComponentsWithStats_Macro.txt`と`Dot_Blot.jpg`、「File -&gt; Open」で開きます。
+* `OCV__LoadLibrary`を実行します。
+* `ConnectedComponentsWithStats_Macro.txt`を、「Macros -&gt; Run Macro」で実行してください。
 
 ----
 {{ImageJのフッター}}
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20171207120635714" modified="20171207131304769" tags="IJToolsUsingOpenCV" title="OCV_FeatDetが先頭に付くプラグイン" type="text/vnd.tiddlywiki">
+<div created="20171207120635714" modified="20171209141359884" tags="IJToolsUsingOpenCV" title="OCV_FeatDetが先頭に付くプラグイン" type="text/vnd.tiddlywiki">
 <pre>!! __画像の特徴__
 
 画像の特徴については、「[[特徴量検出と特徴量記述|http://labs.eecs.tottori-u.ac.jp/sd/Member/oyamada/OpenCV/html/py_tutorials/py_feature2d/py_table_of_contents_feature2d/py_table_of_contents_feature2d.html]]」の「[[特徴の理解|http://labs.eecs.tottori-u.ac.jp/sd/Member/oyamada/OpenCV/html/py_tutorials/py_feature2d/py_features_meaning/py_features_meaning.html#features-meaning]]」に概要があります。
@@ -11449,11 +11460,13 @@ OpenCVにおける特徴検出は，異なるアルゴリズムを容易にス�
 * `DescriptorMatcher`
 ** ディスクリプタ同士のマッチングのための抽象基底クラス
 
-アルゴリズムには、`SIFT`、`SURF`、`ORB`、`BRISK`、`AKAZE`などがあります。これらは複数の不変性を持ち、回転不変性しかない[[Harrisのコーナー検出|http://labs.eecs.tottori-u.ac.jp/sd/Member/oyamada/OpenCV/html/py_tutorials/py_feature2d/py_features_harris/py_features_harris.html#harris-corners]]より有利です。
+アルゴリズムには、`SIFT`、`SURF`、`ORB`、`BRISK`、`AKAZE`などがあります。これらは複数の不変性を持ち、回転不変性しかない[[Harrisのコーナー検出|http://labs.eecs.tottori-u.ac.jp/sd/Member/oyamada/OpenCV/html/py_tutorials/py_feature2d/py_features_harris/py_features_harris.html#harris-corners]]より優れる場合があります。
 
 本プラグインにおいては、特許的に問題ない `ORB`、`BRISK`、`AKAZE`を利用しています。
 
 !! __OCV_FeatDetが先頭に付くプラグインの簡単な説明__
+
+OpenCVにおける特徴検出を利用できるプラグインです。
 
 * `OCV_FeatDet_1st_SetQuery`
 ** 画像のキーポイントとディスクリプタを計算します。
@@ -11469,14 +11482,14 @@ OpenCVにおける特徴検出は，異なるアルゴリズムを容易にス�
 
 * [[こちら|https://github.com/WAKU-TAKE-A/IJSampleProgram/blob/master/Sample_FeatureDetection.zip]]からzipファイルをダウンロードしてください。
 * 全て展開します。
-* `FeatureDetection_Macro_1.txt`と`graf-0.jpg`と`graf-1.jpg`、「File -&gt; Open」で開きます。
+* `FeatureDetection_Macro_1.txt`と`graf-0.jpg`と`graf-1.jpgを`、「File -&gt; Open」で開きます。
 * `OCV__LoadLibrary`を実行します。
 * `FeatureDetection_Macro_1.txt`を、「Macros -&gt; Run Macro」で実行してください。
 
 [img[img/OCV_FeatDet_001.jpg]]
 
 * いったんファイルを閉じます。
-* `FeatureDetection_Macro_2.txt`、`graf-0.jpg`、`graf-1.jpg`、`graf-2.jpg`と`graf-3.jpg`、「File -&gt; Open」で開きます。
+* `FeatureDetection_Macro_2.txt`、`graf-0.jpg`、`graf-1.jpg`、`graf-2.jpg`と`graf-3.jpg`を、「File -&gt; Open」で開きます。
 * `FeatureDetection_Macro_2.txt`を、「Macros -&gt; Run Macro」で実行してください。
 
 [img[img/OCV_FeatDet_002.gif]]
@@ -11515,7 +11528,7 @@ Because red lines is drawn, the work becomes easy.
 
 ★★★responsive_en★★★</pre>
 </div>
-<div created="20170121065307408" modified="20171207120942735" tags="IJToolsUsingOpenCV" title="OCV_GrabCutプラグイン" type="text/vnd.tiddlywiki">
+<div created="20170121065307408" modified="20171209164554519" tags="IJToolsUsingOpenCV" title="OCV_GrabCutプラグイン" type="text/vnd.tiddlywiki">
 <pre>画像の前景領域を抽出するためのGrabCutアルゴリズムを利用するプラグインとして、以下を作成しました。
 
 * OCV_GrabCut
@@ -11536,7 +11549,7 @@ Because red lines is drawn, the work becomes easy.
 
 [img[img/grabcut_001.jpg]]
 
-## __サンプル__
+!! __サンプル__
 
 `OCV_InteractiveGrabCut`で作成したマスクを画像に適用するサンプルマクロを用意しました。以下の手順で試してください。
 
@@ -11623,7 +11636,7 @@ RoiManagerに入っている2つのROIは、元画像の3点と、アフィン�
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20170425121638797" modified="20171207125633329" tags="IJToolsUsingOpenCV" title="OCV_Watershedプラグイン" type="text/vnd.tiddlywiki">
+<div created="20170425121638797" modified="20171209163819731" tags="IJToolsUsingOpenCV" title="OCV_Watershedプラグイン" type="text/vnd.tiddlywiki">
 <pre>原理の説明、サンプルマクロの画像と画像処理アルゴリズムは、[[Image Segmentation with Watershed Algorithm|http://docs.opencv.org/3.1.0/d3/db4/tutorial_py_watershed.html]]を参考※1にしています。
 
 !! __「Watershedアルゴリズム」の原理の説明__
@@ -11739,7 +11752,7 @@ It may not be a well-known function.
 
 ★★★responsive_en★★★</pre>
 </div>
-<div created="20161228155726526" modified="20171105030042704" title="Programming" type="text/vnd.tiddlywiki">
+<div created="20161228155726526" modified="20171209163217781" title="Programming" type="text/vnd.tiddlywiki">
 <pre>ここでは、プログラミングに関する記事をとりとめなく書いていこうと思います。
 
 !! __C#__
