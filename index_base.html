@@ -9996,7 +9996,7 @@ C#で読み込んだ画像から、上の`lockBitmap`を使って配列を取り
 <div created="20171105023056264" modified="20171106145459704" title="$:/state/tab/sidebar--1835078512">
 <pre>$:/core/ui/SideBar/More</pre>
 </div>
-<div list="index TiddlyWiki TiddlyWikiの機能 ImageJ IJToolsUsingOpenCVの簡単な説明 OCV_Watershedプラグイン" title="$:/StoryList">
+<div list="index ImageJ" title="$:/StoryList">
 <pre></pre>
 </div>
 <div plugin-type="info" title="$:/temp/info-plugin" type="application/json">
@@ -10620,8 +10620,10 @@ Sample programs and the sample image are located in the following.
 * [[画像データの変換例]]
 * [[画像データの変換例2]]</pre>
 </div>
-<div created="20170120142416358" modified="20171209163709345" tags="ImageJ" title="IJToolsUsingOpenCVの簡単な説明" type="text/vnd.tiddlywiki">
+<div created="20170120142416358" modified="20171210084036859" tags="ImageJ" title="IJToolsUsingOpenCVの簡単な説明" type="text/vnd.tiddlywiki">
 <pre>「[[IJToolsUsingOpenCV|https://github.com/WAKU-TAKE-A/IJToolsUsingOpenCV]]」というOpenCVの関数の一部を利用するImageJ用プラグインを作りました。
+
+0.9.25.0からは、OpenCV3.3.1を使ってコーディングやテストを行っています。
 
 手軽に試してみたい方は、作成したプラグインのバイナリー(classファイル)を[[こちら|https://github.com/WAKU-TAKE-A/IJToolsUsingOpenCV/releases]]に置いておきますので、是非使ってみてください。
 
@@ -10688,7 +10690,7 @@ Sample programs and the sample image are located in the following.
 
 ★★★responsive_en★★★</pre>
 </div>
-<div created="20160802114648553" modified="20171107130315472" tags="ImageJ" title="ImageJからOpenCVを利用しよう！" type="text/vnd.tiddlywiki">
+<div created="20160802114648553" modified="20171210084013497" tags="ImageJ" title="ImageJからOpenCVを利用しよう！" type="text/vnd.tiddlywiki">
 <pre>Windows版OpenCVには、Java用のラッパーが用意されています。
 
 このラッパーを使って、OpenCVの関数を利用するImageJ用プラグインを作成することができます。
@@ -11405,7 +11407,7 @@ As shown, the contents require attention about the hollow figure.
 
 ★★★responsive_en★★★</pre>
 </div>
-<div created="20170121070009587" modified="20171209164111336" tags="IJToolsUsingOpenCV" title="OCV_ConnectedComponentsWithStatsプラグイン" type="text/vnd.tiddlywiki">
+<div created="20170121070009587" modified="20171210062338939" tags="IJToolsUsingOpenCV" title="OCV_ConnectedComponentsWithStatsプラグイン" type="text/vnd.tiddlywiki">
 <pre>下図は、``OCV_ConnectedComponentsWithStats()``を実行した際の画面です。
 
 [img[img/connected_01.jpg]]
@@ -11428,6 +11430,8 @@ ROI ManagerのROIは、それぞれのラベルの外周をWandツールで抽�
 * `ConnectedComponentsWithStats_Macro.txt`と`Dot_Blot.jpg`、「File -&gt; Open」で開きます。
 * `OCV__LoadLibrary`を実行します。
 * `ConnectedComponentsWithStats_Macro.txt`を、「Macros -&gt; Run Macro」で実行してください。
+
+`Dot_Blot.jpg`の背景は低周波数のグラデーションになっていますので、[[背景除去|背景除去について]]を行ってから、2値化しています。
 
 ----
 {{ImageJのフッター}}
@@ -11636,7 +11640,7 @@ RoiManagerに入っている2つのROIは、元画像の3点と、アフィン�
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20170425121638797" modified="20171209163819731" tags="IJToolsUsingOpenCV" title="OCV_Watershedプラグイン" type="text/vnd.tiddlywiki">
+<div created="20170425121638797" modified="20171210060956148" tags="IJToolsUsingOpenCV" title="OCV_Watershedプラグイン" type="text/vnd.tiddlywiki">
 <pre>原理の説明、サンプルマクロの画像と画像処理アルゴリズムは、[[Image Segmentation with Watershed Algorithm|http://docs.opencv.org/3.1.0/d3/db4/tutorial_py_watershed.html]]を参考※1にしています。
 
 !! __「Watershedアルゴリズム」の原理の説明__
@@ -11655,7 +11659,7 @@ RoiManagerに入っている2つのROIは、元画像の3点と、アフィン�
 !! __サンプル__
 サンプルマクロを用意しました。以下の手順で試してください。
 
-* [[こちら|https://github.com/WAKU-TAKE-A/IJSampleProgram/blob/master/Sample_OCV_Watershed.zip]]からzipファイルをダウンロードしてください。
+* [[こちら|https://github.com/WAKU-TAKE-A/IJSampleProgram/blob/master/Sample_Watershed.zip]]からzipファイルをダウンロードしてください。
 * 全て展開します。
 * `water_coins.png`と`OCV_Watershed_Macro.txt`、「File -&gt; Open」で開きます。
 * `OCV__LoadLibrary`を実行します。
