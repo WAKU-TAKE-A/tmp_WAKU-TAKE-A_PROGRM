@@ -376,6 +376,8 @@ Error message and password prompt
 
 <li>WK_GetPropertyプラグイン</li>
 
+<li>WK_GrabFromIpWebcamプラグインで、スマホのカメラから画像を取得しよう</li>
+
 <li>WK_HoughCircles</li>
 
 <li>WK_HoughCirclesプラグイン</li>
@@ -9863,13 +9865,13 @@ C#で読み込んだ画像から、上の`lockBitmap`を使って配列を取り
 <div created="20160821083551013" modified="20170124144137187" title="$:/SiteTitle">
 <pre>WAKU-TAKE-A  PROGRAM</pre>
 </div>
-<div created="20171207110049644" modified="20171211141627030" title="$:/state/showeditpreview">
+<div created="20171207110049644" modified="20171216104449283" title="$:/state/showeditpreview">
 <pre>no</pre>
 </div>
-<div created="20171105023056264" modified="20171211140645868" title="$:/state/tab/sidebar--1835078512">
-<pre>$:/core/ui/SideBar/Recent</pre>
+<div created="20171105023056264" modified="20171216104254333" title="$:/state/tab/sidebar--1835078512">
+<pre>$:/core/ui/SideBar/More</pre>
 </div>
-<div list="index ImageJ IJToolsUsingOpenCVの簡単な説明" title="$:/StoryList">
+<div list="index ImageJ WK_GrabFromIpWebcamプラグインで、スマホのカメラから画像を取得しよう" title="$:/StoryList">
 <pre></pre>
 </div>
 <div plugin-type="info" title="$:/temp/info-plugin" type="application/json">
@@ -10493,12 +10495,12 @@ Sample programs and the sample image are located in the following.
 * [[画像データの変換例]]
 * [[画像データの変換例2]]</pre>
 </div>
-<div created="20170120142416358" modified="20171211142615853" tags="ImageJ" title="IJToolsUsingOpenCVの簡単な説明" type="text/vnd.tiddlywiki">
+<div created="20170120142416358" modified="20171217065443164" tags="ImageJ" title="IJToolsUsingOpenCVの簡単な説明" type="text/vnd.tiddlywiki">
 <pre>「[[IJToolsUsingOpenCV|https://github.com/WAKU-TAKE-A/IJToolsUsingOpenCV]]」というOpenCVの関数の一部を利用するImageJ用プラグインを作りました。
 
 処理速度は追及していません（コーディングが分かりやすくなるなら、ディープコピーも気にせず使っています）。画像処理アルゴリズムの試行などにお使いください。
 
-手軽に試してみたい方は、作成したプラグインのバイナリー(classファイル)を[[こちら|https://github.com/WAKU-TAKE-A/IJToolsUsingOpenCV/releases]]に置いておきますので、是非使ってみてください。
+手軽に試してみたい方は、作成したプラグインのバイナリー(classファイル)を[[こちら|https://github.com/WAKU-TAKE-A/IJToolsUsingOpenCV/releases]]に置いておきますので、是非使ってみてください。（インストールの仕方もリンク先に書いてあります）
 
 プラグインについて、簡単な説明を以下に書きます。
 
@@ -10509,8 +10511,8 @@ Sample programs and the sample image are located in the following.
 * [[OCV_FloodFillプラグイン]]
 * [[OCV_GrabCutプラグイン]]
 * [[OCV_HoughLinesとOCV_HoughLinesPプラグイン]]
-* [[OCV_MatchTemplateプラグイン]]
 * [[OCV_LinearPolarとOCV_LogPolarプラグイン]]
+* [[OCV_MatchTemplateプラグイン]]
 * [[OCV_WarpAffineプラグイン]]
 * [[OCV_WarpPerspectiveプラグイン]]
 * [[OCV_Watershedプラグイン]]
@@ -10521,7 +10523,7 @@ Sample programs and the sample image are located in the following.
 * [[WK_RoiMan_LinearFittingプラグイン]]
 </pre>
 </div>
-<div created="20160607101906843" list="" modified="20171211141210612" tags="" title="ImageJ" type="text/vnd.tiddlywiki">
+<div created="20160607101906843" list="" modified="20171216104222627" tags="" title="ImageJ" type="text/vnd.tiddlywiki">
 <pre>[img[img/ImageJ_icon.png]]
 
 # [[ImageJについて]]
@@ -10541,6 +10543,7 @@ Sample programs and the sample image are located in the following.
 # [[ImageJからOpenCVを利用しよう！]]
 #* [[HowTo]]
 #* [[IJToolsUsingOpenCVの簡単な説明]]
+# [[WK_GrabFromIpWebcamプラグインで、スマホのカメラから画像を取得しよう]]
 # [[画像処理のあれこれ]]
 #* [[8bit画像について]]
 #* [[背景除去について]]
@@ -11317,7 +11320,7 @@ ROI ManagerのROIは、それぞれのラベルの外周をWandツールで抽�
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20171211135337375" modified="20171211135723666" tags="IJToolsUsingOpenCV" title="OCV_DistanceTransformプラグイン" type="text/vnd.tiddlywiki">
+<div created="20171211135337375" modified="20171216104550450" tags="IJToolsUsingOpenCV" title="OCV_DistanceTransformプラグイン" type="text/vnd.tiddlywiki">
 <pre>OpenCVのdistanceTransform()を利用するプラグインです。&lt;br&gt;
 distanceTransform()は、2値画像の各ピクセルから、最も近い値0のピクセルまでの距離を求めます。
 
@@ -11398,11 +11401,11 @@ OpenCVにおける特徴検出を利用できるプラグインです。
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20171211135818463" modified="20171211141853090" tags="IJToolsUsingOpenCV" title="OCV_FloodFillプラグイン" type="text/vnd.tiddlywiki">
+<div created="20171211135818463" modified="20171216051224130" tags="IJToolsUsingOpenCV" title="OCV_FloodFillプラグイン" type="text/vnd.tiddlywiki">
 <pre>OpenCVのfloodFill()を利用するプラグインです。&lt;br&gt;
 floodFill()は、指定された色で連結成分を塗りつぶします。塗りつぶしは，シードピクセルから開始されます。連結しているかどうかは、隣接ピクセル値同士の色／輝度値の距離によって決まります。
 
-詳しくは、[[こちら|http://opencv.jp/opencv-2svn/cpp/miscellaneous_image_transformations.html#cv-distancetransform]]をご覧ください。
+詳しくは、[[こちら|http://opencv.jp/opencv-2svn/cpp/miscellaneous_image_transformations.html#cv-floodfill]]をご覧ください。
 
 !! サンプル
 
@@ -11412,7 +11415,9 @@ floodFill()は、指定された色で連結成分を塗りつぶします。塗
 * 全て展開します。
 * `FloodFill_Macro.txt`と`sample01.png`と`Roi.zip`を、「File -&gt; Open」で開きます。
 * `OCV__LoadLibrary`を実行します。
-* `FloodFill_Macro.txt`を、「Macros -&gt; Run Macro」で実行してください。</pre>
+* `FloodFill_Macro.txt`を、「Macros -&gt; Run Macro」で実行してください。
+
+[img[img/OCV_FloodFill_001.jpg]]</pre>
 </div>
 <div created="20170123204758895" modified="20170325134157347" title="OCV_GrabCut" type="text/vnd.tiddlywiki">
 <pre>I take notes of how to make a mask for grabCut().
@@ -11479,13 +11484,13 @@ Because red lines is drawn, the work becomes easy.
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20171211140225267" modified="20171211140617932" tags="IJToolsUsingOpenCV" title="OCV_HoughLinesとOCV_HoughLinesPプラグイン" type="text/vnd.tiddlywiki">
+<div created="20171211140225267" modified="20171216052301959" tags="IJToolsUsingOpenCV" title="OCV_HoughLinesとOCV_HoughLinesPプラグイン" type="text/vnd.tiddlywiki">
 <pre>* OCV_HoughLines
 ** 直線検出のための古典的ハフ変換、またはマルチスケールハフ変換を実行できます
 * OCV_HoughLinesP
 ** 直線検出のための確率的ハフ変換アルゴリズムを実行できます
 
-詳しくは、[[こちら|http://opencv.jp/opencv-2svn/cpp/imgproc_feature_detection.html?highlight=hough#HoughLines]]をご覧ください。
+ハフ変換については、[[こちら|https://jp.mathworks.com/discovery/image-transform.html]]をご覧ください。
 
 !! サンプル
 
@@ -11496,9 +11501,11 @@ Because red lines is drawn, the work becomes easy.
 * `HoughLines_Macro.txt`と`building.jpg`を、「File -&gt; Open」で開きます。
 * `OCV__LoadLibrary`を実行します。
 * `HoughLines_Macro.txt`を、「Macros -&gt; Run Macro」で実行してください。
-* ダイアログの&quot;HoughLines&quot;か&quot;HoughLinesP&quot;を選択して、OKを押してください。</pre>
+* ダイアログの&quot;HoughLines&quot;か&quot;HoughLinesP&quot;を選択して、OKを押してください。
+
+[img[img/OCV_HoughLines_001.jpg]]</pre>
 </div>
-<div created="20171211141003520" modified="20171211141144449" tags="IJToolsUsingOpenCV" title="OCV_LinearPolarとOCV_LogPolarプラグイン" type="text/vnd.tiddlywiki">
+<div created="20171211141003520" modified="20171216103353781" tags="IJToolsUsingOpenCV" title="OCV_LinearPolarとOCV_LogPolarプラグイン" type="text/vnd.tiddlywiki">
 <pre>* OCV_LinearPolar
 ** 極座標変換（linearPolar）を実行します。
 * OCV_LogPolar
@@ -11513,9 +11520,11 @@ Because red lines is drawn, the work becomes easy.
 * 全て展開します。
 * `Polar_Macro.txt`と`sample01.png`を、「File -&gt; Open」で開きます。
 * `OCV__LoadLibrary`を実行します。
-* `Polar_Macro.txt`を、「Macros -&gt; Run Macro」で実行してください。</pre>
+* `Polar_Macro.txt`を、「Macros -&gt; Run Macro」で実行してください。
+
+[img[img/OCV_LinearPolar_and_OCV_LogPolar_001.jpg]]</pre>
 </div>
-<div created="20171211140726103" modified="20171211141107439" tags="IJToolsUsingOpenCV" title="OCV_MatchTemplateプラグイン" type="text/vnd.tiddlywiki">
+<div created="20171211140726103" modified="20171216103522839" tags="IJToolsUsingOpenCV" title="OCV_MatchTemplateプラグイン" type="text/vnd.tiddlywiki">
 <pre>OpenCVのmatchTemplate()を利用するプラグインです。&lt;br&gt;
 matchTemplate()は、テンプレート画像を対象画像全体に対してスライドさせ、テンプレート画像と重なる領域を指定された方法で比較します。
 
@@ -11529,7 +11538,9 @@ matchTemplate()は、テンプレート画像を対象画像全体に対して�
 * 全て展開します。
 * `MatchTemplate_Macro.txt`と`embryos.png`と`embryos-tmp.png`を、「File -&gt; Open」で開きます。
 * `OCV__LoadLibrary`を実行します。
-* `MatchTemplate_Macro.txt`を、「Macros -&gt; Run Macro」で実行してください。</pre>
+* `MatchTemplate_Macro.txt`を、「Macros -&gt; Run Macro」で実行してください。
+
+[img[img/OCV_MatchTemplate_001.jpg]]</pre>
 </div>
 <div created="20170123204815220" modified="20170410131557718" title="OCV_WarpAffine" type="text/vnd.tiddlywiki">
 <pre>!! __ A brief Description__
@@ -11619,8 +11630,8 @@ warpPerspective()は、指定された行列（2×3の変換行列）を用い�
 * `OCV__LoadLibrary`を実行します。
 * `PerspectiveTransform_Macro.txt`を、「Macros -&gt; Run Macro」で実行してください。</pre>
 </div>
-<div created="20170425121638797" modified="20171210060956148" tags="IJToolsUsingOpenCV" title="OCV_Watershedプラグイン" type="text/vnd.tiddlywiki">
-<pre>原理の説明、サンプルマクロの画像と画像処理アルゴリズムは、[[Image Segmentation with Watershed Algorithm|http://docs.opencv.org/3.1.0/d3/db4/tutorial_py_watershed.html]]を参考※1にしています。
+<div created="20170425121638797" modified="20171216103939779" tags="IJToolsUsingOpenCV" title="OCV_Watershedプラグイン" type="text/vnd.tiddlywiki">
+<pre>原理の説明、サンプルマクロの画像と画像処理アルゴリズムは、[[Image Segmentation with Watershed Algorithm|http://docs.opencv.org/3.1.0/d3/db4/tutorial_py_watershed.html]]を元にしています。
 
 !! __「Watershedアルゴリズム」の原理の説明__
 グレースケール画像は、高輝度ピクセルは山頂や丘を、低輝度ピクセルは谷を、示す地形図として見ることができます。
@@ -11644,8 +11655,7 @@ warpPerspective()は、指定された行列（2×3の変換行列）を用い�
 * `OCV__LoadLibrary`を実行します。
 * `OCV_Watershed_Macro.txt`を、「Macros -&gt; Run Macro」で実行してください。
 
-※1&lt;br&gt;
-というか、ほぼコピーです。
+[img[img/OCV_Watershed_001.jpg]]
 
 ----
 {{ImageJのフッター}}
@@ -12270,6 +12280,70 @@ JAVAのシステムプロバティを調べるためのプラグインです。&
 {{ImageJのフッター}}
 
 ★★★responsive_ja★★★</pre>
+</div>
+<div created="20171216104252546" modified="20171217070319384" tags="ImageJ_Etc" title="WK_GrabFromIpWebcamプラグインで、スマホのカメラから画像を取得しよう" type="text/vnd.tiddlywiki">
+<pre>スマートフォンのアプリ「[ext[IP Webcam|https://play.google.com/store/apps/details?id=com.pas.webcam&amp;hl=ja]]」は、[ext[ウェブアプリケーション|https://ja.wikipedia.org/wiki/%E3%82%A6%E3%82%A7%E3%83%96%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3]]です。
+
+&gt; IP WebcamはAndroidOS搭載のモバイル端末を様々な視聴方法で閲覧可能なネットワークカメラにすることができます。
+
+起動すると、
+
+```
+http://[端末のIP]:[ポート番号]
+```
+
+にブラウザでアクセスすると、モバイル端末のカメラで取得した画像を表示したり、その他さまざまな制御を実行することができます。
+
+```
+http://[端末のIP]:[ポート番号]/photo.jpg
+```
+
+上のように`/photo.jpg`とつけたURLにアクセスすることで、モバイル端末のカメラ画像を取得することができます。
+
+また、`photo.jpg`の代わりに、別の文字列にすることでさまざまな機能を実行することができます。  
+`enabletorch`でLEDのON、`disabletorch`でLEDのOFF、`focus`でフォーカスの実行などなど。
+
+`WK_GrabFromIpWebcam`プラグインは、この`IP Webcam`でネットワーク化したモバイル端末からカメラ画像の取得などを行うことができるImageJのプラグインです。
+
+今のところ、以下の機能が使えます。
+
+* 「映像の解像度」、もしくは「静止画の解像度」での連続撮像
+* AFあり、もしくは無しで静止画の撮像
+* フロントカメラ／リアカメラの切替え
+* フォーカス固定／オートフォーカスの切替え
+* LEDのオン／オフ切替え
+* ナイトビジョンのオン／オフ切替え
+* オーバーレイ表示のオン／オフ切替え
+* 映像の向きの切替え
+
+カメラで取得した画像を手軽にImageJに取得したい場合に便利かもしれません。
+
+!! __ソースとバイナリーについて__
+
+ソースは[ext[こちら|https://github.com/WAKU-TAKE-A/IJToolsForLiveCamera]]に、
+
+バイナリーは[ext[こちら|https://github.com/WAKU-TAKE-A/IJToolsForLiveCamera/releases]]に置いておきます。（インストール方法もリンク先に書いてあります）
+
+!! __ネットワークの設定__
+
+`IP Webcam`でネットワーク化したモバイル端末にアクセスする方法は複数あります。
+
+* Wi-Fiルータを介して、PCとモバイル端末をつなげる
+* PCをWi-Fi親機にして、モバイル端末をつなげる
+* モバイル端末をWi-Fi親機にして（Wi-Fiテザリング機能）、PCをつなげる
+
+家庭だと、Wi-Fiルータでつなげるのが簡単かもしれません。
+
+`IP Webcam`が起動すると、画面下にURLが表示されますので、このURLをメモしておいてください。
+
+!! __マクロの簡単な説明__
+
+* スマートフォンの`IP Webcam`を起動し、「映像ストリーミング開始」を実行してください
+* `WK_GrabFromIpWebcam`を起動すると、以下のようなダイアログが開きます。&lt;br&gt;&lt;br&gt;[img[img/WK_GrabFromIpWebcam_001.jpg]]
+** ip1～portには、上でメモしたURLを入力してください。
+** ip2～portのどれか一つでも空白の場合は、ip1に書いたURLが有効になります。`http://192.168.255.255:8080`のような記述が可能です。
+** wait timeは、静止画の転送間隔を入力します&lt;br&gt;( 本プラグインは、ビデオストリームは使っていません。静止画をひたすら転送しています。その間隔です。)
+* OKを押すと、以下のようなウィンドウと取得した画像のウィンドウが表示されますので、所望の機能を実行してください。&lt;br&gt;&lt;br&gt;[img[img/WK_GrabFromIpWebcam_003.jpg]]</pre>
 </div>
 <div created="20170123204838311" modified="20170325134311883" title="WK_HoughCircles" type="text/vnd.tiddlywiki">
 <pre>!! __Description of parameters__
