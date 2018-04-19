@@ -186,6 +186,8 @@ Error message and password prompt
 
 <li>$:/temp/info-plugin</li>
 
+<li>$:/temp/search</li>
+
 <li>$:/themes/tiddlywiki/snowwhite</li>
 
 <li>$:/themes/tiddlywiki/vanilla</li>
@@ -228,8 +230,6 @@ Error message and password prompt
 
 <li>Dialog Creation Example</li>
 
-<li>Draft of 'OCV_FeatDetが先頭に付くプラグイン'</li>
-
 <li>ExtendedPluginFilterの動作を確認しよう！</li>
 
 <li>How To</li>
@@ -246,19 +246,13 @@ Error message and password prompt
 
 <li>How to use OpenCV from ImageJ Part2</li>
 
-<li>HowTo</li>
-
-<li>IJToolsUsingOpenCVの簡単な説明</li>
+<li>IJToolsUsingOpenCVプラグイン</li>
 
 <li>ImageJ</li>
 
 <li>ImageJ_en</li>
 
 <li>ImageJからOpenCVを利用しよう！</li>
-
-<li>ImageJからOpenCVを利用する方法について</li>
-
-<li>ImageJからOpenCVを利用する方法について Part2</li>
 
 <li>ImageJについて</li>
 
@@ -9874,13 +9868,13 @@ C#で読み込んだ画像から、上の`lockBitmap`を使って配列を取り
 <div created="20160821083551013" modified="20170124144137187" title="$:/SiteTitle">
 <pre>WAKU-TAKE-A  PROGRAM</pre>
 </div>
-<div created="20171207110049644" modified="20171218121653098" title="$:/state/showeditpreview">
-<pre>no</pre>
+<div created="20171207110049644" modified="20180419124014438" title="$:/state/showeditpreview">
+<pre>yes</pre>
 </div>
-<div created="20171105023056264" modified="20180105152325565" title="$:/state/tab/sidebar--1835078512">
+<div created="20171105023056264" modified="20180419144907400" title="$:/state/tab/sidebar--1835078512">
 <pre>$:/core/ui/SideBar/Recent</pre>
 </div>
-<div list="index" title="$:/StoryList">
+<div list="index R ImageJ" title="$:/StoryList">
 <pre></pre>
 </div>
 <div plugin-type="info" title="$:/temp/info-plugin" type="application/json">
@@ -9928,6 +9922,9 @@ C#で読み込んだ画像から、上の`lockBitmap`を使って配列を取り
         }
     }
 }</pre>
+</div>
+<div created="20180419121006002" modified="20180419123905366" title="$:/temp/search">
+<pre></pre>
 </div>
 <div author="JeremyRuston" core-version="&gt;=5.0.0" dependents="$:/themes/tiddlywiki/vanilla" description="Emphasises individual tiddlers" name="Snow White" plugin-type="theme" title="$:/themes/tiddlywiki/snowwhite" type="application/json" version="5.1.14">
 <pre>{
@@ -10264,9 +10261,6 @@ Let's keep in mind how to create a Dialog in the ImageJ API (Java) as well.
 ★★★responsive_en★★★
 </pre>
 </div>
-<div modified="20171207130109170" title="Draft of 'OCV_FeatDetが先頭に付くプラグイン'">
-<pre></pre>
-</div>
 <div created="20160626132343935" modified="20171105024655775" tags="ImageJ" title="ExtendedPluginFilterの動作を確認しよう！" type="text/vnd.tiddlywiki">
 <pre>ExtendedPluginFilterは、ImageJにおいて非常に重要なインターフェースです。&lt;br&gt;
 他にもインターフェースはありますが、とりあえずこれを覚えておけば、他のものは推測できると思います。&lt;br&gt;
@@ -10496,43 +10490,75 @@ Sample programs and the sample image are located in the following.
 
 ★★★responsive_en★★★</pre>
 </div>
-<div created="20170120142107794" modified="20171107130258041" tags="ImageJ" title="HowTo" type="text/vnd.tiddlywiki">
-<pre>OpenCVを利用するImageJ用プラグインの作成方法を以下に書いておきます。思ったより簡単に出来て、自分でも驚きました。
+<div created="20170120142416358" modified="20180419124104034" tags="ImageJ" title="IJToolsUsingOpenCVプラグイン" type="text/vnd.tiddlywiki">
+<pre>OpenCVの関数の一部を利用するImageJ用プラグイン「[[IJToolsUsingOpenCV|https://github.com/WAKU-TAKE-A/IJToolsUsingOpenCV]]」を作りました。
 
-* [[ImageJからOpenCVを利用する方法について]]
-* [[ImageJからOpenCVを利用する方法について Part2]]
-* [[画像データの変換例]]
-* [[画像データの変換例2]]</pre>
+!!! __目的__
+
+* 手軽にOpenCVの関数を利用したい
+* OpenCVの関数の処理の結果を簡単に確認したい
+* ImageJにない機能を追加したい
+
+!!! __バイナリー__
+
+作成したプラグインのバイナリー(jarファイル)を[[こちら|https://github.com/WAKU-TAKE-A/IJToolsUsingOpenCV/releases]]に置いておきます。&lt;br&gt;是非使ってみてください。
+
+インストール方法は、リンク先に書いてあります。
+
+!!! __プラグインの一覧__
+
+プラグインの一覧をあげます。リンク先のあるものには簡単な説明があります。
+
+* [[OCV__LoadLibrary.java|OCVが先頭に付くライブラリ]]
+* OCV_AdaptiveThreshold.java
+* OCV_BilateralFilter.java
+* OCV_Blur.java
+* OCV_BoundingRect.java
+* OCV_Canny.java
+* OCV_CntrlUvcCamera.java
+* [[OCV_ConnectedComponentsWithStats.java|OCV_ConnectedComponentsWithStatsプラグイン]]
+* OCV_ConvexHull.java
+* [[OCV_DistanceTransform.java|OCV_DistanceTransformプラグイン]]
+* OCV_EqualizeHist.java
+* [[OCV_FeatDet_1st_SetQuery.java|OCV_FeatDetが先頭に付くプラグイン]]
+* [[OCV_FeatDet_2nd_Match.java|OCV_FeatDetが先頭に付くプラグイン]]
+* OCV_FitEllipse.java
+* [[OCV_FloodFill.java|OCV_FloodFillプラグイン]]
+* OCV_GaussianBlur.java
+* [[OCV_GetAffineTransform.java|OCV_WarpAffineプラグイン]]
+* [[OCV_GetPerspectiveTransform.java|OCV_WarpPerspectiveプラグイン]]
+* [[OCV_GetRotationMatrix2D.java|OCV_WarpAffineプラグイン]]
+* [[OCV_GrabCut.java|OCV_GrabCutプラグイン]]
+* [[OCV_HoughLines.java|OCV_HoughLinesとOCV_HoughLinesPプラグイン]]
+* [[OCV_HoughLinesP.java|OCV_HoughLinesとOCV_HoughLinesPプラグイン]]
+* [[OCV_InteractiveGrabCut.java|OCV_GrabCutプラグイン]]	
+* [[OCV_InvertAffineTransform.java|OCV_WarpAffineプラグイン]]
+* OCV_Laplacian.java
+* [[OCV_LinearPolar.java|OCV_LinearPolarとOCV_LogPolarプラグイン]]
+* [[OCV_LogPolar.java|OCV_LinearPolarとOCV_LogPolarプラグイン]]
+* [[OCV_MatchTemplate.java|OCV_MatchTemplateプラグイン]]
+* OCV_MedianBlur.java
+* OCV_MinAreaRect.java
+* OCV_MinEnclosingCircle.java
+* OCV_Sobel.java	update
+* OCV_Threshold.java
+* [[OCV_WarpAffine.java|OCV_WarpAffineプラグイン]]
+* [[OCV_WarpPerspective.java|OCV_WarpPerspectiveプラグイン]]
+* [[OCV_Watershed.java|OCV_Watershedプラグイン]]
+* WK_ChangePixelValue.java
+* WK_DilateWhite.java
+* WK_ErodeWhite.java
+* [[WK_GetProperty.java|WK_GetPropertyプラグイン]]
+* [[WK_HoughCircles.java|WK_HoughCirclesプラグイン]]
+* [[WK_HuMoments.java|WK_HuMomentsプラグイン]]
+* WK_Math.java
+* [[WK_RoiMan_DisplayedInTheCenter.java|WK_RoiManが先頭に付くプラグイン]]
+* [[WK_RoiMan_Limited.java|WK_RoiManが先頭に付くプラグイン]]
+* [[WK_RoiMan_LinearFitting.java|WK_RoiMan_LinearFitting]]
+* [[WK_RoiMan_SelectAll.java|WK_RoiManが先頭に付くプラグイン]]
+* WK_Wait.java</pre>
 </div>
-<div created="20170120142416358" modified="20171217065443164" tags="ImageJ" title="IJToolsUsingOpenCVの簡単な説明" type="text/vnd.tiddlywiki">
-<pre>「[[IJToolsUsingOpenCV|https://github.com/WAKU-TAKE-A/IJToolsUsingOpenCV]]」というOpenCVの関数の一部を利用するImageJ用プラグインを作りました。
-
-処理速度は追及していません（コーディングが分かりやすくなるなら、ディープコピーも気にせず使っています）。画像処理アルゴリズムの試行などにお使いください。
-
-手軽に試してみたい方は、作成したプラグインのバイナリー(classファイル)を[[こちら|https://github.com/WAKU-TAKE-A/IJToolsUsingOpenCV/releases]]に置いておきますので、是非使ってみてください。（インストールの仕方もリンク先に書いてあります）
-
-プラグインについて、簡単な説明を以下に書きます。
-
-* [[OCVが先頭に付くライブラリ]]
-* [[OCV_ConnectedComponentsWithStatsプラグイン]]
-* [[OCV_DistanceTransformプラグイン]]
-* [[OCV_FeatDetが先頭に付くプラグイン]]
-* [[OCV_FloodFillプラグイン]]
-* [[OCV_GrabCutプラグイン]]
-* [[OCV_HoughLinesとOCV_HoughLinesPプラグイン]]
-* [[OCV_LinearPolarとOCV_LogPolarプラグイン]]
-* [[OCV_MatchTemplateプラグイン]]
-* [[OCV_WarpAffineプラグイン]]
-* [[OCV_WarpPerspectiveプラグイン]]
-* [[OCV_Watershedプラグイン]]
-* [[WK_GetPropertyプラグイン]]
-* [[WK_HoughCirclesプラグイン]]
-* [[WK_HuMomentsプラグイン]]
-* [[WK_RoiManが先頭に付くプラグイン]]
-* [[WK_RoiMan_LinearFittingプラグイン]]
-</pre>
-</div>
-<div created="20160607101906843" list="" modified="20171218122604068" tags="" title="ImageJ" type="text/vnd.tiddlywiki">
+<div created="20160607101906843" list="" modified="20180418132956098" tags="" title="ImageJ" type="text/vnd.tiddlywiki">
 <pre>[img[img/ImageJ_icon.png]]
 
 # [[ImageJについて]]
@@ -10545,13 +10571,14 @@ Sample programs and the sample image are located in the following.
 # [[NetBeansによるPlugin作成]]
 #* [[NetBeansのインストールについて]]
 #* [[NetBeansでプラグイン（Hello World）]]
+#* [[ImageJからOpenCVを利用しよう！]]
 #* [[作成したプラグインの置き場所]]
 #* [[ImageJの便利なインターフェースについて]]
 #* [[ExtendedPluginFilterの動作を確認しよう！]]
 #* [[jarファイルの作り方（例えばFiji用）]]
-# [[ImageJからOpenCVを利用しよう！]]
-#* [[HowTo]]
-#* [[IJToolsUsingOpenCVの簡単な説明]]
+#* [[画像データの変換例]]
+#* [[画像データの変換例2]]
+# [[IJToolsUsingOpenCVプラグイン]]
 # [[スマホのカメラから画像を取得しよう]]
 # [[画像処理のあれこれ]]
 #* [[8bit画像について]]
@@ -10581,108 +10608,61 @@ Sample programs and the sample image are located in the following.
 
 ★★★responsive_en★★★</pre>
 </div>
-<div created="20160802114648553" modified="20171210084013497" tags="ImageJ" title="ImageJからOpenCVを利用しよう！" type="text/vnd.tiddlywiki">
-<pre>Windows版OpenCVには、Java用のラッパーが用意されています。
+<div created="20160802114648553" modified="20180419114514814" tags="ImageJ" title="ImageJからOpenCVを利用しよう！" type="text/vnd.tiddlywiki">
+<pre>OpenCVの関数を利用するプラグインを作ってみます。関数としては、[[boundingRect()|https://docs.opencv.org/3.4.1/d3/dc0/group__imgproc__shape.html#gacb413ddce8e48ff3ca61ed7cf626a366]]です。
 
-このラッパーを使って、OpenCVの関数を利用するImageJ用プラグインを作成することができます。
+基本は、[[NetBeansでプラグイン（Hello World）]]と変わりません。
 
-!! HowTo
-{{HowTo}}
+大きく異なるのは、「1-4. ライブラリの設定」において、
 
-!! IJToolsUsingOpenCVプラグインの簡単な説明
-{{IJToolsUsingOpenCVの簡単な説明}}
+* OpenCVをダウンロードし、`opencv-***.jar`と`openv_java***.dll`をプロジェクトにコピーすること
+* &quot;JAR/フォルダの追加&quot;で、`opencv-***.jar`を追加すること
 
-----
-{{ImageJのフッター}}
+です。
 
-★★★responsive_ja★★★</pre>
-</div>
-<div created="20170120142959838" modified="20171105024210347" tags="ImageJ_OpenCV" title="ImageJからOpenCVを利用する方法について" type="text/vnd.tiddlywiki">
-<pre>OpenCVの関数[[boundingRect()|http://docs.opencv.org/3.1.0/d3/dc0/group__imgproc__shape.html#gacb413ddce8e48ff3ca61ed7cf626a366]]を利用するプラグインを作りました。
-
-以下の動画で説明します。
+詳しくは、以下のYouTubeの動画で説明します。
 
 &lt;a href=&quot;https://youtu.be/MSeVE_0RYM8&quot;&gt;[img[img/How_to_use_OpenCV_from_ImageJ.gif]]&lt;/a&gt;&lt;br&gt;
-（↑のGIF画像はダイジェスト版です。クリックすると動画へジャンプします。）
+（↑のGIF画像はダイジェスト版です。クリックするとYouTubeの動画へジャンプします。）
 
-サンプルプログラムとサンプル画像は以下にあります。
+動画の中のサンプルプログラムとサンプル画像、xmlの編集内容は以下を参考にしてください。
 
-!! サンプルプログラム
+!!! __サンプルプログラム__
+
 * [ext[OCV__LoadLibrary.java|https://github.com/WAKU-TAKE-A/IJToolsUsingOpenCV/blob/master/OCV__LoadLibrary.java]]
 * [ext[OCV_BoundingRect.java|https://github.com/WAKU-TAKE-A/IJToolsUsingOpenCV/blob/master/OCV_BoundingRect.java]]
 
-!! サンプル画像
+!!! __サンプル画像__
+
 * [[BoundingRect_Sample.bmp|https://github.com/WAKU-TAKE-A/IJToolsUsingOpenCV/wiki/img/BoundingRect_Sample.bmp]]
 
-!! 簡単な説明
-* 25秒、ダウンロード
-** バージョン3.0以上でラベリング関数が利用できるようになります。
-* 1分、プロジェクトの名前
-** プロジェクトの名前に「plugins」のキーワードは入れない方が良いです。プラグインがImageJに登録される階層がおかしくなる場合があります。
-* 2分20秒、プロバティ設定
-** 「コンパイル後にJARをビルド」のチェックをOFFします。Fijiで利用する場合にはJAR化しておく必要があります。~~この場合、チェックをONします。更に「-post-compile」において、moveをcopyに変更してください。~~[[jarファイルの作り方（例えばFiji用）]]を参照してください。
-* 3分30秒4、xml編集
-** 「-post-compile」に以下を追加します
+!!! __xml編集__
+
+*「-post-compile」に以下を追加します
+
 ```xml
         &lt;move todir=&quot;plugins&quot;&gt;
             &lt;fileset dir=&quot;${build.classes.dir}&quot; includes=&quot;OCV_*.class&quot;/&gt;
         &lt;/move&gt;
 ```
-* 4分35秒、コーディング
-** 今回は設定部分に注目しています。コーディングについては説明しません。しかし今後、サンプルプログラムをアップして簡単な説明を書くような形式で、発信できたら良いなと思っています。
 
 ----
 {{ImageJのフッター}}
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20170120145952614" modified="20171105024234974" tags="ImageJ_OpenCV" title="ImageJからOpenCVを利用する方法について Part2" type="text/vnd.tiddlywiki">
-<pre>今回は以下のOpenCV関数のサンプルプログラムを作成しました。ImageJの標準では利用できない機能だと思います。
-
-;convexHull()
-:点集合に対する凸包を求めます
-;fitEllipse()
-:点集合に対して最もフィットする楕円を求めます
-;minAreaRect()
-:点集合を囲む（回転を含む）最小の矩形領域を求めます
-;minEnclosingCircle()
-:点集合を囲む最小外接円を求めます
-
-詳しくは、動画をご覧ください。
-
-&lt;a href=&quot;https://youtu.be/eEgV6jvVV0c&quot;&gt;[img[img/How_to_use_OpenCV_from_ImageJ_part2.gif]]&lt;/a&gt;&lt;br&gt;
-（↑のGIF画像はダイジェスト版です。クリックすると動画へジャンプします。）
-
-サンプルプログラムとサンプル画像は以下にあります。
-
-## サンプルプログラム
-* [[OCV_ConvexHull.java|https://github.com/WAKU-TAKE-A/IJToolsUsingOpenCV/blob/master/OCV_ConvexHull.java]] 
-* [[OCV_FitEllipse.java|https://github.com/WAKU-TAKE-A/IJToolsUsingOpenCV/blob/master/OCV_FitEllipse.java]] 
-* [[OCV_MinAreaRect.java|https://github.com/WAKU-TAKE-A/IJToolsUsingOpenCV/blob/master/OCV_MinAreaRect.java]] 
-* [[OCV_MinEnclosingCircle.java|https://github.com/WAKU-TAKE-A/IJToolsUsingOpenCV/blob/master/OCV_MinEnclosingCircle.java]] 
-* [[OCV__LoadLibrary.java|https://github.com/WAKU-TAKE-A/IJToolsUsingOpenCV/blob/master/OCV__LoadLibrary.java]] （以前の動画のサンプル）
-* [[OCV_BoundingRect.java|https://github.com/WAKU-TAKE-A/IJToolsUsingOpenCV/blob/master/OCV_BoundingRect.java]] （以前の動画のサンプル）
-
-!! サンプル画像
-* [[BoundingRect_Sample.bmp|http://www.ne.jp/asahi/umi/noboru/img/BoundingRect_Sample.bmp]] （以前の動画のサンプル）
-
-----
-{{ImageJのフッター}}
-
-★★★responsive_ja★★★</pre>
-</div>
-<div created="20160802115225866" modified="20171105023133788" tags="ImageJ" title="ImageJについて" type="text/vnd.tiddlywiki">
+<div created="20160802115225866" modified="20180407114518368" tags="ImageJ" title="ImageJについて" type="text/vnd.tiddlywiki">
 <pre>画像処理を行う時に、画像処理ライブラリや画像処理ソフトは役に立つツールです。
 
-「[[HALCON|http://linx.jp/product/mvtec/halcon/]]」、「[[Matrox Imaging Library|https://ja.wikipedia.org/wiki/Matrox_Imaging_Library]]」、「[[OpenCV|https://ja.wikipedia.org/wiki/OpenCV]]」、「[[ImageMagick|https://ja.wikipedia.org/wiki/ImageMagick]]」などは、画像処理ライブラリです。&lt;br&gt;
-C、C++、C#、JAVAなどプログラム言語から扱えるものや、Pythonなどのスクリプト言語から扱えるものがあります。
+「[[HALCON|http://linx.jp/product/mvtec/halcon/]]」、「[[Matrox Imaging Library|https://ja.wikipedia.org/wiki/Matrox_Imaging_Library]]」、「[[OpenCV|https://ja.wikipedia.org/wiki/OpenCV]]」、「[[ImageMagick|https://ja.wikipedia.org/wiki/ImageMagick]]」などは、画像処理ライブラリです。&lt;br&gt;C、C++、C#、JAVAなどプログラム言語から扱えるものや、Pythonなどのスクリプト言語から扱えるものがあります。
 
 中でも「OpenCV」はポピュラーです。「Python + OpenCV」という組み合わせは非常に強力です。
 
-「[[Adobe Photoshop|https://ja.wikipedia.org/wiki/Adobe_Photoshop]]」、「[[Corel Paint Shop Pro|https://ja.wikipedia.org/wiki/Corel_Paint_Shop_Pro]]」、「[[GIMP|https://ja.wikipedia.org/wiki/GIMP]]」などのように、[[GUI|https://ja.wikipedia.org/wiki/グラフィカルユーザインタフェース]]から扱えるものもあります。&lt;br&gt;
-これらは、画像処理ソフトというより画像編集ソフトと言われるもので、画像処理のアルゴリズムはブラックボックスになっていることが多いようです。
+「[[Adobe Photoshop|https://ja.wikipedia.org/wiki/Adobe_Photoshop]]」、「[[Corel Paint Shop Pro|https://ja.wikipedia.org/wiki/Corel_Paint_Shop_Pro]]」、「[[GIMP|https://ja.wikipedia.org/wiki/GIMP]]」などのように、[[GUI|https://ja.wikipedia.org/wiki/グラフィカルユーザインタフェース]]から扱えるものもあります。&lt;br&gt;これらは、画像処理ソフトというより画像編集ソフトと言われるもので、画像処理のアルゴリズムはブラックボックスになっていることが多いようです。
 
 「[[ImageJ|https://ja.wikipedia.org/wiki/ImageJ]]」は、上記で言うとGUIから扱えるツールになります。GUIから扱える純粋な画像処理ソフトは非常に珍しいです。
+
+[img[img/imageJ_01.jpg]]&lt;br&gt;__,,ImageJの画面の例,,__
 
 「ImageJ」の特徴
 
@@ -10806,25 +10786,26 @@ public class ABCD implements ExtendedPlugInFilter
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20160530114516260" modified="20171105023153293" tags="ImageJ" title="ImageJの導入方法と使い方" type="text/vnd.tiddlywiki">
-<pre>世の中には、良心的なサイトが数多くあります。
+<div created="20160530114516260" modified="20180407114814286" tags="ImageJ" title="ImageJの導入方法と使い方" type="text/vnd.tiddlywiki">
+<pre>&quot;ImageJ&quot;の使用方法について、初心者にも分かりやすいサイトを探してみました。&lt;br&gt;
+以下のように非常にグッドなサイトがありました。
 
-&quot;ImageJ&quot;の導入方法や使用方法について、私がわざわざ説明するよりも、すでに以下のような素晴らしいサイトがあります。
+* [[ImageJの使い方（まとめ） - 宮城教育大学|http://tec.miyakyo-u.ac.jp/hoshi/imagej/index.html]]
+** 分かりやすく導入部分から教えてくれます。
+* [[ImageJ で米粒（細胞）を数えて解析しよう。|http://satoshithermophilus.hatenablog.com/entry/2017/06/12/164912]]
+** 少し難易度の高い画像処理を行っていますが、順を追って丁寧に説明してくれているので分かりやすいです。
+** Subtract Background（背景除去）、Analyze Particles（ラベリング処理）などの機能を使っています。
+* [[ImageJ日本語情報|http://seesaawiki.jp/w/imagej/]]
+** ImageJのメニューは英語です。こちらの和訳で機能を調べると良いです。
 
-*[[ImageJの使い方（導入） - 宮城教育大学|http://tec.miyakyo-u.ac.jp/hoshi/imagej2014/index.htm]]
-**非常に分かりやすく導入部分を教えてくれます
-*[[ImageJ日本語情報|http://seesaawiki.jp/w/imagej/]]
-**これを読めば、基本操作はばっちり
+少し慣れてきたら、[[ImageJの本家HP|https://imagej.nih.gov/ij/]]に行ってみるのも良いと思います。
 
-[[ImageJの本家HP|https://imagej.nih.gov/ij/]]に行ってみるのも良いと思います。&lt;br&gt;
-記述は英語になりますが、上のサイトを見た後なら英語が苦手でも何となく分かるのではないでしょうか。
-
-[[&quot;Documentation&quot;|https://imagej.nih.gov/ij/docs/index.html]]には、マニュアルなどがあります&lt;br&gt;
-&quot;Documentation&quot;の和訳が、上記の[[&quot;ImageJ日本語情報&quot;|http://seesaawiki.jp/w/imagej/]]にあります。&lt;br&gt;
-&quot;Documentation&quot;の[[&quot;ImageJ User Guide (download PDF) &quot;|https://imagej.nih.gov/ij/docs/guide/user-guide.pdf]]は英語ですが、参考書として役にたちます。&lt;br&gt;
-
-[[&quot;Developer Resources&quot;|https://imagej.nih.gov/ij/developer/index.html]]には、高度な内容の記述があります。&lt;br&gt;
-マクロやプラグインを作成する際には、たびたびお世話になるのではないでしょうか。
+* [[&quot;Documentation&quot;ページ|https://imagej.nih.gov/ij/docs/index.html]]
+** マニュアルがあります。
+** [[&quot;ImageJ User Guide (download PDF) &quot;|https://imagej.nih.gov/ij/docs/guide/user-guide.pdf]]は英語ですが、参考書として役にたちます。
+* [[&quot;Developer Resources&quot;ページ|https://imagej.nih.gov/ij/developer/index.html]]
+** 高度な内容の記述があります。
+** マクロやプラグインを作成する際に、たびたびお世話になります。
 
 ちなみに、&lt;br&gt;
 &quot;ImageJ&quot;のメニュー ⇒ Help ⇒ ImageJ Website&lt;br&gt;
@@ -10835,8 +10816,8 @@ public class ABCD implements ExtendedPlugInFilter
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20170122032823651" modified="20171105023935971" tags="ImageJ" title="ImageJマクロのあれこれ" type="text/vnd.tiddlywiki">
-<pre>&quot;ImageJ&quot;に関する豆知識的な記事を書いていきます。
+<div created="20170122032823651" modified="20180419151431724" tags="ImageJ" title="ImageJマクロのあれこれ" type="text/vnd.tiddlywiki">
+<pre>&quot;ImageJ&quot;のマクロに関する豆知識的な記事を書いていきます。
 
 &lt;&lt;list-links filter:&quot;[tag[ImageJ_Etc]]&quot;&gt;&gt;
 
@@ -10875,7 +10856,7 @@ In this site, I will post information of &quot;online software&quot;, &quot;prog
 ----
 {{$:/core/images/right-arrow}}[[日本語|index]]</pre>
 </div>
-<div created="20170120171633675" modified="20171105025023870" tags="ImageJ" title="jarファイルの作り方（例えばFiji用）" type="text/vnd.tiddlywiki">
+<div created="20170120171633675" modified="20180112063149021" tags="ImageJ" title="jarファイルの作り方（例えばFiji用）" type="text/vnd.tiddlywiki">
 <pre>classファイルをjarファイル化すると、有効な場合があります。
 
 # 配布時に一つにまとまっていると便利
@@ -10885,7 +10866,7 @@ In this site, I will post information of &quot;online software&quot;, &quot;prog
 
 jarファイルを作る方法を以下の動画にて説明します。
 
-&lt;a href=&quot;https://www.youtube.com/watch?v=ORe7Gk072jM&quot;&gt;[img[http://img.youtube.com/vi/ORe7Gk072jM/0.jpg]]&lt;/a&gt;
+&lt;a href=&quot;https://www.youtube.com/watch?v=ORe7Gk072jM&quot; target=&quot;_blank&quot;&gt;[img[http://img.youtube.com/vi/ORe7Gk072jM/0.jpg]]&lt;/a&gt;
 
 「コンパイル後にJARをビルド」を使わず、「build.xml」のタスクで実現します。より自由なJARの作成が可能になります。
 
@@ -10912,7 +10893,7 @@ jarファイルを作る方法を以下の動画にて説明します。
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20180105152203334" modified="20180105152403391" tags="" title="jupyter" type="text/x-markdown">
+<div created="20180105152203334" modified="20180407115956454" tags="" title="jupyter" type="text/x-markdown">
 <pre>![jupyter_icon.png](img/jupyter_icon.png)
 
 The jupyter notebook のTipsについて書いていこうと思います。  
@@ -10921,10 +10902,10 @@ TipsはできるだけThe jupyter notebook（ipynbファイル）で作ってい
 下のリンクは、各ipynbファイルをnbviewerで表示します。
 
 1. [jupyterとは](https://nbviewer.jupyter.org/github/waku-take-a/JupyterTips/blob/master/What_is_jupyter.ipynb)
-1. 統計解析R 
+1. 統計解析Rを使う方法
     * [IRkernelのインストール方法](https://nbviewer.jupyter.org/github/waku-take-a/JupyterTips/blob/master/Install_of_IRkernel.ipynb) 
     * [パッケージを読み込めないエラーについて](https://nbviewer.jupyter.org/github/waku-take-a/JupyterTips/blob/master/Error_occurred_in_library_function.ipynb) 
-1. OpenCV
+1. OpenCVを使う方法
     * [Python3にOpenCVを入れる](https://nbviewer.jupyter.org/github/waku-take-a/JupyterTips/blob/master/Install_OpenCV_on_Python3_system.ipynb)
 
 ----
@@ -11028,7 +11009,7 @@ Array.show(lst_fnms);
 ★★★responsive_en★★★
 </pre>
 </div>
-<div created="20160603141118217" modified="20171105024031845" tags="ImageJ" title="NetBeansでプラグイン（Hello World）" type="text/vnd.tiddlywiki">
+<div created="20160603141118217" modified="20180418130832788" tags="ImageJ" title="NetBeansでプラグイン（Hello World）" type="text/vnd.tiddlywiki">
 <pre>NetBeansを使って、「Hello World」の表示を行う&quot;ImageJ&quot;プラグインを作ってみます。
 
 大まかな流れとしては、以下のようになります。
@@ -11108,7 +11089,7 @@ build.xmlは、ビルド時のさまざまな動作（タスク）を記述し�
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20160802115520872" modified="20171105025257303" tags="ImageJ" title="NetBeansによるPlugin作成" type="text/vnd.tiddlywiki">
+<div created="20160802115520872" modified="20180418133903484" tags="ImageJ" title="NetBeansによるPlugin作成" type="text/vnd.tiddlywiki">
 <pre>[[NetBeans|https://ja.wikipedia.org/wiki/NetBeans]]は、[[統合開発環境(IDE)|https://ja.wikipedia.org/wiki/%E7%B5%B1%E5%90%88%E9%96%8B%E7%99%BA%E7%92%B0%E5%A2%83]]です。無償のオープンソースソフトウェアです。
 
 &quot;NetBeans&quot;は、基本的なJavaコンパイラを使っています（javacコマンド）。[[ビルドツール|https://ja.wikipedia.org/wiki/%E3%83%93%E3%83%AB%E3%83%89_%28%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2%29]]は[[Apache Ant|https://ja.wikipedia.org/wiki/Apache_Ant]]を使っています。 &quot;ImageJ&quot;のソースファイルには、Ant用の&quot;build.xml&quot;が入っているくらいなので、Antを利用する&quot;NetBeans&quot;とは非常に相性が良いです。
@@ -11119,11 +11100,13 @@ Javaの統合開発環境としては[[Eclipse|https://ja.wikipedia.org/wiki/Ecl
 &quot;ImageJ&quot;のメニュー ⇒ Plugins ⇒ Compile and Run
 を実行することでもコンパイルできますが、デバッグするのは大変です。やはり、ブレークポイントを設定して、ステップ実行とかしたいですよね。
 
-「[[NetBeansのインストールについて]]」、「[[NetBeansでプラグイン（Hello World）]]」などに、作成方法に関する記事を書きました。
+* 「[[NetBeansのインストールについて]]」
+* 「[[NetBeansでプラグイン（Hello World）]]」
+* 「[[ImageJからOpenCVを利用しよう！]]」
 
-作成方法を実演した動画を以下のリンク先で見ることができます。
+などに、作成方法の手順を書きました。
 
-&lt;a href=&quot;https://www.youtube.com/watch?v=MSeVE_0RYM8&quot; target=&quot;_blank&quot;&gt;{{$:/core/images/video}}ImageJからOpenCVを利用する方法について&lt;br&gt;[img[http://img.youtube.com/vi/MSeVE_0RYM8/0.jpg]]&lt;/a&gt;
+プロジェクトの構築も数分でできますので、是非試してみてください。
 
 ----
 {{ImageJのフッター}}
@@ -11364,7 +11347,7 @@ distanceTransform()は、2値画像の各ピクセルから、最も近い値0�
 
 また、[[こちら|https://github.com/WAKU-TAKE-A/IJSampleProgram/blob/master/Sample_Watershed.zip]]のサンプルにおけるマーカー作成にも、OCV_DistanceTransformを利用しています。</pre>
 </div>
-<div created="20171207120635714" modified="20171209141359884" tags="IJToolsUsingOpenCV" title="OCV_FeatDetが先頭に付くプラグイン" type="text/vnd.tiddlywiki">
+<div created="20171207120635714" modified="20180112063627361" tags="IJToolsUsingOpenCV" title="OCV_FeatDetが先頭に付くプラグイン" type="text/vnd.tiddlywiki">
 <pre>!! __画像の特徴__
 
 画像の特徴については、「[[特徴量検出と特徴量記述|http://labs.eecs.tottori-u.ac.jp/sd/Member/oyamada/OpenCV/html/py_tutorials/py_feature2d/py_table_of_contents_feature2d/py_table_of_contents_feature2d.html]]」の「[[特徴の理解|http://labs.eecs.tottori-u.ac.jp/sd/Member/oyamada/OpenCV/html/py_tutorials/py_feature2d/py_features_meaning/py_features_meaning.html#features-meaning]]」に概要があります。
@@ -11400,11 +11383,11 @@ OpenCVにおける特徴検出を利用できるプラグインです。
 
 * `OCV_FeatDet_1st_SetQuery`
 ** 画像のキーポイントとディスクリプタを計算します。
-** 計算するだけでなく、メモリーに計算結果を保持し、'OCV_FeatDet_2nd_Match'で再利用できるようにします。
+** 計算するだけでなく、メモリーに計算結果を保持し、`OCV_FeatDet_2nd_Match`で再利用できるようにします。
 * `OCV_FeatDet_2nd_Match`
 ** 現在選択されている画像のディスクリプタを計算し、メモリーに保持されたディスクリプタと比較します。
-** クロスチェックを行っています。
 ** `enable_detect_query`をONにすると、RANSACを使った[[findHomography()|http://opencv.jp/opencv-2svn/cpp/calib3d_camera_calibration_and_3d_reconstruction.html?highlight=findhomo#findHomography]]を実行し、元画像（メモリーに保持されたディスクリプタ）と現在選択されている画像との間の透視変換を求め、対象画像における元画像と一致する領域を計算します。`RANSAC_Reproj_Threshold`は、RANSACのための閾値です。
+** クロスチェックの処理を行っています。
 
 !! __サンプル__
 
@@ -11423,6 +11406,12 @@ OpenCVにおける特徴検出を利用できるプラグインです。
 * `FeatureDetection_Macro_2.txt`を、「Macros -&gt; Run Macro」で実行してください。
 
 [img[img/OCV_FeatDet_002.gif]]
+
+!! __デモ動画__
+
+&lt;a href=&quot;https://www.youtube.com/watch?v=m44wrWNSZao&quot; target=&quot;_blank&quot;&gt;[img[http://img.youtube.com/vi/m44wrWNSZao/0.jpg]]&lt;/a&gt;
+
+デモ動画がこちらにあります。興味があればみてみてください。
 
 ----
 {{ImageJのフッター}}
@@ -11606,7 +11595,7 @@ Quotation marks that are ``&quot;`` and ``'`` are ignored.
 
 ★★★responsive_en★★★</pre>
 </div>
-<div created="20170121065458268" modified="20171207120922295" tags="IJToolsUsingOpenCV" title="OCV_WarpAffineプラグイン">
+<div created="20170121065458268" modified="20180419122922222" tags="IJToolsUsingOpenCV" title="OCV_WarpAffineプラグイン">
 <pre>!! __簡単な説明__
 計算で導出した、もしくはファイルから読み込んだ2×3行列でアフィン変換します。
 
@@ -11642,15 +11631,22 @@ RoiManagerに入っている2つのROIは、元画像の3点と、アフィン�
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20171211141256240" modified="20171211141548439" tags="IJToolsUsingOpenCV" title="OCV_WarpPerspectiveプラグイン" type="text/vnd.tiddlywiki">
+<div created="20171211141256240" modified="20180419122914858" tags="IJToolsUsingOpenCV" title="OCV_WarpPerspectiveプラグイン" type="text/vnd.tiddlywiki">
 <pre>OpenCVのwarpPerspective()を利用するプラグインです。&lt;br&gt;
 warpPerspective()は、指定された行列（2×3の変換行列）を用いて入力画像を変換します。
 
 [img[img/warpPerspective001.png]]
 
+関連するプラグインとしては、
+
+;OCV_GetPerspectiveTransform
+:4組の対応する点からアフィン変換を計算します。
+
 !! サンプル
 
 サンプルマクロを用意しました。以下の手順で試してください。
+
+`RoiSet.zip`は、`chessboard.tif`から作成したROIです。
 
 * [[こちら|https://github.com/WAKU-TAKE-A/IJSampleProgram/blob/master/Sample_PerspectiveTransform.zip]]からzipファイルをダウンロードしてください。
 * 全て展開します。
