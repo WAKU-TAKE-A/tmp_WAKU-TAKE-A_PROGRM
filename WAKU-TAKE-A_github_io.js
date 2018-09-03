@@ -27,6 +27,12 @@ WSHShell.Popup("改行削除_Programming.html", 0, "WaitPopup", 0);
 GrepReplace('\n', '', 'TiddlyWiki.html', 'C:\\hp', 287548, 99);
 WSHShell.Popup("改行削除_TiddlyWiki.html", 0, "WaitPopup", 0);
 
+GrepReplace('\n', '', 'R.html', 'C:\\hp', 287548, 99);
+WSHShell.Popup("改行削除_R.html", 0, "WaitPopup", 0);
+
+GrepReplace('\n', '', 'jupyter.html', 'C:\\hp', 287548, 99);
+WSHShell.Popup("改行削除_jupyter.html", 0, "WaitPopup", 0);
+
 // index.html
 GrepReplace('<head>', '<head><link rel=\"alternate\" hreflang=\"ja\" href=\"https://waku-take-a.github.io\" /><meta name=\"description\" content=\"Tips of ImageJ, TiddlyWiki, and so on. Examples are ImageJ macros, ImageJ plugins using OpenCV, practices of TiddlyWiki.\" /><script>  (function(i,s,o,g,r,a,m){i[\'GoogleAnalyticsObject\']=r;i[r]=i[r]||function(){  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)  })(window,document,\'script\',\'https://www.google-analytics.com/analytics.js\',\'ga\');  ga(\'create\', \'UA-80755908-2\', \'auto\');  ga(\'send\', \'pageview\');</script>', 'index.html', 'C:\\hp', 287548, 99);
 WSHShell.Popup("index.html_1", 0, "WaitPopup", 0);
@@ -37,11 +43,13 @@ WSHShell.Popup("index.html_2", 0, "WaitPopup", 0);
 GrepReplace('<h2 class=\"tc-title\">index</h2>', '<h2 class=\"tc-title\">WAKU-TAKE-A PROGRAM</h2>', 'index.html', 'C:\\hp', 287548, 99);
 WSHShell.Popup("index.html_3", 0, "WaitPopup", 0);
 
-GrepReplace('link_of_TopThumbnail_3_R[.]html', 'https://github.com/WAKU-TAKE-A/RTips/blob/master/README.md', 'index.html', 'C:\\hp', 287548, 99);
-WSHShell.Popup("index.html_4", 0, "WaitPopup", 0);
+// 内部リンクに変更
+//GrepReplace('link_of_TopThumbnail_3_R[.]html', 'https://github.com/WAKU-TAKE-A/RTips/blob/master/README.md', 'index.html', 'C:\\hp', 287548, 99);
+//WSHShell.Popup("index.html_4", 0, "WaitPopup", 0);
 
-GrepReplace('link_of_TopThumbnail_4_jupyter[.]html', 'https://github.com/WAKU-TAKE-A/JupyterTips/blob/master/README.md', 'index.html', 'C:\\hp', 287548, 99);
-WSHShell.Popup("index.html_5", 0, "WaitPopup", 0);
+// 内部リンクに変更
+//GrepReplace('link_of_TopThumbnail_4_jupyter[.]html', 'https://github.com/WAKU-TAKE-A/JupyterTips/blob/master/README.md', 'index.html', 'C:\\hp', 287548, 99);
+//WSHShell.Popup("index.html_5", 0, "WaitPopup", 0);
 
 // index_en.html
 GrepReplace('<title>index_en: WAKU-TAKE-A  PROGRAM</title>', '<title>Home: WAKU-TAKE-A PROGRAM</title>', 'index_en.html', 'C:\\hp', 287548, 99);
@@ -77,6 +85,20 @@ WSHShell.Popup("TiddlyWiki.html_1", 0, "WaitPopup", 0);
 
 GrepReplace('<h2 class=\"tc-title\">TiddlyWiki</h2>', '<h2 class=\"tc-title\">TiddlyWikiの記事</h2>', 'TiddlyWiki.html', 'C:\\hp', 287548, 99);
 WSHShell.Popup("TiddlyWiki.html_2", 0, "WaitPopup", 0);
+
+// R.html
+GrepReplace('<title>R: WAKU-TAKE-A  PROGRAM</title>', '<title>R: WAKU-TAKE-A PROGRAM -- Rの記事</title>', 'R.html', 'C:\\hp', 287548, 99);
+WSHShell.Popup("R.html_1", 0, "WaitPopup", 0);
+
+GrepReplace('<h2 class=\"tc-title\">R</h2>', '<h2 class=\"tc-title\">Rの記事</h2>', 'R.html', 'C:\\hp', 287548, 99);
+WSHShell.Popup("R.html_2", 0, "WaitPopup", 0);
+
+// jupyter.html
+GrepReplace('<title>jupyter: WAKU-TAKE-A  PROGRAM</title>', '<title>Jupyter: WAKU-TAKE-A PROGRAM -- Jupyterの記事</title>', 'jupyter.html', 'C:\\hp', 287548, 99);
+WSHShell.Popup("jupyter.html_1", 0, "WaitPopup", 0);
+
+GrepReplace('<h2 class=\"tc-title\">jupyter</h2>', '<h2 class=\"tc-title\">Jupyterの記事</h2>', 'jupyter.html', 'C:\\hp', 287548, 99);
+WSHShell.Popup("jupyter.html_2", 0, "WaitPopup", 0);
 
 // Adsense
 GrepReplace('★★★responsive_ja★★★', '<script async src=\"//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js\"></script><!-- responsive_ja --><ins class=\"adsbygoogle\"     style=\"display:block\"     data-ad-client=\"ca-pub-6163695023100481\"     data-ad-slot=\"5149997050\"     data-ad-format=\"horizontal\"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script>', '*.html', 'C:\\hp', 287548, 99);

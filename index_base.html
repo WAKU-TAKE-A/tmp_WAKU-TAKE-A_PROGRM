@@ -222,6 +222,8 @@ Error message and password prompt
 
 <li>Batch mode</li>
 
+<li>Black backgroundの設定</li>
+
 <li>Class libraries that the prefix word is &quot;OCV_&quot;</li>
 
 <li>Class libraries that the prefix word is &quot;WK_RoiMan&quot;</li>
@@ -313,6 +315,8 @@ Error message and password prompt
 <li>OCV_WarpAffineプラグイン</li>
 
 <li>OCV_WarpPerspectiveプラグイン</li>
+
+<li>OCV_WarpPolarプラグイン</li>
 
 <li>OCV_Watershedプラグイン</li>
 
@@ -431,6 +435,8 @@ Error message and password prompt
 <li>画像データの変換例</li>
 
 <li>画像データの変換例2</li>
+
+<li>画像処理とブロブ解析の一例</li>
 
 <li>画像処理のあれこれ</li>
 
@@ -9868,13 +9874,13 @@ C#で読み込んだ画像から、上の`lockBitmap`を使って配列を取り
 <div created="20160821083551013" modified="20170124144137187" title="$:/SiteTitle">
 <pre>WAKU-TAKE-A  PROGRAM</pre>
 </div>
-<div created="20171207110049644" modified="20180419124014438" title="$:/state/showeditpreview">
-<pre>yes</pre>
+<div created="20171207110049644" modified="20180512072547426" title="$:/state/showeditpreview">
+<pre>no</pre>
 </div>
-<div created="20171105023056264" modified="20180419144907400" title="$:/state/tab/sidebar--1835078512">
+<div created="20171105023056264" modified="20180512070552976" title="$:/state/tab/sidebar--1835078512">
 <pre>$:/core/ui/SideBar/Recent</pre>
 </div>
-<div list="index R ImageJ" title="$:/StoryList">
+<div list="index" title="$:/StoryList">
 <pre></pre>
 </div>
 <div plugin-type="info" title="$:/temp/info-plugin" type="application/json">
@@ -10065,7 +10071,7 @@ C#で読み込んだ画像から、上の`lockBitmap`を使って配列を取り
 <div created="20160821083752823" modified="20160821083752823" title="$:/themes/tiddlywiki/vanilla/options/sidebarlayout">
 <pre>fluid-fixed</pre>
 </div>
-<div created="20160703010256007" modified="20171105023522229" tags="ImageJ_Etc" title="1次元配列について" type="text/vnd.tiddlywiki">
+<div created="20160703010256007" modified="20180512072548658" tags="ImageJ_Etc" title="1次元配列について" type="text/vnd.tiddlywiki">
 <pre>ImageJで使われる変数は、タイプレスです。宣言する必要はありません。
 配列は、1次元配列を利用することができます。
 
@@ -10078,10 +10084,10 @@ b = newArray(&quot;a&quot;, &quot;b&quot;, &quot;c&quot;); // 直接初期化で
 Array.show(”abc”, b); // 表示用ウィンドウを、新規に作成し表示します
 ```
 
-* その他のメソッドは、[[ImageJの”Built-in Macro Functions”のA|https://imagej.nih.gov/ij/developer/macro/functions.html#A]]を見て下さい。
+* その他のメソッドは、[[ImageJの”Built-in Macro Functions”のA|https://imagej.nih.gov/ij/developer/macro/functions.html#A]]（[[ミラー|https://imagej.net/ij/developer/macro/functions.html#A]]）を見て下さい。
 
 ----
-{{ImageJのフッター}}
+&lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;ImageJマクロのあれこれ&quot;&gt;{{$:/core/images/up-arrow}}ImageJマクロのあれこれへ&lt;/$link&gt;
 
 ★★★responsive_ja★★★</pre>
 </div>
@@ -10186,6 +10192,41 @@ setBatchMode(&quot;exit and display&quot;); // Turn off batch mode and display a
 {{The footer of ImageJ}}
 
 ★★★responsive_en★★★</pre>
+</div>
+<div created="20180512065544396" modified="20180513104222288" tags="ImageJ_Etc" title="Black backgroundの設定" type="text/vnd.tiddlywiki">
+<pre>2値化処理において、「背景色=黒、対象物=白」とするか「背景色=白、対象物=黒」とするかは、ブロブ解析（※1）において重要になります。
+
+これは、メニューの `Process` ⇒ `Binary` ⇒ `Options` ⇒ `Black background` をONにするか、OFFにするかで設定することができます。`Analize Particles` がうまくいかない場合の原因であったりします。
+
+[img[ImgProc_012.jpg|./img/ImgProc_012.jpg]]
+
+この設定は、メニューの `Process` ⇒ `Binary` ⇒ `Convert to Mask` （※2）の結果にも影響します。
+
+下にまとめます。
+
+|!Blackbackground&lt;br&gt;の設定|!Analize Particles&lt;br&gt;の解析対象|!Convert to Maskの結果|
+|ON|白|閾値で挟まれた範囲（※3）は白、それ以外は黒になる|
+|OFF|黒|閾値で挟まれた範囲は黒、それ以外は白になる|
+
+マクロとしては、以下のようになります。
+
+```
+setOption(&quot;BlackBackground&quot;, true); //背景色=黒、対象物=白
+
+setOption(&quot;BlackBackground&quot;, false); //背景色=白、対象物に黒
+```
+
+,,※1&lt;br&gt;
+画像を2値化した後、ラべリングを行い、ラベル付けされた塊の面積、位置、長さなどの特徴量を解析することです。（ImageJでは、`Analize Particles` コマンド）&lt;br&gt;
+※2&lt;br&gt;
+ImageJの2値化処理には、`Make Binary` と `Convert to Mask` があります。ともに上下の閾値が設定されていない場合は、ヒストグラムを分析して自動で2値化が行わます。上下の閾値が設定されている場合は、`Make Binary` は、前景色と背景色にする範囲の設定や前景色を白で背景色を黒にするかを設定するダイアログが表示されます。 `Convert to Mask` は、上の表の法則でダイアログの表示無しに2値化されます。&lt;br&gt;
+※3&lt;br&gt;
+メニューの `Image` ⇒ `Adjust` ⇒ `Threshold` のダイアログで設定された上下の閾値を指します。,,
+
+----
+&lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;ImageJマクロのあれこれ&quot;&gt;{{$:/core/images/up-arrow}}ImageJマクロのあれこれへ&lt;/$link&gt;
+
+★★★responsive_ja★★★</pre>
 </div>
 <div created="20170123141437862" modified="20170325134349961" title="Class libraries that the prefix word is &quot;OCV_&quot;" type="text/vnd.tiddlywiki">
 <pre>!! __A brief Description__
@@ -10490,7 +10531,7 @@ Sample programs and the sample image are located in the following.
 
 ★★★responsive_en★★★</pre>
 </div>
-<div created="20170120142416358" modified="20180419124104034" tags="ImageJ" title="IJToolsUsingOpenCVプラグイン" type="text/vnd.tiddlywiki">
+<div created="20170120142416358" modified="20180813051830944" tags="ImageJ" title="IJToolsUsingOpenCVプラグイン" type="text/vnd.tiddlywiki">
 <pre>OpenCVの関数の一部を利用するImageJ用プラグイン「[[IJToolsUsingOpenCV|https://github.com/WAKU-TAKE-A/IJToolsUsingOpenCV]]」を作りました。
 
 !!! __目的__
@@ -10534,20 +10575,22 @@ Sample programs and the sample image are located in the following.
 * [[OCV_InteractiveGrabCut.java|OCV_GrabCutプラグイン]]	
 * [[OCV_InvertAffineTransform.java|OCV_WarpAffineプラグイン]]
 * OCV_Laplacian.java
-* [[OCV_LinearPolar.java|OCV_LinearPolarとOCV_LogPolarプラグイン]]
-* [[OCV_LogPolar.java|OCV_LinearPolarとOCV_LogPolarプラグイン]]
+* [[OCV_LinearPolar.java|OCV_LinearPolarとOCV_LogPolarプラグイン]]（0.9.31.0以降、廃止）
+* [[OCV_LogPolar.java|OCV_LinearPolarとOCV_LogPolarプラグイン]]（0.9.31.0以降、廃止）
 * [[OCV_MatchTemplate.java|OCV_MatchTemplateプラグイン]]
 * OCV_MedianBlur.java
 * OCV_MinAreaRect.java
 * OCV_MinEnclosingCircle.java
+* OCV_MorphologyEx（0.9.31.0に追加）
 * OCV_Sobel.java	update
 * OCV_Threshold.java
 * [[OCV_WarpAffine.java|OCV_WarpAffineプラグイン]]
 * [[OCV_WarpPerspective.java|OCV_WarpPerspectiveプラグイン]]
+* [[OCV_WarpPolar|OCV_WarpPolarプラグイン]]（0.9.31.0に追加）
 * [[OCV_Watershed.java|OCV_Watershedプラグイン]]
 * WK_ChangePixelValue.java
-* WK_DilateWhite.java
-* WK_ErodeWhite.java
+* WK_DilateWhite.java（0.9.31.0以降、廃止）
+* WK_ErodeWhite.java（0.9.31.0以降、廃止）
 * [[WK_GetProperty.java|WK_GetPropertyプラグイン]]
 * [[WK_HoughCircles.java|WK_HoughCirclesプラグイン]]
 * [[WK_HuMoments.java|WK_HuMomentsプラグイン]]
@@ -10556,9 +10599,14 @@ Sample programs and the sample image are located in the following.
 * [[WK_RoiMan_Limited.java|WK_RoiManが先頭に付くプラグイン]]
 * [[WK_RoiMan_LinearFitting.java|WK_RoiMan_LinearFitting]]
 * [[WK_RoiMan_SelectAll.java|WK_RoiManが先頭に付くプラグイン]]
-* WK_Wait.java</pre>
+* WK_Wait.java
+
+----
+{{ImageJのフッター}}
+
+★★★responsive_ja★★★</pre>
 </div>
-<div created="20160607101906843" list="" modified="20180418132956098" tags="" title="ImageJ" type="text/vnd.tiddlywiki">
+<div created="20160607101906843" list="" modified="20180501202825588" tags="" title="ImageJ" type="text/vnd.tiddlywiki">
 <pre>[img[img/ImageJ_icon.png]]
 
 # [[ImageJについて]]
@@ -10583,6 +10631,7 @@ Sample programs and the sample image are located in the following.
 # [[画像処理のあれこれ]]
 #* [[8bit画像について]]
 #* [[背景除去について]]
+#* [[画像処理とブロブ解析の一例]]
 &lt;br&gt;
 
 ----
@@ -10608,7 +10657,7 @@ Sample programs and the sample image are located in the following.
 
 ★★★responsive_en★★★</pre>
 </div>
-<div created="20160802114648553" modified="20180419114514814" tags="ImageJ" title="ImageJからOpenCVを利用しよう！" type="text/vnd.tiddlywiki">
+<div created="20160802114648553" modified="20180718105819216" tags="ImageJ" title="ImageJからOpenCVを利用しよう！" type="text/vnd.tiddlywiki">
 <pre>OpenCVの関数を利用するプラグインを作ってみます。関数としては、[[boundingRect()|https://docs.opencv.org/3.4.1/d3/dc0/group__imgproc__shape.html#gacb413ddce8e48ff3ca61ed7cf626a366]]です。
 
 基本は、[[NetBeansでプラグイン（Hello World）]]と変わりません。
@@ -10634,7 +10683,7 @@ Sample programs and the sample image are located in the following.
 
 !!! __サンプル画像__
 
-* [[BoundingRect_Sample.bmp|https://github.com/WAKU-TAKE-A/IJToolsUsingOpenCV/wiki/img/BoundingRect_Sample.bmp]]
+* [[BoundingRect_Sample.bmp|https://waku-take-a.github.io/img/BoundingRect_Sample.bmp]]
 
 !!! __xml編集__
 
@@ -10651,7 +10700,7 @@ Sample programs and the sample image are located in the following.
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20160802115225866" modified="20180407114518368" tags="ImageJ" title="ImageJについて" type="text/vnd.tiddlywiki">
+<div created="20160802115225866" modified="20180503015210420" tags="ImageJ" title="ImageJについて" type="text/vnd.tiddlywiki">
 <pre>画像処理を行う時に、画像処理ライブラリや画像処理ソフトは役に立つツールです。
 
 「[[HALCON|http://linx.jp/product/mvtec/halcon/]]」、「[[Matrox Imaging Library|https://ja.wikipedia.org/wiki/Matrox_Imaging_Library]]」、「[[OpenCV|https://ja.wikipedia.org/wiki/OpenCV]]」、「[[ImageMagick|https://ja.wikipedia.org/wiki/ImageMagick]]」などは、画像処理ライブラリです。&lt;br&gt;C、C++、C#、JAVAなどプログラム言語から扱えるものや、Pythonなどのスクリプト言語から扱えるものがあります。
@@ -10660,7 +10709,7 @@ Sample programs and the sample image are located in the following.
 
 「[[Adobe Photoshop|https://ja.wikipedia.org/wiki/Adobe_Photoshop]]」、「[[Corel Paint Shop Pro|https://ja.wikipedia.org/wiki/Corel_Paint_Shop_Pro]]」、「[[GIMP|https://ja.wikipedia.org/wiki/GIMP]]」などのように、[[GUI|https://ja.wikipedia.org/wiki/グラフィカルユーザインタフェース]]から扱えるものもあります。&lt;br&gt;これらは、画像処理ソフトというより画像編集ソフトと言われるもので、画像処理のアルゴリズムはブラックボックスになっていることが多いようです。
 
-「[[ImageJ|https://ja.wikipedia.org/wiki/ImageJ]]」は、上記で言うとGUIから扱えるツールになります。GUIから扱える純粋な画像処理ソフトは非常に珍しいです。
+「[[ImageJ|https://imagej.nih.gov/ij/]]（[[ミラー|http://imagej.net/index.html]]）」は、上記で言うとGUIから扱えるツールになります。GUIから扱える純粋な画像処理ソフトは非常に珍しいです。
 
 [img[img/imageJ_01.jpg]]&lt;br&gt;__,,ImageJの画面の例,,__
 
@@ -10685,12 +10734,12 @@ Javaによる機能拡張ができるので、自作ライブラリを作成し�
 <div created="20170227134132334" modified="20170325132640682" tags="footer" title="ImageJのフッター" type="text/vnd.tiddlywiki">
 <pre>&lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;ImageJ&quot;&gt;{{$:/core/images/up-arrow}}ImageJの記事Topへ&lt;/$link&gt;</pre>
 </div>
-<div created="20160604123837942" modified="20171217115616018" tags="ImageJ" title="ImageJの便利なインターフェースについて" type="text/vnd.tiddlywiki">
+<div created="20160604123837942" modified="20180823113353896" tags="ImageJ" title="ImageJの便利なインターフェースについて" type="text/vnd.tiddlywiki">
 <pre>ImageJプラグインを作成する際に、以下の3つの重要なインターフェースがあります。
 
-*ij.pugin.Plugin
-*ij.plugin.filter.PluginFilter
-*ij.plugin.filter.ExtendedPluginFilter
+* ij.pugin.Plugin
+* ij.plugin.filter.PluginFilter
+* ij.plugin.filter.ExtendedPluginFilter
 
 Javaにおけるインターフェースは、強制力の強いテンプレートのようなものです。
 
@@ -10786,19 +10835,25 @@ public class ABCD implements ExtendedPlugInFilter
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20160530114516260" modified="20180407114814286" tags="ImageJ" title="ImageJの導入方法と使い方" type="text/vnd.tiddlywiki">
-<pre>&quot;ImageJ&quot;の使用方法について、初心者にも分かりやすいサイトを探してみました。&lt;br&gt;
-以下のように非常にグッドなサイトがありました。
+<div created="20160530114516260" modified="20180503014339496" tags="ImageJ" title="ImageJの導入方法と使い方" type="text/vnd.tiddlywiki">
+<pre>!! &quot;ImageJ&quot;の使用方法について
+
+初心者にも分かりやすいサイトを探してみました。
 
 * [[ImageJの使い方（まとめ） - 宮城教育大学|http://tec.miyakyo-u.ac.jp/hoshi/imagej/index.html]]
 ** 分かりやすく導入部分から教えてくれます。
 * [[ImageJ で米粒（細胞）を数えて解析しよう。|http://satoshithermophilus.hatenablog.com/entry/2017/06/12/164912]]
 ** 少し難易度の高い画像処理を行っていますが、順を追って丁寧に説明してくれているので分かりやすいです。
 ** Subtract Background（背景除去）、Analyze Particles（ラベリング処理）などの機能を使っています。
+* [[画像処理とブロブ解析の一例]]
+** 私も作ってみました。
+** 画像処理を行い、ブロブ解析し、丸いドット（28個）の位置と面積を求めます。
 * [[ImageJ日本語情報|http://seesaawiki.jp/w/imagej/]]
 ** ImageJのメニューは英語です。こちらの和訳で機能を調べると良いです。
 
-少し慣れてきたら、[[ImageJの本家HP|https://imagej.nih.gov/ij/]]に行ってみるのも良いと思います。
+!! 慣れてきたら
+
+[[ImageJの本家HP|https://imagej.nih.gov/ij/]]（[[ミラー|http://imagej.net/index.html]]）に行ってみるのも良いと思います。
 
 * [[&quot;Documentation&quot;ページ|https://imagej.nih.gov/ij/docs/index.html]]
 ** マニュアルがあります。
@@ -10806,6 +10861,9 @@ public class ABCD implements ExtendedPlugInFilter
 * [[&quot;Developer Resources&quot;ページ|https://imagej.nih.gov/ij/developer/index.html]]
 ** 高度な内容の記述があります。
 ** マクロやプラグインを作成する際に、たびたびお世話になります。
+* [[古いバージョンのアーカイブ|https://imagej.nih.gov/ij/download/win32/]]
+** 「Version 1.52a 23 April 2018」において、Windows 32bit版がなくなっています。
+** 32bit版が欲しい場合は上のリンクから、`ij149-jre6-32.zip`などをダウンロードしましょう。
 
 ちなみに、&lt;br&gt;
 &quot;ImageJ&quot;のメニュー ⇒ Help ⇒ ImageJ Website&lt;br&gt;
@@ -10816,7 +10874,7 @@ public class ABCD implements ExtendedPlugInFilter
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20170122032823651" modified="20180419151431724" tags="ImageJ" title="ImageJマクロのあれこれ" type="text/vnd.tiddlywiki">
+<div created="20170122032823651" modified="20180503015820104" tags="ImageJ" title="ImageJマクロのあれこれ" type="text/vnd.tiddlywiki">
 <pre>&quot;ImageJ&quot;のマクロに関する豆知識的な記事を書いていきます。
 
 &lt;&lt;list-links filter:&quot;[tag[ImageJ_Etc]]&quot;&gt;&gt;
@@ -11009,7 +11067,7 @@ Array.show(lst_fnms);
 ★★★responsive_en★★★
 </pre>
 </div>
-<div created="20160603141118217" modified="20180418130832788" tags="ImageJ" title="NetBeansでプラグイン（Hello World）" type="text/vnd.tiddlywiki">
+<div created="20160603141118217" modified="20180823113103883" tags="ImageJ" title="NetBeansでプラグイン（Hello World）" type="text/vnd.tiddlywiki">
 <pre>NetBeansを使って、「Hello World」の表示を行う&quot;ImageJ&quot;プラグインを作ってみます。
 
 大まかな流れとしては、以下のようになります。
@@ -11064,7 +11122,7 @@ build.xmlは、ビルド時のさまざまな動作（タスク）を記述し�
     &lt;/target&gt;
 ```
 
-実際の画面は以下のようになります。
+実際の画面は以下のようになります。  
 [img[img/post_compile_01.jpg]]
 
 使うタスクは、&quot;Copyタスク&quot;、&quot;Moveタスク&quot;、&quot;Deleteタスク&quot;、&quot;jarタスク&quot;あたりでしょうか。私は、&quot;Copyタスク&quot;、&quot;Moveタスク&quot;、&quot;jarタスク&quot;以外を使ったことがありません。
@@ -11113,7 +11171,7 @@ Javaの統合開発環境としては[[Eclipse|https://ja.wikipedia.org/wiki/Ecl
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20160531102455557" modified="20171105024019370" tags="ImageJ" title="NetBeansのインストールについて" type="text/vnd.tiddlywiki">
+<div created="20160531102455557" modified="20180503020005708" tags="ImageJ" title="NetBeansのインストールについて" type="text/vnd.tiddlywiki">
 <pre>&quot;NetBeans&quot;のインストール方法について述べます。
 以下の2つをインストールします。
 
@@ -11142,7 +11200,7 @@ Oracleプロファイルを持っていない場合は、ダウンロードで�
 
 ここで注意するのは、[[JRE|https://ja.wikipedia.org/wiki/Java_Runtime_Environment]]はインストールしないことです。
 
-以下に詳細な理由が書いてありますが、要約すると「64ビットのWindowsにおいても、ブラウザは32ビット版であることが多いので、32ビット版のランタイムの方が良いよ」ということです。&lt;br&gt;
+以下に詳細な理由が書いてありますが、要約すると「64ビットのWindowsにおいても、ブラウザは32ビット版であることが多いので、32ビット版のランタイムの方が良いよ」ということです。（でも時代は変わりつつあります）&lt;br&gt;
 ([[64ビットWindowsオペレーティング・システム用には、どのJavaのダウンロードを選べばよいでしょうか。|https://www.java.com/ja/download/faq/java_win64bit.xml]])
 
 [img[img/disable_jre_01.jpg]]&lt;br&gt;
@@ -11301,7 +11359,7 @@ As shown, the contents require attention about the hollow figure.
 
 ★★★responsive_en★★★</pre>
 </div>
-<div created="20170121070009587" modified="20171218122046992" tags="IJToolsUsingOpenCV" title="OCV_ConnectedComponentsWithStatsプラグイン" type="text/vnd.tiddlywiki">
+<div created="20170121070009587" modified="20180501203109622" tags="IJToolsUsingOpenCV" title="OCV_ConnectedComponentsWithStatsプラグイン" type="text/vnd.tiddlywiki">
 <pre>下図は、`OCV_ConnectedComponentsWithStats`プラグインを実行した際の画面です。
 
 [img[img/connected_02.jpg]]
@@ -11327,11 +11385,11 @@ Wandツールで抽出する場合、中身が中空の図形については注�
 `Dot_Blot.jpg`の背景は低周波数のグラデーションになっていますので、[[背景除去|背景除去について]]を行ってから、2値化しています。
 
 ----
-{{ImageJのフッター}}
+&lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;IJToolsUsingOpenCVプラグイン&quot;&gt;{{$:/core/images/up-arrow}}IJToolsUsingOpenCVプラグインへ&lt;/$link&gt;
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20171211135337375" modified="20171217124215605" tags="IJToolsUsingOpenCV" title="OCV_DistanceTransformプラグイン" type="text/vnd.tiddlywiki">
+<div created="20171211135337375" modified="20180501203131914" tags="IJToolsUsingOpenCV" title="OCV_DistanceTransformプラグイン" type="text/vnd.tiddlywiki">
 <pre>OpenCVのdistanceTransform()を利用するプラグインです。&lt;br&gt;
 distanceTransform()は、2値画像の各ピクセルから、最も近い値0のピクセルまでの距離を求めます。
 
@@ -11345,9 +11403,14 @@ distanceTransform()は、2値画像の各ピクセルから、最も近い値0�
 * `OCV__LoadLibrary`を実行します。
 * `DistanceTransform_Macro.txt`を、「Macros -&gt; Run Macro」で実行してください。
 
-また、[[こちら|https://github.com/WAKU-TAKE-A/IJSampleProgram/blob/master/Sample_Watershed.zip]]のサンプルにおけるマーカー作成にも、OCV_DistanceTransformを利用しています。</pre>
+また、[[こちら|https://github.com/WAKU-TAKE-A/IJSampleProgram/blob/master/Sample_Watershed.zip]]のサンプルにおけるマーカー作成にも、OCV_DistanceTransformを利用しています。
+
+----
+&lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;IJToolsUsingOpenCVプラグイン&quot;&gt;{{$:/core/images/up-arrow}}IJToolsUsingOpenCVプラグインへ&lt;/$link&gt;
+
+★★★responsive_ja★★★</pre>
 </div>
-<div created="20171207120635714" modified="20180112063627361" tags="IJToolsUsingOpenCV" title="OCV_FeatDetが先頭に付くプラグイン" type="text/vnd.tiddlywiki">
+<div created="20171207120635714" modified="20180501203154694" tags="IJToolsUsingOpenCV" title="OCV_FeatDetが先頭に付くプラグイン" type="text/vnd.tiddlywiki">
 <pre>!! __画像の特徴__
 
 画像の特徴については、「[[特徴量検出と特徴量記述|http://labs.eecs.tottori-u.ac.jp/sd/Member/oyamada/OpenCV/html/py_tutorials/py_feature2d/py_table_of_contents_feature2d/py_table_of_contents_feature2d.html]]」の「[[特徴の理解|http://labs.eecs.tottori-u.ac.jp/sd/Member/oyamada/OpenCV/html/py_tutorials/py_feature2d/py_features_meaning/py_features_meaning.html#features-meaning]]」に概要があります。
@@ -11414,11 +11477,11 @@ OpenCVにおける特徴検出を利用できるプラグインです。
 デモ動画がこちらにあります。興味があればみてみてください。
 
 ----
-{{ImageJのフッター}}
+&lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;IJToolsUsingOpenCVプラグイン&quot;&gt;{{$:/core/images/up-arrow}}IJToolsUsingOpenCVプラグインへ&lt;/$link&gt;
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20171211135818463" modified="20171217124244666" tags="IJToolsUsingOpenCV" title="OCV_FloodFillプラグイン" type="text/vnd.tiddlywiki">
+<div created="20171211135818463" modified="20180501203230240" tags="IJToolsUsingOpenCV" title="OCV_FloodFillプラグイン" type="text/vnd.tiddlywiki">
 <pre>OpenCVのfloodFill()を利用するプラグインです。&lt;br&gt;
 floodFill()は、指定された色で連結成分を塗りつぶします。塗りつぶしは，シードピクセルから開始されます。連結しているかどうかは、隣接ピクセル値同士の色／輝度値の距離によって決まります。
 
@@ -11434,7 +11497,12 @@ floodFill()は、指定された色で連結成分を塗りつぶします。塗
 * `OCV__LoadLibrary`を実行します。
 * `FloodFill_Macro.txt`を、「Macros -&gt; Run Macro」で実行してください。
 
-[img[img/OCV_FloodFill_001.jpg]]</pre>
+[img[img/OCV_FloodFill_001.jpg]]
+
+----
+&lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;IJToolsUsingOpenCVプラグイン&quot;&gt;{{$:/core/images/up-arrow}}IJToolsUsingOpenCVプラグインへ&lt;/$link&gt;
+
+★★★responsive_ja★★★</pre>
 </div>
 <div created="20170123204758895" modified="20170325134157347" title="OCV_GrabCut" type="text/vnd.tiddlywiki">
 <pre>I take notes of how to make a mask for grabCut().
@@ -11465,7 +11533,7 @@ Because red lines is drawn, the work becomes easy.
 
 ★★★responsive_en★★★</pre>
 </div>
-<div created="20170121065307408" modified="20171209164554519" tags="IJToolsUsingOpenCV" title="OCV_GrabCutプラグイン" type="text/vnd.tiddlywiki">
+<div created="20170121065307408" modified="20180501203406058" tags="IJToolsUsingOpenCV" title="OCV_GrabCutプラグイン" type="text/vnd.tiddlywiki">
 <pre>画像の前景領域を抽出するためのGrabCutアルゴリズムを利用するプラグインとして、以下を作成しました。
 
 * OCV_GrabCut
@@ -11497,11 +11565,11 @@ Because red lines is drawn, the work becomes easy.
 * GrabCut_Macro.txtを、「Macros -&gt; Run Macro」で実行してください。
 
 ----
-{{ImageJのフッター}}
+&lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;IJToolsUsingOpenCVプラグイン&quot;&gt;{{$:/core/images/up-arrow}}IJToolsUsingOpenCVプラグインへ&lt;/$link&gt;
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20171211140225267" modified="20171217124322377" tags="IJToolsUsingOpenCV" title="OCV_HoughLinesとOCV_HoughLinesPプラグイン" type="text/vnd.tiddlywiki">
+<div created="20171211140225267" modified="20180501203348296" tags="IJToolsUsingOpenCV" title="OCV_HoughLinesとOCV_HoughLinesPプラグイン" type="text/vnd.tiddlywiki">
 <pre>* OCV_HoughLines
 ** 直線検出のための古典的ハフ変換、またはマルチスケールハフ変換を実行できます
 * OCV_HoughLinesP
@@ -11520,9 +11588,14 @@ Because red lines is drawn, the work becomes easy.
 * `HoughLines_Macro.txt`を、「Macros -&gt; Run Macro」で実行してください。
 * ダイアログの&quot;HoughLines&quot;か&quot;HoughLinesP&quot;を選択して、OKを押してください。
 
-[img[img/OCV_HoughLines_001.jpg]]</pre>
+[img[img/OCV_HoughLines_001.jpg]]
+
+----
+&lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;IJToolsUsingOpenCVプラグイン&quot;&gt;{{$:/core/images/up-arrow}}IJToolsUsingOpenCVプラグインへ&lt;/$link&gt;
+
+★★★responsive_ja★★★</pre>
 </div>
-<div created="20171211141003520" modified="20171217124336033" tags="IJToolsUsingOpenCV" title="OCV_LinearPolarとOCV_LogPolarプラグイン" type="text/vnd.tiddlywiki">
+<div created="20171211141003520" modified="20180813051249666" tags="IJToolsUsingOpenCV" title="OCV_LinearPolarとOCV_LogPolarプラグイン" type="text/vnd.tiddlywiki">
 <pre>* OCV_LinearPolar
 ** 極座標変換（linearPolar）を実行します。
 * OCV_LogPolar
@@ -11539,9 +11612,14 @@ Because red lines is drawn, the work becomes easy.
 * `OCV__LoadLibrary`を実行します。
 * `Polar_Macro.txt`を、「Macros -&gt; Run Macro」で実行してください。
 
-[img[img/OCV_LinearPolar_and_OCV_LogPolar_001.jpg]]</pre>
+[img[img/OCV_LinearPolar_and_OCV_LogPolar_001.jpg]]
+
+----
+&lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;IJToolsUsingOpenCVプラグイン&quot;&gt;{{$:/core/images/up-arrow}}IJToolsUsingOpenCVプラグインへ&lt;/$link&gt;
+
+★★★responsive_ja★★★</pre>
 </div>
-<div created="20171211140726103" modified="20171217124352172" tags="IJToolsUsingOpenCV" title="OCV_MatchTemplateプラグイン" type="text/vnd.tiddlywiki">
+<div created="20171211140726103" modified="20180501203512714" tags="IJToolsUsingOpenCV" title="OCV_MatchTemplateプラグイン" type="text/vnd.tiddlywiki">
 <pre>OpenCVのmatchTemplate()を利用するプラグインです。&lt;br&gt;
 matchTemplate()は、テンプレート画像を対象画像全体に対してスライドさせ、テンプレート画像と重なる領域を指定された方法で比較します。
 
@@ -11557,7 +11635,12 @@ matchTemplate()は、テンプレート画像を対象画像全体に対して�
 * `OCV__LoadLibrary`を実行します。
 * `MatchTemplate_Macro.txt`を、「Macros -&gt; Run Macro」で実行してください。
 
-[img[img/OCV_MatchTemplate_001.jpg]]</pre>
+[img[img/OCV_MatchTemplate_001.jpg]]
+
+----
+&lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;IJToolsUsingOpenCVプラグイン&quot;&gt;{{$:/core/images/up-arrow}}IJToolsUsingOpenCVプラグインへ&lt;/$link&gt;
+
+★★★responsive_ja★★★</pre>
 </div>
 <div created="20170123204815220" modified="20170410131557718" title="OCV_WarpAffine" type="text/vnd.tiddlywiki">
 <pre>!! __ A brief Description__
@@ -11595,7 +11678,7 @@ Quotation marks that are ``&quot;`` and ``'`` are ignored.
 
 ★★★responsive_en★★★</pre>
 </div>
-<div created="20170121065458268" modified="20180419122922222" tags="IJToolsUsingOpenCV" title="OCV_WarpAffineプラグイン">
+<div created="20170121065458268" modified="20180501203533186" tags="IJToolsUsingOpenCV" title="OCV_WarpAffineプラグイン">
 <pre>!! __簡単な説明__
 計算で導出した、もしくはファイルから読み込んだ2×3行列でアフィン変換します。
 
@@ -11627,11 +11710,11 @@ RoiManagerに入っている2つのROIは、元画像の3点と、アフィン�
 その際に、``&quot;``や``'``がある場合は無視して取り込みます。
 
 ----
-{{ImageJのフッター}}
+&lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;IJToolsUsingOpenCVプラグイン&quot;&gt;{{$:/core/images/up-arrow}}IJToolsUsingOpenCVプラグインへ&lt;/$link&gt;
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20171211141256240" modified="20180419122914858" tags="IJToolsUsingOpenCV" title="OCV_WarpPerspectiveプラグイン" type="text/vnd.tiddlywiki">
+<div created="20171211141256240" modified="20180501203306170" tags="IJToolsUsingOpenCV" title="OCV_WarpPerspectiveプラグイン" type="text/vnd.tiddlywiki">
 <pre>OpenCVのwarpPerspective()を利用するプラグインです。&lt;br&gt;
 warpPerspective()は、指定された行列（2×3の変換行列）を用いて入力画像を変換します。
 
@@ -11652,9 +11735,43 @@ warpPerspective()は、指定された行列（2×3の変換行列）を用い�
 * 全て展開します。
 * `PerspectiveTransform_Macro.txt`と`chessboard.tif`、`shogi.jpg`、`RoiSet.zip`を、「File -&gt; Open」で開きます。
 * `OCV__LoadLibrary`を実行します。
-* `PerspectiveTransform_Macro.txt`を、「Macros -&gt; Run Macro」で実行してください。</pre>
+* `PerspectiveTransform_Macro.txt`を、「Macros -&gt; Run Macro」で実行してください。
+
+----
+&lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;IJToolsUsingOpenCVプラグイン&quot;&gt;{{$:/core/images/up-arrow}}IJToolsUsingOpenCVプラグインへ&lt;/$link&gt;
+
+★★★responsive_ja★★★</pre>
 </div>
-<div created="20170425121638797" modified="20171216103939779" tags="IJToolsUsingOpenCV" title="OCV_Watershedプラグイン" type="text/vnd.tiddlywiki">
+<div created="20180813051255879" modified="20180813051745754" tags="IJToolsUsingOpenCV" title="OCV_WarpPolarプラグイン" type="text/vnd.tiddlywiki">
+<pre>OpenCV3.4以降、linearPolarとlogPolarは廃止予定となりました。代わりにwarpPolarが追加されました。
+
+角度方向の解像度を変更できるようになりました。より便利になっています。
+
+ちなみに、
+
+* WARP_POLAR_LINEAR
+** 極座標変換を実行します。
+* WARP_POLAR_LOG
+** 対数極座標変換を実行します。
+** 人間の「中心」視を模倣した変換です。物体追跡や回転不変なテンプレートマッチングに利用できます。
+
+!! __サンプル__
+
+サンプルマクロを用意しました。以下の手順で試してください。
+
+* [[こちら|https://github.com/WAKU-TAKE-A/IJSampleProgram/blob/master/Sample_WarpPolar.zip]]からzipファイルをダウンロードしてください。
+* 全て展開します。
+* `WarpPolar_Macro.txt`と`sample01.png`を、「File -&gt; Open」で開きます。
+* `WarpPolar_Macro.txt`を、「Macros -&gt; Run Macro」で実行してください。
+
+[img[img/OCV_LinearPolar_and_OCV_LogPolar_001.jpg]]
+
+----
+&lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;IJToolsUsingOpenCVプラグイン&quot;&gt;{{$:/core/images/up-arrow}}IJToolsUsingOpenCVプラグインへ&lt;/$link&gt;
+
+★★★responsive_ja★★★</pre>
+</div>
+<div created="20170425121638797" modified="20180501203552884" tags="IJToolsUsingOpenCV" title="OCV_Watershedプラグイン" type="text/vnd.tiddlywiki">
 <pre>原理の説明、サンプルマクロの画像と画像処理アルゴリズムは、[[Image Segmentation with Watershed Algorithm|http://docs.opencv.org/3.1.0/d3/db4/tutorial_py_watershed.html]]を元にしています。
 
 !! __「Watershedアルゴリズム」の原理の説明__
@@ -11682,11 +11799,11 @@ warpPerspective()は、指定された行列（2×3の変換行列）を用い�
 [img[img/OCV_Watershed_001.jpg]]
 
 ----
-{{ImageJのフッター}}
+&lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;IJToolsUsingOpenCVプラグイン&quot;&gt;{{$:/core/images/up-arrow}}IJToolsUsingOpenCVプラグインへ&lt;/$link&gt;
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20170121015219819" modified="20171105025433732" tags="IJToolsUsingOpenCV" title="OCVが先頭に付くライブラリ" type="text/vnd.tiddlywiki">
+<div created="20170121015219819" modified="20180501203046610" tags="IJToolsUsingOpenCV" title="OCVが先頭に付くライブラリ" type="text/vnd.tiddlywiki">
 <pre>``OCV_``と付くプラグインは、最初に``OCV__LoadLibrary``を実行し、``opencv_java***.dll``をロードしてから使用します。
 
 各プラグインのパラメータは、OpenCVの関数の引数に準拠しています。&lt;br&gt;
@@ -11700,7 +11817,7 @@ warpPerspective()は、指定された行列（2×3の変換行列）を用い�
 場合によっては、「プレビュー」、「ROIマネージャへのROIの追加」、「結果のテーブルの更新」などの可否を指定できる場合もあります。
 
 ----
-{{ImageJのフッター}}
+&lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;IJToolsUsingOpenCVプラグイン&quot;&gt;{{$:/core/images/up-arrow}}IJToolsUsingOpenCVプラグインへ&lt;/$link&gt;
 
 ★★★responsive_ja★★★</pre>
 </div>
@@ -11723,8 +11840,8 @@ Array.show(”abc”, b); // Create and display a new display window.
 
 ★★★responsive_en★★★</pre>
 </div>
-<div created="20160604125706500" modified="20171105023616555" tags="ImageJ_Etc" title="Pixel Inspection Tool" type="text/vnd.tiddlywiki">
-<pre>[[Pixel Inspection Tool|http://rsb.info.nih.gov/ij/plugins/pixel-tool/index.html]]
+<div created="20160604125706500" modified="20180503015551240" tags="ImageJ_Etc" title="Pixel Inspection Tool" type="text/vnd.tiddlywiki">
+<pre>[[Pixel Inspection Tool|http://imagej.nih.gov/ij/plugins/pixel-tool/index.html]]（[[ミラー|http://imagej.net/ij/plugins/pixel-tool/index.html]]）
 
 クリックしたピクセル周辺の輝度を表示する機能です。この機能をずっと前から欲しいなと思っていました。
 
@@ -11742,7 +11859,7 @@ macro &quot;Pixel Inspector Built-in Tool&quot; {}
 [img[img/pixel-inspector.jpg]]
 
 ----
-{{ImageJのフッター}}
+&lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;ImageJマクロのあれこれ&quot;&gt;{{$:/core/images/up-arrow}}ImageJマクロのあれこれへ&lt;/$link&gt;
 
 ★★★responsive_ja★★★</pre>
 </div>
@@ -11784,13 +11901,13 @@ It may not be a well-known function.
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20180105152210105" modified="20180105152355711" tags="" title="R" type="text/x-markdown">
+<div created="20180105152210105" modified="20180503022923826" tags="" title="R" type="text/x-markdown">
 <pre>![R_icon.png](img/R_icon.png)
 
 * [Rについて](https://nbviewer.jupyter.org/github/waku-take-a/RTips/blob/master/What_is_R.ipynb)
 	* [Rを試してみよう！](https://nbviewer.jupyter.org/github/waku-take-a/RTips/blob/master/Let_us_try_R.ipynb)
 	* [参考になるサイト](https://nbviewer.jupyter.org/github/waku-take-a/RTips/blob/master/ReferenceSite.ipynb)
-* [パッケージ作成スクリプト](https://github.com/WAKU-TAKE-A/RMakePackage/blob/master/README.md)
+* [パッケージ作成スクリプト](https://github.com/WAKU-TAKE-A/RMakePackage)
 * Rcppについて
     * [Rcpp入門](https://nbviewer.jupyter.org/github/waku-take-a/RTips/blob/master/Rcpp_Getting_Started_000.ipynb) 
     * [Rcpp入門 その2](https://nbviewer.jupyter.org/github/waku-take-a/RTips/blob/master/Rcpp_Getting_Started_001.ipynb) 
@@ -11825,7 +11942,7 @@ It may not be a well-known function.
 
 ★★★responsive_en★★★</pre>
 </div>
-<div created="20160705114920440" modified="20171105023548683" tags="ImageJ_Etc" title="Resultsテーブル" type="text/vnd.tiddlywiki">
+<div created="20160705114920440" modified="20180501202457564" tags="ImageJ_Etc" title="Resultsテーブル" type="text/vnd.tiddlywiki">
 <pre>Resultsテーブルに関するマクロです。数値を取得するマクロと文字列を取得するマクロが異なるところを良く忘れます。
 
 #``nResults``
@@ -11845,7 +11962,7 @@ It may not be a well-known function.
 #*保存（csv形式）
 
 ----
-{{ImageJのフッター}}
+&lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;ImageJマクロのあれこれ&quot;&gt;{{$:/core/images/up-arrow}}ImageJマクロのあれこれへ&lt;/$link&gt;
 
 ★★★responsive_ja★★★</pre>
 </div>
@@ -12204,7 +12321,7 @@ http://tiddlywiki.com/#WikiText
 <div background-color="#EDB431" caption="統計解析Rの記事" color="#fff" created="20160804120402058" image="logo_R.gif" link="R" modified="20180105152200147" tags="TopThumbnail" title="TopThumbnail_3_R">
 <pre></pre>
 </div>
-<div background-color="#EDB431" caption="jupyterの記事" color="#fff" created="20170709011553218" image="jupyter.gif" link="jupyter" modified="20180105152151833" tags="TopThumbnail" title="TopThumbnail_4_jupyter">
+<div background-color="#EDB431" caption="Jupyterの記事" color="#fff" created="20170709011553218" image="jupyter.gif" link="jupyter" modified="20180501204510066" tags="TopThumbnail" title="TopThumbnail_4_jupyter">
 <pre></pre>
 </div>
 <div background-color="#EDB431" caption="プログラミングの記事" color="#fff" created="20161228155343578" image="programming.gif" link="Programming" modified="20170709012145718" tags="TopThumbnail" title="TopThumbnail_5_Prog">
@@ -12298,7 +12415,7 @@ The result is copied also to the clipboard, so it is no problem if the result do
 
 ★★★responsive_en★★★</pre>
 </div>
-<div created="20170215140952920" modified="20171105025525723" tags="IJToolsUsingOpenCV" title="WK_GetPropertyプラグイン" type="text/vnd.tiddlywiki">
+<div created="20170215140952920" modified="20180501203614824" tags="IJToolsUsingOpenCV" title="WK_GetPropertyプラグイン" type="text/vnd.tiddlywiki">
 <pre>!! __簡単な説明__
 JAVAのシステムプロバティを調べるためのプラグインです。&lt;br&gt;
 ``System.getProperty()``を利用しています。
@@ -12318,7 +12435,7 @@ JAVAのシステムプロバティを調べるためのプラグインです。&
 結果はクリップボードにもコピーされますので、結果が画面内に入りきらない場合も大丈夫です。
 
 ----
-{{ImageJのフッター}}
+&lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;IJToolsUsingOpenCVプラグイン&quot;&gt;{{$:/core/images/up-arrow}}IJToolsUsingOpenCVプラグインへ&lt;/$link&gt;
 
 ★★★responsive_ja★★★</pre>
 </div>
@@ -12358,7 +12475,7 @@ The sample picture was prepared. Please try it in the following procedures.
 
 ★★★responsive_en★★★</pre>
 </div>
-<div created="20170121071609048" modified="20171105025534929" tags="IJToolsUsingOpenCV" title="WK_HoughCirclesプラグイン" type="text/vnd.tiddlywiki">
+<div created="20170121071609048" modified="20180501203635208" tags="IJToolsUsingOpenCV" title="WK_HoughCirclesプラグイン" type="text/vnd.tiddlywiki">
 <pre>!! 簡単な説明
 [[ハフ変換|https://ja.wikipedia.org/wiki/ハフ変換]]は、画像処理における特徴抽出法の一つで、直線や円を抽出を行うものです。
 
@@ -12394,7 +12511,7 @@ The sample picture was prepared. Please try it in the following procedures.
 * ``WK_HoughCircles``を実行し、``example_of_hough_c_parameters.jpg``と同じように設定してください
 
 ----
-{{ImageJのフッター}}
+&lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;IJToolsUsingOpenCVプラグイン&quot;&gt;{{$:/core/images/up-arrow}}IJToolsUsingOpenCVプラグインへ&lt;/$link&gt;
 
 ★★★responsive_ja★★★</pre>
 </div>
@@ -12419,7 +12536,7 @@ A simple shape matching was made. Try it in the following procedures.
 
 ★★★responsive_en★★★</pre>
 </div>
-<div created="20170121074442244" modified="20171105025547678" tags="IJToolsUsingOpenCV" title="WK_HuMomentsプラグイン" type="text/vnd.tiddlywiki">
+<div created="20170121074442244" modified="20180501203654540" tags="IJToolsUsingOpenCV" title="WK_HuMomentsプラグイン" type="text/vnd.tiddlywiki">
 <pre>!! __簡単な説明__
 Huモーメントは、[[モーメント不変量|https://en.wikipedia.org/wiki/Image_moment]]の一つです。&lt;br&gt;
 本プラグインは、勉強のためOpenCVは使わずに自分で実装しました。
@@ -12443,7 +12560,7 @@ ResultTableがリセットされた状態で、最初に計算したHuモーメ�
 * ``MatchShapes_UsingHuMoments_Macro.txt``を実行（Macros -&gt; Run Macro）してください。
 
 ----
-{{ImageJのフッター}}
+&lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;IJToolsUsingOpenCVプラグイン&quot;&gt;{{$:/core/images/up-arrow}}IJToolsUsingOpenCVプラグインへ&lt;/$link&gt;
 
 ★★★responsive_ja★★★</pre>
 </div>
@@ -12473,7 +12590,7 @@ It is checked with lsfit() of statistical analysis R.
 
 ★★★responsive_en★★★</pre>
 </div>
-<div created="20170121035544499" modified="20171105025608296" tags="IJToolsUsingOpenCV" title="WK_RoiMan_LinearFittingプラグイン" type="text/vnd.tiddlywiki">
+<div created="20170121035544499" modified="20180501203733988" tags="IJToolsUsingOpenCV" title="WK_RoiMan_LinearFittingプラグイン" type="text/vnd.tiddlywiki">
 <pre>!! __簡単な説明__
 RoiManagerに登録されているROIから座標を抽出し、最小二乗法を使って直線（傾きとY切片）を導出します。
 
@@ -12496,11 +12613,11 @@ RoiManagerに登録されているROIから座標を抽出し、最小二乗法�
 |340.50591729|0.07860645|
 
 ----
-{{ImageJのフッター}}
+&lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;IJToolsUsingOpenCVプラグイン&quot;&gt;{{$:/core/images/up-arrow}}IJToolsUsingOpenCVプラグインへ&lt;/$link&gt;
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20170121034937924" modified="20171105025558764" tags="IJToolsUsingOpenCV" title="WK_RoiManが先頭に付くプラグイン" type="text/vnd.tiddlywiki">
+<div created="20170121034937924" modified="20180501203709900" tags="IJToolsUsingOpenCV" title="WK_RoiManが先頭に付くプラグイン" type="text/vnd.tiddlywiki">
 <pre>RoiManagerをより使いやすくするためのプラグインです。
 
 ;WK_RoiMan_DisplayedInTheCenter
@@ -12519,7 +12636,7 @@ RoiManagerに登録されているROIから座標を抽出し、最小二乗法�
 :・ 標準でありそうでない機能
 
 ----
-{{ImageJのフッター}}
+&lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;IJToolsUsingOpenCVプラグイン&quot;&gt;{{$:/core/images/up-arrow}}IJToolsUsingOpenCVプラグインへ&lt;/$link&gt;
 
 ★★★responsive_ja★★★</pre>
 </div>
@@ -12590,7 +12707,7 @@ RoiManagerに登録されているROIから座標を抽出し、最小二乗法�
 C#においてロジック部分は、パーシャルクラスを利用します。&lt;br&gt;
 </pre>
 </div>
-<div created="20160705133407647" modified="20171105023607916" tags="ImageJ_Etc" title="いろいろなリセット" type="text/vnd.tiddlywiki">
+<div created="20160705133407647" modified="20180501202511676" tags="ImageJ_Etc" title="いろいろなリセット" type="text/vnd.tiddlywiki">
 <pre>リセットに関しては、統一された記述がないので、はっきり言って覚えきれません。
 
 #``List.clear()``
@@ -12608,7 +12725,7 @@ C#においてロジック部分は、パーシャルクラスを利用します
 #*Resultsテーブルのリセット
 
 ----
-{{ImageJのフッター}}
+&lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;ImageJマクロのあれこれ&quot;&gt;{{$:/core/images/up-arrow}}ImageJマクロのあれこれへ&lt;/$link&gt;
 
 ★★★responsive_ja★★★</pre>
 </div>
@@ -12641,7 +12758,7 @@ C++/CLIのプロジェクトについては、開いた際に.Netのバージョ
 この時は注意です。C#のプロジェクトは自分で.Netのバージョンを変更しないといけません。
 </pre>
 </div>
-<div created="20171216104252546" modified="20171219135857576" tags="IJToolsForLiveCamera" title="スマホのカメラから画像を取得しよう" type="text/vnd.tiddlywiki">
+<div created="20171216104252546" modified="20180501202941074" tags="IJToolsForLiveCamera" title="スマホのカメラから画像を取得しよう" type="text/vnd.tiddlywiki">
 <pre>スマートフォンのアプリ「[ext[IP Webcam|https://play.google.com/store/apps/details?id=com.pas.webcam&amp;hl=ja]]」は、ロシアのPavel Khlebovich氏の作った[ext[ウェブアプリケーション|https://ja.wikipedia.org/wiki/%E3%82%A6%E3%82%A7%E3%83%96%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3]]です。
 
 &gt; IP WebcamはAndroidOS搭載のモバイル端末を様々な視聴方法で閲覧可能なネットワークカメラにすることができます。
@@ -12718,7 +12835,7 @@ http://[モバイル端末のIP]:[ポート番号]/photo.jpg
 
 [img[img/SubBack08.bmp]]</pre>
 </div>
-<div created="20160703013727336" modified="20171105023540077" tags="ImageJ_Etc" title="ダイアログ作成の例" type="text/vnd.tiddlywiki">
+<div created="20160703013727336" modified="20180501202526576" tags="ImageJ_Etc" title="ダイアログ作成の例" type="text/vnd.tiddlywiki">
 <pre>ImageJのダイアログ作成はシンプルです。以下にサンプルを書いてみます。
 
 ```java
@@ -12742,7 +12859,7 @@ v3 = Dialog.getChoice();
 Dialogの作成方法は、ImageJ API（Java）においても、同様なので覚えておきましょう。
 
 ----
-{{ImageJのフッター}}
+&lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;ImageJマクロのあれこれ&quot;&gt;{{$:/core/images/up-arrow}}ImageJマクロのあれこれへ&lt;/$link&gt;
 
 ★★★responsive_ja★★★</pre>
 </div>
@@ -12791,8 +12908,8 @@ File ⇒ Open Next (Ctrl + Shit + O(ｵｰ))&lt;br&gt;
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20160705111213199" modified="20171105023558097" tags="ImageJ_Etc" title="バッチモード" type="text/vnd.tiddlywiki">
-<pre>表示の更新を止めることで、マクロを高速化することができます。（20倍近い）正常に動作しないマクロ関数があるので注意が必要です。
+<div created="20160705111213199" modified="20180823113014353" tags="ImageJ_Etc" title="バッチモード" type="text/vnd.tiddlywiki">
+<pre>表示の更新を止めることで、マクロを高速化することができます。（20倍近い）バッチモードONにした時、正常に動作しないマクロ関数があるので注意が必要です。
 
 ```java
 setBatchMode(true); //バッチモードON
@@ -12803,14 +12920,14 @@ setBatchMode(&quot;exit and display&quot;); //バッチモードをOFFにして�
 ```
 
 ----
-{{ImageJのフッター}}
+&lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;ImageJマクロのあれこれ&quot;&gt;{{$:/core/images/up-arrow}}ImageJマクロのあれこれへ&lt;/$link&gt;
 
 ★★★responsive_ja★★★</pre>
 </div>
 <div created="20170325133623438" modified="20170325133709171" tags="footer" title="プログラミングのフッター" type="text/vnd.tiddlywiki">
 <pre>&lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;Programming&quot;&gt;{{$:/core/images/up-arrow}}プログラミングの記事Topへ&lt;/$link&gt;</pre>
 </div>
-<div created="20160802115302241" modified="20171105023202620" tags="ImageJ" title="マクロについて" type="text/vnd.tiddlywiki">
+<div created="20160802115302241" modified="20180503015122578" tags="ImageJ" title="マクロについて" type="text/vnd.tiddlywiki">
 <pre>ImageJを使い慣れてくると、自動で処理するツールを作りたくなってきます。
 
 簡単なものならばマクロがお勧めです。
@@ -12821,13 +12938,16 @@ setBatchMode(&quot;exit and display&quot;); //バッチモードをOFFにして�
 
 コーディングは、「タイプレスなJava」という感じです。
 
-ImageJマクロの特徴としては以下の通りです。（[ext[こちら|https://imagej.nih.gov/ij/developer/macro/macros.html]]を参照しました）
+ImageJマクロの特徴としては以下の通りです。（[ext[こちら|https://imagej.nih.gov/ij/developer/macro/macros.html]]※1を参照しました）
 
 * タイプレスな変数（配列も使える）
 * 様々な演算子（使えないのは三項演算子くらい？）
 * ``if/else``、``for``、``do/while``のステートメント
 * ユーザー定義関数
 * デバッグ機能（ステップ実行や変数一覧表示）
+
+,,※1：アクセスできない時は、[[こちら|https://imagej.net/ij/developer/macro/macros.html]]を試してください。,,
+
 
 ----
 {{ImageJのフッター}}　{{$:/core/images/right-arrow}}[[マクロの作り方]]
@@ -12936,12 +13056,12 @@ jre\bin\javaw.exe
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20160605135717453" modified="20171105023625020" tags="ImageJ_Etc" title="再帰的ファイルリスト取得マクロ" type="text/vnd.tiddlywiki">
+<div created="20160605135717453" modified="20180503015755974" tags="ImageJ_Etc" title="再帰的ファイルリスト取得マクロ" type="text/vnd.tiddlywiki">
 <pre>サブフォルダも含めて、全てのファイルリストを取得したい場合があります。
 
 &quot;getFileList()&quot;は、直下のファイルリストしか取得することができません。
 
-[[&quot;getFileList()&quot;の説明|https://imagej.nih.gov/ij/developer/macro/functions.html#getFileList]]に、[[the ListFilesRecursively macro|https://imagej.nih.gov/ij/macros/ListFilesRecursively.txt]]のリンク先があります。
+[[&quot;getFileList()&quot;の説明|https://imagej.nih.gov/ij/developer/macro/functions.html#getFileList]]（[[ミラー|https://imagej.net/ij/developer/macro/functions.html#getFileList]]）に、[[the ListFilesRecursively macro|https://imagej.nih.gov/ij/macros/ListFilesRecursively.txt]]のリンク先があります。
 
 それに少し手を加えたものを下にあげます。
 
@@ -12976,11 +13096,11 @@ Array.show(lst_fnms);
 ```
 
 ----
-{{ImageJのフッター}}
+&lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;ImageJマクロのあれこれ&quot;&gt;{{$:/core/images/up-arrow}}ImageJマクロのあれこれへ&lt;/$link&gt;
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20160705111939722" modified="20171105023532263" tags="ImageJ_Etc" title="標準ダイアログについて" type="text/vnd.tiddlywiki">
+<div created="20160705111939722" modified="20180501202617546" tags="ImageJ_Etc" title="標準ダイアログについて" type="text/vnd.tiddlywiki">
 <pre>標準で用意されているダイアログです。
 
 #``File.openDialog(title)``
@@ -12995,7 +13115,7 @@ Array.show(lst_fnms);
 #*エラー表示用メッセージボックス、閉じたらマクロを終了する
 
 ----
-{{ImageJのフッター}}
+&lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;ImageJマクロのあれこれ&quot;&gt;{{$:/core/images/up-arrow}}ImageJマクロのあれこれへ&lt;/$link&gt;
 
 ★★★responsive_ja★★★</pre>
 </div>
@@ -13024,7 +13144,7 @@ Array.show(lst_fnms);
 
 ...,,[[戻る|index]],,</pre>
 </div>
-<div created="20160901094941308" modified="20171105024557326" tags="ImageJ_OpenCV" title="画像データの変換例" type="text/vnd.tiddlywiki">
+<div created="20160901094941308" modified="20180501202906658" tags="ImageJ_OpenCV" title="画像データの変換例" type="text/vnd.tiddlywiki">
 <pre>ImageJからOpenCVライブラリを利用する際に、ImageJの画像データとOpenCVの画像データの変換が重要となります。
 
 具体的には以下のようになります。
@@ -13085,7 +13205,7 @@ RGB画像については、[[こちら|画像データの変換例2]]を見て�
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20160901105715725" modified="20171105024605979" tags="ImageJ_OpenCV" title="画像データの変換例2" type="text/vnd.tiddlywiki">
+<div created="20160901105715725" modified="20180501203906768" tags="ImageJ_OpenCV" title="画像データの変換例2" type="text/vnd.tiddlywiki">
 <pre>「ImageJのRGB画像データの配列」は、int配列であると[[画像データの変換例]]で述べました。
 
 では、1ピクセルの色を表現するint値から、どうやってRGBの輝度値（byte値）を取り出すのでしょうか。以下に説明します。
@@ -13116,6 +13236,195 @@ image[i] = a + r + g + b;
 
 ----
 {{ImageJのフッター}}
+
+★★★responsive_ja★★★</pre>
+</div>
+<div created="20180428033939758" modified="20180513104156852" tags="AboutImage" title="画像処理とブロブ解析の一例" type="text/vnd.tiddlywiki">
+<pre>画像処理とは、
+
+&gt; 電子工学的（主に情報工学的）に画像を処理して、別の画像に変形したり、画像から何らかの情報を取り出すために行われる処理全般を指す。
+&gt; （Wikipediaの[[画像処理|https://ja.wikipedia.org/wiki/%E7%94%BB%E5%83%8F%E5%87%A6%E7%90%86]]より）
+
+ブロブ（Blob）とは塊のことです。
+
+画像を2値化した後、ラべリングを行い、ラベル付けされた塊の面積、位置、長さなどの特徴量を解析することをブロブ解析と言います。
+
+本記事では、ImageJのサイトにある以下のサンプル画像に対して、画像処理を行い、ブロブ解析し、丸いドット（28個）の位置と面積を調べたいと思います。
+
+ポイントは、右上の薄いドットをどう抽出するかです。
+
+[img[Dot_Blot.jpg|./img/Dot_Blot.jpg]]
+
+画像は自分のPCに保存してください。
+
+!! 準備
+
+ImageJに、[[Calculator Plus|https://imagej.nih.gov/ij/plugins/calculator-plus.html]]（[[ミラー|http://imagej.net/plugins/calculator-plus.html]]）をインストールします。
+
+方法は、リンク先に移動し、「Calculator_Plus.class」を「pluginsフォルダ」にコピーし、ImageJを再起動します。
+
+!! まず画像を調べてみます
+
+以下の手順を行ってください。
+
+ImageJで、自分のPCに保存した「Dot_Blot.jpg」を開きます。
+
+メニューの `Image` ⇒ `Adjust` ⇒ `Threshold` を実行します。上下のスライダーで挟まれた範囲は赤色で、それ以外はグレイで表示されます。
+
+[img[ImgProc_001.jpg|./img/ImgProc_001.jpg]]
+
+下のスライダーを右にスライドさせて、右上のドットを赤くしようとすると、左側は赤く塗りつぶされてしまいます。
+
+[img[ImgProc_002.jpg|./img/ImgProc_002.jpg]]
+
+単純な2値化処理では、全てのドットを抽出することはできないようです。
+
+!! 今回の画像処理の例
+
+「Dot_Blot.jpg」の背景は、左と右で背景の輝度が違うようです。
+
+今回は、Meanフィルタを利用した背景除去を行います。[[こちら|背景除去について]]を参考にしてください。
+
+画像処理のフローとしては、以下を行います。基本的なフローの一つだと思います。
+
+# 背景除去
+# 2値化処理
+# ノイズ除去（収縮 ＋ 膨張）
+
+では、以下の手順で行ってください。
+
+「Dot_Blot.jpg」ウィンドウを選択して、&lt;br&gt;
+メニューの `Image` ⇒ `Duplicate` ⇒ `Title`に「Dot_Blot.jpg_Mean」を入力して実行します。
+
+「Dot_Blot.jpg_Mean」ウィンドウを選択して、&lt;br&gt;
+メニューの `Plugins` ⇒ `Filters` ⇒ `Fast Filters` を実行します。
+
+`Filter Type` = mean&lt;br&gt;
+`xRadius` = 31&lt;br&gt;
+`yRadius` = 31&lt;br&gt;
+[img[ImgProc_003.jpg|./img/ImgProc_003.jpg]]
+
+平滑化の結果&lt;br&gt;
+[img[ImgProc_004.jpg|./img/ImgProc_004.jpg]]
+
+次に、差分を実行します。メニューの `Plugins` ⇒ `Calculator Plus`  を実行します。
+
+`i1` = Dot_Blot.jpg&lt;br&gt;
+`i2` = Dot_Blot.jpg_Mean&lt;br&gt;
+`Operation` = Substruct&lt;br&gt;
+`k1` = 1.0&lt;br&gt;
+`k2` = 194.0（「Dot_Blot.jpg」の平均輝度）&lt;br&gt;
+[img[ImgProc_015.jpg|./img/ImgProc_015.jpg]]
+
+差分の結果&lt;br&gt;
+[img[ImgProc_005.jpg|./img/ImgProc_005.jpg]]
+
+メニューの `Image` ⇒ `Adjust` ⇒ `Threshold` を実行し、下のスライダーを右にスライドさせて、値を `192` にします。
+
+[img[ImgProc_006.jpg|./img/ImgProc_006.jpg]]
+
+次に2値化の準備をします。
+
+メニューの `Process` ⇒ `Binary` ⇒ `Options` ⇒ `Black background` をONにします。
+
+[img[ImgProc_012.jpg|./img/ImgProc_012.jpg]]
+
+メニューの `Process` ⇒ `Binary` ⇒ `Convert to Mask` で2値化します。
+
+2値化処理の結果&lt;br&gt;
+[img[ImgProc_007.jpg|./img/ImgProc_007.jpg]]
+
+メニューの `Plugins` ⇒ `Filters` ⇒ `Fast Filters` を実行します。
+
+`Filter Type` = minimum&lt;br&gt;
+`xRadius` = 5&lt;br&gt;
+`yRadius` = 5&lt;br&gt;
+[img[ImgProc_010.jpg|./img/ImgProc_010.jpg]]
+
+収縮処理の結果&lt;br&gt;
+[img[ImgProc_011.jpg|./img/ImgProc_011.jpg]]
+
+メニューの `Plugins` ⇒ `Filters` ⇒ `Fast Filters` を実行します。
+
+`Filter Type` = maximum &lt;br&gt;
+`xRadius` = 5&lt;br&gt;
+`yRadius` = 5&lt;br&gt;
+[img[ImgProc_008.jpg|./img/ImgProc_008.jpg]]
+
+膨張処理の結果&lt;br&gt; 
+[img[ImgProc_009.jpg|./img/ImgProc_009.jpg]]
+
+★★★responsive_ja★★★
+
+!! ブロブ解析
+
+ImageJには、`Analize Particles`というブロブ解析用のコマンドがありますので使います。
+
+「Result」ウィンドウを選択して、&lt;br&gt;
+メニューの `Analize` ⇒ `Analize Particles` を実行します。
+
+下のように設定して、実行します。&lt;br&gt;
+[img[ImgProc_013.jpg|./img/ImgProc_013.jpg]]
+
+[img[ImgProc_014.jpg|./img/ImgProc_014.jpg]]
+
+ドットを抽出することができました。位置（X、Y）や大まかな面積（Area）などを調べることができます。
+
+計測する特徴量を変えたい時には、メニューの `Analize` ⇒ `Set Measurements` で設定してください。
+
+今回はブロブ解析の対象が白になっていると思いますが、黒にしたい場合は、メニューの `Process` ⇒ `Binary` ⇒ `Options` ⇒ `Black background` をOFFにします。
+
+!! マクロ
+
+以上の処理をマクロにしてみました。
+
+```
+title = getTitle();
+title_mean = title + &quot;_Mean&quot;;
+title_result = title + &quot;_Result&quot;;
+
+// Duplicate
+selectWindow(title);
+run(&quot;Duplicate...&quot;, &quot; &quot;);
+rename(title_mean);
+
+// Mean
+selectWindow(title_mean);
+run(&quot;Fast Filters&quot;, &quot;link filter=mean x=31 y=31 preprocessing=none offset=128&quot;);
+
+// Substruct
+selectWindow(title_mean);
+run(&quot;Calculator Plus&quot;, &quot;i1=&quot; + title + &quot; i2=&quot; + title_mean + &quot; operation=[Subtract: i2 = (i1-i2) x k1 + k2] k1=1 k2=194 create&quot;);
+rename(title_result);
+
+// Binarize
+selectWindow(title_result);
+setThreshold(0, 192);
+setOption(&quot;BlackBackground&quot;, true);
+run(&quot;Convert to Mask&quot;);
+
+// Minimum filter
+selectWindow(title_result);
+run(&quot;Fast Filters&quot;, &quot;link filter=minimum x=5 y=5 preprocessing=none offset=128&quot;);
+
+// Maximum filter
+selectWindow(title_result);
+run(&quot;Fast Filters&quot;, &quot;link filter=maximum x=5 y=5 preprocessing=none offset=128&quot;);
+
+// Analyze Particles
+selectWindow(title_result);
+run(&quot;Analyze Particles...&quot;, &quot;display clear add&quot;);
+```
+
+メニューの `Plugins` ⇒ `New` ⇒ `Macro`  を実行します。上のマクロをコピー＆ペーストしてください。
+ 
+「Dot_Blot.jpg」ウィンドウを選択して、&lt;br&gt;
+`Macros` ⇒ `Run Macro` を実行してください。
+
+[img[ImgProc_016.jpg|./img/ImgProc_016.jpg]]
+
+----
+&lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;ImageJ&quot;&gt;{{$:/core/images/up-arrow}}ImageJの記事Topへ&lt;/$link&gt;
 
 ★★★responsive_ja★★★</pre>
 </div>
