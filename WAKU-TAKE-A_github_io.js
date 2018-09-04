@@ -12,14 +12,8 @@ WSHShell.Popup("Finish!", 0, "WaitPopup", 0);
 GrepReplace('\n', '', 'index.html', 'C:\\hp', 287548, 99);
 WSHShell.Popup("改行削除_index.html", 0, "WaitPopup", 0);
 
-GrepReplace('\n', '', 'index_en.html', 'C:\\hp', 287548, 99);
-WSHShell.Popup("改行削除_index_en.html", 0, "WaitPopup", 0);
-
 GrepReplace('\n', '', 'ImageJ.html', 'C:\\hp', 287548, 99);
 WSHShell.Popup("改行削除_ImageJ.html", 0, "WaitPopup", 0);
-
-GrepReplace('\n', '', 'ImageJ_en.html', 'C:\\hp', 287548, 99);
-WSHShell.Popup("改行削除ImageJ_en.html", 0, "WaitPopup", 0);
 
 GrepReplace('\n', '', 'Programming.html', 'C:\\hp', 287548, 99);
 WSHShell.Popup("改行削除_Programming.html", 0, "WaitPopup", 0);
@@ -51,26 +45,12 @@ WSHShell.Popup("index.html_3", 0, "WaitPopup", 0);
 //GrepReplace('link_of_TopThumbnail_4_jupyter[.]html', 'https://github.com/WAKU-TAKE-A/JupyterTips/blob/master/README.md', 'index.html', 'C:\\hp', 287548, 99);
 //WSHShell.Popup("index.html_5", 0, "WaitPopup", 0);
 
-// index_en.html
-GrepReplace('<title>index_en: WAKU-TAKE-A  PROGRAM</title>', '<title>Home: WAKU-TAKE-A PROGRAM</title>', 'index_en.html', 'C:\\hp', 287548, 99);
-WSHShell.Popup("index_en.html_1", 0, "WaitPopup", 0);
-
-GrepReplace('<h2 class=\"tc-title\">index_en</h2>', '<h2 class=\"tc-title\">WAKU-TAKE-A PROGRAM</h2>', 'index_en.html', 'C:\\hp', 287548, 99);
-WSHShell.Popup("index_en.html_2", 0, "WaitPopup", 0);
-
 // ImageJ.html
 GrepReplace('<title>ImageJ: WAKU-TAKE-A  PROGRAM</title>', '<title>ImageJ: WAKU-TAKE-A PROGRAM -- ImageJの記事（ImageJのマクロ、ImageJのプラグイン）</title>', 'ImageJ.html', 'C:\\hp', 287548, 99);
 WSHShell.Popup("ImageJ.html_1", 0, "WaitPopup", 0);
 
 GrepReplace('<h2 class=\"tc-title\">ImageJ</h2>', '<h2 class=\"tc-title\">ImageJの記事</h2>', 'ImageJ.html', 'C:\\hp', 287548, 99);
 WSHShell.Popup("ImageJ.html_2", 0, "WaitPopup", 0);
-
-// ImageJ_en.html
-GrepReplace('<title>ImageJ_en: WAKU-TAKE-A  PROGRAM</title>', '<title>ImageJ: WAKU-TAKE-A PROGRAM</title>', 'ImageJ_en.html', 'C:\\hp', 287548, 99);
-WSHShell.Popup("ImageJ_en.html_1", 0, "WaitPopup", 0);
-
-GrepReplace('<h2 class=\"tc-title\">ImageJ_en</h2>', '<h2 class=\"tc-title\">ImageJ</h2>', 'ImageJ_en.html', 'C:\\hp', 287548, 99);
-WSHShell.Popup("ImageJ_en.html_2", 0, "WaitPopup", 0);
 
 // Programming.html
 GrepReplace('<title>Programming: WAKU-TAKE-A  PROGRAM</title>', '<title>Programming: WAKU-TAKE-A PROGRAM -- プログラミングの記事</title>', 'Programming.html', 'C:\\hp', 287548, 99);
