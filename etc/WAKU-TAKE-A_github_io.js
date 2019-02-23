@@ -37,14 +37,6 @@ WSHShell.Popup("index.html_2", 0, "WaitPopup", 0);
 GrepReplace('<h2 class=\"tc-title\">index</h2>', '<h2 class=\"tc-title\">WAKU-TAKE-A PROGRAM</h2>', 'index.html', 'C:\\hp', 287548, 99);
 WSHShell.Popup("index.html_3", 0, "WaitPopup", 0);
 
-// 内部リンクに変更
-//GrepReplace('link_of_TopThumbnail_3_R[.]html', 'https://github.com/WAKU-TAKE-A/RTips/blob/master/README.md', 'index.html', 'C:\\hp', 287548, 99);
-//WSHShell.Popup("index.html_4", 0, "WaitPopup", 0);
-
-// 内部リンクに変更
-//GrepReplace('link_of_TopThumbnail_4_jupyter[.]html', 'https://github.com/WAKU-TAKE-A/JupyterTips/blob/master/README.md', 'index.html', 'C:\\hp', 287548, 99);
-//WSHShell.Popup("index.html_5", 0, "WaitPopup", 0);
-
 // ImageJ.html
 GrepReplace('<title>ImageJ: WAKU-TAKE-A  PROGRAM</title>', '<title>ImageJ: WAKU-TAKE-A PROGRAM -- ImageJの記事（ImageJのマクロ、ImageJのプラグイン）</title>', 'ImageJ.html', 'C:\\hp', 287548, 99);
 WSHShell.Popup("ImageJ.html_1", 0, "WaitPopup", 0);
@@ -73,12 +65,12 @@ WSHShell.Popup("R.html_1", 0, "WaitPopup", 0);
 GrepReplace('<h2 class=\"tc-title\">R</h2>', '<h2 class=\"tc-title\">Rの記事</h2>', 'R.html', 'C:\\hp', 287548, 99);
 WSHShell.Popup("R.html_2", 0, "WaitPopup", 0);
 
-// jupyter.html
-GrepReplace('<title>jupyter: WAKU-TAKE-A  PROGRAM</title>', '<title>Jupyter: WAKU-TAKE-A PROGRAM -- Jupyterの記事</title>', 'jupyter.html', 'C:\\hp', 287548, 99);
-WSHShell.Popup("jupyter.html_1", 0, "WaitPopup", 0);
+// AsciiDoc.html
+GrepReplace('<title>AsciiDoc: WAKU-TAKE-A  PROGRAM</title>', '<title>AsciiDoc: WAKU-TAKE-A PROGRAM -- AsciiDocの記事</title>', 'AsciiDoc.html', 'C:\\hp', 287548, 99);
+WSHShell.Popup("AsciiDoc.html_1", 0, "WaitPopup", 0);
 
-GrepReplace('<h2 class=\"tc-title\">jupyter</h2>', '<h2 class=\"tc-title\">Jupyterの記事</h2>', 'jupyter.html', 'C:\\hp', 287548, 99);
-WSHShell.Popup("jupyter.html_2", 0, "WaitPopup", 0);
+GrepReplace('<h2 class=\"tc-title\">AsciiDoc</h2>', '<h2 class=\"tc-title\">AsciiDocの記事</h2>', 'AsciiDoc.html', 'C:\\hp', 287548, 99);
+WSHShell.Popup("AsciiDoc.html_2", 0, "WaitPopup", 0);
 
 // Adsense
 GrepReplace('★★★responsive_ja★★★', '<script async src=\"//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js\"></script><!-- responsive_ja --><ins class=\"adsbygoogle\"     style=\"display:block\"     data-ad-client=\"ca-pub-6163695023100481\"     data-ad-slot=\"5149997050\"     data-ad-format=\"horizontal\"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script>', '*.html', 'C:\\hp', 287548, 99);
@@ -86,5 +78,5 @@ WSHShell.Popup("responsive_ja", 0, "WaitPopup", 0);
 
 // 機械翻訳
 //GrepReplace('</head>', '<div id=\"google_translate_element\"></div><script type=\"text/javascript\">function googleTranslateElementInit() {  new google.translate.TranslateElement({pageLanguage: \"ja\", includedLanguages: \"ar,en,es,zh-CN,zh-TW\", layout: google.translate.TranslateElement.InlineLayout.HORIZONTAL}, \"google_translate_element\");}</script><script type=\"text/javascript\" src=\"//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit\"></script></head>', '*.html', 'C:\\hp', 287548, 99);
-GrepReplace('</head>', '<script src="//j.wovn.io/1" data-wovnio="key=mPELxu" async></script></head>', '*.html', 'C:\\hp', 287548, 99);
-WSHShell.Popup("機械翻訳", 0, "WaitPopup", 0);
+//GrepReplace('</head>', '<script src="//j.wovn.io/1" data-wovnio="key=mPELxu" async></script></head>', '*.html', 'C:\\hp', 287548, 99);
+//WSHShell.Popup("機械翻訳", 0, "WaitPopup", 0);
