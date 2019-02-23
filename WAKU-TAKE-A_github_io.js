@@ -84,5 +84,7 @@ WSHShell.Popup("jupyter.html_2", 0, "WaitPopup", 0);
 GrepReplace('★★★responsive_ja★★★', '<script async src=\"//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js\"></script><!-- responsive_ja --><ins class=\"adsbygoogle\"     style=\"display:block\"     data-ad-client=\"ca-pub-6163695023100481\"     data-ad-slot=\"5149997050\"     data-ad-format=\"horizontal\"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script>', '*.html', 'C:\\hp', 287548, 99);
 WSHShell.Popup("responsive_ja", 0, "WaitPopup", 0);
 
-GrepReplace('★★★responsive_en★★★', '<script async src=\"//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js\"></script><!-- responsive_en --><ins class=\"adsbygoogle\"     style=\"display:block\"     data-ad-client=\"ca-pub-6163695023100481\"     data-ad-slot=\"3267161056\"     data-ad-format=\"horizontal\"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script>', '*.html', 'C:\\hp', 287548, 99);
-WSHShell.Popup("responsive_en", 0, "WaitPopup", 0);
+// 機械翻訳
+//GrepReplace('</head>', '<div id=\"google_translate_element\"></div><script type=\"text/javascript\">function googleTranslateElementInit() {  new google.translate.TranslateElement({pageLanguage: \"ja\", includedLanguages: \"ar,en,es,zh-CN,zh-TW\", layout: google.translate.TranslateElement.InlineLayout.HORIZONTAL}, \"google_translate_element\");}</script><script type=\"text/javascript\" src=\"//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit\"></script></head>', '*.html', 'C:\\hp', 287548, 99);
+GrepReplace('</head>', '<script src="//j.wovn.io/1" data-wovnio="key=mPELxu" async></script></head>', '*.html', 'C:\\hp', 287548, 99);
+WSHShell.Popup("機械翻訳", 0, "WaitPopup", 0);
