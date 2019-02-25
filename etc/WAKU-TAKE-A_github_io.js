@@ -24,8 +24,8 @@ WSHShell.Popup("改行削除_TiddlyWiki.html", 0, "WaitPopup", 0);
 GrepReplace('\n', '', 'R.html', 'C:\\hp', 287548, 99);
 WSHShell.Popup("改行削除_R.html", 0, "WaitPopup", 0);
 
-GrepReplace('\n', '', 'jupyter.html', 'C:\\hp', 287548, 99);
-WSHShell.Popup("改行削除_jupyter.html", 0, "WaitPopup", 0);
+GrepReplace('\n', '', 'AsciiDoc.html', 'C:\\hp', 287548, 99);
+WSHShell.Popup("改行削除_AsciiDoc.html", 0, "WaitPopup", 0);
 
 // index.html
 GrepReplace('<head>', '<head><link rel=\"alternate\" hreflang=\"ja\" href=\"https://waku-take-a.github.io\" /><meta name=\"description\" content=\"Tips of ImageJ, TiddlyWiki, and so on. Examples are ImageJ macros, ImageJ plugins using OpenCV, practices of TiddlyWiki.\" /><script>  (function(i,s,o,g,r,a,m){i[\'GoogleAnalyticsObject\']=r;i[r]=i[r]||function(){  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)  })(window,document,\'script\',\'https://www.google-analytics.com/analytics.js\',\'ga\');  ga(\'create\', \'UA-80755908-2\', \'auto\');  ga(\'send\', \'pageview\');</script>', 'index.html', 'C:\\hp', 287548, 99);

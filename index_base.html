@@ -322,6 +322,8 @@ Error message and password prompt
 
 <li>TopThumbnail_5_Prog</li>
 
+<li>Visual Studio CodeからPDFを出力する</li>
+
 <li>Visual Studio Codeによる編集</li>
 
 <li>WK_GetPropertyプラグイン</li>
@@ -8954,7 +8956,7 @@ Error message and password prompt
 <div created="20160821083551013" modified="20170124144137187" title="$:/SiteTitle">
 <pre>WAKU-TAKE-A  PROGRAM</pre>
 </div>
-<div created="20171207110049644" modified="20190217111856187" title="$:/state/showeditpreview">
+<div created="20171207110049644" modified="20190224133246717" title="$:/state/showeditpreview">
 <pre>no</pre>
 </div>
 <div created="20190223105139296" modified="20190223115641860" title="$:/state/tab/moresidebar-401116514">
@@ -8963,7 +8965,7 @@ Error message and password prompt
 <div created="20171105023056264" modified="20190223115645601" title="$:/state/tab/sidebar--1835078512">
 <pre>$:/core/ui/SideBar/Recent</pre>
 </div>
-<div list="index" title="$:/StoryList">
+<div list="index AsciiDoc Asciidoctorにおけるスタイルファイル 図や表の自動連続採番について" title="$:/StoryList">
 <pre></pre>
 </div>
 <div plugin-type="info" title="$:/temp/info-plugin" type="application/json">
@@ -9012,7 +9014,7 @@ Error message and password prompt
     }
 }</pre>
 </div>
-<div created="20180419121006002" modified="20190223142541431" title="$:/temp/search">
+<div created="20180419121006002" modified="20190223161114102" title="$:/temp/search">
 <pre></pre>
 </div>
 <div author="JeremyRuston" core-version="&gt;=5.0.0" dependents="$:/themes/tiddlywiki/vanilla" description="Emphasises individual tiddlers" name="Snow White" plugin-type="theme" title="$:/themes/tiddlywiki/snowwhite" type="application/json" version="5.1.14">
@@ -10064,12 +10066,12 @@ Array.show(”abc”, b); // 表示用ウィンドウを、新規に作成し表
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20190217012803344" modified="20190223093147776" tags="" title="AsciiDoc" type="text/vnd.tiddlywiki">
+<div created="20190217012803344" modified="20190224135241353" tags="" title="AsciiDoc" type="text/vnd.tiddlywiki">
 <pre>AsciiDocは、[[BBコード|https://ja.wikipedia.org/wiki/BB%E3%82%B3%E3%83%BC%E3%83%89]]、[[Markdown|https://ja.wikipedia.org/wiki/Markdown]]、[[reStructuredText|https://ja.wikipedia.org/wiki/ReStructuredText]]などの[[軽量マークアップ言語|https://ja.wikipedia.org/wiki/%E8%BB%BD%E9%87%8F%E3%83%9E%E3%83%BC%E3%82%AF%E3%82%A2%E3%83%83%E3%83%97%E8%A8%80%E8%AA%9E]]のひとつです。
 
 人が読みやすい形式なので、テキストエディタなどで文書を作成することができます。
 
-一般的な知名度としては、Markdownほどありません。しかし、Markdownと同様にGithubでの表示に標準で対応しています。こちらに[[例|https://github.com/WAKU-TAKE-A/asciidoctor_sample001/blob/master/Sample001.adoc]]があります。右上の&quot;Raw&quot;ボタンを押すと、AsciiDocの記述が表示されます。
+一般的な知名度はMarkdownほどではありません。しかし、Markdownと同様にGithubでの表示に標準で対応しています。こちらに[[例|https://github.com/WAKU-TAKE-A/asciidoctor_sample001/blob/master/Sample001.adoc]]があります。右上の&quot;Raw&quot;ボタンを押すと、AsciiDocの記述が表示されます。
 
 オライリーメディアから出版される書籍及び電子書籍の中にはAsciiDocで組版されたものもあるくらい本格的な出力が可能です。Markdownで出力するhtmlやpdfでは物足りないが、TeX は難しくて無理・Wordは嫌いという人には良い選択かもしれません。
 
@@ -10079,6 +10081,7 @@ Array.show(”abc”, b); // 表示用ウィンドウを、新規に作成し表
 # [[AsciidoctorによるPDF出力 その1]]
 # [[AsciidoctorによるPDF出力 その2]]
 # [[AsciidoctorによるPDF出力 その3]]
+# [[Visual Studio CodeからPDFを出力する]]
 # [[Asciidoctorにおける属性]]
 # [[Asciidoctorにおけるスタイルファイル]]
 # [[図や表の自動連続採番について]]
@@ -10091,12 +10094,12 @@ Array.show(”abc”, b); // 表示用ウィンドウを、新規に作成し表
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20190218132736098" modified="20190223093051406" tags="AsciiDoc" title="Asciidoctorにおけるスタイルファイル" type="text/vnd.tiddlywiki">
+<div created="20190218132736098" modified="20190225125530702" tags="AsciiDoc" title="Asciidoctorにおけるスタイルファイル" type="text/vnd.tiddlywiki">
 <pre>スタイルファイル( ymlファイル)では、フォント種・フォントサイズ・フォントタイプ・行間・ページのマージン・フッターやヘッダーの設定などを設定できます。
 
 !! ymlファイルを読む際のポイント
 
-Asciidoctorのymlファイルは、CSSなどの概念を取り入れています。CSSを知っている方には何となく馴染みのある記述ではないでしょうか。
+Asciidoctorのymlファイルは、CSSなどの概念を取り入れています。CSSを知っている方には何となく馴染みのある記述になっています。
 
 基本的なAsciidoctorのymlファイルの例の一部を以下にあげます。
 
@@ -10153,7 +10156,7 @@ heading:
 
 !! サンプル
 
-[[こちら|https://github.com/WAKU-TAKE-A/asciidoctor_sample002]]にスタイルファイルと属性を駆使したサンプルをおいておきます。
+[[こちら|https://github.com/WAKU-TAKE-A/asciidoctor_sample002]]にスタイルファイルと属性を使ったサンプルをおいておきます。
 
 !! フォントについて
 
@@ -10180,17 +10183,16 @@ font:
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20190217133756339" modified="20190223063401134" tags="AsciiDoc" title="Asciidoctorにおける属性" type="text/vnd.tiddlywiki">
-<pre>Asciidoctorには、種々の属性（Attribute）があり、ユーザーが変更することができます。
+<div created="20190217133756339" modified="20190225125344921" tags="AsciiDoc" title="Asciidoctorにおける属性" type="text/vnd.tiddlywiki">
+<pre>Asciidoctorには、種々の属性（Attribute）があり、ユーザーが変更することができます。AsciiDoc形式のファイルの先頭で記述することが多いです。
 
-[[属性|https://takumon.github.io/asciidoc-syntax-quick-reference-japanese-translation/#_属性]]があり、それを
-記述方法は以下のようになります。
+[[属性|https://takumon.github.io/asciidoc-syntax-quick-reference-japanese-translation/#_属性]]は以下のように記述します。
 
 ```
 :属性名: 属性値
 ```
 
-もしくは、以下のように値無しの場合は、属性をONにするか、値無しの設定となります。
+もしくは、以下のように値無しで記述する場合があります。「属性ON」、「値無し」の設定になります。
 
 ```
 :属性名:
@@ -10962,7 +10964,7 @@ public class ABCD implements ExtendedPlugInFilter
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20160606033753913" modified="20190223105526493" title="index" type="text/vnd.tiddlywiki">
+<div created="20160606033753913" modified="20190225125146627" title="index" type="text/vnd.tiddlywiki">
 <pre>&lt;div align=center style=&quot;width:300px;&quot;&gt;
 &lt;&lt;list-thumbnails filter:&quot;[tag[TopThumbnail]]&quot; width:&quot;285&quot; height:&quot;75&quot;&gt;&gt;
 &lt;/div&gt;
@@ -10973,6 +10975,8 @@ public class ABCD implements ExtendedPlugInFilter
 * [[連絡先]]
 
 ----
+&lt;a href=&quot;https://github.com/WAKU-TAKE-A&quot;&gt;{{$:/core/images/github}},,GitHub,,&lt;/a&gt;&lt;a href=&quot;https://twitter.com/WAKU_TAKE_A&quot;&gt;{{$:/core/images/twitter}},,Twitter,,&lt;/a&gt;&lt;a href=&quot;https://waku-take-a.blogspot.com/&quot;&gt;{{$:/core/images/edit-button}},,Blogger,,&lt;/a&gt;
+
 ★★★responsive_ja★★★</pre>
 </div>
 <div created="20170120171633675" modified="20180112063149021" tags="ImageJ" title="jarファイルの作り方（例えばFiji用）" type="text/vnd.tiddlywiki">
@@ -11863,6 +11867,47 @@ http://tiddlywiki.com/#WikiText
 <div background-color="#EDB431" caption="プログラミングの記事" color="#fff" created="20161228155343578" image="programming.gif" link="Programming" modified="20170709012145718" tags="TopThumbnail" title="TopThumbnail_5_Prog">
 <pre></pre>
 </div>
+<div created="20190224115755128" modified="20190225125241284" tags="AsciiDoc" title="Visual Studio CodeからPDFを出力する" type="text/vnd.tiddlywiki">
+<pre>[[AsciidoctorによるPDF出力 その1]]では、DOSコマンドでPDF出力する方法を書きましたが、Visual Studio Codeで編集して、DOSプロンプトを起動して、、、なんて手順は面倒くさいので少し工夫してみました。
+
+!! Visual Studio CodeからAsciiDoc形式ファイルのPDFを出力する手順
+
+まず、以下のような`convert_pdf.bat`というファイルを、編集しているAsciiDoc形式ファイルと同じフォルダに作成します。
+
+```
+set fname_adc=&quot;【編集しているAsciiDocのファイル名】.adoc&quot;
+set fname_pdf=&quot;【出力するPDF名】.pdf&quot;
+
+if exist %fname_pdf% (rm %fname_pdf%)
+asciidoctor-pdf -r asciidoctor-pdf-cjk %fname_adc%
+pause
+```
+
+`if exist ・・・`は、`【出力するPDF名】.pdf`が存在する場合に削除を実行します。
+
+そして、`asciidoctor-pdf ・・・`で、PDF出力します。
+
+[img[img/asciidoctor_010.jpg]]
+
+次に、`convert_pdf.bat`を右クリックし、`Open in Command Prompt`を実行します。
+
+[img[img/asciidoctor_011.jpg]]
+
+```
+ターミナルがDOSプロンプトの場合：
+convert_pdf.bat
+
+PowerShellの場合：
+./convert_pdf.bat
+```
+
+繰り返し実行したい場合は、↑キーを押して[Return]です。一応、Visual Studio Code上でAsciiDocの編集から出力までを行うことができます。
+
+----
+{{AsciiDocのフッター}}
+
+★★★responsive_ja★★★</pre>
+</div>
 <div created="20190217022002855" modified="20190223053358107" tags="AsciiDoc" title="Visual Studio Codeによる編集" type="text/vnd.tiddlywiki">
 <pre>AsciiDocは可読性が良いとは言っても、Windowsのメモ帳で編集するのは厳しいです。プレビューなどの機能が欲しいところです。
 
@@ -12320,19 +12365,17 @@ ImageJマクロの特徴としては以下の通りです。（[ext[こちら|ht
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20160606034019662" modified="20170122032146215" tags="はじめに" title="ようこそ" type="text/vnd.tiddlywiki">
+<div created="20160606034019662" modified="20190223160905074" tags="はじめに" title="ようこそ" type="text/vnd.tiddlywiki">
 <pre>ようこそ。&lt;br&gt;
 このサイトでは、「オンラインソフト」や「プログラミング」などについて、発信していけたらと考えています。&lt;br&gt;
 ...,,[[続きへ|ようこそ（続き）]],,</pre>
 </div>
-<div created="20160623125533551" modified="20170115130402518" tags="はじめに" title="ようこそ（続き）" type="text/vnd.tiddlywiki">
-<pre>「[[オンラインソフトウェア|https://ja.wikipedia.org/wiki/%E3%82%AA%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%B3%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2]]」を使い始めたのは大学の頃です。
-&lt;br&gt;今の「株式会社ベクター」がオンラインソフトのサイトを開設した頃です。（年齢がばれますね）
+<div created="20160623125533551" modified="20190225125108612" tags="はじめに" title="ようこそ（続き）" type="text/vnd.tiddlywiki">
+<pre>「[[オンラインソフトウェア|https://ja.wikipedia.org/wiki/%E3%82%AA%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%B3%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2]]」を使い始めたのは大学の頃です。今の「株式会社ベクター」がオンラインソフトのサイトを開設した頃です。（年齢がばれますね）
 
-ずっと使う方がメインだったのですが、本サイトを立ち上げる中、自分のプログラムも公開してみたいと思い始めました。&lt;br&gt;
-「GitHub」で公開していきます。（ {{$:/core/images/github}}[[こちら|https://github.com/WAKU-TAKE-A]] ）自分なりのポイントなんかも書いていければよいかなと思います。
+ずっと使うだけだったのですが、オンラインソフトにもっと関わりたくなりました。オンラインソフトを使う際の自分なりのポイントを本サイトや「[[Blogger|https://waku-take-a.blogspot.com/]]」で、自分で作成したソフトを「[[GitHub|https://github.com/WAKU-TAKE-A]]」で発信していこうと思います。
 
-サイトの作成は初めての試みですので、試行錯誤です。拙い点も多いと思いますが、よろしくお願いします。 &lt;br&gt;
+サイトの作成は素人です。試行錯誤で拙い点も多いと思いますが、よろしくお願いします。 &lt;br&gt;
 ...,,[[戻る|index]],,
 
 [img[img/maneki-neko_lefthand.png]]</pre>
@@ -12754,7 +12797,7 @@ Gecko系のブラウザの場合、以下のような画面が開きますので
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20190223030259613" modified="20190223055257853" tags="AsciiDoc" title="図や表の自動連続採番について" type="text/vnd.tiddlywiki">
+<div created="20190223030259613" modified="20190224134356276" tags="AsciiDoc" title="図や表の自動連続採番について" type="text/vnd.tiddlywiki">
 <pre>Asciidoctorでは、図、表、例などの番号を自動でつけることができます。以下のように、`.`を使います。
 
 ```
@@ -12779,7 +12822,7 @@ image::lena.jpg[width=128]
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20160606040621838" modified="20170228134045922" tags="はじめに" title="注意点！！" type="text/vnd.tiddlywiki">
+<div created="20160606040621838" modified="20190225124901553" tags="はじめに" title="注意点！！" type="text/vnd.tiddlywiki">
 <pre>!! __プログラムのライセンスについて__
 
 当サイトではプログラムを公開しています。できる限り正確なプログラムを公開したいと思っています。
@@ -12790,13 +12833,13 @@ image::lena.jpg[width=128]
 
 当サイトに訪れた方々のアクセスを、ログとして収集しています。アクセスログは、より良いサイトを作るための参考情報として利用します。それ以外の目的で利用されることはありません。
 
-アクセスログの収集には「Google Analytics」を使用しています。Cookieを利用していますが、個人を特定する情報は含んでいません。収集されたログは[ext[Google社のプライバシーポリシー|https://www.google.com/intl/ja/policies/privacy/]]に基づいて管理されます。
+アクセスログの収集には「Google Analytics」を使用しています。Cookieを利用していますが、個人を特定する情報は含んでいません。収集されたログは[ext[Google社のプライバシーポリシー|https://policies.google.com/privacy]]に基づいて管理されます。
 
 !! __広告の配信について__
 
 当サイトでは、第三者配信の広告サービスである「Google AdSense」を利用し、Googleや第三者配信事業者の広告が掲載されます。Cookieを利用して、当サイトに訪れた過去のアクセス情報などに基づき、適切な広告を表示します。
 
-広告を無効にする方法については、[ext[こちらの広告設定|https://www.google.com/settings/u/0/ads/authenticated?hl=ja]]を参照してください。
+広告を無効にする方法については、[ext[こちらの広告設定|https://www.google.com/settings/u/0/ads/authenticated]]を参照してください。
 
 !! __免責事項__
 
