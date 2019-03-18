@@ -312,8 +312,6 @@ Error message and password prompt
 
 <li>TopThumbnail_1_ImageJ</li>
 
-<li>TopThumbnail_1_ImageJ_en</li>
-
 <li>TopThumbnail_2_TiddlyWiki</li>
 
 <li>TopThumbnail_3_R</li>
@@ -339,6 +337,8 @@ Error message and password prompt
 <li>いろいろなリセット</li>
 
 <li>サンプルプログラムにおける警告について</li>
+
+<li>シンタックスハイライトについて</li>
 
 <li>スマホのカメラから画像を取得しよう</li>
 
@@ -8965,7 +8965,7 @@ Error message and password prompt
 <div created="20171105023056264" modified="20190223115645601" title="$:/state/tab/sidebar--1835078512">
 <pre>$:/core/ui/SideBar/Recent</pre>
 </div>
-<div list="index [[AsciidoctorによるPDF出力 その1]]" title="$:/StoryList">
+<div list="Asciidoctorにおける属性 index AsciiDoc シンタックスハイライトについて" title="$:/StoryList">
 <pre></pre>
 </div>
 <div plugin-type="info" title="$:/temp/info-plugin" type="application/json">
@@ -9014,7 +9014,7 @@ Error message and password prompt
     }
 }</pre>
 </div>
-<div created="20180419121006002" modified="20190223161114102" title="$:/temp/search">
+<div created="20180419121006002" modified="20190318135824612" title="$:/temp/search">
 <pre></pre>
 </div>
 <div author="JeremyRuston" core-version="&gt;=5.0.0" dependents="$:/themes/tiddlywiki/vanilla" description="Emphasises individual tiddlers" name="Snow White" plugin-type="theme" title="$:/themes/tiddlywiki/snowwhite" type="application/json" version="5.1.14">
@@ -10066,7 +10066,7 @@ Array.show(”abc”, b); // 表示用ウィンドウを、新規に作成し表
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20190217012803344" modified="20190224135241353" tags="" title="AsciiDoc" type="text/vnd.tiddlywiki">
+<div created="20190217012803344" modified="20190314134451370" tags="" title="AsciiDoc" type="text/vnd.tiddlywiki">
 <pre>AsciiDocは、[[BBコード|https://ja.wikipedia.org/wiki/BB%E3%82%B3%E3%83%BC%E3%83%89]]、[[Markdown|https://ja.wikipedia.org/wiki/Markdown]]、[[reStructuredText|https://ja.wikipedia.org/wiki/ReStructuredText]]などの[[軽量マークアップ言語|https://ja.wikipedia.org/wiki/%E8%BB%BD%E9%87%8F%E3%83%9E%E3%83%BC%E3%82%AF%E3%82%A2%E3%83%83%E3%83%97%E8%A8%80%E8%AA%9E]]のひとつです。
 
 人が読みやすい形式なので、テキストエディタなどで文書を作成することができます。
@@ -10085,7 +10085,7 @@ Array.show(”abc”, b); // 表示用ウィンドウを、新規に作成し表
 # [[Asciidoctorにおける属性]]
 # [[Asciidoctorにおけるスタイルファイル]]
 # [[図や表の自動連続採番について]]
-# シンタックスハイライトについて（予定）
+# [[シンタックスハイライトについて]]
 # CSVから表を作成する（予定）
 # 表紙のカスタマイズ（予定）
 
@@ -10452,7 +10452,7 @@ asciidoctor: WARNING: gem '★★★' is not installed. This gem is recommended 
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20190217052353338" modified="20190223021748249" tags="AsciiDoc" title="AsciidoctorによるPDF出力 その3" type="text/vnd.tiddlywiki">
+<div created="20190217052353338" modified="20190314134640284" tags="AsciiDoc" title="AsciidoctorによるPDF出力 その3" type="text/vnd.tiddlywiki">
 <pre>PDFの出力において、フォントを変えたくなることがあります。現在、&quot;asciidoctor-pdf&quot;が対応しているフォントは、TrueTypeフォント（ttfファイル）のみです。
 
 ここでは、源真ゴシックと源様明朝を試してみます。
@@ -11854,9 +11854,6 @@ http://tiddlywiki.com/#WikiText
 <div background-color="#EDB431" caption="ImageJの記事" color="#fff" created="20160623064532664" image="logo_ImageJ.gif" link="ImageJ" modified="20161112020215140" tags="TopThumbnail" title="TopThumbnail_1_ImageJ">
 <pre></pre>
 </div>
-<div background-color="#EDB431" caption="ImageJ articles" color="#fff" created="20170120103134754" image="logo_ImageJ.gif" link="ImageJ_en" modified="20170120103325451" tags="TopThumbnail_en" title="TopThumbnail_1_ImageJ_en">
-<pre></pre>
-</div>
 <div background-color="#EDB431" caption="TiddlyWikiの記事" color="#fff" created="20160628093411546" image="powerd_by_tiddlywiki.gif" link="TiddlyWiki" modified="20161112020237109" tags="TopThumbnail" title="TopThumbnail_2_TiddlyWiki">
 <pre></pre>
 </div>
@@ -12127,6 +12124,20 @@ C++/CLIのプロジェクトについては、開いた際に.Netのバージョ
 
 この時は注意です。C#のプロジェクトは自分で.Netのバージョンを変更しないといけません。
 </pre>
+</div>
+<div created="20190314134540071" modified="20190318135159022" tags="AsciiDoc" title="シンタックスハイライトについて" type="text/vnd.tiddlywiki">
+<pre>AsciiDoctorにおけるハイライト用ツールは、CodeRay・Pygments・Rougeなどがあります。今回は、Rougeを利用します。
+
+説明は、[[こちら|https://github.com/WAKU-TAKE-A/asciidoctor_sample004/blob/master/Sample004.adoc]]のAsciidoc形式のファイルを見てください。
+
+Asciidoc形式のファイルは、Markdown形式と同様にGitHubで表示することができます。
+
+[[こちら|https://github.com/WAKU-TAKE-A/asciidoctor_sample004]]には、Visual Studio Code用のファイルがあります。参考にしてください。
+
+----
+{{AsciiDocのフッター}}
+
+★★★responsive_ja★★★</pre>
 </div>
 <div created="20171216104252546" modified="20180501202941074" tags="IJToolsForLiveCamera" title="スマホのカメラから画像を取得しよう" type="text/vnd.tiddlywiki">
 <pre>スマートフォンのアプリ「[ext[IP Webcam|https://play.google.com/store/apps/details?id=com.pas.webcam&amp;hl=ja]]」は、ロシアのPavel Khlebovich氏の作った[ext[ウェブアプリケーション|https://ja.wikipedia.org/wiki/%E3%82%A6%E3%82%A7%E3%83%96%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3]]です。
@@ -12803,7 +12814,7 @@ Gecko系のブラウザの場合、以下のような画面が開きますので
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20190223030259613" modified="20190301150152053" tags="AsciiDoc" title="図や表の自動連続採番について" type="text/vnd.tiddlywiki">
+<div created="20190223030259613" modified="20190314135139724" tags="AsciiDoc" title="図や表の自動連続採番について" type="text/vnd.tiddlywiki">
 <pre>Asciidoctorでは、図、表、例などの番号を自動でつけることができます。以下のように、`.`を使います。
 
 ```
