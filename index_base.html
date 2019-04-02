@@ -218,15 +218,15 @@ Error message and password prompt
 
 <li>AsciiDoc</li>
 
-<li>Asciidoctorにおけるスタイルファイル</li>
+<li>asciidoctor-pdfによるPDF出力 その1</li>
 
-<li>Asciidoctorにおける属性</li>
+<li>asciidoctor-pdfによるPDF出力 その2</li>
 
-<li>AsciidoctorによるPDF出力 その1</li>
+<li>asciidoctor-pdfによるPDF出力 その3</li>
 
-<li>AsciidoctorによるPDF出力 その2</li>
+<li>asciidoctorにおけるスタイルファイル</li>
 
-<li>AsciidoctorによるPDF出力 その3</li>
+<li>asciidoctorにおける属性</li>
 
 <li>AsciiDocのフッター</li>
 
@@ -324,7 +324,7 @@ Error message and password prompt
 
 <li>Visual Studio CodeからPDFを出力する</li>
 
-<li>Visual Studio Codeによる編集</li>
+<li>Visual Studio CodeによるAsciiDocの編集</li>
 
 <li>WK_GetPropertyプラグイン</li>
 
@@ -8961,13 +8961,13 @@ Error message and password prompt
 <div created="20171207110049644" modified="20190224133246717" title="$:/state/showeditpreview">
 <pre>no</pre>
 </div>
-<div created="20190223105139296" modified="20190223115641860" title="$:/state/tab/moresidebar-401116514">
-<pre>$:/core/ui/MoreSideBar/All</pre>
+<div created="20190223105139296" modified="20190402134144272" title="$:/state/tab/moresidebar-401116514">
+<pre>$:/core/ui/MoreSideBar/Shadows</pre>
 </div>
-<div created="20171105023056264" modified="20190321050844281" title="$:/state/tab/sidebar--1835078512">
+<div created="20171105023056264" modified="20190402134704382" title="$:/state/tab/sidebar--1835078512">
 <pre>$:/core/ui/SideBar/Recent</pre>
 </div>
-<div list="index TiddlyWiki" title="$:/StoryList">
+<div list="index AsciiDoc" title="$:/StoryList">
 <pre></pre>
 </div>
 <div plugin-type="info" title="$:/temp/info-plugin" type="application/json">
@@ -9016,7 +9016,7 @@ Error message and password prompt
     }
 }</pre>
 </div>
-<div created="20180419121006002" modified="20190318135824612" title="$:/temp/search">
+<div created="20180419121006002" modified="20190401133305138" title="$:/temp/search">
 <pre></pre>
 </div>
 <div author="JeremyRuston" core-version="&gt;=5.0.0" dependents="$:/themes/tiddlywiki/vanilla" description="Emphasises individual tiddlers" name="Snow White" plugin-type="theme" title="$:/themes/tiddlywiki/snowwhite" type="application/json" version="5.1.14">
@@ -10068,7 +10068,7 @@ Array.show(”abc”, b); // 表示用ウィンドウを、新規に作成し表
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20190217012803344" modified="20190314134451370" tags="" title="AsciiDoc" type="text/vnd.tiddlywiki">
+<div created="20190217012803344" modified="20190402134223477" tags="" title="AsciiDoc" type="text/vnd.tiddlywiki">
 <pre>AsciiDocは、[[BBコード|https://ja.wikipedia.org/wiki/BB%E3%82%B3%E3%83%BC%E3%83%89]]、[[Markdown|https://ja.wikipedia.org/wiki/Markdown]]、[[reStructuredText|https://ja.wikipedia.org/wiki/ReStructuredText]]などの[[軽量マークアップ言語|https://ja.wikipedia.org/wiki/%E8%BB%BD%E9%87%8F%E3%83%9E%E3%83%BC%E3%82%AF%E3%82%A2%E3%83%83%E3%83%97%E8%A8%80%E8%AA%9E]]のひとつです。
 
 人が読みやすい形式なので、テキストエディタなどで文書を作成することができます。
@@ -10079,13 +10079,13 @@ Array.show(”abc”, b); // 表示用ウィンドウを、新規に作成し表
 
 ここでは、インストール方法やその他Tipsを書いていこうと思います。ちなみにOSはWindows10です。
 
-# [[Visual Studio Codeによる編集]]
-# [[AsciidoctorによるPDF出力 その1]]
-# [[AsciidoctorによるPDF出力 その2]]
-# [[AsciidoctorによるPDF出力 その3]]
+# [[Visual Studio CodeによるAsciiDocの編集]]
+# [[asciidoctor-pdfによるPDF出力 その1]]
+# [[asciidoctor-pdfによるPDF出力 その2]]
+# [[asciidoctor-pdfによるPDF出力 その3]]
 # [[Visual Studio CodeからPDFを出力する]]
-# [[Asciidoctorにおける属性]]
-# [[Asciidoctorにおけるスタイルファイル]]
+# [[asciidoctorにおける属性]]
+# [[asciidoctorにおけるスタイルファイル]]
 # [[図や表の自動連続採番について]]
 # [[シンタックスハイライトについて]]
 # CSVから表を作成する（予定）
@@ -10096,150 +10096,15 @@ Array.show(”abc”, b); // 表示用ウィンドウを、新規に作成し表
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20190218132736098" modified="20190301145900557" tags="AsciiDoc" title="Asciidoctorにおけるスタイルファイル" type="text/vnd.tiddlywiki">
-<pre>スタイルファイル( テーマファイル)は、フォント種・フォントサイズ・フォントタイプ・行間・ページのマージン・フッターやヘッダーの設定などを設定できます。ファイルはYAML形式です。
-
-!!スタイルファイルを読む際のポイント
-
-Asciidoctorのスタイルファイルは、CSSなどの概念を取り入れています。CSSを知っている方には何となく馴染みのある記述になっています。
-
-基本的なAsciidoctorのymlファイルの例の一部を以下にあげます。
-
-```
-page:
-  layout: portrait
-  margin: [0.75in, 1in, 0.75in, 1in]
-  size: Letter
-base:
-  font_color: #333333
-  font_family: Times-Roman
-  font_size: 12
-  line_height_length: 17
-  line_height: $base_line_height_length / $base_font_size
-```
-
-&quot;base&quot;の&quot;font-size（サイズ）&quot;と&quot;font-color（色）&quot;を設定したいとしましょう。
-
-```
-base_font_color: #333333
-base_font_size: 12
-```
-
-と書くことができます。この記述は以下のように階層的に書くことができます。上の例の書き方です。
-
-```
-base:
-  font_color: #333333
-  font_size: 12
-```
-
-さらに、以下のように書くこともできます。
-
-```
-base:
-  font:
-    color: #333333
-    size: 12
-```
-
-また、すでに設定された特性を使いたいときには、以下のように`$`をつけます。
-
-```
-heading:
-  align: left
-  font_family: $base_font_family
-```
-
-また、値が与えられていない時は、親の値が継承されます。
-
-これらの法則が分かっていれば、ymlファイルを読む手がかりになると思います。
-
-あとは、[[Asciidoctor PDF Theming Guide|https://github.com/asciidoctor/asciidoctor-pdf/blob/master/docs/theming-guide.adoc]]を見れば、記述方法が分かってくると思います。Chrome系のブラウザを利用している場合は、翻訳機能を使えば理解が進むと思います。
-
-!! サンプル
-
-[[こちら|https://github.com/WAKU-TAKE-A/asciidoctor_sample002]]にスタイルファイルと属性を使ったサンプルをおいておきます。
-
-!! フォントについて
-
-[[こちら|https://github.com/asciidoctor/asciidoctor-pdf/blob/master/docs/theming-guide.adoc#fonts]]を一読しておくことをお勧めします。
-
-フォントセットに文字が見当たらない時は、単に「not」グリフ（¬）に置き換えられることを覚えておくと、PDFの表示がおかしくなった時の原因追及の一助になるかもしれません。
-
-上のサンプルにおいて、
-
-```
-font:
-  catalog:
-    ・・・
-  fallbacks:
-    - GenShinGothic
-```
-
-の&quot;GenShinGothic&quot;を別のフォントにすると予期しない表示になる場合があります。&quot;GenYoMin&quot;にすると、チェックボックスが正常に表示されません。
-
-フォントの設定は簡単ではないことが分かります。
-
-----
-{{AsciiDocのフッター}}
-
-★★★responsive_ja★★★</pre>
-</div>
-<div created="20190217133756339" modified="20190225125344921" tags="AsciiDoc" title="Asciidoctorにおける属性" type="text/vnd.tiddlywiki">
-<pre>Asciidoctorには、種々の属性（Attribute）があり、ユーザーが変更することができます。AsciiDoc形式のファイルの先頭で記述することが多いです。
-
-[[属性|https://takumon.github.io/asciidoc-syntax-quick-reference-japanese-translation/#_属性]]は以下のように記述します。
-
-```
-:属性名: 属性値
-```
-
-もしくは、以下のように値無しで記述する場合があります。「属性ON」、「値無し」の設定になります。
-
-```
-:属性名:
-```
-
-属性の例を以下にあげます。
-
-|!属性名|!内容|
-|:lang:|言語|
-|:doctype:|文書の種類（book、article）|
-|:author:|作者名|
-|:revdate:|作成日|
-|:revnumber:|バージョン番号|
-|:imagesdir:|画像を保存してあるディレクトリ|
-|:pdf-fontsdir:|フォントのあるディレクトリ&lt;br&gt;（フォントの参照が、設定されたディレクトリに&lt;br&gt;変更されるので注意が必要）|
-|:pdf-style:|スタイルファイルのパス（*.yml）|
-|:source-highlighter:|どのシンタックスハイライトを利用するか設定する。&lt;br&gt;（rouge、coderayなど）|
-|:icons:|脚注のアイコン表示をしたい場合は、fontと記述する。|
-|:toc:|目次の位置&lt;br&gt;（left、right、macro &lt;toc[]と記述された箇所&gt;）|
-|:toc-title:|目次のタイトル|
-|:toclevels:|目次に表示されるレベル&lt;br&gt;（3ならレベル3まで目次に表示する）|
-|:sectnums:|セクション番号付けはデフォルトではOFFです。&lt;br&gt;値無しで記述するとONになります。|
-|:sectnumlevels:|セクション番号を付けるレベル&lt;br&gt;（3ならレベル3までセクション番号をつける）|
-|:example-caption:|例の番号に付く表示|
-|:table-caption:|表の番号に付く表示|
-|:figure-caption:|図の番号に付く表示|
-|:title-logo-image:|指定した画像をロゴにする。|
-|:title-page-background-image:|指定した画像を表紙にする。|
-|:front-cover-image:|指定したPDFを表紙にする。|
-
-参考にしたHPは、[[Asciidoctor 文法クイックリファレンス(日本語訳)の属性|https://takumon.github.io/asciidoc-syntax-quick-reference-japanese-translation/#_属性]]や、[[Asciidoctor User ManualのAttribute|https://asciidoctor.org/docs/user-manual/#attributes]]です。
-
-----
-{{AsciiDocのフッター}}
-
-★★★responsive_ja★★★
-</pre>
-</div>
-<div created="20190217031313697" modified="20190301152249278" tags="AsciiDoc" title="AsciidoctorによるPDF出力 その1" type="text/vnd.tiddlywiki">
-<pre>AsciiDoc形式の文書ファイルをPDFやHTMLに変換するのは、Asciidoctor（-pdf）を利用します。
+<div created="20190217031313697" modified="20190402133251454" tags="AsciiDoc" title="asciidoctor-pdfによるPDF出力 その1" type="text/vnd.tiddlywiki">
+<pre>AsciiDoc形式の文書ファイルは、Rubyのasciidoctorというライブラリーを利用してHTMLに変換することができます。
 
 &gt; Asciidoctorは 高速な テキストプロセッサで AsciiDoc をHTML 5, DocBook 5や他のフォーマットに変換するツールチェインを配布しています. AsciidoctorはRubyで書かれており, RubyGemとしてパッケージされ, RubyGems.org で配布されています. gemはいくつかのLinuxディストリビューション, Fedora, Debian, Ubuntuにも含まれています. Asciidoctorはオープンソース hosted on GitHub で the MIT licenceのもとに配布されます.
 &gt; [[asciidoctor/README-jp.adoc より|https://github.com/asciidoctor/asciidoctor/blob/master/README-jp.adoc]]
 
-PDF出力に関しては準備に若干手間がかかります。（文書の内容にもよりますが）まずは、単純な出力までの説明をします。
+また、Rubyの[[asciidoctor-pdf|https://github.com/asciidoctor/asciidoctor-pdf]]というライブラリーを利用してPDFに変換することができます。asciidoctor-pdfは、前述のライブラリー asciidoctorとPDFを生成するライブラリー [[prawn|https://github.com/prawnpdf/prawn]]を使ってPDFに変換するライブラリーです。
+
+asciidoctor-pdfの導入方法を以下に説明します。
 
 !! Rubyとライブラリのインストール
 
@@ -10352,8 +10217,8 @@ asciidoctor: WARNING: gem '★★★' is not installed. This gem is recommended 
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20190217113711132" modified="20190226134921100" tags="AsciiDoc" title="AsciidoctorによるPDF出力 その2" type="text/vnd.tiddlywiki">
-<pre>[[AsciidoctorによるPDF出力 その1]]でPDF出力ができるようになりましたが、実は文字色設定しても反映されません。
+<div created="20190217113711132" modified="20190402134738796" tags="AsciiDoc" title="asciidoctor-pdfによるPDF出力 その2" type="text/vnd.tiddlywiki">
+<pre>[[asciidoctor-pdfによるPDF出力 その1]]でPDF出力ができるようになりましたが、実は文字色設定しても反映されません。
 
 本記事は、[[asciidoctor-pdf で文字色が変わらない|https://blog.siwa32.com/asciidoctor_pdf_color/]] を参考に、対策してみます。
 
@@ -10372,7 +10237,7 @@ asciidoctor: WARNING: gem '★★★' is not installed. This gem is recommended 
 
 文字色が反映されていません。
 
-&quot;C:\Ruby※-x64\lib\ruby\gems\※\gems\asciidoctor-pdf-※.alpha.*\lib\asciidoctor-pdf\formatted_text&quot;&lt;br&gt;の&quot;transform.rb&quot;を編集します。
+&quot;C:\Ruby※-x64\lib\ruby\gems\※\gems\asciidoctor-pdf-※.alpha.※\lib\asciidoctor-pdf\formatted_text&quot; フォルダ&lt;br&gt;の&quot;transform.rb&quot;を編集します。
 
 13行目付近。
 
@@ -10382,7 +10247,7 @@ asciidoctor: WARNING: gem '★★★' is not installed. This gem is recommended 
   #DummyText = %(\u0000)
 ```
 
-を以下のように変更します。
+{{$:/core/images/down-arrow}} 以下のように変更します。
 
 ```
   CharRefRx = /&amp;(?:#(\d{2,6})|(#{CharEntityTable.keys * '|'}));/
@@ -10424,7 +10289,7 @@ asciidoctor: WARNING: gem '★★★' is not installed. This gem is recommended 
     end if attrs.key?(:class)
 ```
 
-を以下のように変更します。
+{{$:/core/images/down-arrow}} 以下のように変更します。
 
 ```
     attrs[:class].split.each do |class_name|
@@ -10454,7 +10319,7 @@ asciidoctor: WARNING: gem '★★★' is not installed. This gem is recommended 
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20190217052353338" modified="20190314134640284" tags="AsciiDoc" title="AsciidoctorによるPDF出力 その3" type="text/vnd.tiddlywiki">
+<div created="20190217052353338" modified="20190402135102435" tags="AsciiDoc" title="asciidoctor-pdfによるPDF出力 その3" type="text/vnd.tiddlywiki">
 <pre>PDFの出力において、フォントを変えたくなることがあります。現在、&quot;asciidoctor-pdf&quot;が対応しているフォントは、TrueTypeフォント（ttfファイル）のみです。
 
 ここでは、源真ゴシックと源様明朝を試してみます。
@@ -10472,7 +10337,7 @@ asciidoctor: WARNING: gem '★★★' is not installed. This gem is recommended 
 
 !! フォントのコピー
 
-上記ダウンロードしたファイルを展開し、以下のファイルを&lt;br&gt;&quot;C:\Ruby※-x64\lib\ruby\gems\※\gems\asciidoctor-pdf-※.alpha.※\data\fonts&quot;&lt;br&gt;にコピーしましょう。
+上記ダウンロードしたファイルを展開し、以下のファイルを&lt;br&gt;&quot;C:\Ruby※-x64\lib\ruby\gems\※\gems\asciidoctor-pdf-※.alpha.※\data\fonts&quot; フォルダ&lt;br&gt;にコピーしましょう。
 
 * GenShinGothic-※.ttf
 * GenYoMinJP-※.ttf
@@ -10481,7 +10346,7 @@ asciidoctor: WARNING: gem '★★★' is not installed. This gem is recommended 
 
 asciidoctor-pdfでは、スタイルファイル(ymlファイル)を利用することで、体裁を変更することができます。
 
-デフォルトの設定ファイル ”default-theme.yml&quot;をコピーして編集して使います。ちなみに、&quot;default-theme.yml&quot;は、&lt;br&gt;&quot;C:\Ruby※-x64\lib\ruby\gems\※\gems\asciidoctor-pdf-※.alpha.※\data\themes&quot;&lt;br&gt;にあります。
+デフォルトの設定ファイル ”default-theme.yml&quot;をコピーして編集して使います。ちなみに、&quot;default-theme.yml&quot;は、&lt;br&gt;&quot;C:\Ruby※-x64\lib\ruby\gems\※\gems\asciidoctor-pdf-※.alpha.※\data\themes&quot; フォルダ&lt;br&gt;にあります。
 
 ここでは、 ”default-theme.yml&quot;を以下のように編集し、 ”my-theme.yml&quot;作成します。
 
@@ -10562,6 +10427,143 @@ font_family: GenYoMin
 {{AsciiDocのフッター}}
 
 ★★★responsive_ja★★★</pre>
+</div>
+<div created="20190218132736098" modified="20190401115135115" tags="AsciiDoc" title="asciidoctorにおけるスタイルファイル" type="text/vnd.tiddlywiki">
+<pre>スタイルファイル( テーマファイル)は、フォント種・フォントサイズ・フォントタイプ・行間・ページのマージン・フッターやヘッダーの設定などを設定できます。ファイルはYAML形式です。
+
+!!スタイルファイルを読む際のポイント
+
+asciidoctorのスタイルファイルは、CSSなどの概念を取り入れています。CSSを知っている方には何となく馴染みのある記述になっています。
+
+基本的なasciidoctorのymlファイルの例の一部を以下にあげます。
+
+```
+page:
+  layout: portrait
+  margin: [0.75in, 1in, 0.75in, 1in]
+  size: Letter
+base:
+  font_color: #333333
+  font_family: Times-Roman
+  font_size: 12
+  line_height_length: 17
+  line_height: $base_line_height_length / $base_font_size
+```
+
+&quot;base&quot;の&quot;font-size（サイズ）&quot;と&quot;font-color（色）&quot;を設定したいとしましょう。
+
+```
+base_font_color: #333333
+base_font_size: 12
+```
+
+と書くことができます。この記述は以下のように階層的に書くことができます。上の例の書き方です。
+
+```
+base:
+  font_color: #333333
+  font_size: 12
+```
+
+さらに、以下のように書くこともできます。
+
+```
+base:
+  font:
+    color: #333333
+    size: 12
+```
+
+また、すでに設定された特性を使いたいときには、以下のように`$`をつけます。
+
+```
+heading:
+  align: left
+  font_family: $base_font_family
+```
+
+また、値が与えられていない時は、親の値が継承されます。
+
+これらの法則が分かっていれば、ymlファイルを読む手がかりになると思います。
+
+あとは、[[Asciidoctor PDF Theming Guide|https://github.com/asciidoctor/asciidoctor-pdf/blob/master/docs/theming-guide.adoc]]を見れば、記述方法が分かってくると思います。Chrome系のブラウザを利用している場合は、翻訳機能を使えば理解が進むと思います。
+
+!! サンプル
+
+[[こちら|https://github.com/WAKU-TAKE-A/asciidoctor_sample002]]にスタイルファイルと属性を使ったサンプルをおいておきます。
+
+!! フォントについて
+
+[[こちら|https://github.com/asciidoctor/asciidoctor-pdf/blob/master/docs/theming-guide.adoc#fonts]]を一読しておくことをお勧めします。
+
+フォントセットに文字が見当たらない時は、単に「not」グリフ（¬）に置き換えられることを覚えておくと、PDFの表示がおかしくなった時の原因追及の一助になるかもしれません。
+
+上のサンプルにおいて、
+
+```
+font:
+  catalog:
+    ・・・
+  fallbacks:
+    - GenShinGothic
+```
+
+の&quot;GenShinGothic&quot;を別のフォントにすると予期しない表示になる場合があります。&quot;GenYoMin&quot;にすると、チェックボックスが正常に表示されません。
+
+フォントの設定は簡単ではないことが分かります。
+
+----
+{{AsciiDocのフッター}}
+
+★★★responsive_ja★★★</pre>
+</div>
+<div created="20190217133756339" modified="20190401115053728" tags="AsciiDoc" title="asciidoctorにおける属性" type="text/vnd.tiddlywiki">
+<pre>asciidoctorには、種々の属性（Attribute）があり、ユーザーが変更することができます。AsciiDoc形式のファイルの先頭で記述することが多いです。
+
+[[属性|https://takumon.github.io/asciidoc-syntax-quick-reference-japanese-translation/#_属性]]は以下のように記述します。
+
+```
+:属性名: 属性値
+```
+
+もしくは、以下のように値無しで記述する場合があります。「属性ON」、「値無し」の設定になります。
+
+```
+:属性名:
+```
+
+属性の例を以下にあげます。
+
+|!属性名|!内容|
+|:lang:|言語|
+|:doctype:|文書の種類（book、article）|
+|:author:|作者名|
+|:revdate:|作成日|
+|:revnumber:|バージョン番号|
+|:imagesdir:|画像を保存してあるディレクトリ|
+|:pdf-fontsdir:|フォントのあるディレクトリ&lt;br&gt;（フォントの参照が、設定されたディレクトリに&lt;br&gt;変更されるので注意が必要）|
+|:pdf-style:|スタイルファイルのパス（*.yml）|
+|:source-highlighter:|どのシンタックスハイライトを利用するか設定する。&lt;br&gt;（rouge、coderayなど）|
+|:icons:|脚注のアイコン表示をしたい場合は、fontと記述する。|
+|:toc:|目次の位置&lt;br&gt;（left、right、macro &lt;toc[]と記述された箇所&gt;）|
+|:toc-title:|目次のタイトル|
+|:toclevels:|目次に表示されるレベル&lt;br&gt;（3ならレベル3まで目次に表示する）|
+|:sectnums:|セクション番号付けはデフォルトではOFFです。&lt;br&gt;値無しで記述するとONになります。|
+|:sectnumlevels:|セクション番号を付けるレベル&lt;br&gt;（3ならレベル3までセクション番号をつける）|
+|:example-caption:|例の番号に付く表示|
+|:table-caption:|表の番号に付く表示|
+|:figure-caption:|図の番号に付く表示|
+|:title-logo-image:|指定した画像をロゴにする。|
+|:title-page-background-image:|指定した画像を表紙にする。|
+|:front-cover-image:|指定したPDFを表紙にする。|
+
+参考にしたHPは、[[Asciidoctor 文法クイックリファレンス(日本語訳)の属性|https://takumon.github.io/asciidoc-syntax-quick-reference-japanese-translation/#_属性]]や、[[Asciidoctor User ManualのAttribute|https://asciidoctor.org/docs/user-manual/#attributes]]です。
+
+----
+{{AsciiDocのフッター}}
+
+★★★responsive_ja★★★
+</pre>
 </div>
 <div created="20190217024408915" modified="20190217024529299" tags="footer" title="AsciiDocのフッター" type="text/vnd.tiddlywiki">
 <pre>&lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;AsciiDoc&quot;&gt;{{$:/core/images/up-arrow}}AsciiDocの記事Topへ&lt;/$link&gt;</pre>
@@ -11887,10 +11889,10 @@ http://tiddlywiki.com/#WikiText
 <div background-color="#EDB431" caption="プログラミングの記事" color="#fff" created="20161228155343578" image="programming.gif" link="Programming" modified="20170709012145718" tags="TopThumbnail" title="TopThumbnail_5_Prog">
 <pre></pre>
 </div>
-<div created="20190224115755128" modified="20190225125241284" tags="AsciiDoc" title="Visual Studio CodeからPDFを出力する" type="text/vnd.tiddlywiki">
-<pre>[[AsciidoctorによるPDF出力 その1]]では、DOSコマンドでPDF出力する方法を書きましたが、Visual Studio Codeで編集して、DOSプロンプトを起動して、、、なんて手順は面倒くさいので少し工夫してみました。
+<div created="20190224115755128" modified="20190402135245336" tags="AsciiDoc" title="Visual Studio CodeからPDFを出力する" type="text/vnd.tiddlywiki">
+<pre>[[asciidoctor-pdfによるPDF出力 その1]]では、DOSコマンドでPDF出力する方法を書きましたが、Visual Studio Codeで編集して、DOSプロンプトを起動して、、、なんて手順は面倒くさいので少し工夫してみました。
 
-!! Visual Studio CodeからAsciiDoc形式ファイルのPDFを出力する手順
+!! Visual Studio Code上でAsciiDoc形式ファイルをPDF出力する手順
 
 まず、以下のような`convert_pdf.bat`というファイルを、編集しているAsciiDoc形式ファイルと同じフォルダに作成します。
 
@@ -11928,7 +11930,7 @@ PowerShellの場合：
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20190217022002855" modified="20190301145607932" tags="AsciiDoc" title="Visual Studio Codeによる編集" type="text/vnd.tiddlywiki">
+<div created="20190217022002855" modified="20190401133436164" tags="AsciiDoc" title="Visual Studio CodeによるAsciiDocの編集" type="text/vnd.tiddlywiki">
 <pre>AsciiDocの可読性が良いとは言っても、Windowsのメモ帳を使って編集するのは厳しいです。プレビューなどの機能が欲しいところです。
 
 インターネットで調べると、&quot;Atom&quot;や&quot;Visual Studio Code&quot;などで編集することが多いようです。私は&quot;Visual Studio Code&quot;を使っていこうと思います。
@@ -12146,10 +12148,10 @@ C++/CLIのプロジェクトについては、開いた際に.Netのバージョ
 この時は注意です。C#のプロジェクトは自分で.Netのバージョンを変更しないといけません。
 </pre>
 </div>
-<div created="20190314134540071" modified="20190318135159022" tags="AsciiDoc" title="シンタックスハイライトについて" type="text/vnd.tiddlywiki">
-<pre>AsciiDoctorにおけるハイライト用ツールは、CodeRay・Pygments・Rougeなどがあります。今回は、Rougeを利用します。
+<div created="20190314134540071" modified="20190401115232908" tags="AsciiDoc" title="シンタックスハイライトについて" type="text/vnd.tiddlywiki">
+<pre>asciiDoctorにおけるハイライト用ツールは、CodeRay・Pygments・Rougeなどがあります。今回は、Rougeを利用します。
 
-説明は、[[こちら|https://github.com/WAKU-TAKE-A/asciidoctor_sample004/blob/master/Sample004.adoc]]のAsciidoc形式のファイルを見てください。
+説明は、[[Sample004.adoc|https://github.com/WAKU-TAKE-A/asciidoctor_sample004/blob/master/Sample004.adoc]]（Asciidoc形式ファイル）を見てください。
 
 Asciidoc形式のファイルは、Markdown形式と同様にGitHubで表示することができます。
 
@@ -12835,8 +12837,8 @@ Gecko系のブラウザの場合、以下のような画面が開きますので
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20190223030259613" modified="20190314135139724" tags="AsciiDoc" title="図や表の自動連続採番について" type="text/vnd.tiddlywiki">
-<pre>Asciidoctorでは、図、表、例などの番号を自動でつけることができます。以下のように、`.`を使います。
+<div created="20190223030259613" modified="20190401115211591" tags="AsciiDoc" title="図や表の自動連続採番について" type="text/vnd.tiddlywiki">
+<pre>asciidoctorでは、図、表、例などの番号を自動でつけることができます。以下のように、`.`を使います。
 
 ```
 . レナさん
