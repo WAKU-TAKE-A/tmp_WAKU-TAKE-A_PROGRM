@@ -224,13 +224,11 @@ Error message and password prompt
 
 <li>asciidoctor-pdfによるPDF出力 その3</li>
 
-<li>asciidoctorにおけるスタイルファイル</li>
-
-<li>asciidoctorにおける属性</li>
-
 <li>AsciiDocのフッター</li>
 
 <li>Black backgroundの設定</li>
+
+<li>Draft of 'NetBeansのインストールについて'</li>
 
 <li>ExtendedPluginFilterの動作を確認しよう！</li>
 
@@ -249,6 +247,8 @@ Error message and password prompt
 <li>ImageJの便利なインターフェースについて</li>
 
 <li>ImageJマクロのあれこれ</li>
+
+<li>ImageJをソースからビルドする方法</li>
 
 <li>index</li>
 
@@ -342,6 +342,8 @@ Error message and password prompt
 
 <li>シンタックスハイライトについて</li>
 
+<li>スタイルファイルについて</li>
+
 <li>スマホのカメラから画像を取得しよう</li>
 
 <li>ゼロパディング</li>
@@ -383,6 +385,8 @@ Error message and password prompt
 <li>私の好きな保存方法</li>
 
 <li>図や表の自動連続採番について</li>
+
+<li>属性について</li>
 
 <li>注意点！！</li>
 
@@ -8958,7 +8962,7 @@ Error message and password prompt
 <div created="20160821083551013" modified="20170124144137187" title="$:/SiteTitle">
 <pre>WAKU-TAKE-A  PROGRAM</pre>
 </div>
-<div created="20171207110049644" modified="20190224133246717" title="$:/state/showeditpreview">
+<div created="20171207110049644" modified="20190510115802440" title="$:/state/showeditpreview">
 <pre>no</pre>
 </div>
 <div created="20190223105139296" modified="20190402134144272" title="$:/state/tab/moresidebar-401116514">
@@ -8967,7 +8971,7 @@ Error message and password prompt
 <div created="20171105023056264" modified="20190402134704382" title="$:/state/tab/sidebar--1835078512">
 <pre>$:/core/ui/SideBar/Recent</pre>
 </div>
-<div list="index AsciiDoc" title="$:/StoryList">
+<div list="index ImageJ ImageJをソースからビルドする方法" title="$:/StoryList">
 <pre></pre>
 </div>
 <div plugin-type="info" title="$:/temp/info-plugin" type="application/json">
@@ -9016,7 +9020,7 @@ Error message and password prompt
     }
 }</pre>
 </div>
-<div created="20180419121006002" modified="20190401133305138" title="$:/temp/search">
+<div created="20180419121006002" modified="20190510114618758" title="$:/temp/search">
 <pre></pre>
 </div>
 <div author="JeremyRuston" core-version="&gt;=5.0.0" dependents="$:/themes/tiddlywiki/vanilla" description="Emphasises individual tiddlers" name="Snow White" plugin-type="theme" title="$:/themes/tiddlywiki/snowwhite" type="application/json" version="5.1.14">
@@ -10068,7 +10072,7 @@ Array.show(”abc”, b); // 表示用ウィンドウを、新規に作成し表
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20190217012803344" modified="20190402134223477" tags="" title="AsciiDoc" type="text/vnd.tiddlywiki">
+<div created="20190217012803344" modified="20190404132611266" tags="" title="AsciiDoc" type="text/vnd.tiddlywiki">
 <pre>AsciiDocは、[[BBコード|https://ja.wikipedia.org/wiki/BB%E3%82%B3%E3%83%BC%E3%83%89]]、[[Markdown|https://ja.wikipedia.org/wiki/Markdown]]、[[reStructuredText|https://ja.wikipedia.org/wiki/ReStructuredText]]などの[[軽量マークアップ言語|https://ja.wikipedia.org/wiki/%E8%BB%BD%E9%87%8F%E3%83%9E%E3%83%BC%E3%82%AF%E3%82%A2%E3%83%83%E3%83%97%E8%A8%80%E8%AA%9E]]のひとつです。
 
 人が読みやすい形式なので、テキストエディタなどで文書を作成することができます。
@@ -10084,8 +10088,8 @@ Array.show(”abc”, b); // 表示用ウィンドウを、新規に作成し表
 # [[asciidoctor-pdfによるPDF出力 その2]]
 # [[asciidoctor-pdfによるPDF出力 その3]]
 # [[Visual Studio CodeからPDFを出力する]]
-# [[asciidoctorにおける属性]]
-# [[asciidoctorにおけるスタイルファイル]]
+# [[属性について]]
+# [[スタイルファイルについて]]
 # [[図や表の自動連続採番について]]
 # [[シンタックスハイライトについて]]
 # CSVから表を作成する（予定）
@@ -10428,143 +10432,6 @@ font_family: GenYoMin
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20190218132736098" modified="20190401115135115" tags="AsciiDoc" title="asciidoctorにおけるスタイルファイル" type="text/vnd.tiddlywiki">
-<pre>スタイルファイル( テーマファイル)は、フォント種・フォントサイズ・フォントタイプ・行間・ページのマージン・フッターやヘッダーの設定などを設定できます。ファイルはYAML形式です。
-
-!!スタイルファイルを読む際のポイント
-
-asciidoctorのスタイルファイルは、CSSなどの概念を取り入れています。CSSを知っている方には何となく馴染みのある記述になっています。
-
-基本的なasciidoctorのymlファイルの例の一部を以下にあげます。
-
-```
-page:
-  layout: portrait
-  margin: [0.75in, 1in, 0.75in, 1in]
-  size: Letter
-base:
-  font_color: #333333
-  font_family: Times-Roman
-  font_size: 12
-  line_height_length: 17
-  line_height: $base_line_height_length / $base_font_size
-```
-
-&quot;base&quot;の&quot;font-size（サイズ）&quot;と&quot;font-color（色）&quot;を設定したいとしましょう。
-
-```
-base_font_color: #333333
-base_font_size: 12
-```
-
-と書くことができます。この記述は以下のように階層的に書くことができます。上の例の書き方です。
-
-```
-base:
-  font_color: #333333
-  font_size: 12
-```
-
-さらに、以下のように書くこともできます。
-
-```
-base:
-  font:
-    color: #333333
-    size: 12
-```
-
-また、すでに設定された特性を使いたいときには、以下のように`$`をつけます。
-
-```
-heading:
-  align: left
-  font_family: $base_font_family
-```
-
-また、値が与えられていない時は、親の値が継承されます。
-
-これらの法則が分かっていれば、ymlファイルを読む手がかりになると思います。
-
-あとは、[[Asciidoctor PDF Theming Guide|https://github.com/asciidoctor/asciidoctor-pdf/blob/master/docs/theming-guide.adoc]]を見れば、記述方法が分かってくると思います。Chrome系のブラウザを利用している場合は、翻訳機能を使えば理解が進むと思います。
-
-!! サンプル
-
-[[こちら|https://github.com/WAKU-TAKE-A/asciidoctor_sample002]]にスタイルファイルと属性を使ったサンプルをおいておきます。
-
-!! フォントについて
-
-[[こちら|https://github.com/asciidoctor/asciidoctor-pdf/blob/master/docs/theming-guide.adoc#fonts]]を一読しておくことをお勧めします。
-
-フォントセットに文字が見当たらない時は、単に「not」グリフ（¬）に置き換えられることを覚えておくと、PDFの表示がおかしくなった時の原因追及の一助になるかもしれません。
-
-上のサンプルにおいて、
-
-```
-font:
-  catalog:
-    ・・・
-  fallbacks:
-    - GenShinGothic
-```
-
-の&quot;GenShinGothic&quot;を別のフォントにすると予期しない表示になる場合があります。&quot;GenYoMin&quot;にすると、チェックボックスが正常に表示されません。
-
-フォントの設定は簡単ではないことが分かります。
-
-----
-{{AsciiDocのフッター}}
-
-★★★responsive_ja★★★</pre>
-</div>
-<div created="20190217133756339" modified="20190401115053728" tags="AsciiDoc" title="asciidoctorにおける属性" type="text/vnd.tiddlywiki">
-<pre>asciidoctorには、種々の属性（Attribute）があり、ユーザーが変更することができます。AsciiDoc形式のファイルの先頭で記述することが多いです。
-
-[[属性|https://takumon.github.io/asciidoc-syntax-quick-reference-japanese-translation/#_属性]]は以下のように記述します。
-
-```
-:属性名: 属性値
-```
-
-もしくは、以下のように値無しで記述する場合があります。「属性ON」、「値無し」の設定になります。
-
-```
-:属性名:
-```
-
-属性の例を以下にあげます。
-
-|!属性名|!内容|
-|:lang:|言語|
-|:doctype:|文書の種類（book、article）|
-|:author:|作者名|
-|:revdate:|作成日|
-|:revnumber:|バージョン番号|
-|:imagesdir:|画像を保存してあるディレクトリ|
-|:pdf-fontsdir:|フォントのあるディレクトリ&lt;br&gt;（フォントの参照が、設定されたディレクトリに&lt;br&gt;変更されるので注意が必要）|
-|:pdf-style:|スタイルファイルのパス（*.yml）|
-|:source-highlighter:|どのシンタックスハイライトを利用するか設定する。&lt;br&gt;（rouge、coderayなど）|
-|:icons:|脚注のアイコン表示をしたい場合は、fontと記述する。|
-|:toc:|目次の位置&lt;br&gt;（left、right、macro &lt;toc[]と記述された箇所&gt;）|
-|:toc-title:|目次のタイトル|
-|:toclevels:|目次に表示されるレベル&lt;br&gt;（3ならレベル3まで目次に表示する）|
-|:sectnums:|セクション番号付けはデフォルトではOFFです。&lt;br&gt;値無しで記述するとONになります。|
-|:sectnumlevels:|セクション番号を付けるレベル&lt;br&gt;（3ならレベル3までセクション番号をつける）|
-|:example-caption:|例の番号に付く表示|
-|:table-caption:|表の番号に付く表示|
-|:figure-caption:|図の番号に付く表示|
-|:title-logo-image:|指定した画像をロゴにする。|
-|:title-page-background-image:|指定した画像を表紙にする。|
-|:front-cover-image:|指定したPDFを表紙にする。|
-
-参考にしたHPは、[[Asciidoctor 文法クイックリファレンス(日本語訳)の属性|https://takumon.github.io/asciidoc-syntax-quick-reference-japanese-translation/#_属性]]や、[[Asciidoctor User ManualのAttribute|https://asciidoctor.org/docs/user-manual/#attributes]]です。
-
-----
-{{AsciiDocのフッター}}
-
-★★★responsive_ja★★★
-</pre>
-</div>
 <div created="20190217024408915" modified="20190217024529299" tags="footer" title="AsciiDocのフッター" type="text/vnd.tiddlywiki">
 <pre>&lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;AsciiDoc&quot;&gt;{{$:/core/images/up-arrow}}AsciiDocの記事Topへ&lt;/$link&gt;</pre>
 </div>
@@ -10600,6 +10467,65 @@ ImageJの2値化処理には、`Make Binary` と `Convert to Mask` がありま�
 
 ----
 &lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;ImageJマクロのあれこれ&quot;&gt;{{$:/core/images/up-arrow}}ImageJマクロのあれこれへ&lt;/$link&gt;
+
+★★★responsive_ja★★★</pre>
+</div>
+<div created="20160531102455557" draft.of="NetBeansのインストールについて" draft.title="NetBeansのインストールについて" modified="20190510114606379" tags="ImageJ" title="Draft of 'NetBeansのインストールについて'" type="text/vnd.tiddlywiki">
+<pre>&quot;NetBeans&quot;のインストール方法について述べます。
+以下の2つをインストールします。
+
+OSはWindows 64ビットとします。
+
+!JDKのインストール
+[[JDK|https://ja.wikipedia.org/wiki/Java_Development_Kit]]とは、Javaのソフトウェア開発キットです。NetBeansに必要となるものです。
+
+とりあえず、すでにインストールされている&quot;ImageJ&quot;を起動します。
+
+[img[img/imagej_after_startup.jpg]]
+
+起動直後に、利用しているJavaのバージョンが表示されます。上の場合、Javaの8U77を利用していることが分かります。以降、8U77のJDKをインストールする手順を述べます。
+
+ちなみに、Java1.6.0_○○であれば6u△△、Java1.8.0_□□であれば8u☆☆のJDKであれば、たぶん問題ないと思われます。つまり最新のものにしても問題は無いと思います。
+
+Google検索「jdk 8u77」&lt;br&gt;
+⇒ &quot;Java Archive Downloads - Java SE 8 - Oracle&quot;をクリック&lt;br&gt;
+⇒ &quot;Java SE Development Kit 8u77&quot;をクリック&lt;br&gt;
+⇒ &quot;Accept License Agreement&quot;を選択&lt;br&gt;
+⇒ &quot;jdk-8u77-windows-x64.exe&quot;をクリック&lt;br&gt;
+
+Oracleプロファイルを持っていない場合は、ダウンロードできません。作成してください。 
+
+ダウンロードした&quot;jdk-8u77-windows-x64.exe&quot;を実行してください。
+
+ここで注意するのは、[[JRE|https://ja.wikipedia.org/wiki/Java_Runtime_Environment]]はインストールしないことです。
+
+以下に詳細な理由が書いてありますが、要約すると「64ビットのWindowsにおいても、ブラウザは32ビット版であることが多いので、32ビット版のランタイムの方が良いよ」ということです。（でも時代は変わりつつあります）&lt;br&gt;
+([[64ビットWindowsオペレーティング・システム用には、どのJavaのダウンロードを選べばよいでしょうか。|https://www.java.com/ja/download/faq/java_win64bit.xml]])
+
+[img[img/disable_jre_01.jpg]]&lt;br&gt;
+[img[img/disable_jre_02.jpg]]
+
+こんな感じで、インストールしないように設定します。&lt;br&gt;
+後はお好みの設定でインストールしてください。
+
+最新のJDKをインストールしたい場合は、Google検索「jdk」で見つけることができると思います。
+
+!NetBeansのインストール
+Google検索「netbeans」&lt;br&gt;
+⇒ &quot;NetBeans NetBeans 日本語サイト&quot;をクリック&lt;br&gt;
+⇒ &quot;ダウンロード(日本語版)&quot;をクリック&lt;br&gt;
+⇒ 一番右の&quot;すべて&quot;の列の&quot;ダウンロード&quot;をクリック&lt;br&gt;
+
+ダウンロードしたexeファイルを実行してください。こちらについては、全てお好みで進めても大丈夫だと思います。
+
+試しに起動します。
+
+[img[img/netbeans_01.jpg]]
+
+ダウンロード ページに&quot;JDK と NetBeans IDE Java SE バンドル&quot;というリンクがありますが、こちらのインストーラはJREが強制的にインストールされるので注意が必要です。
+
+----
+{{ImageJのフッター}}
 
 ★★★responsive_ja★★★</pre>
 </div>
@@ -10710,7 +10636,7 @@ ImageJの2値化処理には、`Make Binary` と `Convert to Mask` がありま�
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20160607101906843" list="" modified="20190217024830438" tags="" title="ImageJ" type="text/vnd.tiddlywiki">
+<div created="20160607101906843" list="" modified="20190510141310966" tags="" title="ImageJ" type="text/vnd.tiddlywiki">
 <pre>[img[img/ImageJ_icon.png]]
 
 # [[ImageJについて]]
@@ -10730,6 +10656,7 @@ ImageJの2値化処理には、`Make Binary` と `Convert to Mask` がありま�
 #* [[jarファイルの作り方（例えばFiji用）]]
 #* [[画像データの変換例]]
 #* [[画像データの変換例2]]
+# [[ImageJをソースからビルドする方法]]
 # [[IJToolsUsingOpenCVプラグイン]]
 # [[スマホのカメラから画像を取得しよう]]
 # [[画像処理のあれこれ]]
@@ -10743,14 +10670,14 @@ ImageJの2値化処理には、`Make Binary` と `Convert to Mask` がありま�
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20160802114648553" modified="20180718105819216" tags="ImageJ" title="ImageJからOpenCVを利用しよう！" type="text/vnd.tiddlywiki">
+<div created="20160802114648553" modified="20190510142023003" tags="ImageJ" title="ImageJからOpenCVを利用しよう！" type="text/vnd.tiddlywiki">
 <pre>OpenCVの関数を利用するプラグインを作ってみます。関数としては、[[boundingRect()|https://docs.opencv.org/3.4.1/d3/dc0/group__imgproc__shape.html#gacb413ddce8e48ff3ca61ed7cf626a366]]です。
 
 基本は、[[NetBeansでプラグイン（Hello World）]]と変わりません。
 
 大きく異なるのは、「1-4. ライブラリの設定」において、
 
-* OpenCVをダウンロードし、`opencv-***.jar`と`openv_java***.dll`をプロジェクトにコピーすること
+* OpenCVをダウンロードし※1、`opencv-***.jar`と`openv_java***.dll`をプロジェクトにコピーすること
 * &quot;JAR/フォルダの追加&quot;で、`opencv-***.jar`を追加すること
 
 です。
@@ -10769,7 +10696,7 @@ ImageJの2値化処理には、`Make Binary` と `Convert to Mask` がありま�
 
 !!! __サンプル画像__
 
-* [[BoundingRect_Sample.bmp|https://waku-take-a.github.io/img/BoundingRect_Sample.bmp]]
+* [ext[BoundingRect_Sample.bmp|https://waku-take-a.github.io/img/BoundingRect_Sample.bmp]]
 
 !!! __xml編集__
 
@@ -10780,6 +10707,15 @@ ImageJの2値化処理には、`Make Binary` と `Convert to Mask` がありま�
             &lt;fileset dir=&quot;${build.classes.dir}&quot; includes=&quot;OCV_*.class&quot;/&gt;
         &lt;/move&gt;
 ```
+
+!!! __追記__
+
+OpenCVのホームページは、大きく変更することがあります。
+
+[ext[GitHubのOpenCVのページ|https://github.com/opencv/opencv]]のreleaseからダウンロードするのが分かりやすいかもしれません。
+
+※1&lt;br&gt;
+OpenCVのホームページより、[ext[GitHubのRelease|https://github.com/opencv/opencv/releases]]からの方が分かりやすいことに気づきました。
 
 ----
 {{ImageJのフッター}}
@@ -10817,10 +10753,10 @@ Javaによる機能拡張ができるので、自作ライブラリを作成し�
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20170227134132334" modified="20170325132640682" tags="footer" title="ImageJのフッター" type="text/vnd.tiddlywiki">
+<div created="20170227134132334" modified="20190510114700780" tags="footer" title="ImageJのフッター" type="text/vnd.tiddlywiki">
 <pre>&lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;ImageJ&quot;&gt;{{$:/core/images/up-arrow}}ImageJの記事Topへ&lt;/$link&gt;</pre>
 </div>
-<div created="20160530114516260" modified="20180503014339496" tags="ImageJ" title="ImageJの導入方法と使い方" type="text/vnd.tiddlywiki">
+<div created="20160530114516260" modified="20190510142613339" tags="ImageJ" title="ImageJの導入方法と使い方" type="text/vnd.tiddlywiki">
 <pre>!! &quot;ImageJ&quot;の使用方法について
 
 初心者にも分かりやすいサイトを探してみました。
@@ -10849,6 +10785,7 @@ Javaによる機能拡張ができるので、自作ライブラリを作成し�
 * [[古いバージョンのアーカイブ|https://imagej.nih.gov/ij/download/win32/]]
 ** 「Version 1.52a 23 April 2018」において、Windows 32bit版がなくなっています。
 ** 32bit版が欲しい場合は上のリンクから、`ij149-jre6-32.zip`などをダウンロードしましょう。
+** もっと新しいバージョンの32bit版が必要な場合は、[[ImageJをソースからビルドする方法]]を参考にして自作してみるのも良いかもしれません。
 
 ちなみに、&lt;br&gt;
 &quot;ImageJ&quot;のメニュー ⇒ Help ⇒ ImageJ Website&lt;br&gt;
@@ -10969,6 +10906,93 @@ public class ABCD implements ExtendedPlugInFilter
 {{ImageJのフッター}}
 
 ★★★responsive_ja★★★</pre>
+</div>
+<div created="20190508132603682" modified="20190511101100242" tags="ImageJ" title="ImageJをソースからビルドする方法" type="text/vnd.tiddlywiki">
+<pre>!! __必要なファイルの準備__
+
+(1) 2019年5月において、ImageJの64ビット版はJava SE Development Kit（JDK） 8u112を使っています。今回は同じバージョンの32bit版のJDKをダウンロードします。
+
+* [[NetBeansのインストールについて]]の「JDKのインストール」を参考にしてください。
+* 「jdk 8u112」でGoogle検索してください。
+* 「jdk-8u112-windows-i586.exe」をダウンロードしてください。
+
+(2) ImageJの[[ダウンロード|http://rsb.info.nih.gov/ij/download.html]]の「Source Code」の「zip archives」から「ij152o-src.zip」をダウンロードしてください。
+
+(3) [[こちら|http://rsb.info.nih.gov/ij/download/tools/ant/]]から「ant.zip」をダウンロード します。
+
+!! __JDKのインストールとファイルの配置__
+
+(1) 「jdk-8u112-windows-i586.exe」を実行します。JREはインストールしなくも良いです。&lt;br&gt;&lt;br&gt;
+(2) 「c:\tmp\ImageJ」フォルダを作成します。（今回の例ではこのフォルダでビルドを行います）&lt;br&gt;&lt;br&gt;
+(3) 「ij152o-src.zip」を展開し、「c:\tmp\ImageJ\source」フォルダにコピーします。&lt;br&gt;&lt;br&gt;
+(4) 「ant.zip」を展開し、「c:\tmp\ImageJ\ant」フォルダにコピーします。&lt;br&gt;&lt;br&gt;
+
+フォルダ構造&lt;br&gt;
+[img[img/build_source_with_ant.jpg]]
+
+!! __ファイルの編集とビルド__
+
+(1) 「c:\tmp\ImageJ\source」フォルダの「build.xml」の9行目を以下のように編集します。「fork=&quot;yes&quot;」にしないと、環境変数「JAVA_HOME」が有効にならないようです。
+
+```
+&lt;javac srcdir=&quot;./ij&quot; destdir=&quot;build&quot; optimize=&quot;on&quot; source=&quot;1.6&quot; target=&quot;1.6&quot; debug=&quot;on&quot; includeantruntime=&quot;false&quot; encoding=&quot;utf-8&quot;&gt;
+```
+
+{{$:/core/images/down-arrow}}
+
+```
+&lt;javac srcdir=&quot;./ij&quot; destdir=&quot;build&quot; optimize=&quot;on&quot; source=&quot;1.8&quot; target=&quot;1.8&quot; debug=&quot;on&quot; includeantruntime=&quot;false&quot; fork=&quot;yes&quot; encoding=&quot;utf-8&quot;&gt;
+```
+
+* 「c:\tmp\ImageJ\ant\bin」フォルダの「ant.bat」の3～4行目を編集します。「PROGRA~2」は「Program Files (x86)」の短い名前です。私の環境では「PROGRA~2」でしたが、各自、`dir c:\ /x`で確認すると良いと思います。
+
+```
+set ANT_HOME=C:\ImageJ\ant
+set JAVA_HOME=C:\ImageJ\jre
+```
+
+{{$:/core/images/down-arrow}}
+
+```
+set ANT_HOME=C:\tmp\ImageJ\ant
+set JAVA_HOME=C:\PROGRA~2\Java\jdk1.8.0_112
+```
+
+(2) コマンド プロンプトを起動、以下のようにコマンドを実行します。注意が表示されますが、ビルドは成功します。
+
+```
+&gt; cd C:\tmp\ImageJ\source
+
+&gt; C:\tmp\ImageJ\ant\bin\ant.bat
+Buildfile: build.xml
+
+compile:
+    [javac] Compiling 346 source files to C:\tmp\ImageJ\source\build
+    [javac] 注意:一部の入力ファイルは非推奨のAPIを使用またはオーバーライドしています。
+    [javac] 注意:詳細は、-Xlint:deprecationオプションを指定して再コンパイルしてください。
+    [javac] 注意:入力ファイルの操作のうち、未チェックまたは安全ではないものがあります。
+    [javac] 注意:詳細は、-Xlint:uncheckedオプションを指定して再コンパイルしてください。
+
+build:
+      [jar] Building jar: C:\tmp\ImageJ\source\ij.jar
+
+run:
+     [copy] Copying 1 file to C:\tmp\ImageJ
+
+BUILD SUCCESSFUL
+
+Total time: 12 seconds
+```
+
+[img[img/ij_152o_32bit.jpg]]
+
+ビルドは一応成功しましたが、全ての機能が問題なく機能するかは試してはいませんので注意してください。
+
+----
+{{ImageJのフッター}}
+
+★★★responsive_ja★★★
+</pre>
 </div>
 <div created="20160606033753913" modified="20190225125146627" title="index" type="text/vnd.tiddlywiki">
 <pre>&lt;div align=center style=&quot;width:300px;&quot;&gt;
@@ -12162,6 +12186,95 @@ Asciidoc形式のファイルは、Markdown形式と同様にGitHubで表示す�
 
 ★★★responsive_ja★★★</pre>
 </div>
+<div created="20190218132736098" modified="20190404132627798" tags="AsciiDoc" title="スタイルファイルについて" type="text/vnd.tiddlywiki">
+<pre>スタイルファイル( テーマファイル)は、フォント種・フォントサイズ・フォントタイプ・行間・ページのマージン・フッターやヘッダーの設定などを設定できます。ファイルはYAML形式です。
+
+!!スタイルファイルを読む際のポイント
+
+asciidoctorのスタイルファイルは、CSSなどの概念を取り入れています。CSSを知っている方には何となく馴染みのある記述になっています。
+
+基本的なasciidoctorのymlファイルの例の一部を以下にあげます。
+
+```
+page:
+  layout: portrait
+  margin: [0.75in, 1in, 0.75in, 1in]
+  size: Letter
+base:
+  font_color: #333333
+  font_family: Times-Roman
+  font_size: 12
+  line_height_length: 17
+  line_height: $base_line_height_length / $base_font_size
+```
+
+&quot;base&quot;の&quot;font-size（サイズ）&quot;と&quot;font-color（色）&quot;を設定したいとしましょう。
+
+```
+base_font_color: #333333
+base_font_size: 12
+```
+
+と書くことができます。この記述は以下のように階層的に書くことができます。上の例の書き方です。
+
+```
+base:
+  font_color: #333333
+  font_size: 12
+```
+
+さらに、以下のように書くこともできます。
+
+```
+base:
+  font:
+    color: #333333
+    size: 12
+```
+
+また、すでに設定された特性を使いたいときには、以下のように`$`をつけます。
+
+```
+heading:
+  align: left
+  font_family: $base_font_family
+```
+
+また、値が与えられていない時は、親の値が継承されます。
+
+これらの法則が分かっていれば、ymlファイルを読む手がかりになると思います。
+
+あとは、[[Asciidoctor PDF Theming Guide|https://github.com/asciidoctor/asciidoctor-pdf/blob/master/docs/theming-guide.adoc]]を見れば、記述方法が分かってくると思います。Chrome系のブラウザを利用している場合は、翻訳機能を使えば理解が進むと思います。
+
+!! サンプル
+
+[[こちら|https://github.com/WAKU-TAKE-A/asciidoctor_sample002]]にスタイルファイルと属性を使ったサンプルをおいておきます。
+
+!! フォントについて
+
+[[こちら|https://github.com/asciidoctor/asciidoctor-pdf/blob/master/docs/theming-guide.adoc#fonts]]を一読しておくことをお勧めします。
+
+フォントセットに文字が見当たらない時は、単に「not」グリフ（¬）に置き換えられることを覚えておくと、PDFの表示がおかしくなった時の原因追及の一助になるかもしれません。
+
+上のサンプルにおいて、
+
+```
+font:
+  catalog:
+    ・・・
+  fallbacks:
+    - GenShinGothic
+```
+
+の&quot;GenShinGothic&quot;を別のフォントにすると予期しない表示になる場合があります。&quot;GenYoMin&quot;にすると、チェックボックスが正常に表示されません。
+
+フォントの設定は簡単ではないことが分かります。
+
+----
+{{AsciiDocのフッター}}
+
+★★★responsive_ja★★★</pre>
+</div>
 <div created="20171216104252546" modified="20180501202941074" tags="IJToolsForLiveCamera" title="スマホのカメラから画像を取得しよう" type="text/vnd.tiddlywiki">
 <pre>スマートフォンのアプリ「[ext[IP Webcam|https://play.google.com/store/apps/details?id=com.pas.webcam&amp;hl=ja]]」は、ロシアのPavel Khlebovich氏の作った[ext[ウェブアプリケーション|https://ja.wikipedia.org/wiki/%E3%82%A6%E3%82%A7%E3%83%96%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3]]です。
 
@@ -12272,7 +12385,7 @@ Dialogの作成方法は、ImageJ API（Java）においても、同様なので
 
 [img[img/SubBack09.bmp]]</pre>
 </div>
-<div created="20160609044810784" modified="20190221130749962" tags="ImageJ" title="どんな場面で使うのか" type="text/vnd.tiddlywiki">
+<div created="20160609044810784" modified="20190510140453793" tags="ImageJ" title="どんな場面で使うのか" type="text/vnd.tiddlywiki">
 <pre>私がどんなところで&quot;ImageJ&quot;を使っているか、下にあげてみます。
 
 !画像のビュアー
@@ -12861,6 +12974,54 @@ image::lena.jpg[width=128]
 {{AsciiDocのフッター}}
 
 ★★★responsive_ja★★★</pre>
+</div>
+<div created="20190217133756339" modified="20190404132643638" tags="AsciiDoc" title="属性について" type="text/vnd.tiddlywiki">
+<pre>asciidoctorには、種々の属性（Attribute）があり、ユーザーが変更することができます。AsciiDoc形式のファイルの先頭で記述することが多いです。
+
+[[属性|https://takumon.github.io/asciidoc-syntax-quick-reference-japanese-translation/#_属性]]は以下のように記述します。
+
+```
+:属性名: 属性値
+```
+
+もしくは、以下のように値無しで記述する場合があります。「属性ON」、「値無し」の設定になります。
+
+```
+:属性名:
+```
+
+属性の例を以下にあげます。
+
+|!属性名|!内容|
+|:lang:|言語|
+|:doctype:|文書の種類（book、article）|
+|:author:|作者名|
+|:revdate:|作成日|
+|:revnumber:|バージョン番号|
+|:imagesdir:|画像を保存してあるディレクトリ|
+|:pdf-fontsdir:|フォントのあるディレクトリ&lt;br&gt;（フォントの参照が、設定されたディレクトリに&lt;br&gt;変更されるので注意が必要）|
+|:pdf-style:|スタイルファイルのパス（*.yml）|
+|:source-highlighter:|どのシンタックスハイライトを利用するか設定する。&lt;br&gt;（rouge、coderayなど）|
+|:icons:|脚注のアイコン表示をしたい場合は、fontと記述する。|
+|:toc:|目次の位置&lt;br&gt;（left、right、macro &lt;toc[]と記述された箇所&gt;）|
+|:toc-title:|目次のタイトル|
+|:toclevels:|目次に表示されるレベル&lt;br&gt;（3ならレベル3まで目次に表示する）|
+|:sectnums:|セクション番号付けはデフォルトではOFFです。&lt;br&gt;値無しで記述するとONになります。|
+|:sectnumlevels:|セクション番号を付けるレベル&lt;br&gt;（3ならレベル3までセクション番号をつける）|
+|:example-caption:|例の番号に付く表示|
+|:table-caption:|表の番号に付く表示|
+|:figure-caption:|図の番号に付く表示|
+|:title-logo-image:|指定した画像をロゴにする。|
+|:title-page-background-image:|指定した画像を表紙にする。|
+|:front-cover-image:|指定したPDFを表紙にする。|
+
+参考にしたHPは、[[Asciidoctor 文法クイックリファレンス(日本語訳)の属性|https://takumon.github.io/asciidoc-syntax-quick-reference-japanese-translation/#_属性]]や、[[Asciidoctor User ManualのAttribute|https://asciidoctor.org/docs/user-manual/#attributes]]です。
+
+----
+{{AsciiDocのフッター}}
+
+★★★responsive_ja★★★
+</pre>
 </div>
 <div created="20160606040621838" modified="20190225124901553" tags="はじめに" title="注意点！！" type="text/vnd.tiddlywiki">
 <pre>!! __プログラムのライセンスについて__

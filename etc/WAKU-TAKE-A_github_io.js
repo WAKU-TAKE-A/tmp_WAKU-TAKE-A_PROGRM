@@ -45,7 +45,7 @@ GrepReplace('<h2 class=\"tc-title\">ImageJ</h2>', '<h2 class=\"tc-title\">ImageJ
 WSHShell.Popup("ImageJ.html_2", 0, "WaitPopup", 0);
 
 // Programming.html
-GrepReplace('<title>Programming: WAKU-TAKE-A  PROGRAM</title>', '<title>Programming: WAKU-TAKE-A PROGRAM -- プログラミングの記事</title>', 'Programming.html', 'C:\\hp', 287548, 99);
+GrepReplace('<title>Programming: WAKU-TAKE-A  PROGRAM</title>', '<title>Programming: WAKU-TAKE-A PROGRAM -- プログラミングの記事（C++、C#）</title>', 'Programming.html', 'C:\\hp', 287548, 99);
 WSHShell.Popup("Programming.html_1", 0, "WaitPopup", 0);
 
 GrepReplace('<h2 class=\"tc-title\">Programming</h2>', '<h2 class=\"tc-title\">プログラミングの記事</h2>', 'Programming.html', 'C:\\hp', 287548, 99);
@@ -66,7 +66,7 @@ GrepReplace('<h2 class=\"tc-title\">R</h2>', '<h2 class=\"tc-title\">Rの記事<
 WSHShell.Popup("R.html_2", 0, "WaitPopup", 0);
 
 // AsciiDoc.html
-GrepReplace('<title>AsciiDoc: WAKU-TAKE-A  PROGRAM</title>', '<title>AsciiDoc: WAKU-TAKE-A PROGRAM -- AsciiDocの記事</title>', 'AsciiDoc.html', 'C:\\hp', 287548, 99);
+GrepReplace('<title>AsciiDoc: WAKU-TAKE-A  PROGRAM</title>', '<title>AsciiDoc: WAKU-TAKE-A PROGRAM -- AsciiDocの記事（asciidoctor、PDF出力）</title>', 'AsciiDoc.html', 'C:\\hp', 287548, 99);
 WSHShell.Popup("AsciiDoc.html_1", 0, "WaitPopup", 0);
 
 GrepReplace('<h2 class=\"tc-title\">AsciiDoc</h2>', '<h2 class=\"tc-title\">AsciiDocの記事</h2>', 'AsciiDoc.html', 'C:\\hp', 287548, 99);
