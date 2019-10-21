@@ -200,15 +200,9 @@ Error message and password prompt
 
 <li>（01）C#から、C++の関数の実行（概要）</li>
 
-<li>（01）PythonとMIL-Liteの連携（MILとは）</li>
-
 <li>（02）C#から、C++の関数の実行（簡単な例）</li>
 
-<li>（02）PythonとMIL-Liteの連携（MILの基礎）</li>
-
 <li>（03）C#から、C++の関数の実行（関数）</li>
-
-<li>（03）PythonとMIL-Liteの連携（MILの関数）</li>
 
 <li>（04）C#から、C++の関数の実行（クラス）</li>
 
@@ -224,11 +218,11 @@ Error message and password prompt
 
 <li>AsciiDoc</li>
 
-<li>asciidoctor-pdfによるPDF出力 その1</li>
+<li>asciidoctor-pdfによるPDF出力(フォント)</li>
 
-<li>asciidoctor-pdfによるPDF出力 その2</li>
+<li>asciidoctor-pdfによるPDF出力(導入)</li>
 
-<li>asciidoctor-pdfによるPDF出力 その3</li>
+<li>asciidoctor-pdfによるPDF出力(文字色)</li>
 
 <li>AsciiDocのフッター</li>
 
@@ -434,7 +428,7 @@ Error message and password prompt
 <div created="20170124144205780" modified="20170124144205780" title="$:/config/PageControlButtons/Visibility/$:/plugins/tiddlywiki/markdown/new-markdown-button">
 <pre>hide</pre>
 </div>
-<div created="20171218122312686" modified="20171218122312686" title="$:/config/RelinkOnRename">
+<div created="20171218122312686" modified="20191020145828069" title="$:/config/RelinkOnRename">
 <pre>yes</pre>
 </div>
 <div created="20160821083707739" modified="20160821083711674" title="$:/config/ViewToolbarButtons/Visibility/$:/core/ui/Buttons/more-tiddler-actions">
@@ -8966,16 +8960,16 @@ Error message and password prompt
 <div created="20160821083551013" modified="20170124144137187" title="$:/SiteTitle">
 <pre>WAKU-TAKE-A  PROGRAM</pre>
 </div>
-<div created="20171207110049644" modified="20190612142140692" title="$:/state/showeditpreview">
-<pre>yes</pre>
+<div created="20171207110049644" modified="20190623134338644" title="$:/state/showeditpreview">
+<pre>no</pre>
 </div>
 <div created="20190223105139296" modified="20190402134144272" title="$:/state/tab/moresidebar-401116514">
 <pre>$:/core/ui/MoreSideBar/Shadows</pre>
 </div>
-<div created="20171105023056264" modified="20190608014128449" title="$:/state/tab/sidebar--1835078512">
-<pre>$:/core/ui/SideBar/More</pre>
+<div created="20171105023056264" modified="20190623134247490" title="$:/state/tab/sidebar--1835078512">
+<pre>$:/core/ui/SideBar/Recent</pre>
 </div>
-<div list="index Programming （02）PythonとMIL-Liteの連携（MILの基礎）" title="$:/StoryList">
+<div list="index AsciiDoc" title="$:/StoryList">
 <pre></pre>
 </div>
 <div plugin-type="info" title="$:/temp/info-plugin" type="application/json">
@@ -9024,7 +9018,7 @@ Error message and password prompt
     }
 }</pre>
 </div>
-<div created="20180419121006002" modified="20190612121845292" title="$:/temp/search">
+<div created="20180419121006002" modified="20191020150442770" title="$:/temp/search">
 <pre></pre>
 </div>
 <div author="JeremyRuston" core-version="&gt;=5.0.0" dependents="$:/themes/tiddlywiki/vanilla" description="Emphasises individual tiddlers" name="Snow White" plugin-type="theme" title="$:/themes/tiddlywiki/snowwhite" type="application/json" version="5.1.14">
@@ -9231,38 +9225,6 @@ http://social.msdn.microsoft.com/Forums/ja/vcgeneralja/thread/26516067-fb42-4939
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20190612120039892" modified="20190612143142838" tags="Python&amp;MIL" title="（01）PythonとMIL-Liteの連携（MILとは）" type="text/vnd.tiddlywiki">
-<pre>!! MILについて
-
-[[WikipediaのMatrox Imaging Libraryより|https://ja.wikipedia.org/wiki/Matrox_Imaging_Library]]
-
-&gt; Matrox Imaging Library（マトロックスイメージングライブラリ）は、カナダMatrox社のImaging部門が開発した総合画像処理ライブラリ。
-&gt; 産業用として必要な画像処理機能をほぼ全て備えており、医療・薬品・半導体・自動車・印刷など多岐にわたる分野で使用されている。
-&gt; ・・・
-&gt; 日本国内ではディストリビューターとして[[キヤノンITソリューションズ株式会社|http://im.canon-its.jp/]]が販売・サポートを行っている。
-キヤノンITソリューションズをディストリビューターとする購入の場合、日本語のヘルプマニュアルの提供や日本語での技術サポートが受けられます。
-
-MILは高価です。ここでは、Matrox社の画像ボードから画像取得する機能に限定したMIL-Liteを利用します。
-
-Python上でMatrox-Liteを使ってカメラから画像を取得し、OpenCVで表示することを目指します。
-
-!! MILとMIL-Lite
-
-MIL-Liteでは次のことを行えます。
-
-* 画像のキャプチャ、表示および保存の機能。
-* Matroxのハードウエアラインナップに対して共通なAPI（C言語）
-* 「Matrox Intellicam」と呼ばれる画像キャプチャとフレームグラバーの構成ユーティリティ&lt;br&gt;（これが無いと話になりません）
-
-無料ではありませんが、ライセンスは厳しくありません。（画像ボード自体が認証のためのデバイスになっていますから）詳しい話は営業の方に聞てください。
-
-MILでは、広範囲の画像処理および総合的な解析機能が含まれています。詳しいことは[[こちら|https://www.canon-its.co.jp/products/mil/]]で確認してください。高価なので私は使ったことはありません。
-
-----
-{{プログラミングのフッター}}
-
-★★★responsive_ja★★★</pre>
-</div>
 <div created="20170114023645045" modified="20171105022724553" tags="ClrWrapper" title="（02）C#から、C++の関数の実行（簡単な例）" type="text/vnd.tiddlywiki">
 <pre>Visual Studio Community 2015を使います。Visual Studio C++ 2015 を使えるようにしてください（※1）。
 
@@ -9407,50 +9369,6 @@ Visual C++ 2015 Tools for Windows Desktopをインストール&lt;br&gt;
 [img[img/install_cpp.png]]&lt;br&gt;
 と表示される場合は、Visual C++がインストールされていません。&lt;br&gt;
 インストールを実行してください。&lt;br&gt;
-
-----
-{{プログラミングのフッター}}
-
-★★★responsive_ja★★★</pre>
-</div>
-<div created="20190612140418038" modified="20190612143137262" tags="Python&amp;MIL" title="（02）PythonとMIL-Liteの連携（MILの基礎）" type="text/vnd.tiddlywiki">
-<pre>MILプログラミングの手順の概要は次の通りです。
-
-# MILオブジェクトの割り当て
-# 画像取得～画像処理
-# MILオブジェクトの解放
-
-!! MILオブジェクトの割り当て
-
-!!! 主なMILオブジェクト
-
-[img[img/MIL_OBJ001.png]]
-
-* ''Application''
-** 1つのアプリケーションに一つ用意します。
-** MIL.MappAlloc関数で、割り当てます。
-* ''System''
-** 使用するボードごとに1つ用意します。
-** MIL.MsysAlloc関数で、割り当てます。
-* ''Digitizer''
-** カメラを制御します。
-** 接続するカメラ台数分用意します。
-** MIL.~MdigAlloc関数で、割り当てます。
-* ''ImageBuffer''
-** 画像データを保管します。
-** いくつ作成しても構いません。
-** 割り当てるための関数は複数あります。
-*** MbufAllocColor関数（カラーデータバッファ）
-*** MbufAlloc1d関数（1次元データバッファ）
-*** MbufAlloc2d関数（2次元データバッファ）
-* ''Display''
-** ユーザー定義ウィンドウ（ウィンドウ ハンドル）、例えばC#で言うパネルやピクチャーボックスなどに、画像を表示するためのオブジェクトです。
-** ユーザー定義ウィンドウ（ウィンドウ ハンドル）に対して1つ用意します。
-** MIL.MdispAlloc関数で、割り当てます。
-
-!!! 割り当て時の注意
-
-割り当て順は、Application→ System→ Digitizer→ ~ImageBuffer→ Display。解放順は、割り当て順の逆。
 
 ----
 {{プログラミングのフッター}}
@@ -9657,42 +9575,6 @@ namespace test02
 ｘ64を選択した場合には、「..\x64\Debug（とRelease）」にします。&lt;br&gt;
 ※&lt;br&gt;
 C++自作関数内でブレークポイントを設定したい時は、test02プロジェクトのプロバティ → デバッグ →　ネイティブ コードのデバッグを有効にするにチェックを入れてください（無料でこれができるなんて感動ものです）
-
-----
-{{プログラミングのフッター}}
-
-★★★responsive_ja★★★</pre>
-</div>
-<div created="20190612142039195" modified="20190612143213715" tags="Python&amp;MIL" title="（03）PythonとMIL-Liteの連携（MILの関数）" type="text/vnd.tiddlywiki">
-<pre>MILのすべての関数はグループ分けされています。
-各関数には、そのモジュールおよび機能を基にして名前が付けられています。
-
-例：
-
-[img[img/MIL_About_FunctionName001.png]]
-
-!!! 主なオペレーション
-
-以下は主なオペレーションです。
-
-* M...Alloc()
-** 指定MILオブジェクトなどを割り当てます。使い終わったら、M...Free()を用いて解放します。 
-* M...Free()
-** 割り当てられたMILオブジェクトを解放します。 
-* M...Control()
-** 指定されたMILオブジェクトの設定を行います。
-* M...Inquire()
-** 指定された設定値を取得します。
-* M...Save()
-** 指定されたMILオブジェクトをファイルに保存します。 
-
-!!! 対話型の機能
-
-関数によっては、実行時に結果を対話的に表示することができるダイアログボックスを表示させます。引数にM_INTERACTIVEを指定することで表示することができます。
-
-!!! デフォルトの使用
-
-MilConfigのデフォルトで設定されている内容を簡単に利用できます。引数にM_DEFAULTを指定することでデフォルト設定で実行することができます。
 
 ----
 {{プログラミングのフッター}}
@@ -10188,7 +10070,7 @@ Array.show(”abc”, b); // 表示用ウィンドウを、新規に作成し表
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20190217012803344" modified="20190404132611266" tags="" title="AsciiDoc" type="text/vnd.tiddlywiki">
+<div created="20190217012803344" modified="20191021004504291" tags="" title="AsciiDoc" type="text/vnd.tiddlywiki">
 <pre>AsciiDocは、[[BBコード|https://ja.wikipedia.org/wiki/BB%E3%82%B3%E3%83%BC%E3%83%89]]、[[Markdown|https://ja.wikipedia.org/wiki/Markdown]]、[[reStructuredText|https://ja.wikipedia.org/wiki/ReStructuredText]]などの[[軽量マークアップ言語|https://ja.wikipedia.org/wiki/%E8%BB%BD%E9%87%8F%E3%83%9E%E3%83%BC%E3%82%AF%E3%82%A2%E3%83%83%E3%83%97%E8%A8%80%E8%AA%9E]]のひとつです。
 
 人が読みやすい形式なので、テキストエディタなどで文書を作成することができます。
@@ -10200,23 +10082,160 @@ Array.show(”abc”, b); // 表示用ウィンドウを、新規に作成し表
 ここでは、インストール方法やその他Tipsを書いていこうと思います。ちなみにOSはWindows10です。
 
 # [[Visual Studio CodeによるAsciiDocの編集]]
-# [[asciidoctor-pdfによるPDF出力 その1]]
-# [[asciidoctor-pdfによるPDF出力 その2]]
-# [[asciidoctor-pdfによるPDF出力 その3]]
+# [[asciidoctor-pdfによるPDF出力(導入)]]
+# [[asciidoctor-pdfによるPDF出力(文字色)]]
+# [[asciidoctor-pdfによるPDF出力(フォント)]]
 # [[Visual Studio CodeからPDFを出力する]]
 # [[属性について]]
 # [[スタイルファイルについて]]
-# [[図や表の自動連続採番について]]
-# [[シンタックスハイライトについて]]
-# CSVから表を作成する（予定）
-# 表紙のカスタマイズ（予定）
+# [[図や表の自動連続採番について|https://waku-take-a.github.io/AsciiDoc_Sample_003.html]]
+# [[Rougeによるシンタックスハイライト|https://waku-take-a.github.io/AsciiDoc_Sample_004.html]]
+# [[CSVから表を作成する|https://waku-take-a.github.io/AsciiDoc_Sample_005.html]]
+# [[表紙の作り方|https://waku-take-a.github.io/AsciiDoc_Sample_006.html]]
 
 ----
 &lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20190217031313697" modified="20190612114652884" tags="AsciiDoc" title="asciidoctor-pdfによるPDF出力 その1" type="text/vnd.tiddlywiki">
+<div created="20190217052353338" modified="20191020145829231" tags="AsciiDoc" title="asciidoctor-pdfによるPDF出力(フォント)" type="text/vnd.tiddlywiki">
+<pre>PDFの出力において、フォントを変えたくなることがあります。現在、&quot;asciidoctor-pdf&quot;が対応しているフォントは、TrueTypeフォント（ttfファイル）のみです。
+
+ここでは、フリーで手に入る以下のフォントについて簡単に説明します
+
+* 源真ゴシック
+** フリーのフォントである「源ノ角ゴシック」を、TrueType形式に変換した派生フォントです。
+** [[こちら|http://jikasei.me/font/genshin/]]からダウンロードします。
+** 下の方から、7-zipもしくはzip形式でダウンロードし展開します。
+* 源様明朝
+** フリーのフォントである「源ノ明朝」を、TrueType形式に変換した派生フォントです。
+** [[こちら|https://github.com/ButTaiwan/genyo-font]]からダウンロードします。
+** 右上の「Clone or download」ボタンから、「Download ZIP」をクリックしてください。
+*M+ FONTS
+** 森下浩司さんによってデザインされたゴシック体の日本語フォントです。
+** フリーソフトウェアであり、さらに利用・改変・再配布についてほぼ制限の無いライセンスが適用されていて、派生フォントが多数配布されています。
+** [[こちら|https://mplus-fonts.osdn.jp/about.html]]のDOWNLOADの&quot;mplus-TESTFLIGHT-*.tar.xz&quot;をダウンロードしてください。
+* Ricty Diminished
+** プログラミング用フォントです。等幅フォントで、かな漢字の斜体が使用可能です！
+** Rictyというフォントの姉妹フォントで、IPA ゴシックのグリフを含まないため、使用可能な漢字グリフの数が少ない代わり、SIL Open Font License の下で配布が可能です。
+** [[こちら|https://github.com/mzyy94/RictyDiminished-for-Powerline]]のReleasesからZipファイルをダウンロードします。
+
+「源ノ角ゴシック」と「源ノ明朝」は、AdobeがGoogleと共同で開発した美しく汎用性に優れたオープンソースなフォントです。非常に有用なフォントですが、公式で提供されているのはOpenTypeフォーマットのみです。
+
+!! フォントのコピー
+
+上記ダウンロードしたファイルを展開し、以下のファイルを&lt;br&gt;&quot;C:\Ruby※-x64\lib\ruby\gems\※\gems\asciidoctor-pdf-※.alpha.※\data\fonts&quot; フォルダ&lt;br&gt;にコピーしましょう。
+
+* GenShinGothic-※.ttf
+* GenYoMinJP-※.ttf
+* mplus-1※.ttf
+*RictyDiminished-※.ttf
+
+!! スタイルファイルの設定
+
+asciidoctor-pdfでは、スタイルファイル(ymlファイル)を利用することで、体裁を変更することができます。
+
+デフォルトの設定ファイル ”default-theme.yml&quot;をコピーして編集して使います。ちなみに、&quot;default-theme.yml&quot;は、&lt;br&gt;&quot;C:\Ruby※-x64\lib\ruby\gems\※\gems\asciidoctor-pdf-※.alpha.※\data\themes&quot; フォルダ&lt;br&gt;にあります。
+
+ここでは「源様明朝」がインストールされているとします。 ”default-theme.yml&quot;を以下のように編集し、 ”my-theme.yml&quot;作成します。
+
+17行目あたり。
+
+```
+    M+ 1p Fallback:
+      normal: mplus1p-regular-fallback.ttf
+      bold: mplus1p-regular-fallback.ttf
+      italic: mplus1p-regular-fallback.ttf
+      bold_italic: mplus1p-regular-fallback.ttf
+  fallbacks:
+    - M+ 1p Fallback
+```
+
+{{$:/core/images/down-arrow}}
+
+```
+    M+ 1p Fallback:
+      normal: mplus1p-regular-fallback.ttf
+      bold: mplus1p-regular-fallback.ttf
+      italic: mplus1p-regular-fallback.ttf
+      bold_italic: mplus1p-regular-fallback.ttf
+    # Uncomment only installed fonts.
+     GenYoMin:
+       normal: GenYoMinJP-Regular.ttf
+       bold: GenYoMinJP-Bold.ttf
+       italic: GenYoMinJP-Regular.ttf
+       bold_italic: GenYoMinJP-Bold.ttf
+    # GenShinGothic:
+    #   normal: GenShinGothic-Normal.ttf
+    #   bold: GenShinGothic-Bold.ttf
+    #   italic: GenShinGothic-Normal.ttf
+    #   bold_italic: GenShinGothic-Bold.ttf
+    # GenShinGothicP:
+    #   normal: GenShinGothic-P-Normal.ttf
+    #   bold: GenShinGothic-P-Bold.ttf
+    #   italic: GenShinGothic-P-Normal.ttf
+    #   bold_italic: GenShinGothic-P-Bold.ttf
+    # Mplus:
+    #   normal: mplus-1p-light.ttf
+    #   bold: mplus-1p-bold.ttf
+    #   italic: mplus-1p-light.ttf
+    #   bold_italic: mplus-1p-bold.ttf
+    # RictyDiminished:
+    #   normal: RictyDiminished-Regular.ttf
+    #   bold: RictyDiminished-Bold.ttf
+    #   italic: RictyDiminished-Oblique.ttf
+    #   bold_italic: RictyDiminished-BoldOblique.ttf
+fallbacks:
+    - M+ 1p Fallback
+    # - GenShinGothic
+```
+
+41行目あたり。
+
+```
+font_family: Noto Serif
+```
+
+{{$:/core/images/down-arrow}}
+
+```
+font_family: GenYoMin
+```
+
+75行目あたり。&lt;br&gt;
+176行目あたり。&lt;br&gt;
+（baseと同じフォントにします）
+
+```
+font_family: M+ 1mn
+```
+
+{{$:/core/images/down-arrow}}
+
+```
+font_family: $base_font_family
+```
+
+”my-theme.yml&quot;は、今回のサンプルではAsciiDocファイルと同じフォルダに設置します。AsciiDocファイル先頭で以下のように記述します。
+
+```
+:pdf-style: my-theme.yml
+```
+
+!! 出力結果の例
+
+[img[img/asciidoctor_004.jpg]]
+
+[img[img/asciidoctor_005.jpg]]
+
+[[こちら|https://github.com/WAKU-TAKE-A/asciidoctor_sample001]]にサンプルをおいておきます。&quot;font_family&quot;を変更して見え方が変わるのを確認してみると良いと思います。
+
+----
+{{AsciiDocのフッター}}
+
+★★★responsive_ja★★★</pre>
+</div>
+<div created="20190217031313697" modified="20191020145611823" tags="AsciiDoc" title="asciidoctor-pdfによるPDF出力(導入)" type="text/vnd.tiddlywiki">
 <pre>AsciiDoc形式の文書ファイルは、Rubyのasciidoctorというライブラリーを利用してHTMLに変換することができます。
 
 &gt; Asciidoctorは 高速な テキストプロセッサで AsciiDoc をHTML 5, DocBook 5や他のフォーマットに変換するツールチェインを配布しています. AsciidoctorはRubyで書かれており, RubyGemとしてパッケージされ, RubyGems.org で配布されています. gemはいくつかのLinuxディストリビューション, Fedora, Debian, Ubuntuにも含まれています. Asciidoctorはオープンソース hosted on GitHub で the MIT licenceのもとに配布されます.
@@ -10338,10 +10357,10 @@ asciidoctor: WARNING: gem '★★★' is not installed. This gem is recommended 
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20190217113711132" modified="20190612114734187" tags="AsciiDoc" title="asciidoctor-pdfによるPDF出力 その2" type="text/vnd.tiddlywiki">
-<pre>[[asciidoctor-pdfによるPDF出力 その1]]でPDF出力ができるようになりましたが、実は文字色設定しても反映されません。
+<div created="20190217113711132" modified="20191021000420777" tags="AsciiDoc" title="asciidoctor-pdfによるPDF出力(文字色)" type="text/vnd.tiddlywiki">
+<pre>「[[asciidoctor-pdfによるPDF出力(導入)]]」でPDF出力ができるようになりましたが、実は文字色設定しても反映されません。
 
-本記事は、[[asciidoctor-pdf で文字色が変わらない|https://blog.siwa32.com/asciidoctor_pdf_color/]] を参考に、対策してみます。
+本記事は、「[[asciidoctor-pdf で文字色が変わらない|https://blog.siwa32.com/asciidoctor_pdf_color/]] 」を参考に、対策してみます。
 
 ```
 [red]#赤色の文字# と [big red yellow-background]*はっきりとした赤色の文字* + 
@@ -10434,115 +10453,6 @@ asciidoctor: WARNING: gem '★★★' is not installed. This gem is recommended 
 [img[img/asciidoctor_009.jpg]]
 
 文字色は正常に出力されました。（あとは上線ですが、修正方法が見当たりません。。。。）
-
-----
-{{AsciiDocのフッター}}
-
-★★★responsive_ja★★★</pre>
-</div>
-<div created="20190217052353338" modified="20190402135102435" tags="AsciiDoc" title="asciidoctor-pdfによるPDF出力 その3" type="text/vnd.tiddlywiki">
-<pre>PDFの出力において、フォントを変えたくなることがあります。現在、&quot;asciidoctor-pdf&quot;が対応しているフォントは、TrueTypeフォント（ttfファイル）のみです。
-
-ここでは、源真ゴシックと源様明朝を試してみます。
-
-* 源真ゴシック
-** フリーのフォントである「源ノ角ゴシック」を、TrueType形式に変換した派生フォントです。
-** [[こちら|http://jikasei.me/font/genshin/]]からダウンロードします。
-** 下の方から、7-zipもしくはzip形式でダウンロードし展開します。
-* 源様明朝
-** フリーのフォントである「源ノ明朝」を、TrueType形式に変換した派生フォントです。
-** [[こちら|https://github.com/ButTaiwan/genyo-font]]からダウンロードします。
-** 右上の「Clone or download」ボタンから、「Download ZIP」をクリックしてください。
-
-「源ノ角ゴシック」と「源ノ明朝」は、AdobeがGoogleと共同で開発した美しく汎用性に優れたオープンソースなフォントです。非常に有用なフォントですが、公式で提供されているのはOpenTypeフォーマットのみです。
-
-!! フォントのコピー
-
-上記ダウンロードしたファイルを展開し、以下のファイルを&lt;br&gt;&quot;C:\Ruby※-x64\lib\ruby\gems\※\gems\asciidoctor-pdf-※.alpha.※\data\fonts&quot; フォルダ&lt;br&gt;にコピーしましょう。
-
-* GenShinGothic-※.ttf
-* GenYoMinJP-※.ttf
-
-!! スタイルファイルの設定
-
-asciidoctor-pdfでは、スタイルファイル(ymlファイル)を利用することで、体裁を変更することができます。
-
-デフォルトの設定ファイル ”default-theme.yml&quot;をコピーして編集して使います。ちなみに、&quot;default-theme.yml&quot;は、&lt;br&gt;&quot;C:\Ruby※-x64\lib\ruby\gems\※\gems\asciidoctor-pdf-※.alpha.※\data\themes&quot; フォルダ&lt;br&gt;にあります。
-
-ここでは、 ”default-theme.yml&quot;を以下のように編集し、 ”my-theme.yml&quot;作成します。
-
-17行目あたり。
-
-```
-    M+ 1p Fallback:
-      normal: mplus1p-regular-fallback.ttf
-      bold: mplus1p-regular-fallback.ttf
-      italic: mplus1p-regular-fallback.ttf
-      bold_italic: mplus1p-regular-fallback.ttf
-  fallbacks:
-    - M+ 1p Fallback
-```
-
-{{$:/core/images/down-arrow}}
-
-```
-    M+ 1p Fallback:
-      normal: mplus1p-regular-fallback.ttf
-      bold: mplus1p-regular-fallback.ttf
-      italic: mplus1p-regular-fallback.ttf
-      bold_italic: mplus1p-regular-fallback.ttf
-    GenYoMin:
-      normal: GenYoMinJP-Regular.ttf
-      bold: GenYoMinJP-Bold.ttf
-      italic: GenYoMinJP-Regular.ttf
-      bold_italic: GenYoMinJP-Bold.ttf
-    GenShinGothic:
-      normal: GenShinGothic-Normal.ttf
-      bold: GenShinGothic-Bold.ttf
-      italic: GenShinGothic-Normal.ttf
-      bold_italic: GenShinGothic-Bold.ttf
-    GenShinGothicP:
-      normal: GenShinGothic-P-Normal.ttf
-      bold: GenShinGothic-P-Bold.ttf
-      italic: GenShinGothic-P-Normal.ttf
-      bold_italic: GenShinGothic-P-Bold.ttf
-  fallbacks:
-    - GenShinGothic
-```
-41行目あたり。
-
-```
-font_family: Noto Serif
-```
-
-{{$:/core/images/down-arrow}}
-
-```
-font_family: GenYoMin
-```
-
-”my-theme.yml&quot;は、今回のサンプルではAsciiDocファイルと同じフォルダに設置します。AsciiDocファイル先頭で以下のように記述します。
-
-```
-:pdf-style: my-theme.yml
-```
-
-!! 出力結果
-
-[img[img/asciidoctor_004.jpg]]
-
-[img[img/asciidoctor_005.jpg]]
-
-[[こちら|https://github.com/WAKU-TAKE-A/asciidoctor_sample001]]にサンプルをおいておきます。
-
-!! 注意点
-
-```
-  fallbacks:
-    - GenShinGothic
-```
-
-の部分を、&quot;M+ 1p Fallback&quot;にすると私の環境では、インライン画像の表示がおかしくなりました。原因は不明ですが、フォントの設定はデリケートなようです。
 
 ----
 {{AsciiDocのフッター}}
@@ -11824,20 +11734,13 @@ macro &quot;Pixel Inspector Built-in Tool&quot; {}
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20161228155726526" modified="20190612143300215" title="Programming" type="text/vnd.tiddlywiki">
+<div created="20161228155726526" modified="20190623134339682" title="Programming" type="text/vnd.tiddlywiki">
 <pre>ここでは、プログラミングに関する記事をとりとめなく書いていこうと思います。
 
 !! __C#__
 !!! C#から、C++/CLIを利用してC++の関数を実行します。
 &lt;div class=&quot;tc-table-of-contents&quot;&gt;
 &lt;&lt;toc &quot;ClrWrapper&quot;&gt;&gt;
-&lt;/div&gt;
-&lt;br&gt;
-
-!! __PythonとMIL__
-!!! PythonからMIL-Liteを使ってカメラから画像を取得します。
-&lt;div class=&quot;tc-table-of-contents&quot;&gt;
-&lt;&lt;toc &quot;Python&amp;MIL&quot;&gt;&gt;
 &lt;/div&gt;
 &lt;br&gt;
 
@@ -11982,29 +11885,29 @@ http://tiddlywiki.com/#WikiText
 <div background-color="#EDB431" caption="プログラミングの記事" color="#fff" created="20161228155343578" image="programming.gif" link="Programming" modified="20170709012145718" tags="TopThumbnail" title="TopThumbnail_5_Prog">
 <pre></pre>
 </div>
-<div created="20190224115755128" modified="20190402135245336" tags="AsciiDoc" title="Visual Studio CodeからPDFを出力する" type="text/vnd.tiddlywiki">
-<pre>[[asciidoctor-pdfによるPDF出力 その1]]では、DOSコマンドでPDF出力する方法を書きましたが、Visual Studio Codeで編集して、DOSプロンプトを起動して、、、なんて手順は面倒くさいので少し工夫してみました。
+<div created="20190224115755128" modified="20191021002650214" tags="AsciiDoc" title="Visual Studio CodeからPDFを出力する" type="text/vnd.tiddlywiki">
+<pre>「[[asciidoctor-pdfによるPDF出力(導入)]]」では、DOSコマンドでPDF出力する方法を書きましたが、Visual Studio Codeで編集して、DOSプロンプトを起動して、、、なんて手順は面倒くさいので少し工夫してみました。
 
 !! Visual Studio Code上でAsciiDoc形式ファイルをPDF出力する手順
 
 まず、以下のような`convert_pdf.bat`というファイルを、編集しているAsciiDoc形式ファイルと同じフォルダに作成します。
 
 ```
-set fname_adc=&quot;【編集しているAsciiDocのファイル名】.adoc&quot;
-set fname_pdf=&quot;【出力するPDF名】.pdf&quot;
+set fname=【拡張子を除いたファイル名】
+set fname_adc=&quot;%fname%.adoc&quot;
+set fname_pdf=&quot;%fname%.pdf&quot;
 
-if exist %fname_pdf% (rm %fname_pdf%)
+if exist %fname_pdf% (del %fname_pdf%)
 asciidoctor-pdf -r asciidoctor-pdf-cjk %fname_adc%
-pause
 ```
 
-`if exist ・・・`は、`【出力するPDF名】.pdf`が存在する場合に削除を実行します。
+`if exist ・・・`は、既に出力された古いPDFが存在する場合に削除を実行します。
 
-そして、`asciidoctor-pdf ・・・`で、PDF出力します。
+そして、`asciidoctor-pdf ・・・`で、新しいPDFを出力します。
 
 [img[img/asciidoctor_010.jpg]]
 
-次に、`convert_pdf.bat`を右クリックし、`Open in Command Prompt`を実行します。
+次に、`convert_pdf.bat`を右クリックし、`ターミナルを開く`を実行します。
 
 [img[img/asciidoctor_011.jpg]]
 
@@ -12018,12 +11921,18 @@ PowerShellの場合：
 
 繰り返し実行したい場合は、↑キーを押して[Return]です。一応、Visual Studio Code上でAsciiDocの編集から出力までを行うことができます。
 
+ちなみに、以下のようにすればHTMLファイルを出力できます。
+
+```
+asciidoctor %fname_adc%
+```
+
 ----
 {{AsciiDocのフッター}}
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20190217022002855" modified="20190401133436164" tags="AsciiDoc" title="Visual Studio CodeによるAsciiDocの編集" type="text/vnd.tiddlywiki">
+<div created="20190217022002855" modified="20191021000248370" tags="AsciiDoc" title="Visual Studio CodeによるAsciiDocの編集" type="text/vnd.tiddlywiki">
 <pre>AsciiDocの可読性が良いとは言っても、Windowsのメモ帳を使って編集するのは厳しいです。プレビューなどの機能が欲しいところです。
 
 インターネットで調べると、&quot;Atom&quot;や&quot;Visual Studio Code&quot;などで編集することが多いようです。私は&quot;Visual Studio Code&quot;を使っていこうと思います。
@@ -12036,7 +11945,7 @@ PowerShellの場合：
 
 [img[img/vscode_asciidoc_002.jpg]]
 
-ここでは、AsciiDocの記法の詳しい話はしません。[[Asciidoctor 文法クイックリファレンス(日本語訳)|https://takumon.github.io/asciidoc-syntax-quick-reference-japanese-translation/]]を参考にしてください。
+ここでは、AsciiDocの記法の詳しい話はしません。「[[Asciidoctor 文法クイックリファレンス(日本語訳)|https://takumon.github.io/asciidoc-syntax-quick-reference-japanese-translation/]]」を参考にしてください。
 
 最終的に、&quot;Visual Studio Code&quot;上でPDFを出力する予定なので、出来上がったPDFも表示できるようにすると便利かもしれません。私は、tomoki1207氏の作成した&quot;vscode-pdf&quot;をインストールしました。
 
@@ -12255,7 +12164,7 @@ Asciidoc形式のファイルは、Markdown形式と同様にGitHubで表示す�
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20190218132736098" modified="20190404132627798" tags="AsciiDoc" title="スタイルファイルについて" type="text/vnd.tiddlywiki">
+<div created="20190218132736098" modified="20191021000219206" tags="AsciiDoc" title="スタイルファイルについて" type="text/vnd.tiddlywiki">
 <pre>スタイルファイル( テーマファイル)は、フォント種・フォントサイズ・フォントタイプ・行間・ページのマージン・フッターやヘッダーの設定などを設定できます。ファイルはYAML形式です。
 
 !!スタイルファイルを読む際のポイント
@@ -12313,11 +12222,15 @@ heading:
 
 これらの法則が分かっていれば、ymlファイルを読む手がかりになると思います。
 
-あとは、[[Asciidoctor PDF Theming Guide|https://github.com/asciidoctor/asciidoctor-pdf/blob/master/docs/theming-guide.adoc]]を見れば、記述方法が分かってくると思います。Chrome系のブラウザを利用している場合は、翻訳機能を使えば理解が進むと思います。
+あとは、「[[Asciidoctor PDF Theming Guide|https://github.com/asciidoctor/asciidoctor-pdf/blob/master/docs/theming-guide.adoc]]」を見れば、記述方法が分かってくると思います。Chrome系のブラウザを利用している場合は、翻訳機能を使えば理解が進むと思います。
 
 !! サンプル
 
 [[こちら|https://github.com/WAKU-TAKE-A/asciidoctor_sample002]]にスタイルファイルと属性を使ったサンプルをおいておきます。
+
+サンプルは、「[[Visual Studio CodeからPDFを出力する]]」の方法で比較的簡単にPDFにすることができます。
+
+「源真ゴシック」がインストールされていることを前提としたサンプルですので注意してください。「源真ゴシック」のインストールについては、「[[asciidoctor-pdfによるPDF出力(フォント)]]」を参考にしてください。
 
 !! フォントについて
 
@@ -12335,7 +12248,7 @@ font:
     - GenShinGothic
 ```
 
-の&quot;GenShinGothic&quot;を別のフォントにすると予期しない表示になる場合があります。&quot;GenYoMin&quot;にすると、チェックボックスが正常に表示されません。
+の&quot;GenShinGothic&quot;を別のフォントにすると予期しない表示になる場合があります。例えば、&quot;GenYoMin&quot;にするとチェックボックスが正常に表示されません。
 
 フォントの設定は簡単ではないことが分かります。
 
@@ -13044,7 +12957,7 @@ image::lena.jpg[width=128]
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20190217133756339" modified="20190404132643638" tags="AsciiDoc" title="属性について" type="text/vnd.tiddlywiki">
+<div created="20190217133756339" modified="20191021000527384" tags="AsciiDoc" title="属性について" type="text/vnd.tiddlywiki">
 <pre>asciidoctorには、種々の属性（Attribute）があり、ユーザーが変更することができます。AsciiDoc形式のファイルの先頭で記述することが多いです。
 
 [[属性|https://takumon.github.io/asciidoc-syntax-quick-reference-japanese-translation/#_属性]]は以下のように記述します。
@@ -13084,7 +12997,7 @@ image::lena.jpg[width=128]
 |:title-page-background-image:|指定した画像を表紙にする。|
 |:front-cover-image:|指定したPDFを表紙にする。|
 
-参考にしたHPは、[[Asciidoctor 文法クイックリファレンス(日本語訳)の属性|https://takumon.github.io/asciidoc-syntax-quick-reference-japanese-translation/#_属性]]や、[[Asciidoctor User ManualのAttribute|https://asciidoctor.org/docs/user-manual/#attributes]]です。
+参考にしたHPは、「[[Asciidoctor 文法クイックリファレンス(日本語訳)の属性|https://takumon.github.io/asciidoc-syntax-quick-reference-japanese-translation/#_属性]]」や、「[[Asciidoctor User ManualのAttribute|https://asciidoctor.org/docs/user-manual/#attributes]]」です。
 
 ----
 {{AsciiDocのフッター}}

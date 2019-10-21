@@ -72,6 +72,10 @@ WSHShell.Popup("AsciiDoc.html_1", 0, "WaitPopup", 0);
 GrepReplace('<h2 class=\"tc-title\">AsciiDoc</h2>', '<h2 class=\"tc-title\">AsciiDocの記事</h2>', 'AsciiDoc.html', 'C:\\hp', 287548, 99);
 WSHShell.Popup("AsciiDoc.html_2", 0, "WaitPopup", 0);
 
+GrepReplace('AsciiDoc_Sample終わり', '<div class=\"paragraph\"><p><a href=\"https://waku-take-a.github.io/index.html\">Homeへ</a><br><a href=\"https://waku-take-a.github.io/AsciiDoc.html\">AsciiDocの記事Topへ</a><br>本ページはAsciiDocで作成しました。<br>★★★responsive_ja★★★</p>', '*.html', 'C:\\hp', 287548, 99);
+WSHShell.Popup("AsciiDoc.html_3", 0, "WaitPopup", 0);
+
+
 // Adsense
 GrepReplace('★★★responsive_ja★★★', '<script async src=\"//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js\"></script><!-- responsive_ja --><ins class=\"adsbygoogle\"     style=\"display:block\"     data-ad-client=\"ca-pub-6163695023100481\"     data-ad-slot=\"5149997050\"     data-ad-format=\"horizontal\"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script>', '*.html', 'C:\\hp', 287548, 99);
 WSHShell.Popup("responsive_ja", 0, "WaitPopup", 0);
