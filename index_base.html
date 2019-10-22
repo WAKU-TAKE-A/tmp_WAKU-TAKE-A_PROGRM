@@ -8969,7 +8969,7 @@ Error message and password prompt
 <div created="20171105023056264" modified="20190623134247490" title="$:/state/tab/sidebar--1835078512">
 <pre>$:/core/ui/SideBar/Recent</pre>
 </div>
-<div list="index AsciiDoc" title="$:/StoryList">
+<div list="index AsciiDoc [[Visual Studio CodeからPDFを出力する]]" title="$:/StoryList">
 <pre></pre>
 </div>
 <div plugin-type="info" title="$:/temp/info-plugin" type="application/json">
@@ -10070,12 +10070,12 @@ Array.show(”abc”, b); // 表示用ウィンドウを、新規に作成し表
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20190217012803344" modified="20191021065139981" tags="" title="AsciiDoc" type="text/vnd.tiddlywiki">
+<div created="20190217012803344" modified="20191021081839372" tags="" title="AsciiDoc" type="text/vnd.tiddlywiki">
 <pre>AsciiDocは、[[BBコード|https://ja.wikipedia.org/wiki/BB%E3%82%B3%E3%83%BC%E3%83%89]]、[[Markdown|https://ja.wikipedia.org/wiki/Markdown]]、[[reStructuredText|https://ja.wikipedia.org/wiki/ReStructuredText]]などの[[軽量マークアップ言語|https://ja.wikipedia.org/wiki/%E8%BB%BD%E9%87%8F%E3%83%9E%E3%83%BC%E3%82%AF%E3%82%A2%E3%83%83%E3%83%97%E8%A8%80%E8%AA%9E]]のひとつです。
 
 人が読みやすい形式なので、テキストエディタなどで文書を作成することができます。
 
-一般的な知名度はMarkdownほどではありません。しかし、Markdownと同様にGithubでの表示に標準で対応しています。こちらに[[例|https://github.com/WAKU-TAKE-A/asciidoctor_sample001/blob/master/Sample001.adoc]]があります。右上の&quot;Raw&quot;ボタンを押すと、AsciiDocの記述が表示されます。
+一般的な知名度はMarkdownほどではありません。しかし、Markdownと同様にGithubでの表示に標準で対応しています。こちらに[[例|https://github.com/WAKU-TAKE-A/asciidoctor_sample001/blob/master/AsciiDoc_Sample_001.adoc]]があります。右上の&quot;Raw&quot;ボタンを押すと、AsciiDocの記述が表示されます。
 
 オライリーメディアから出版される書籍及び電子書籍の中にはAsciiDocで組版されたものもあるくらい本格的な出力が可能です。Markdownで出力するhtmlやpdfでは物足りないが、TeX は難しくて無理・Wordは嫌いという人には良い選択かもしれません。
 
@@ -10099,7 +10099,7 @@ Array.show(”abc”, b); // 表示用ウィンドウを、新規に作成し表
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20190217052353338" modified="20191020145829231" tags="AsciiDoc" title="asciidoctor-pdfによるPDF出力(フォント)" type="text/vnd.tiddlywiki">
+<div created="20190217052353338" modified="20191022230142040" tags="AsciiDoc" title="asciidoctor-pdfによるPDF出力(フォント)" type="text/vnd.tiddlywiki">
 <pre>PDFの出力において、フォントを変えたくなることがあります。現在、&quot;asciidoctor-pdf&quot;が対応しているフォントは、TrueTypeフォント（ttfファイル）のみです。
 
 ここでは、フリーで手に入る以下のフォントについて簡単に説明します
@@ -10108,6 +10108,10 @@ Array.show(”abc”, b); // 表示用ウィンドウを、新規に作成し表
 ** フリーのフォントである「源ノ角ゴシック」を、TrueType形式に変換した派生フォントです。
 ** [[こちら|http://jikasei.me/font/genshin/]]からダウンロードします。
 ** 下の方から、7-zipもしくはzip形式でダウンロードし展開します。
+* 懐源ゴシック
+** フリーのフォントである「源ノ角ゴシック」を、TrueType形式に変換した派生フォントです。
+** [[こちら|https://github.com/chloerei/asciidoctor-pdf-cjk-kai_gen_gothic]]のリリースにフォントが置いてありました。
+** かな漢字の斜体が使用可能です。
 * 源様明朝
 ** フリーのフォントである「源ノ明朝」を、TrueType形式に変換した派生フォントです。
 ** [[こちら|https://github.com/ButTaiwan/genyo-font]]からダウンロードします。
@@ -10117,7 +10121,7 @@ Array.show(”abc”, b); // 表示用ウィンドウを、新規に作成し表
 ** フリーソフトウェアであり、さらに利用・改変・再配布についてほぼ制限の無いライセンスが適用されていて、派生フォントが多数配布されています。
 ** [[こちら|https://mplus-fonts.osdn.jp/about.html]]のDOWNLOADの&quot;mplus-TESTFLIGHT-*.tar.xz&quot;をダウンロードしてください。
 * Ricty Diminished
-** プログラミング用フォントです。等幅フォントで、かな漢字の斜体が使用可能です！
+** プログラミング用フォントです。等幅フォントで、かな漢字の斜体が使用可能です。
 ** Rictyというフォントの姉妹フォントで、IPA ゴシックのグリフを含まないため、使用可能な漢字グリフの数が少ない代わり、SIL Open Font License の下で配布が可能です。
 ** [[こちら|https://github.com/mzyy94/RictyDiminished-for-Powerline]]のReleasesからZipファイルをダウンロードします。
 
@@ -10128,9 +10132,10 @@ Array.show(”abc”, b); // 表示用ウィンドウを、新規に作成し表
 上記ダウンロードしたファイルを展開し、以下のファイルを&lt;br&gt;&quot;C:\Ruby※-x64\lib\ruby\gems\※\gems\asciidoctor-pdf-※.alpha.※\data\fonts&quot; フォルダ&lt;br&gt;にコピーしましょう。
 
 * GenShinGothic-※.ttf
+* KaiGenGothicJP-※.ttf
 * GenYoMinJP-※.ttf
 * mplus-1※.ttf
-*RictyDiminished-※.ttf
+* RictyDiminished-※.ttf
 
 !! スタイルファイルの設定
 
@@ -10160,35 +10165,40 @@ asciidoctor-pdfでは、スタイルファイル(ymlファイル)を利用する
       bold: mplus1p-regular-fallback.ttf
       italic: mplus1p-regular-fallback.ttf
       bold_italic: mplus1p-regular-fallback.ttf
-    # Uncomment only installed fonts.
+    #Uncomment only installed fonts.
      GenYoMin:
        normal: GenYoMinJP-Regular.ttf
        bold: GenYoMinJP-Bold.ttf
        italic: GenYoMinJP-Regular.ttf
        bold_italic: GenYoMinJP-Bold.ttf
-    # GenShinGothic:
-    #   normal: GenShinGothic-Normal.ttf
-    #   bold: GenShinGothic-Bold.ttf
-    #   italic: GenShinGothic-Normal.ttf
-    #   bold_italic: GenShinGothic-Bold.ttf
-    # GenShinGothicP:
-    #   normal: GenShinGothic-P-Normal.ttf
-    #   bold: GenShinGothic-P-Bold.ttf
-    #   italic: GenShinGothic-P-Normal.ttf
-    #   bold_italic: GenShinGothic-P-Bold.ttf
-    # Mplus:
-    #   normal: mplus-1p-light.ttf
-    #   bold: mplus-1p-bold.ttf
-    #   italic: mplus-1p-light.ttf
-    #   bold_italic: mplus-1p-bold.ttf
-    # RictyDiminished:
-    #   normal: RictyDiminished-Regular.ttf
-    #   bold: RictyDiminished-Bold.ttf
-    #   italic: RictyDiminished-Oblique.ttf
-    #   bold_italic: RictyDiminished-BoldOblique.ttf
+    #GenShinGothic:
+    #  normal: GenShinGothic-Normal.ttf
+    #  bold: GenShinGothic-Bold.ttf
+    #  italic: GenShinGothic-Normal.ttf
+    #  bold_italic: GenShinGothic-Bold.ttf
+    #GenShinGothicP:
+    #  normal: GenShinGothic-P-Normal.ttf
+    #  bold: GenShinGothic-P-Bold.ttf
+    #  italic: GenShinGothic-P-Normal.ttf
+    #  bold_italic: GenShinGothic-P-Bold.ttf
+    #Mplus:
+    #  normal: mplus-1p-light.ttf
+    #  bold: mplus-1p-bold.ttf
+    #  italic: mplus-1p-light.ttf
+    #  bold_italic: mplus-1p-bold.ttf
+    #RictyDiminished:
+    #  normal: RictyDiminished-Regular.ttf
+    #  bold: RictyDiminished-Bold.ttf
+    #  italic: RictyDiminished-Oblique.ttf
+    #  bold_italic: RictyDiminished-BoldOblique.ttf
+    #KaiGenGothic:
+    #  normal: KaiGenGothicJP-Regular.ttf
+    #  bold: KaiGenGothicJP-Bold.ttf
+    #  italic: KaiGenGothicJP-Bold-Italic.ttf
+    #  bold_italic: RictyDiminished-BoldOblique.ttf
 fallbacks:
     - M+ 1p Fallback
-    # - GenShinGothic
+    #- GenShinGothic
 ```
 
 41行目あたり。
@@ -10236,7 +10246,7 @@ font_family: $base_font_family
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20190217031313697" modified="20191020145611823" tags="AsciiDoc" title="asciidoctor-pdfによるPDF出力(導入)" type="text/vnd.tiddlywiki">
+<div created="20190217031313697" modified="20191022230627828" tags="AsciiDoc" title="asciidoctor-pdfによるPDF出力(導入)" type="text/vnd.tiddlywiki">
 <pre>AsciiDoc形式の文書ファイルは、Rubyのasciidoctorというライブラリーを利用してHTMLに変換することができます。
 
 &gt; Asciidoctorは 高速な テキストプロセッサで AsciiDoc をHTML 5, DocBook 5や他のフォーマットに変換するツールチェインを配布しています. AsciidoctorはRubyで書かれており, RubyGemとしてパッケージされ, RubyGems.org で配布されています. gemはいくつかのLinuxディストリビューション, Fedora, Debian, Ubuntuにも含まれています. Asciidoctorはオープンソース hosted on GitHub で the MIT licenceのもとに配布されます.
@@ -10248,7 +10258,7 @@ asciidoctor-pdfの導入方法を以下に説明します。
 
 !! Rubyとライブラリのインストール
 
-ここでは、Windows10 64bit のOSで説明します。
+ここでは、Windows10 64bit のOSで説明します。Rubyをインストールしますが、Ruby自体を使うことはあまりありませんので、初心者でも大丈夫です。
 
 [[ここ|https://rubyinstaller.org/downloads/]]からインストーラをダウンロードします。ここでは最新の&quot;Ruby+Devkit 2.6.1-1 (x64)&quot;をダウンロードし、インストールしました。
 
@@ -10344,6 +10354,8 @@ puts &quot;Hello, World!&quot;
 [img[img/asciidoctor_002.jpg]]
 
 [img[img/asciidoctor_003.jpg]]
+
+今回は、コマンドを多用しましたが、「[[Visual Studio CodeからPDFを出力する]]」のような工夫で、ほとんどRubyを意識せずに使うことができるようになります。
 
 !! 注意点
 
@@ -11886,8 +11898,10 @@ http://tiddlywiki.com/#WikiText
 <div background-color="#EDB431" caption="プログラミングの記事" color="#fff" created="20161228155343578" image="programming.gif" link="Programming" modified="20170709012145718" tags="TopThumbnail" title="TopThumbnail_5_Prog">
 <pre></pre>
 </div>
-<div created="20190224115755128" modified="20191021002650214" tags="AsciiDoc" title="Visual Studio CodeからPDFを出力する" type="text/vnd.tiddlywiki">
-<pre>「[[asciidoctor-pdfによるPDF出力(導入)]]」では、DOSコマンドでPDF出力する方法を書きましたが、Visual Studio Codeで編集して、DOSプロンプトを起動して、、、なんて手順は面倒くさいので少し工夫してみました。
+<div created="20190224115755128" modified="20191022232954667" tags="AsciiDoc" title="Visual Studio CodeからPDFを出力する" type="text/vnd.tiddlywiki">
+<pre>「[[asciidoctor-pdfによるPDF出力(導入)]]」は済ませておいてください。
+
+上のページでは、DOSコマンドでPDF出力する方法を書きましたが、エディター（Visual Studio Codeなど）で編集して、DOSプロンプトを起動して、、、なんて手順は面倒くさいので少し工夫してみました。
 
 !! Visual Studio Code上でAsciiDoc形式ファイルをPDF出力する手順
 
@@ -11920,9 +11934,11 @@ PowerShellの場合：
 ./convert_pdf.bat
 ```
 
-繰り返し実行したい場合は、↑キーを押して[Return]です。一応、Visual Studio Code上でAsciiDocの編集から出力までを行うことができます。
+`con`までタイプして、[TAB]を押せば候補が表示されます。繰り返し実行したい場合は、↑キーを押して[Return]です。
 
-ちなみに、以下のようにすればHTMLファイルを出力できます。
+これで、一応、Visual Studio Code上でAsciiDocの編集から出力までを行うことができます。
+
+ちなみに、BATファイル内で以下を実行すればHTMLファイルを出力できます。
 
 ```
 asciidoctor %fname_adc%
