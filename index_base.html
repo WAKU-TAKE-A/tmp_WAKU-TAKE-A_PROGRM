@@ -8969,7 +8969,7 @@ Error message and password prompt
 <div created="20171105023056264" modified="20190623134247490" title="$:/state/tab/sidebar--1835078512">
 <pre>$:/core/ui/SideBar/Recent</pre>
 </div>
-<div list="index AsciiDoc [[Visual Studio CodeからPDFを出力する]]" title="$:/StoryList">
+<div list="index AsciiDoc asciidoctor-pdfによるPDF出力(フォント)" title="$:/StoryList">
 <pre></pre>
 </div>
 <div plugin-type="info" title="$:/temp/info-plugin" type="application/json">
@@ -10070,7 +10070,7 @@ Array.show(”abc”, b); // 表示用ウィンドウを、新規に作成し表
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20190217012803344" modified="20191021081839372" tags="" title="AsciiDoc" type="text/vnd.tiddlywiki">
+<div created="20190217012803344" modified="20191025013843911" tags="" title="AsciiDoc" type="text/vnd.tiddlywiki">
 <pre>AsciiDocは、[[BBコード|https://ja.wikipedia.org/wiki/BB%E3%82%B3%E3%83%BC%E3%83%89]]、[[Markdown|https://ja.wikipedia.org/wiki/Markdown]]、[[reStructuredText|https://ja.wikipedia.org/wiki/ReStructuredText]]などの[[軽量マークアップ言語|https://ja.wikipedia.org/wiki/%E8%BB%BD%E9%87%8F%E3%83%9E%E3%83%BC%E3%82%AF%E3%82%A2%E3%83%83%E3%83%97%E8%A8%80%E8%AA%9E]]のひとつです。
 
 人が読みやすい形式なので、テキストエディタなどで文書を作成することができます。
@@ -10099,147 +10099,147 @@ Array.show(”abc”, b); // 表示用ウィンドウを、新規に作成し表
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20190217052353338" modified="20191022230142040" tags="AsciiDoc" title="asciidoctor-pdfによるPDF出力(フォント)" type="text/vnd.tiddlywiki">
-<pre>PDFの出力において、フォントを変えたくなることがあります。現在、&quot;asciidoctor-pdf&quot;が対応しているフォントは、TrueTypeフォント（ttfファイル）のみです。
+<div created="20190217052353338" modified="20191025032316213" tags="AsciiDoc" title="asciidoctor-pdfによるPDF出力(フォント)" type="text/vnd.tiddlywiki">
+<pre>PDFの出力において、フォントを変えたくなることがあります。現在、「asciidoctor-pdf」が対応しているフォントは、TrueTypeフォント（ttfファイル）のみです。
 
 ここでは、フリーで手に入る以下のフォントについて簡単に説明します
 
-* 源真ゴシック
-** フリーのフォントである「源ノ角ゴシック」を、TrueType形式に変換した派生フォントです。
-** [[こちら|http://jikasei.me/font/genshin/]]からダウンロードします。
-** 下の方から、7-zipもしくはzip形式でダウンロードし展開します。
 * 懐源ゴシック
 ** フリーのフォントである「源ノ角ゴシック」を、TrueType形式に変換した派生フォントです。
-** [[こちら|https://github.com/chloerei/asciidoctor-pdf-cjk-kai_gen_gothic]]のリリースにフォントが置いてありました。
+** asciicoctor-pdf用に作成されたようです。
+** インストーラを利用できます。[[こちら|https://github.com/chloerei/asciidoctor-pdf-cjk-kai_gen_gothic]]の「Installation」を順番に行ってください。ただし、この方式でインストールし利用する場合は、asciidoctor-pdfの引数もそれに合わせて変更する必要があります。「Usage」を読んでください。
+** [[releases|https://github.com/chloerei/asciidoctor-pdf-cjk-kai_gen_gothic/releases]]からttfファイルを直接ダウンロードすることも可能です。
 ** かな漢字の斜体が使用可能です。
+* 源真ゴシック
+** フリーのフォントである「源ノ角ゴシック」を、TrueType形式に変換した派生フォントです。
+** [[こちら|http://jikasei.me/font/genshin/#_8]]からダウンロードします。7-zipもしくはzip形式でダウンロードし展開します。
 * 源様明朝
 ** フリーのフォントである「源ノ明朝」を、TrueType形式に変換した派生フォントです。
-** [[こちら|https://github.com/ButTaiwan/genyo-font]]からダウンロードします。
-** 右上の「Clone or download」ボタンから、「Download ZIP」をクリックしてください。
+** [[こちら|https://github.com/ButTaiwan/genyo-font]]の右上の「Clone or download」ボタンから、「Download ZIP」をクリックしてダウンロードしてください。
 *M+ FONTS
 ** 森下浩司さんによってデザインされたゴシック体の日本語フォントです。
 ** フリーソフトウェアであり、さらに利用・改変・再配布についてほぼ制限の無いライセンスが適用されていて、派生フォントが多数配布されています。
-** [[こちら|https://mplus-fonts.osdn.jp/about.html]]のDOWNLOADの&quot;mplus-TESTFLIGHT-*.tar.xz&quot;をダウンロードしてください。
+** [[こちら|https://mplus-fonts.osdn.jp/about.html#download-1]]から公式配布サイトに行き、「mplus-TESTFLIGHT-*.tar.xz」をダウンロードしてください。
 * Ricty Diminished
 ** プログラミング用フォントです。等幅フォントで、かな漢字の斜体が使用可能です。
 ** Rictyというフォントの姉妹フォントで、IPA ゴシックのグリフを含まないため、使用可能な漢字グリフの数が少ない代わり、SIL Open Font License の下で配布が可能です。
-** [[こちら|https://github.com/mzyy94/RictyDiminished-for-Powerline]]のReleasesからZipファイルをダウンロードします。
+** [[こちら|https://github.com/mzyy94/RictyDiminished-for-Powerline]]の右上の「Clone or download」ボタンから、「Download ZIP」をクリックしてダウンロードしてください。
 
 「源ノ角ゴシック」と「源ノ明朝」は、AdobeがGoogleと共同で開発した美しく汎用性に優れたオープンソースなフォントです。非常に有用なフォントですが、公式で提供されているのはOpenTypeフォーマットのみです。
 
-!! フォントのコピー
+以下に、「懐源ゴシックのインストーラの実行手順」、「スタイルファイルの設定方法」などを簡単に説明します。
 
-上記ダウンロードしたファイルを展開し、以下のファイルを&lt;br&gt;&quot;C:\Ruby※-x64\lib\ruby\gems\※\gems\asciidoctor-pdf-※.alpha.※\data\fonts&quot; フォルダ&lt;br&gt;にコピーしましょう。
+!! __懐源ゴシックのインストーラの実行手順__
 
-* GenShinGothic-※.ttf
-* KaiGenGothicJP-※.ttf
-* GenYoMinJP-※.ttf
-* mplus-1※.ttf
-* RictyDiminished-※.ttf
-
-!! スタイルファイルの設定
-
-asciidoctor-pdfでは、スタイルファイル(ymlファイル)を利用することで、体裁を変更することができます。
-
-デフォルトの設定ファイル ”default-theme.yml&quot;をコピーして編集して使います。ちなみに、&quot;default-theme.yml&quot;は、&lt;br&gt;&quot;C:\Ruby※-x64\lib\ruby\gems\※\gems\asciidoctor-pdf-※.alpha.※\data\themes&quot; フォルダ&lt;br&gt;にあります。
-
-ここでは「源様明朝」がインストールされているとします。 ”default-theme.yml&quot;を以下のように編集し、 ”my-theme.yml&quot;作成します。
-
-17行目あたり。
+「C:\Users\[ユーザー名]」の`Gemfile`に以下を追記します。
 
 ```
-    M+ 1p Fallback:
-      normal: mplus1p-regular-fallback.ttf
-      bold: mplus1p-regular-fallback.ttf
-      italic: mplus1p-regular-fallback.ttf
-      bold_italic: mplus1p-regular-fallback.ttf
+gem 'asciidoctor-pdf-cjk-kai_gen_gothic', '~&gt; 0.1.1'
+```
+
+DOSプロンプトで以下を実行します。Rubyがインストールされていれば実行できると思います。
+
+```
+bundle install
+```
+
+最後にDOSプロンプトで以下を実行します。
+
+```
+asciidoctor-pdf-cjk-kai_gen_gothic-install
+```
+
+!! __スタイルファイルの設定__
+
+asciidoctor-pdfでは、スタイルファイル(ymlファイル)でフォントの設定などを行います。デフォルトの設定ファイル 「default-theme.yml」をコピーして編集して使います。
+
+Rubyは「\lib\ruby\gems\[バージョン番号]\gems\」にモジュールがインストールされます。「default-theme.yml」は、「asciidoctor-pdf」モジュールのフォルダ下の「\data\themes」にあります。
+
+ここでは「懐源ゴシック」がインストールされているとします。 「default-theme.yml」を以下のように編集し、 「my-theme.yml」作成します。
+
+「font:」セクションを編集します。
+
+元、
+
+```
+font:
+  catalog:
+    # Noto Serif supports Latin, Latin-1 Supplement, Latin Extended-A, Greek, Cyrillic, Vietnamese &amp; an assortment of symbols
+    Noto Serif:
+      normal: notoserif-regular-subset.ttf
+      bold: notoserif-bold-subset.ttf
+      italic: notoserif-italic-subset.ttf
+      bold_italic: notoserif-bold_italic-subset.ttf
+    # M+ 1mn supports ASCII and the circled numbers used for conums
+    M+ 1mn:
+      normal: mplus1mn-regular-subset.ttf
+      bold: mplus1mn-bold-subset.ttf
+      italic: mplus1mn-italic-subset.ttf
+      bold_italic: mplus1mn-bold_italic-subset.ttf
+```
+
+{{$:/core/images/down-arrow}}
+
+編集後、
+
+```
+font:
+  catalog:
+    KaiGen Gothic JP:
+      normal: KaiGenGothicJP-Regular.ttf
+      bold: KaiGenGothicJP-Bold.ttf
+      italic: KaiGenGothicJP-Regular-Italic.ttf
+      bold_italic: KaiGenGothicJP-Bold-Italic.ttf
+    Roboto Mono:
+      normal: RobotoMono-Regular.ttf
+      bold: RobotoMono-Bold.ttf
+      italic: RobotoMono-Italic.ttf
+      bold_italic: RobotoMono-BoldItalic.ttf
   fallbacks:
-    - M+ 1p Fallback
+    - KaiGen Gothic JP
 ```
 
-{{$:/core/images/down-arrow}}
+あとは、「Noto Serif」 {{$:/core/images/right-arrow}} 「KaiGen Gothic JP」、「M+ 1mn」 {{$:/core/images/right-arrow}} 「Roboto Mono」に変更してください。
 
-```
-    M+ 1p Fallback:
-      normal: mplus1p-regular-fallback.ttf
-      bold: mplus1p-regular-fallback.ttf
-      italic: mplus1p-regular-fallback.ttf
-      bold_italic: mplus1p-regular-fallback.ttf
-    #Uncomment only installed fonts.
-     GenYoMin:
-       normal: GenYoMinJP-Regular.ttf
-       bold: GenYoMinJP-Bold.ttf
-       italic: GenYoMinJP-Regular.ttf
-       bold_italic: GenYoMinJP-Bold.ttf
-    #GenShinGothic:
-    #  normal: GenShinGothic-Normal.ttf
-    #  bold: GenShinGothic-Bold.ttf
-    #  italic: GenShinGothic-Normal.ttf
-    #  bold_italic: GenShinGothic-Bold.ttf
-    #GenShinGothicP:
-    #  normal: GenShinGothic-P-Normal.ttf
-    #  bold: GenShinGothic-P-Bold.ttf
-    #  italic: GenShinGothic-P-Normal.ttf
-    #  bold_italic: GenShinGothic-P-Bold.ttf
-    #Mplus:
-    #  normal: mplus-1p-light.ttf
-    #  bold: mplus-1p-bold.ttf
-    #  italic: mplus-1p-light.ttf
-    #  bold_italic: mplus-1p-bold.ttf
-    #RictyDiminished:
-    #  normal: RictyDiminished-Regular.ttf
-    #  bold: RictyDiminished-Bold.ttf
-    #  italic: RictyDiminished-Oblique.ttf
-    #  bold_italic: RictyDiminished-BoldOblique.ttf
-    #KaiGenGothic:
-    #  normal: KaiGenGothicJP-Regular.ttf
-    #  bold: KaiGenGothicJP-Bold.ttf
-    #  italic: KaiGenGothicJP-Bold-Italic.ttf
-    #  bold_italic: RictyDiminished-BoldOblique.ttf
-fallbacks:
-    - M+ 1p Fallback
-    #- GenShinGothic
-```
-
-41行目あたり。
-
-```
-font_family: Noto Serif
-```
-
-{{$:/core/images/down-arrow}}
-
-```
-font_family: GenYoMin
-```
-
-75行目あたり。&lt;br&gt;
-176行目あたり。&lt;br&gt;
-（baseと同じフォントにします）
-
-```
-font_family: M+ 1mn
-```
-
-{{$:/core/images/down-arrow}}
-
-```
-font_family: $base_font_family
-```
-
-”my-theme.yml&quot;は、今回のサンプルではAsciiDocファイルと同じフォルダに設置します。AsciiDocファイル先頭で以下のように記述します。
+「my-theme.yml」は、今回の例ではAsciiDocファイルと同じフォルダに設置します。AsciiDocファイルの先頭で以下のように記述します。
 
 ```
 :pdf-style: my-theme.yml
 ```
 
-!! 出力結果の例
+!! __出力結果の例__
 
-[img[img/asciidoctor_004.jpg]]
+[img[img/asciidoctor_012.jpg]]
 
-[img[img/asciidoctor_005.jpg]]
+[[こちら|https://github.com/WAKU-TAKE-A/asciidoctor_sample001]]にサンプルをおいておきます。
 
-[[こちら|https://github.com/WAKU-TAKE-A/asciidoctor_sample001]]にサンプルをおいておきます。&quot;font_family&quot;を変更して見え方が変わるのを確認してみると良いと思います。
+!! __ttfファイルのインストールについて__
+
+上記の方法は、「懐源ゴシック」をインストーラでインストールしている場合の一例です。フォントのコピーなどもなく簡単です。しかし、他のフォントで出力したい場合もあります。
+
+悩みましたが、フォントを管理するフォルダを作成し、そのフォルダにttfファイルを入れていくのはどうでしょう。
+
+（当初、「asciidoctor-pdf」モジュールのフォルダにコピーする方法を書いていましたが、これでは、「asciidoctor-pdf」のバージョンが変わると再度コピーする必要がありました。）
+
+フォントを管理するフォルダを「c:\Fonts」とします。「c:\Fonts」に利用するttfファイルをコピーします。
+
+* 懐源ゴシック：「KaiGenGothicJP-*.ttf」
+* 源真ゴシック：「GenShinGothic-*.ttf」、「GenShinGothic-P-*.ttf」
+* 源様明朝：「GenYoMinJP-*.ttf」
+* M+ FONTS：「mplus-1*.ttf」
+* Ricty Diminished：「RictyDiminished-*.ttf」
+
+AsciiDocファイルの属性で以下のように設定すれば参照することが可能になります。
+
+```
+:pdf-fontsdir: c:/Fonts
+```
+
+ただし、指定したフォルダのみの参照になります。
+
+つまり、「asciidoctor-pdf」モジュールのフォルダ下の「data\fonts」に、標準でインストールされているフォントがあります。「asciidoctor-pdf-1.5.0.beta.6」においては、「mplus1mn-*.ttf」と「notoserif-*.ttf」です。この2種類のフォントもコピーしないと使うことができません。
+
+注意してください。
 
 ----
 {{AsciiDocのフッター}}
@@ -10979,7 +10979,7 @@ Total time: 12 seconds
 ★★★responsive_ja★★★
 </pre>
 </div>
-<div created="20160606033753913" modified="20190225125146627" title="index" type="text/vnd.tiddlywiki">
+<div created="20160606033753913" modified="20191025032428634" title="index" type="text/vnd.tiddlywiki">
 <pre>&lt;div align=center style=&quot;width:300px;&quot;&gt;
 &lt;&lt;list-thumbnails filter:&quot;[tag[TopThumbnail]]&quot; width:&quot;285&quot; height:&quot;75&quot;&gt;&gt;
 &lt;/div&gt;
@@ -11898,7 +11898,7 @@ http://tiddlywiki.com/#WikiText
 <div background-color="#EDB431" caption="プログラミングの記事" color="#fff" created="20161228155343578" image="programming.gif" link="Programming" modified="20170709012145718" tags="TopThumbnail" title="TopThumbnail_5_Prog">
 <pre></pre>
 </div>
-<div created="20190224115755128" modified="20191022232954667" tags="AsciiDoc" title="Visual Studio CodeからPDFを出力する" type="text/vnd.tiddlywiki">
+<div created="20190224115755128" modified="20191022234141741" tags="AsciiDoc" title="Visual Studio CodeからPDFを出力する" type="text/vnd.tiddlywiki">
 <pre>「[[asciidoctor-pdfによるPDF出力(導入)]]」は済ませておいてください。
 
 上のページでは、DOSコマンドでPDF出力する方法を書きましたが、エディター（Visual Studio Codeなど）で編集して、DOSプロンプトを起動して、、、なんて手順は面倒くさいので少し工夫してみました。
@@ -11922,7 +11922,7 @@ asciidoctor-pdf -r asciidoctor-pdf-cjk %fname_adc%
 
 [img[img/asciidoctor_010.jpg]]
 
-次に、`convert_pdf.bat`を右クリックし、`ターミナルを開く`を実行します。
+次に、任意のファイルを右クリックし、`ターミナルを開く`を実行します。
 
 [img[img/asciidoctor_011.jpg]]
 
