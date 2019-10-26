@@ -220,6 +220,8 @@ Error message and password prompt
 
 <li>asciidoctor-pdfによるPDF出力(フォント)</li>
 
+<li>asciidoctor-pdfによるPDF出力(より簡易な導入手順)</li>
+
 <li>asciidoctor-pdfによるPDF出力(導入)</li>
 
 <li>asciidoctor-pdfによるPDF出力(文字色)</li>
@@ -428,7 +430,7 @@ Error message and password prompt
 <div created="20170124144205780" modified="20170124144205780" title="$:/config/PageControlButtons/Visibility/$:/plugins/tiddlywiki/markdown/new-markdown-button">
 <pre>hide</pre>
 </div>
-<div created="20171218122312686" modified="20191020145828069" title="$:/config/RelinkOnRename">
+<div created="20171218122312686" modified="20191025055356951" title="$:/config/RelinkOnRename">
 <pre>yes</pre>
 </div>
 <div created="20160821083707739" modified="20160821083711674" title="$:/config/ViewToolbarButtons/Visibility/$:/core/ui/Buttons/more-tiddler-actions">
@@ -8969,7 +8971,7 @@ Error message and password prompt
 <div created="20171105023056264" modified="20190623134247490" title="$:/state/tab/sidebar--1835078512">
 <pre>$:/core/ui/SideBar/Recent</pre>
 </div>
-<div list="index AsciiDoc asciidoctor-pdfによるPDF出力(フォント)" title="$:/StoryList">
+<div list="index AsciiDoc asciidoctor-pdfによるPDF出力(より簡易な導入手順)" title="$:/StoryList">
 <pre></pre>
 </div>
 <div plugin-type="info" title="$:/temp/info-plugin" type="application/json">
@@ -10070,7 +10072,7 @@ Array.show(”abc”, b); // 表示用ウィンドウを、新規に作成し表
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20190217012803344" modified="20191025013843911" tags="" title="AsciiDoc" type="text/vnd.tiddlywiki">
+<div created="20190217012803344" modified="20191025055624399" tags="" title="AsciiDoc" type="text/vnd.tiddlywiki">
 <pre>AsciiDocは、[[BBコード|https://ja.wikipedia.org/wiki/BB%E3%82%B3%E3%83%BC%E3%83%89]]、[[Markdown|https://ja.wikipedia.org/wiki/Markdown]]、[[reStructuredText|https://ja.wikipedia.org/wiki/ReStructuredText]]などの[[軽量マークアップ言語|https://ja.wikipedia.org/wiki/%E8%BB%BD%E9%87%8F%E3%83%9E%E3%83%BC%E3%82%AF%E3%82%A2%E3%83%83%E3%83%97%E8%A8%80%E8%AA%9E]]のひとつです。
 
 人が読みやすい形式なので、テキストエディタなどで文書を作成することができます。
@@ -10085,6 +10087,7 @@ Array.show(”abc”, b); // 表示用ウィンドウを、新規に作成し表
 # [[asciidoctor-pdfによるPDF出力(導入)]]
 # [[asciidoctor-pdfによるPDF出力(文字色)]]
 # [[asciidoctor-pdfによるPDF出力(フォント)]]
+# [[asciidoctor-pdfによるPDF出力(より簡易な導入手順)]]
 # [[Visual Studio CodeからPDFを出力する]]
 # [[属性について]]
 # [[スタイルファイルについて]]
@@ -10099,7 +10102,7 @@ Array.show(”abc”, b); // 表示用ウィンドウを、新規に作成し表
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20190217052353338" modified="20191025032316213" tags="AsciiDoc" title="asciidoctor-pdfによるPDF出力(フォント)" type="text/vnd.tiddlywiki">
+<div created="20190217052353338" modified="20191025235951594" tags="AsciiDoc" title="asciidoctor-pdfによるPDF出力(フォント)" type="text/vnd.tiddlywiki">
 <pre>PDFの出力において、フォントを変えたくなることがあります。現在、「asciidoctor-pdf」が対応しているフォントは、TrueTypeフォント（ttfファイル）のみです。
 
 ここでは、フリーで手に入る以下のフォントについて簡単に説明します
@@ -10246,7 +10249,72 @@ AsciiDocファイルの属性で以下のように設定すれば参照するこ
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20190217031313697" modified="20191022230627828" tags="AsciiDoc" title="asciidoctor-pdfによるPDF出力(導入)" type="text/vnd.tiddlywiki">
+<div created="20191025052839476" modified="20191026040747564" tags="AsciiDoc" title="asciidoctor-pdfによるPDF出力(より簡易な導入手順)" type="text/vnd.tiddlywiki">
+<pre>[[asciidoctor-pdfによるPDF出力(導入)]]、[[asciidoctor-pdfによるPDF出力(文字色)]]、[[asciidoctor-pdfによるPDF出力(フォント)]]で、「asciidoctor-pdf」の導入手順を述べましたが、結構手間がかかります。インストール用のbatファイルを作ってみました。Ruby2.6系、x64ビットWindows用です。
+
+!! インストール手順
+
+* [[こちら|https://github.com/WAKU-TAKE-A/install_asciidoctor-pdf]]の右上の[Clone or download]ボタンを押して、zipファイルをダウンロードしてください。
+* zipファイルを展開します。
+* [[こちら|https://rubyinstaller.org/downloads/]]からRubyのインストーラをダウンロードし、展開した「(1)Install_Ruby26_x64.bat」のあるフォルダにコピーします。 &lt;br&gt;2.6系、X64ビット用のインストーラをダウンロードしてください。
+* PROXYの設定を行う時は、「http_proxy.txt」と「https_proxy.txt」に記入してください。
+* 「(1)Install_Ruby26_x64.bat」⇒ 「(2)Install_Fonts.bat」の順で実行します。
+* 動作の確認をするために、 [[こちら|https://github.com/WAKU-TAKE-A/asciidoctor_sample001]]をダウンロードして、「convert_pdf.bat」を実行してみてください。正常にPDFが作成されればOKです。
+
+[img[img/asciidoctor_012.jpg]]
+
+!! ポイント
+
+!!! __(1)Install_Ruby26_x64__
+
+```
+set dn_ruby_bin=C:\Ruby26-x64\bin
+
+ReadMe.jpg
+ReadMe2.jpg
+
+dir /A-D /B /S | findstr &quot;rubyinstaller[^\\]*$&quot; &gt; tmp.txt
+for /f &quot;usebackq&quot; %%i in (tmp.txt) do set FN_INSTALLER=%%i
+del tmp.txt
+%FN_INSTALLER%
+
+if exist %USERPROFILE%\Gemfile (del %USERPROFILE%\Gemfile)
+if exist %USERPROFILE%\Gemfile.lock (del %USERPROFILE%\Gemfile.lock)
+copy Gemfile.Edited %USERPROFILE%\Gemfile
+set path=%dn_ruby_bin%
+
+bundle install
+```
+
+Rubyのインストール後、Gemfileを自動で所定のフォルダにコピーして、モジュールのインストールをしてくれます。
+
+!!! __(2)Install_Fonts.bat__
+
+```
+set fn_transform_150a16=C:\Ruby26-x64\lib\ruby\gems\2.6.0\gems\asciidoctor-pdf-1.5.0.alpha.16\lib\asciidoctor-pdf\formatted_text\transform.rb
+set fn_transform_150a17=C:\Ruby26-x64\lib\ruby\gems\2.6.0\gems\asciidoctor-pdf-1.5.0.alpha.17\lib\asciidoctor-pdf\formatted_text\transform.rb
+~
+
+if exist %fn_transform_150a16% (copy /y %fn_transform_150a16% %fn_transform_150a16%.org)
+if exist %fn_transform_150a16% (copy /y  transform.rb.150a16  %fn_transform_150a16%)
+
+if exist %fn_transform_150a17% (copy /y %fn_transform_150a17% %fn_transform_150a17%.org)
+if exist %fn_transform_150a17% (copy /y  transform.rb.150a17  %fn_transform_150a17%)
+~
+
+asciidoctor-pdf-cjk-kai_gen_gothic-install
+
+```
+
+[[asciidoctor-pdfによるPDF出力(文字色)]]の設定を自動で行った後、「懐源ゴシック」をダウンロードします。
+
+----
+{{AsciiDocのフッター}}
+
+★★★responsive_ja★★★
+</pre>
+</div>
+<div created="20190217031313697" modified="20191025054419268" tags="AsciiDoc" title="asciidoctor-pdfによるPDF出力(導入)" type="text/vnd.tiddlywiki">
 <pre>AsciiDoc形式の文書ファイルは、Rubyのasciidoctorというライブラリーを利用してHTMLに変換することができます。
 
 &gt; Asciidoctorは 高速な テキストプロセッサで AsciiDoc をHTML 5, DocBook 5や他のフォーマットに変換するツールチェインを配布しています. AsciidoctorはRubyで書かれており, RubyGemとしてパッケージされ, RubyGems.org で配布されています. gemはいくつかのLinuxディストリビューション, Fedora, Debian, Ubuntuにも含まれています. Asciidoctorはオープンソース hosted on GitHub で the MIT licenceのもとに配布されます.
