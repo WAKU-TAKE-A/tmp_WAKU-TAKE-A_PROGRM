@@ -8971,7 +8971,7 @@ Error message and password prompt
 <div created="20171105023056264" modified="20190623134247490" title="$:/state/tab/sidebar--1835078512">
 <pre>$:/core/ui/SideBar/Recent</pre>
 </div>
-<div list="スタイルファイルについて index AsciiDoc asciidoctor-pdfによるPDF出力(フォント)" title="$:/StoryList">
+<div list="asciidoctor-pdfによるPDF出力(より簡易な導入手順) index AsciiDoc asciidoctor-pdfによるPDF出力(フォント) asciidoctor-pdfによるPDF出力(文字色)" title="$:/StoryList">
 <pre></pre>
 </div>
 <div plugin-type="info" title="$:/temp/info-plugin" type="application/json">
@@ -9020,8 +9020,8 @@ Error message and password prompt
     }
 }</pre>
 </div>
-<div created="20180419121006002" modified="20191028015708101" title="$:/temp/search">
-<pre>源真ゴシック</pre>
+<div created="20180419121006002" modified="20191104044618952" title="$:/temp/search">
+<pre></pre>
 </div>
 <div author="JeremyRuston" core-version="&gt;=5.0.0" dependents="$:/themes/tiddlywiki/vanilla" description="Emphasises individual tiddlers" name="Snow White" plugin-type="theme" title="$:/themes/tiddlywiki/snowwhite" type="application/json" version="5.1.14">
 <pre>{
@@ -10072,12 +10072,12 @@ Array.show(”abc”, b); // 表示用ウィンドウを、新規に作成し表
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20190217012803344" modified="20191025055624399" tags="" title="AsciiDoc" type="text/vnd.tiddlywiki">
+<div created="20190217012803344" modified="20191103134949966" tags="" title="AsciiDoc" type="text/vnd.tiddlywiki">
 <pre>AsciiDocは、[[BBコード|https://ja.wikipedia.org/wiki/BB%E3%82%B3%E3%83%BC%E3%83%89]]、[[Markdown|https://ja.wikipedia.org/wiki/Markdown]]、[[reStructuredText|https://ja.wikipedia.org/wiki/ReStructuredText]]などの[[軽量マークアップ言語|https://ja.wikipedia.org/wiki/%E8%BB%BD%E9%87%8F%E3%83%9E%E3%83%BC%E3%82%AF%E3%82%A2%E3%83%83%E3%83%97%E8%A8%80%E8%AA%9E]]のひとつです。
 
 人が読みやすい形式なので、テキストエディタなどで文書を作成することができます。
 
-一般的な知名度はMarkdownほどではありません。しかし、Markdownと同様にGithubでの表示に標準で対応しています。こちらに[[例|https://github.com/WAKU-TAKE-A/asciidoctor_sample001/blob/master/AsciiDoc_Sample_001.adoc]]があります。右上の&quot;Raw&quot;ボタンを押すと、AsciiDocの記述が表示されます。
+一般的な知名度はMarkdownほどではありません。しかし、Markdownと同様にGithubでの表示に標準で対応しています。こちらに[[例|https://github.com/WAKU-TAKE-A/asciidoctor_sample001/blob/master/AsciiDoc_Sample_001.adoc]]があります。右上の[Raw]ボタンを押すと、AsciiDocの記述が表示されます。
 
 オライリーメディアから出版される書籍及び電子書籍の中にはAsciiDocで組版されたものもあるくらい本格的な出力が可能です。Markdownで出力するhtmlやpdfでは物足りないが、TeX は難しくて無理・Wordは嫌いという人には良い選択かもしれません。
 
@@ -10102,7 +10102,7 @@ Array.show(”abc”, b); // 表示用ウィンドウを、新規に作成し表
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20190217052353338" modified="20191025235951594" tags="AsciiDoc" title="asciidoctor-pdfによるPDF出力(フォント)" type="text/vnd.tiddlywiki">
+<div created="20190217052353338" modified="20191104044516456" tags="AsciiDoc" title="asciidoctor-pdfによるPDF出力(フォント)" type="text/vnd.tiddlywiki">
 <pre>PDFの出力において、フォントを変えたくなることがあります。現在、「asciidoctor-pdf」が対応しているフォントは、TrueTypeフォント（ttfファイル）のみです。
 
 ここでは、フリーで手に入る以下のフォントについて簡単に説明します
@@ -10110,53 +10110,47 @@ Array.show(”abc”, b); // 表示用ウィンドウを、新規に作成し表
 * 懐源ゴシック
 ** フリーのフォントである「源ノ角ゴシック」を、TrueType形式に変換した派生フォントです。
 ** asciicoctor-pdf用に作成されたようです。
-** インストーラを利用できます。[[こちら|https://github.com/chloerei/asciidoctor-pdf-cjk-kai_gen_gothic]]の「Installation」を順番に行ってください。ただし、この方式でインストールし利用する場合は、asciidoctor-pdfの引数もそれに合わせて変更する必要があります。「Usage」を読んでください。
-** [[releases|https://github.com/chloerei/asciidoctor-pdf-cjk-kai_gen_gothic/releases]]からttfファイルを直接ダウンロードすることも可能です。
-** かな漢字の斜体が使用可能です。
+** かな漢字の斜体が使用可能です！
+** 「asciidoctor-pdf-cjk-kai_gen_gothic」ライブラリを導入し、「asciidoctr-pdf-cjk-kai_gen_gothic-install」を実行するとインストールすることができます。しかし、ttfファイルが「asciidoctr-pdf」のフォント フォルダではなく、「asciidoctr-pdf-cjk-kai_gen_gothic」のフォント フォルダにインストールされるので、使い勝手が今一つです。
+** [[こちら|https://github.com/chloerei/asciidoctor-pdf-cjk-kai_gen_gothic/releases]]からttfファイルをダウンロードすることも可能です。
 * 源真ゴシック
 ** フリーのフォントである「源ノ角ゴシック」を、TrueType形式に変換した派生フォントです。
+** プロポーショナルフォントや等幅フォントがあります。
 ** [[こちら|http://jikasei.me/font/genshin/#_8]]からダウンロードします。7-zipもしくはzip形式でダウンロードし展開します。
 * 源様明朝
 ** フリーのフォントである「源ノ明朝」を、TrueType形式に変換した派生フォントです。
-** [[こちら|https://github.com/ButTaiwan/genyo-font]]の右上の「Clone or download」ボタンから、「Download ZIP」をクリックしてダウンロードしてください。
+** [[こちら|https://github.com/ButTaiwan/genyo-font]]の右上の[Clone or download]ボタン ⇒ [Download ZIP]ボタンをクリックしてダウンロードしてください。
 *M+ FONTS
 ** 森下浩司さんによってデザインされたゴシック体の日本語フォントです。
 ** フリーソフトウェアであり、さらに利用・改変・再配布についてほぼ制限の無いライセンスが適用されていて、派生フォントが多数配布されています。
 ** [[こちら|https://mplus-fonts.osdn.jp/about.html#download-1]]から公式配布サイトに行き、「mplus-TESTFLIGHT-*.tar.xz」をダウンロードしてください。
 * Ricty Diminished
-** プログラミング用フォントです。等幅フォントで、かな漢字の斜体が使用可能です。
+** プログラミング用フォントです。等幅フォントです。
+** かな漢字の斜体が使用可能です！
 ** Rictyというフォントの姉妹フォントで、IPA ゴシックのグリフを含まないため、使用可能な漢字グリフの数が少ない代わり、SIL Open Font License の下で配布が可能です。
-** [[こちら|https://github.com/mzyy94/RictyDiminished-for-Powerline]]の右上の「Clone or download」ボタンから、「Download ZIP」をクリックしてダウンロードしてください。
+** [[こちら|https://github.com/mzyy94/RictyDiminished-for-Powerline]]の右上の[Clone or download]ボタン ⇒ [Download ZIP]ボタンをクリックしてダウンロードしてください。
 
 「源ノ角ゴシック」と「源ノ明朝」は、AdobeがGoogleと共同で開発した美しく汎用性に優れたオープンソースなフォントです。非常に有用なフォントですが、公式で提供されているのはOpenTypeフォーマットのみです。
 
-以下に、「懐源ゴシックのインストーラの実行手順」、「スタイルファイルの設定方法」などを簡単に説明します。
+以下に、「フォントのインストール方法」、「スタイルファイルの設定方法」を簡単に説明します。
 
-!! __懐源ゴシックのインストーラの実行手順__
+!! __フォントのインストール方法__
 
-「C:\Users\[ユーザー名]」の`Gemfile`に以下を追記します。
+必要なフォント（ttfファイル）をダウンロードします。
 
-```
-gem 'asciidoctor-pdf-cjk-kai_gen_gothic', '~&gt; 0.1.1'
-```
+Rubyは「\lib\ruby\gems\[バージョン番号]\gems\」にライブラリがインストールされます。「asciidoctor-pdf」ライブラリのフォルダ下の「\data\fonts」にフォントをコピーしてください。
 
-DOSプロンプトで以下を実行します。Rubyがインストールされていれば実行できると思います。
-
-```
-bundle install
-```
-
-最後にDOSプロンプトで以下を実行します。
-
-```
-asciidoctor-pdf-cjk-kai_gen_gothic-install
-```
+* 懐源ゴシック：「KaiGenGothicJP-*.ttf」
+* 源真ゴシック：「GenShinGothic-*.ttf」、「GenShinGothic-P-*.ttf」、「GenShinGothic-Monospace-*.ttf」
+* 源様明朝：「GenYoMinJP-*.ttf」
+* M+ FONTS：「mplus-1*.ttf」
+* Ricty Diminished：「RictyDiminished-*.ttf」
 
 !! __スタイルファイルの設定__
 
-asciidoctor-pdfでは、スタイルファイル(ymlファイル)でフォントの設定などを行います。デフォルトの設定ファイル 「default-theme.yml」をコピーして編集して使います。
+「asciidoctor-pdf」では、スタイルファイル(ymlファイル)でフォントの設定などを行います。デフォルトの設定ファイル 「default-theme.yml」をコピーして編集して使います。
 
-Rubyは「\lib\ruby\gems\[バージョン番号]\gems\」にモジュールがインストールされます。「default-theme.yml」は、「asciidoctor-pdf」モジュールのフォルダ下の「\data\themes」にあります。
+「default-theme.yml」は、「asciidoctor-pdf」ライブラリのフォルダ下の「\data\themes」にあります。
 
 ここでは「懐源ゴシック」がインストールされているとします。 「default-theme.yml」を以下のように編集し、 「my-theme.yml」作成します。
 
@@ -10188,21 +10182,28 @@ font:
 ```
 font:
   catalog:
+    # Noto Serif supports Latin, Latin-1 Supplement, Latin Extended-A, Greek, Cyrillic, Vietnamese &amp; an assortment of symbols
+    Noto Serif:
+      normal: notoserif-regular-subset.ttf
+      bold: notoserif-bold-subset.ttf
+      italic: notoserif-italic-subset.ttf
+      bold_italic: notoserif-bold_italic-subset.ttf
+    # M+ 1mn supports ASCII and the circled numbers used for conums
+    M+ 1mn:
+      normal: mplus1mn-regular-subset.ttf
+      bold: mplus1mn-bold-subset.ttf
+      italic: mplus1mn-italic-subset.ttf
+      bold_italic: mplus1mn-bold_italic-subset.ttf
     KaiGen Gothic JP:
       normal: KaiGenGothicJP-Regular.ttf
       bold: KaiGenGothicJP-Bold.ttf
       italic: KaiGenGothicJP-Regular-Italic.ttf
       bold_italic: KaiGenGothicJP-Bold-Italic.ttf
-    Roboto Mono:
-      normal: RobotoMono-Regular.ttf
-      bold: RobotoMono-Bold.ttf
-      italic: RobotoMono-Italic.ttf
-      bold_italic: RobotoMono-BoldItalic.ttf
   fallbacks:
-    - KaiGen Gothic JP
+    - Noto Serif
 ```
 
-あとは、「Noto Serif」 {{$:/core/images/right-arrow}} 「KaiGen Gothic JP」、「M+ 1mn」 {{$:/core/images/right-arrow}} 「Roboto Mono」に変更してください。
+あとは、「Noto Serif」 {{$:/core/images/right-arrow}} 「KaiGen Gothic JP」に変更してください。
 
 「my-theme.yml」は、今回の例ではAsciiDocファイルと同じフォルダに設置します。AsciiDocファイルの先頭で以下のように記述します。
 
@@ -10216,23 +10217,9 @@ font:
 
 [[こちら|https://github.com/WAKU-TAKE-A/asciidoctor_sample001]]にサンプルをおいておきます。
 
-!! __ttfファイルのインストールについて__
+!! __ちなみに__
 
-上記の方法は、「懐源ゴシック」をインストーラでインストールしている場合の一例です。フォントのコピーなどもなく簡単です。しかし、他のフォントで出力したい場合もあります。
-
-悩みましたが、フォントを管理するフォルダを作成し、そのフォルダにttfファイルを入れていくのはどうでしょう。
-
-（当初、「asciidoctor-pdf」モジュールのフォルダにコピーする方法を書いていましたが、これでは、「asciidoctor-pdf」のバージョンが変わると再度コピーする必要がありました。）
-
-フォントを管理するフォルダを「c:\Fonts」とします。「c:\Fonts」に利用するttfファイルをコピーします。
-
-* 懐源ゴシック：「KaiGenGothicJP-*.ttf」
-* 源真ゴシック：「GenShinGothic-*.ttf」、「GenShinGothic-P-*.ttf」
-* 源様明朝：「GenYoMinJP-*.ttf」
-* M+ FONTS：「mplus-1*.ttf」
-* Ricty Diminished：「RictyDiminished-*.ttf」
-
-AsciiDocファイルの属性で以下のように設定すれば参照することが可能になります。
+AsciiDocファイルの属性で以下のように設定すれば、所望のフォルダのフォントを参照することができます。たくさんのフォントをインストールする場合には便利かもしれません。
 
 ```
 :pdf-fontsdir: c:/Fonts
@@ -10240,7 +10227,7 @@ AsciiDocファイルの属性で以下のように設定すれば参照するこ
 
 ただし、指定したフォルダのみの参照になります。
 
-つまり、「asciidoctor-pdf」モジュールのフォルダ下の「data\fonts」に、標準でインストールされているフォントがあります。「asciidoctor-pdf-1.5.0.beta.6」においては、「mplus1mn-*.ttf」と「notoserif-*.ttf」です。この2種類のフォントもコピーしないと使うことができません。
+つまり、「asciidoctor-pdf」ライブラリのフォルダ下の「data\fonts」に、標準でインストールされているフォントがあります。「asciidoctor-pdf-1.5.0.beta.7」においては、「mplus1mn-*.ttf」と「notoserif-*.ttf」です。この2種類のフォントもコピーしないと使うことができません。
 
 注意してください。
 
@@ -10249,64 +10236,47 @@ AsciiDocファイルの属性で以下のように設定すれば参照するこ
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20191025052839476" modified="20191026040747564" tags="AsciiDoc" title="asciidoctor-pdfによるPDF出力(より簡易な導入手順)" type="text/vnd.tiddlywiki">
-<pre>[[asciidoctor-pdfによるPDF出力(導入)]]、[[asciidoctor-pdfによるPDF出力(文字色)]]、[[asciidoctor-pdfによるPDF出力(フォント)]]で、「asciidoctor-pdf」の導入手順を述べましたが、結構手間がかかります。インストール用のbatファイルを作ってみました。Ruby2.6系、x64ビットWindows用です。
+<div created="20191025052839476" modified="20191104045012729" tags="AsciiDoc" title="asciidoctor-pdfによるPDF出力(より簡易な導入手順)" type="text/vnd.tiddlywiki">
+<pre>[[asciidoctor-pdfによるPDF出力(導入)]]、[[asciidoctor-pdfによるPDF出力(文字色)]]、[[asciidoctor-pdfによるPDF出力(フォント)]]で、「asciidoctor-pdf」の導入手順を述べましたが、結構手間がかかります。インストール用のbatファイルを作ってみました。少しは楽になるかもしれません。
+
+Ruby2.6系、x64ビットWindows用です。
 
 !! インストール手順
 
-* [[こちら|https://github.com/WAKU-TAKE-A/install_asciidoctor-pdf]]の右上の[Clone or download]ボタンを押して、zipファイルをダウンロードしてください。
+* [[こちら|https://github.com/WAKU-TAKE-A/install_asciidoctor-pdf]]の右上の[Clone or download]ボタン ⇒ [Download ZIP]ボタンをクリックしてダウンロードしてください。
 * zipファイルを展開します。
-* [[こちら|https://rubyinstaller.org/downloads/]]からRubyのインストーラをダウンロードし、展開した「(1)Install_Ruby26_x64.bat」のあるフォルダにコピーします。 &lt;br&gt;2.6系、X64ビット用のインストーラをダウンロードしてください。
-* PROXYの設定を行う時は、「http_proxy.txt」と「https_proxy.txt」に記入してください。
-* 「(1)Install_Ruby26_x64.bat」⇒ 「(2)Install_Fonts.bat」の順で実行します。
-* 動作の確認をするために、 [[こちら|https://github.com/WAKU-TAKE-A/asciidoctor_sample001]]をダウンロードして、「convert_pdf.bat」を実行してみてください。正常にPDFが作成されればOKです。
+* [[こちら|https://rubyinstaller.org/downloads/]]からRubyの2.6系、X64ビット用のインストーラをダウンロードします。
+* 「1_Install_Ruby26_x64.bat」のあるフォルダにRubyのインストーラをコピーします。
+* PROXYの設定を行う時は、「http_proxy.txt」と「https_proxy.txt」に記入してください。書式は以下の通りです。
 
-[img[img/asciidoctor_012.jpg]]
+```
+http://プロキシのアドレス:ポート番号
+```
+
+* すでにインストールされているRubyはアンインストールし、「C:\Ruby26-x64」フォルダは削除してください。
+* 「1_Install_Ruby26_x64.bat」 ⇒ 「2_Install_Modules.bat」 ⇒ 「3_Install_Fonts.bat」の順で実行します。
+* 動作の確認をするために、 [[こちら|https://github.com/WAKU-TAKE-A/asciidoctor_sample002]]をダウンロードして、「convert_pdf.bat」を実行してみてください。正常にPDFが作成されればOKです。
+* 正常にPDFが作成されない場合は、「InstallLog.txt」を確認してください。
+
+[img[img/asciidoctor_013.jpg]]
+
+図1. 動作の確認
 
 !! ポイント
 
-!!! __(1)Install_Ruby26_x64__
+!!! 1_Install_Ruby26_x64.bat 
 
-```
-set dn_ruby_bin=C:\Ruby26-x64\bin
+最初に画像が表示されるくらいであまり意味はありません。Rubyのインストーラーを直接実行してもかまいません。
 
-ReadMe.jpg
-ReadMe2.jpg
+!!! 2_Install_Modules.bat 
 
-dir /A-D /B /S | findstr &quot;rubyinstaller[^\\]*$&quot; &gt; tmp.txt
-for /f &quot;usebackq&quot; %%i in (tmp.txt) do set FN_INSTALLER=%%i
-del tmp.txt
-%FN_INSTALLER%
+プロキシの設定をしてから、フォルダ内の「Gemfile」で`bundle install`します。
 
-if exist %USERPROFILE%\Gemfile (del %USERPROFILE%\Gemfile)
-if exist %USERPROFILE%\Gemfile.lock (del %USERPROFILE%\Gemfile.lock)
-copy Gemfile.Edited %USERPROFILE%\Gemfile
-set path=%dn_ruby_bin%
+!!! 3_Install_Fonts.bat
 
-bundle install
-```
+プロキシの設定・文字色の設定をしてから、フォントのダウンロードをするスクリプト「Download_Fonts.rb」を実行します。
 
-Rubyのインストール後、Gemfileを自動で所定のフォルダにコピーして、モジュールのインストールをしてくれます。
-
-!!! __(2)Install_Fonts.bat__
-
-```
-set fn_transform_150a16=C:\Ruby26-x64\lib\ruby\gems\2.6.0\gems\asciidoctor-pdf-1.5.0.alpha.16\lib\asciidoctor-pdf\formatted_text\transform.rb
-set fn_transform_150a17=C:\Ruby26-x64\lib\ruby\gems\2.6.0\gems\asciidoctor-pdf-1.5.0.alpha.17\lib\asciidoctor-pdf\formatted_text\transform.rb
-~
-
-if exist %fn_transform_150a16% (copy /y %fn_transform_150a16% %fn_transform_150a16%.org)
-if exist %fn_transform_150a16% (copy /y  transform.rb.150a16  %fn_transform_150a16%)
-
-if exist %fn_transform_150a17% (copy /y %fn_transform_150a17% %fn_transform_150a17%.org)
-if exist %fn_transform_150a17% (copy /y  transform.rb.150a17  %fn_transform_150a17%)
-~
-
-asciidoctor-pdf-cjk-kai_gen_gothic-install
-
-```
-
-[[asciidoctor-pdfによるPDF出力(文字色)]]の設定を自動で行った後、「懐源ゴシック」をダウンロードします。
+「懐源ゴシック」・「源様明朝」・「Ricty Diminished」の日本語フォントを「asciidoctor-pdf」のフォント フォルダにダウンロードします。このバッチだけ実行して、フォントをダウンロードすることも可能です。
 
 ----
 {{AsciiDocのフッター}}
@@ -10314,27 +10284,27 @@ asciidoctor-pdf-cjk-kai_gen_gothic-install
 ★★★responsive_ja★★★
 </pre>
 </div>
-<div created="20190217031313697" modified="20191025054419268" tags="AsciiDoc" title="asciidoctor-pdfによるPDF出力(導入)" type="text/vnd.tiddlywiki">
-<pre>AsciiDoc形式の文書ファイルは、Rubyのasciidoctorというライブラリーを利用してHTMLに変換することができます。
+<div created="20190217031313697" modified="20191103140209766" tags="AsciiDoc" title="asciidoctor-pdfによるPDF出力(導入)" type="text/vnd.tiddlywiki">
+<pre>AsciiDoc形式の文書ファイルは、Rubyの「asciidoctor」を利用してHTMLに変換することができます。
 
 &gt; Asciidoctorは 高速な テキストプロセッサで AsciiDoc をHTML 5, DocBook 5や他のフォーマットに変換するツールチェインを配布しています. AsciidoctorはRubyで書かれており, RubyGemとしてパッケージされ, RubyGems.org で配布されています. gemはいくつかのLinuxディストリビューション, Fedora, Debian, Ubuntuにも含まれています. Asciidoctorはオープンソース hosted on GitHub で the MIT licenceのもとに配布されます.
 &gt; [[asciidoctor/README-jp.adoc より|https://github.com/asciidoctor/asciidoctor/blob/master/README-jp.adoc]]
 
-また、Rubyの[[asciidoctor-pdf|https://github.com/asciidoctor/asciidoctor-pdf]]というライブラリーを利用してPDFに変換することができます。asciidoctor-pdfは、前述のライブラリー asciidoctorとPDFを生成するライブラリー [[prawn|https://github.com/prawnpdf/prawn]]を使ってPDFに変換するライブラリーです。
+また、「[[asciidoctor-pdf|https://github.com/asciidoctor/asciidoctor-pdf]]」を利用してPDFに変換することができます。「asciidoctor-pdf」は、前述の「asciidoctor」とPDFを生成する「[[prawn|https://github.com/prawnpdf/prawn]]」を使ってPDFに変換します。
 
-asciidoctor-pdfの導入方法を以下に説明します。
+「asciidoctor-pdf」の導入方法を以下に説明します。
 
 !! Rubyとライブラリのインストール
 
 ここでは、Windows10 64bit のOSで説明します。Rubyをインストールしますが、Ruby自体を使うことはあまりありませんので、初心者でも大丈夫です。
 
-[[ここ|https://rubyinstaller.org/downloads/]]からインストーラをダウンロードします。ここでは最新の&quot;Ruby+Devkit 2.6.1-1 (x64)&quot;をダウンロードし、インストールしました。
+[[こちら|https://rubyinstaller.org/downloads/]]からインストーラをダウンロードします。ここでは最新の「Ruby+Devkit 2.6.1-1 (x64)」をダウンロードし、インストールしました。
 
 [img[img/asciidoctor_001.jpg]]
 
-&quot;Ruby 2.6.1-1-x64 with MSYS2&quot;の&quot;Start Command Prompt with Ruby&quot;を起動します。
+スタート ⇒ Ruby 2.6.1-1-x64 with MSYS2 ⇒ Start Command Prompt with Ruby を起動します。
 
-RubyGemsを最新にします。
+まず、RubyGemsを最新にします。
 
 Rubyにおけるライブラリは、gemという形式で公開されています。RubyGemsは、ライブラリの作成や公開、インストールを助けるシステムです。
 
@@ -10347,7 +10317,7 @@ gem update --system
 gem -v
 ```
 
-gem専用のパッケージ管理システム Bundlerを更新します。
+次に、gem専用のパッケージ管理システム Bundlerを更新します。
 
 Bundlerは、依存関係のあるライブラリもまとめてインストールしてくれるライブラリです。最近のバージョンでは標準で入っているようです。
 
@@ -10356,13 +10326,13 @@ gem update bundler
 bundle -v
 ```
 
-Bundlerで使用する&quot;Gemfile&quot;を生成します。
+Bundlerで使用する「Gemfile」を生成します。
 
 ```
 bundle init
 ```
 
-`C:/Users/ユーザー名/Gemfile` が作成されたはずです。&quot;Gemfile&quot;を以下のように編集します。
+C:/Users/ユーザー名/ に「Gemfile」ファイルが作成されたはずです。以下のように編集します。
 
 ```
 # frozen_string_literal: true
@@ -10376,7 +10346,6 @@ gem &quot;asciidoctor-pdf&quot;
 gem &quot;asciidoctor-pdf-cjk&quot;
 gem &quot;asciidoctor-rouge&quot;
 gem &quot;concurrent-ruby&quot;
-gem &quot;coderay&quot;
 ```
 
 インストールを実行します。
@@ -10389,7 +10358,7 @@ bundle install
 
 !! PDFの出力方法
 
-&quot;Start Command Prompt with Ruby&quot;を再起動します。&quot;Untitled-1.adoc&quot;というAsciiDoc形式のファイルを用意します。DOSプロンプトを開き、以下のコマンドを実行するとPDFが作成されます。
+「Start Command Prompt with Ruby」を再起動します。「Untitled-1.adoc」というAsciiDoc形式のファイルを用意します。DOSプロンプトを開き、以下のコマンドを実行するとPDFが作成されます。
 
 ```
 cd /d [Untitled-1.adocのあるディレクトリ]
@@ -10398,9 +10367,9 @@ asciidoctor-pdf -r asciidoctor-pdf-cjk Untitled-1.adoc
 
 日本語含む文書の場合、`-r asciidoctor-pdf-cjk`というオプションを付けるのが良いようです。
 
-最近知ったのですが、`asciidoctor-pdf-linewrap-ja`というライブラリもあります。[[こちら|https://backport.net/blog/2018/03/21/asciidoctor_pdf_linewrap_ja/]]にその記事があります。使いたい場合は、Gemfileに`gem &quot;asciidoctor-pdf-linewrap-ja&quot;`を追加して、`bundle install`してください。
+最近知ったのですが、「asciidoctor-pdf-linewrap-ja」というライブラリもあります。[[こちら|https://backport.net/blog/2018/03/21/asciidoctor_pdf_linewrap_ja/]]にその記事があります。使いたい場合は、「Gemfile」に`gem &quot;asciidoctor-pdf-linewrap-ja&quot;`を追加して、`bundle install`してください。
 
-&quot;Untitled-1.adoc&quot;の内容。
+「Untitled-1.adoc」の内容。
 
 ```
 = Introduction to AsciiDoc
@@ -10431,17 +10400,17 @@ puts &quot;Hello, World!&quot;
 asciidoctor: WARNING: gem '★★★' is not installed. This gem is recommended when registering custom converters.
 ```
 
-と表示された場合は、&quot;Gemfile&quot;に`gem &quot;★★★&quot;`を追記して再度、`bundle install` してください。
+と表示された場合は、「Gemfile」に`gem &quot;★★★&quot;`を追記して再度、`bundle install` してください。
 
 ----
 {{AsciiDocのフッター}}
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20190217113711132" modified="20191021000420777" tags="AsciiDoc" title="asciidoctor-pdfによるPDF出力(文字色)" type="text/vnd.tiddlywiki">
+<div created="20190217113711132" modified="20191104044048252" tags="AsciiDoc" title="asciidoctor-pdfによるPDF出力(文字色)" type="text/vnd.tiddlywiki">
 <pre>「[[asciidoctor-pdfによるPDF出力(導入)]]」でPDF出力ができるようになりましたが、実は文字色設定しても反映されません。
 
-本記事は、「[[asciidoctor-pdf で文字色が変わらない|https://blog.siwa32.com/asciidoctor_pdf_color/]] 」を参考に、対策してみます。
+本記事は、「[[asciidoctor-pdf で文字色が変わらない|https://blog.siwa32.com/asciidoctor_pdf_color/]] 」を参考にしています。
 
 ```
 [red]#赤色の文字# と [big red yellow-background]*はっきりとした赤色の文字* + 
@@ -10452,27 +10421,37 @@ asciidoctor: WARNING: gem '★★★' is not installed. This gem is recommended 
 
 [img[img/asciidoctor_007.jpg]]
 
-しかし、デフォルトのasciidoctor-pdf で出力すると、以下のようになります。
+しかし、デフォルトの「asciidoctor-pdf 」で出力すると、以下のようになります。
 
 [img[img/asciidoctor_008.jpg]]
 
 文字色が反映されていません。
 
-&quot;C:\Ruby※-x64\lib\ruby\gems\※\gems\asciidoctor-pdf-※.alpha.※\lib\asciidoctor-pdf\formatted_text&quot; フォルダ&lt;br&gt;の&quot;transform.rb&quot;を編集します。
+「asciidoctor-pdf」ライブラリのファイルを編集することで対応します。
 
-13行目より少し下の方、`#DummyText = %(\u0000)`の手前。
+編集するファイルは「transform.rb」です。
+
+「asciidoctor-pdf-1.5.0.beta.7」の場合は「asciidoctor-pdf」ライブラリ フォルダの「\lib\asciidoctor\pdf\formatted_text」フォルダにあります。&lt;br&gt;
+それより前は「\lib\asciidoctor-pdf\formatted_text」フォルダにありました。
+
+ちなみに、Rubyのライブラリ フォルダは、「\lib\ruby\gems\[バージョン番号]\gems\」にあります。
+
+バージョンによって編集する行目は変わりますので注意してください。&lt;br&gt;
+（以下は、asciidoctor-pdf-1.5.0.beta.7 の例です。）
+
+28行目の`#DummyText = %(\u0000)`の手前。
 
 ```
-  CharRefRx = /&amp;(?:#(\d{2,6})|(#{CharEntityTable.keys * '|'}));/
-  TextDecorationTable = { 'underline' =&gt; :underline, 'line-through' =&gt; :strikethrough }
-  #DummyText = %(\u0000)
+    'font_size' =&gt; :size,
+  }
+  #DummyText = ?\u0000
 ```
 
 {{$:/core/images/down-arrow}} 以下のように変更します。
 
 ```
-  CharRefRx = /&amp;(?:#(\d{2,6})|(#{CharEntityTable.keys * '|'}));/
-  TextDecorationTable = { 'underline' =&gt; :underline, 'line-through' =&gt; :strikethrough }
+    'font_size' =&gt; :size,
+  }
 ### ここから追加
   # see. https://en.wikipedia.org/wiki/Web_colors#HTML_color_names
   ColorTable = {
@@ -10497,15 +10476,10 @@ asciidoctor: WARNING: gem '★★★' is not installed. This gem is recommended 
   #DummyText = %(\u0000)
 ```
 
-260行目より少し下の方、`end if attrs.key?(:class)`の手前。（バージョンによって行番号が異なりますので注意してください）
+337行目の`end if attrs.key?(:class)`の手前。
 
 ```
-    attrs[:class].split.each do |class_name|
-      case class_name
-      when 'underline'
-        styles &lt;&lt; :underline
-      when 'line-through'
-        styles &lt;&lt; :strikethrough
+        end 
       end
     end if attrs.key?(:class)
 ```
@@ -10513,12 +10487,7 @@ asciidoctor: WARNING: gem '★★★' is not installed. This gem is recommended 
 {{$:/core/images/down-arrow}} 以下のように変更します。
 
 ```
-    attrs[:class].split.each do |class_name|
-      case class_name
-      when 'underline'
-        styles &lt;&lt; :underline
-      when 'line-through'
-        styles &lt;&lt; :strikethrough
+        end 
       end
 ### ここから追加
       unless class_name.nil?
@@ -10533,7 +10502,8 @@ asciidoctor: WARNING: gem '★★★' is not installed. This gem is recommended 
 
 [img[img/asciidoctor_009.jpg]]
 
-文字色は正常に出力されました。（あとは上線ですが、修正方法が見当たりません。。。。）
+文字色は正常に出力されました。&lt;br&gt;
+（上線に関しては、修正方法が見当たりません。。。。）
 
 ----
 {{AsciiDocのフッター}}
@@ -12017,12 +11987,12 @@ asciidoctor %fname_adc%
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20190217022002855" modified="20191021000248370" tags="AsciiDoc" title="Visual Studio CodeによるAsciiDocの編集" type="text/vnd.tiddlywiki">
+<div created="20190217022002855" modified="20191103135334817" tags="AsciiDoc" title="Visual Studio CodeによるAsciiDocの編集" type="text/vnd.tiddlywiki">
 <pre>AsciiDocの可読性が良いとは言っても、Windowsのメモ帳を使って編集するのは厳しいです。プレビューなどの機能が欲しいところです。
 
-インターネットで調べると、&quot;Atom&quot;や&quot;Visual Studio Code&quot;などで編集することが多いようです。私は&quot;Visual Studio Code&quot;を使っていこうと思います。
+インターネットで調べると、「Atom」や「Visual Studio Code」などで編集することが多いようです。私は「Visual Studio Code」を使っていこうと思います。
 
-まず、拡張機能のボタンを押し、検索ボックスに&quot;asciidoc&quot;を入力します。João Pinto氏の作成した&quot;AsciiDoc&quot;を利用します。ライブプレビューやシンタックスハイライトなどの便利な機能があります。
+まず、拡張機能のボタンを押し、検索ボックスに「asciidoc」を入力します。João Pinto氏の作成した「AsciiDoc」を利用します。ライブプレビューやシンタックスハイライトなどの便利な機能があります。
 
 [img[img/vscode_asciidoc_001.jpg]]
 
@@ -12030,9 +12000,9 @@ asciidoctor %fname_adc%
 
 [img[img/vscode_asciidoc_002.jpg]]
 
-ここでは、AsciiDocの記法の詳しい話はしません。「[[Asciidoctor 文法クイックリファレンス(日本語訳)|https://takumon.github.io/asciidoc-syntax-quick-reference-japanese-translation/]]」を参考にしてください。
+ここでは、AsciiDocの記法の詳しい話はしません。「[[Asciidoctor 文法クイックリファレンス(日本語訳)|https://takumon.github.io/asciidoc-syntax-quick-reference-japanese-translation/]]」をご覧ください。
 
-最終的に、&quot;Visual Studio Code&quot;上でPDFを出力する予定なので、出来上がったPDFも表示できるようにすると便利かもしれません。私は、tomoki1207氏の作成した&quot;vscode-pdf&quot;をインストールしました。
+最終的に、「Visual Studio Code」上でPDFを出力する予定なので、出来上がったPDFも表示できるようにすると便利かもしれません。私は、tomoki1207氏の作成した「vscode-pdf」をインストールしました。
 
 [img[img/vscode_pdf_001.jpg]]
 
@@ -12249,7 +12219,7 @@ Asciidoc形式のファイルは、Markdown形式と同様にGitHubで表示す�
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20190218132736098" modified="20191028015806064" tags="AsciiDoc" title="スタイルファイルについて" type="text/vnd.tiddlywiki">
+<div created="20190218132736098" modified="20191028020944876" tags="AsciiDoc" title="スタイルファイルについて" type="text/vnd.tiddlywiki">
 <pre>スタイルファイル( テーマファイル)は、フォント種・フォントサイズ・フォントタイプ・行間・ページのマージン・フッターやヘッダーの設定などを設定できます。ファイルはYAML形式です。
 
 !!スタイルファイルを読む際のポイント
@@ -12321,21 +12291,7 @@ heading:
 
 [[こちら|https://github.com/asciidoctor/asciidoctor-pdf/blob/master/docs/theming-guide.adoc#fonts]]を一読しておくことをお勧めします。
 
-フォントセットに文字が見当たらない時は、単に「not」グリフ（¬）に置き換えられることを覚えておくと、PDFの表示がおかしくなった時の原因追及の一助になるかもしれません。
-
-上のサンプルにおいて、
-
-```
-font:
-  catalog:
-    ・・・
-  fallbacks:
-    - GenShinGothic
-```
-
-の&quot;GenShinGothic&quot;を別のフォントにすると予期しない表示になる場合があります。例えば、&quot;GenYoMin&quot;にするとチェックボックスが正常に表示されません。
-
-フォントの設定は簡単ではないことが分かります。
+フォントセットに文字が見当たらない時は、単に「not」グリフ（¬）に置き換えられる場合があることを覚えておくと、PDFの表示がおかしくなった時の原因追及の一助になるかもしれません。
 
 ----
 {{AsciiDocのフッター}}
