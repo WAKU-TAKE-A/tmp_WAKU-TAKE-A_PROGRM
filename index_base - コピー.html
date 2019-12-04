@@ -254,6 +254,10 @@ Error message and password prompt
 
 <li>index</li>
 
+<li>IronPython</li>
+
+<li>IronPython Consoleを便利に使うために</li>
+
 <li>IronPythonインストール時の注意点</li>
 
 <li>IronPythonからC#のライブラリを利用する</li>
@@ -266,7 +270,13 @@ Error message and password prompt
 
 <li>IronPythonからZXing.Net</li>
 
+<li>IronPythonでライブラリを扱う(PIP編)</li>
+
+<li>IronPythonについて</li>
+
 <li>IronPythonのスクリプトをVisual Studio Codeで実行する方法</li>
+
+<li>IronPythonのフッター</li>
 
 <li>jarファイルの作り方（例えばFiji用）</li>
 
@@ -8660,9 +8670,10 @@ Error message and password prompt
 <div plugin-type="import" status="pending" title="$:/Import" type="application/json">
 <pre>{
     &quot;tiddlers&quot;: {
-        &quot;Untitled&quot;: {
-            &quot;title&quot;: &quot;Untitled&quot;,
-            &quot;text&quot;: &quot;New Tiddler&quot;
+        &quot;IronPython_opencvsharp_013.jpg&quot;: {
+            &quot;title&quot;: &quot;IronPython_opencvsharp_013.jpg&quot;,
+            &quot;type&quot;: &quot;image/jpeg&quot;,
+            &quot;text&quot;: &quot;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XfF3jS31nw9aadYW0OmWrXT3LadaKfKhRUWOAMxALy481nk53iRMk7QqZUMPKnUc5u7ta73fV+i2suln3u86GHdOo5zd3a13u+r9FtZdLPvdxeKvEWh6to2lx2ltdPqFvZQ2Z86NIYLZUVS5jVDmR3lMzF3I4kI2k4ZaoUqtOcnJqzbfVt3732SVlZdt+jdClVhOTk1Ztvq27977JKysu2/R73hzWvCnhzR7O8RtMvrmOwlN1p9/pb3E91elnEakvmOOJAyNujdWYKdy5IC8taniK03F3SurNSslHS+2rb800uj781aniK03F3SurNSslHS+2rb800uj78z4s13QvEFvBd2ekXWm607k3rG9aeCY4yZB5mZN7MzZBYgBR94sSO2hSrUm4yknHppZry00sl5fdY7KFKrSbjKScemlmvLTSyXl91jR+HHiu28Gu1/d3aTQLcJN/ZMdoks000SsYX8yRCsSZdgXQmQZOF53DHGUJYj3IrW1r3sknvondvTZ6efQyxdCWI9yK1ta97JJ76J3b8np59DkNS1C41fUbq+u5PNurqV55pNoXc7EljgYAySeld8IRpxUI7LQ7oQVOKhHZaFerLCgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKAN3w14Tm8SoTFOkLve2unwhwSGmnZtm4/wAKBY3JIBOdo2nJK8tauqO66N/Jfrqv8zmrV1R3XRv5L9dV/mY1ysK3Eq27vLAHIjeRAjMueCVBIBx2yceprpV7Lm3OhXsr7ljTdKm1NL2RGSOGztzczSSE4VdyqBgAklndFGB1YE4AJETmoWT6uy/r0u/+CROahZPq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&quot;
         }
     }
 }</pre>
@@ -8980,19 +8991,19 @@ Error message and password prompt
 <div created="20160821083551013" modified="20170124144137187" title="$:/SiteTitle">
 <pre>WAKU-TAKE-A  PROGRAM</pre>
 </div>
-<div created="20171207110049644" modified="20191119142008788" title="$:/state/showeditpreview">
-<pre>no</pre>
+<div created="20171207110049644" modified="20191204154939508" title="$:/state/showeditpreview">
+<pre>yes</pre>
 </div>
 <div created="20190223105139296" modified="20191116125026884" title="$:/state/tab/moresidebar-401116514">
 <pre>$:/core/ui/MoreSideBar/Shadows</pre>
 </div>
-<div created="20171105023056264" modified="20191116125126945" title="$:/state/tab/sidebar--1835078512">
+<div created="20171105023056264" modified="20191204143846347" title="$:/state/tab/sidebar--1835078512">
 <pre>$:/core/ui/SideBar/Recent</pre>
 </div>
 <div created="20191123112906971" modified="20191123112906971" title="$:/state/tab-1749438307">
 <pre>$:/core/ui/ControlPanel/Plugins</pre>
 </div>
-<div list="IronPythonインストール時の注意点 index" title="$:/StoryList">
+<div list="[[IronPythonからOpenCVSharp その2]]" title="$:/StoryList">
 <pre></pre>
 </div>
 <div plugin-type="info" title="$:/temp/info-plugin" type="application/json">
@@ -10257,7 +10268,7 @@ AsciiDocファイルの属性で以下のように設定すれば、所望のフ
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20191025052839476" modified="20191104045012729" tags="AsciiDoc" title="asciidoctor-pdfによるPDF出力(より簡易な導入手順)" type="text/vnd.tiddlywiki">
+<div created="20191025052839476" modified="20191204150627893" tags="AsciiDoc" title="asciidoctor-pdfによるPDF出力(より簡易な導入手順)" type="text/vnd.tiddlywiki">
 <pre>[[asciidoctor-pdfによるPDF出力(導入)]]、[[asciidoctor-pdfによるPDF出力(文字色)]]、[[asciidoctor-pdfによるPDF出力(フォント)]]で、「asciidoctor-pdf」の導入手順を述べましたが、結構手間がかかります。インストール用のbatファイルを作ってみました。少しは楽になるかもしれません。
 
 Ruby2.6系、x64ビットWindows用です。
@@ -11053,7 +11064,64 @@ Total time: 12 seconds
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20191124130927013" modified="20191124134156008" tags="IronPython" title="IronPythonインストール時の注意点" type="text/vnd.tiddlywiki">
+<div created="20191204143110692" modified="20191204145745910" tags="IronPython" title="IronPython" type="text/vnd.tiddlywiki">
+<pre>[img[img/IronPython_icon.png]]
+
+* [[IronPythonについて]]
+* [[IronPythonインストール時の注意点]]
+* [[IronPython Consoleを便利に使うために]]
+* [[IronPythonのスクリプトをVisual Studio Codeで実行する方法]]
+* [[IronPythonでライブラリを扱う(PIP編)]]
+**pyserialの動作確認
+* [[IronPythonからC#のライブラリを利用する]]
+** [[IronPythonからNLog]]
+** [[IronPythonからZXing.Net]]
+** [[IronPythonからOpenCVSharp その1]]
+** [[IronPythonからOpenCVSharp その2]]
+* IronPythonにおけるGUI(Form編)
+* IronPythonにおけるGUI(XAML/WPF編)
+* IronPythonでMVVM(その1)
+* IronPythonでMVVM(その2)
+* IronPythonでMVVM(その3)</pre>
+</div>
+<div created="20191204143926274" modified="20191204151058178" tags="IronPython" title="IronPython Consoleを便利に使うために" type="text/vnd.tiddlywiki">
+<pre>IronPython Consoleはデフォルトで、範囲選択・コピー・ペーストがマウス操作でできません。
+
+[img[img/ironpython_console_001.jpg]]
+
+上のような方法で実行可能ですが、まどろっこしいです。
+
+!! __範囲選択・コピー・ペーストをマウス操作可能にする手順__
+
+以下はWindows10での手順になります。
+
+まず、IronPythonのメニューを開き、IronPython Consoleのショートカットを右クリックし、「その他」、「ファイルの場所を開く」を順に選択します。
+
+[img[img/ironpython_console_002.jpg]]
+
+IronPython Consoleのショートカットをデスクトップなどにコピーします。（開いたフォルダはUACが働いていて、管理者権限無しには編集できません）
+
+[img[img/ironpython_console_003.jpg]]
+
+コピーしたIronPython Consoleのショートカットを右クリックし、プロバティをクリックします。
+
+「オプション」タブの「編集オプション」の「簡易編集モード」にチェックを入れて、適用もしくはOKを押してください。
+
+[img[img/ironpython_console_004.jpg]]
+
+最後に元のフォルダに上書きコピーすれば、以下のようなマウス操作が可能になります。
+
+* マウス左ドラッグで範囲選択し、右クリックでコピー
+* 範囲選択されていない状態で、右クリックでペースト
+
+他にも、「フォントの変更」や「管理者権限で実行する設定」なども行うことができます。
+
+----
+{{IronPythonのフッター}}
+
+★★★responsive_ja★★★</pre>
+</div>
+<div created="20191124130927013" modified="20191204151045447" tags="IronPython" title="IronPythonインストール時の注意点" type="text/vnd.tiddlywiki">
 <pre>基本的には、[[IronPython.net|https://ironpython.net/]] から最新のものをダウンロードしインストールすればOKです。ただし、Windows10の場合は少し注意が必要です。
 
 以下は2.7.9の例です。
@@ -11080,10 +11148,15 @@ Total time: 12 seconds
 
 以下の設定をしておくと便利です。
 
-* A
- * [[IronPythonのスクリプトをVisual Studio Codeで実行する方法]] </pre>
+* [[IronPython Consoleを便利に使うために]]
+* [[IronPythonのスクリプトをVisual Studio Codeで実行する方法]] 
+
+----
+{{IronPythonのフッター}}
+
+★★★responsive_ja★★★</pre>
 </div>
-<div created="20191116101722078" modified="20191122154924339" tags="IronPython" title="IronPythonからC#のライブラリを利用する" type="text/vnd.tiddlywiki">
+<div created="20191116101722078" modified="20191204151657529" tags="IronPython" title="IronPythonからC#のライブラリを利用する" type="text/vnd.tiddlywiki">
 <pre>!! __のは思ったより簡単ではありませんでした__
 
 C#のライブラリにおいて、1つのdllで動作するものは少なく、複数のdllで動作することが多いからです。また、そのC#のライブラリだけでなく、標準の.NET Frameworkのライブラリが必要な場合もあります。同じフォルダに入れておけば良いのか、参照設定が必要なのか、パッと分かりません。。。
@@ -11116,19 +11189,14 @@ Visual StudioのNugetでC#のライブラリをダウンロードし、それが
 {{$:/core/images/down-arrow}}
 * 後はimportすれば使えます
 
-!! __詳細な説明__
+実際にはそれぞれのライブラリで扱い方はずいぶん異なります。
 
-他の記事で以下のライブラリについて詳細に説明していきます。
+----
+{{IronPythonのフッター}}
 
-* [[NLog|IronPythonからNLog]]&lt;br&gt;（標準のloggingもあるのですが、練習に）
-* [[ZXing.Net|IronPythonからZXing.Net]]&lt;br&gt;（定番のバーコードリーダー）
-* [[OpenCvSharp|IronPythonからOpenCVSharp その1]]&lt;br&gt;（定番の画像処理OpenCV）
-* R.Net&lt;br&gt;（NumPyやSciPyの代りに）
-* Livet&lt;br&gt;（WPF+XAML+MVVMを簡単に実現するためのフレームワーク）
-
-</pre>
+★★★responsive_ja★★★</pre>
 </div>
-<div created="20191117032815131" modified="20191119134611363" tags="IronPython" title="IronPythonからNLog" type="text/vnd.tiddlywiki">
+<div created="20191117032815131" modified="20191204151813632" tags="IronPython" title="IronPythonからNLog" type="text/vnd.tiddlywiki">
 <pre>!! __NLogについて__
 
 [[NLog|https://nlog-project.org/]]は、.NETプラットフォーム向けの柔軟で無料のロギングプラットフォームです。
@@ -11168,9 +11236,14 @@ IronPythonにもloggingというライブラリがありますが、こちらは
 
 !! __ひとこと__
 
-手間はかかりますが、完成してしまえばスクリプト上で実行できます。なかなか便利です。</pre>
+手間はかかりますが、完成してしまえばスクリプト上で実行できます。なかなか便利です。
+
+----
+{{IronPythonのフッター}}
+
+★★★responsive_ja★★★</pre>
 </div>
-<div created="20191121135845643" modified="20191123103502923" tags="IronPython" title="IronPythonからOpenCVSharp その1" type="text/vnd.tiddlywiki">
+<div created="20191121135845643" modified="20191204151856312" tags="IronPython" title="IronPythonからOpenCVSharp その1" type="text/vnd.tiddlywiki">
 <pre>[[OpenCV|https://ja.wikipedia.org/wiki/OpenCV]]はフリー（BSDライセンス）で使える定番の画像処理ライブラリです。
 
 CPythonには「Pillow」や「OpenCV（標準でCPythonラッパーが準備されている）」などの専用の画像処理ライブラリがあります。IronPythonにはありません。
@@ -11221,9 +11294,13 @@ NumPyが使えないのは痛いですが、Mat同士の加算・減算・乗算
 クラスやメソッドの簡単な説明は、`help(クラス名やメソッド名)`のコマンドで見ることが可能です。[TAB]による補完機能もあります。
 
 [img[img/IronPython_opencvsharp_010.jpg]]
-</pre>
+
+----
+{{IronPythonのフッター}}
+
+★★★responsive_ja★★★</pre>
 </div>
-<div created="20191123081042129" modified="20191123153429736" tags="IronPython" title="IronPythonからOpenCVSharp その2" type="text/vnd.tiddlywiki">
+<div created="20191123081042129" modified="20191204154944966" tags="IronPython" title="IronPythonからOpenCVSharp その2" type="text/vnd.tiddlywiki">
 <pre>[[IronPythonからOpenCVSharp その1]] で、IronPythonからOpenCVを使う事ができるようになりました。
 
 しかし、個人的に欲しいなあ、という機能がいくつかあったのでC++/CLIで作成しました。以下にヘッダーファイルをあげます。
@@ -11305,16 +11382,21 @@ namespace wk_util_opencvsharp
 ** IronPythonから、`Mat.At&lt;T&gt;()`、`Get&lt;T&gt;()`、`GetArray()` などで、画像データであるMatの要素にうまくアクセスすることができませんでした。（Set系もです。）勉強不足です。。。
 ** 代りに`Mat.DataPointer` を利用した簡単な関数を作成しました。&lt;br&gt;&lt;br&gt;
 * ''`void GrayscalePalette(Bitmap^ bmp)`''
-** Bitmapクラスを `PixelFormat.Format8bppIndexed` で新規作成すると、カラーパレットはグレイスケールになっていません。
+** Bitmapクラスを `PixelFormat.Format8bppIndexed` で新規作成した時、カラーパレットはグレイスケールになっていません。
 ** カラーパレットをグレイスケールにする関数です。&lt;br&gt;&lt;br&gt;
 * ''`int SizeOf***()`'' 
 ** C++の `sizeof`関数です。&lt;br&gt;&lt;br&gt;
 * ''`LockBitmapクラス`''
 ** Bitmapクラスから先頭ポインタを取得するためのクラスです。使い方は以下の通りです。&lt;br&gt;[img[img/IronPython_opencvsharp_013.jpg]]
 
-詳細は `wk_util_opencvsharp.cpp` を見てください。そんなに難しいことはしていません。</pre>
+詳細は `wk_util_opencvsharp.cpp` を見てください。そんなに難しいことはしていません。
+
+----
+{{IronPythonのフッター}}
+
+★★★responsive_ja★★★</pre>
 </div>
-<div created="20191119133808388" modified="20191122150813677" tags="IronPython" title="IronPythonからZXing.Net" type="text/vnd.tiddlywiki">
+<div created="20191119133808388" modified="20191204151842191" tags="IronPython" title="IronPythonからZXing.Net" type="text/vnd.tiddlywiki">
 <pre>ZXing.Netは、[[ZXing|https://github.com/zxing/zxing]]ベースの.Net用バーコード画像処理ライブラリです。
 
 ZXing（zebra crossing）は、Javaで実装されたオープンソースのマルチフォーマット1D / 2Dバーコード画像処理ライブラリで、バーコード（QRコード、PDF 417、EAN、UPC、Aztec、Data Matrix、Codabarなど）の読取りや生成を行うことができます。
@@ -11344,9 +11426,82 @@ ZXing（zebra crossing）は、Javaで実装されたオープンソースのマ
 !! __ひとこと__
 
 最近のOpenCVではQRコードを読めるようになったようですが、定番の「ZXing」を使えるようにしておくことにはメリットがあると思います。
-</pre>
+
+----
+{{IronPythonのフッター}}
+
+★★★responsive_ja★★★</pre>
 </div>
-<div created="20191123160610841" modified="20191124130206485" tags="IronPython" title="IronPythonのスクリプトをVisual Studio Codeで実行する方法" type="text/vnd.tiddlywiki">
+<div created="20191204144343811" modified="20191204151145941" tags="" title="IronPythonでライブラリを扱う(PIP編)" type="text/vnd.tiddlywiki">
+<pre>!! __IronPythonにおけるPIP__
+
+[[The Python Package Index|https://pypi.org/]]は、Pythonプログラミング言語用のソフトウェアのリポジトリです。IronPythonでは以下のようなコマンドでリポジトリからインストールすることができます。
+
+```
+ipy -m pip install [ライブラリ名]
+```
+
+[img[img/ironpython_console_005.gif]]
+
+```
+You are using pip version 8.1.1, however version 19.3.1 is available.
+You should consider upgrading via the 'python -m pip install --upgrade pip' command.
+```
+
+につられてバージョンアップしてはだめですので注意してください。最新の「pip」はIronPython 2.7.9に対応していません。
+
+「The Python Package Index (通称、PyPi)」の検索欄に「ironpython」と入力して検索してみてください。たくさんではありませんが、IronPythonで利用できるライブラリを探すことができます。
+
+[img[img/ironpython_console_006.gif]]
+
+IronPythonで「[[pyserial|https://pyserial.readthedocs.io/en/latest/index.html]]」が使えるとは！
+
+----
+{{IronPythonのフッター}}
+
+★★★responsive_ja★★★</pre>
+</div>
+<div created="20191204145753190" modified="20191204151803410" tags="IronPython" title="IronPythonについて" type="text/vnd.tiddlywiki">
+<pre>!! __IronPythonとは__
+
+.NET FrameworkおよびMono上で動作するPythonの実装です。
+
+特徴としては、
+
+* Python文法。
+* 以下のプログラムをシームレスに利用することができます。
+** .NET Frameworkの持つ多数のクラスライブラリ
+** C#言語のライブラリ
+** 従来のPython（CPython）のライブラリの一部
+** 純粋なPythonコードで書かれたものなら従来のPythonのプログラム資産
+** 「ctypes」ライブラリを使ってC言語で作成されたdll
+
+何でも出来そうなイメージですが、残念ながら「ライブラリをPIPすれば何だって出来る」というCPythonのような万能感はありません。特に、「NumPy（数値計算を効率的に行うための拡張ライブラリ）」、「SciPy（数学、科学、工学のための数値解析ライブラリ）」、「matplot（グラフ描画ライブラリ）」が使えないのは残念です。
+
+!! __とは言っても__
+
+* WPF + XAMLによるGUIの作成&lt;br&gt;（データバインディングも当然できます。本記事でも取り上げます。）
+* MVVMモデルの利用&lt;br&gt;（本記事でも取り上げます。）
+* C#言語で作成したライブラリのユニットテスト&lt;br&gt;（この使い方が現状では多いのでしょうか？）
+
+など、魅力的な使い方ができます。
+
+「IronPython VS CPython」なんて図式を思わず考えてしまいますが、Python文法でできる領域を増やしてくれる便利な仲間だと私は思っています。
+
+!! __ちなみに__
+
+Pythonで言うモジュール・パッケージ・ライブラリは以下のような違いがありますが、本記事ではライブラリと言うことにします。（C#のライブラリも話題にするので）
+
+* モジュール：pyファイルのこと
+* パッケージ：モジュールが集まったもの
+* ライブラリ：複数のパッケージを一つのライブラリとしてインストールできるようにしたもの
+
+----
+{{IronPythonのフッター}}
+
+★★★responsive_ja★★★</pre>
+</div>
+<div created="20191123160610841" modified="20191204151129649" tags="IronPython" title="IronPythonのスクリプトをVisual Studio Codeで実行する方法" type="text/vnd.tiddlywiki">
 <pre>IronPythonのスクリプトファイルをVisual Studio Codeで実行・デバッグする方法です。2019年7月版です。
 
 __''(1) 拡張機能「Python プラグイン」を追加します''__
@@ -11399,7 +11554,15 @@ __''(4) デバッグ ビューにおいて、「Current File」か「Terminal (i
 
 [img[https://3.bp.blogspot.com/-yis7Ghv4Id8/XRoXeYFGEMI/AAAAAAAAECM/z_FR82KTuxctYl0RrF5OTA66JeZdJt_mACKgBGAs/s1600/ExampleOfDatabinding2_003.jpg]]
 
-IronPythonを使うかCPythonを使うかでバージョンを切り替えるのが、吉かもしれません。</pre>
+IronPythonを使うかCPythonを使うかでバージョンを切り替えるのが、吉かもしれません。
+
+----
+{{IronPythonのフッター}}
+
+★★★responsive_ja★★★</pre>
+</div>
+<div created="20191204150314950" modified="20191204150552438" tags="footer" title="IronPythonのフッター" type="text/vnd.tiddlywiki">
+<pre>&lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;IronPython&quot;&gt;{{$:/core/images/up-arrow}}IronPythonの記事Topへ&lt;/$link&gt;</pre>
 </div>
 <div created="20170120171633675" modified="20180112063149021" tags="ImageJ" title="jarファイルの作り方（例えばFiji用）" type="text/vnd.tiddlywiki">
 <pre>classファイルをjarファイル化すると、有効な場合があります。
@@ -12169,7 +12332,7 @@ macro &quot;Pixel Inspector Built-in Tool&quot; {}
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20180105152210105" modified="20190223125901245" tags="" title="R" type="text/x-markdown">
+<div created="20180105152210105" modified="20191204143322368" tags="" title="R" type="text/x-markdown">
 <pre>![R_icon.png](img/R_icon.png)
 
 * [Rについて](https://nbviewer.jupyter.org/github/waku-take-a/RTips/blob/master/What_is_R.ipynb)
@@ -12250,7 +12413,7 @@ TiddlyWikiの1つのHTMLファイルは、複数の「Tiddler」で構成され�
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20170325132619347" modified="20191116105022441" tags="footer" title="TiddlyWikiのフッター" type="text/vnd.tiddlywiki">
+<div created="20170325132619347" modified="20191204150311747" tags="footer" title="TiddlyWikiのフッター" type="text/vnd.tiddlywiki">
 <pre>&lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;TiddlyWiki&quot;&gt;{{$:/core/images/up-arrow}}TiddlyWikiの記事Topへ&lt;/$link&gt;</pre>
 </div>
 <div created="20160706055103669" modified="20171105030429279" tags="TiddlyWiki" title="TiddlyWikiの機能" type="text/vnd.tiddlywiki">
@@ -12299,7 +12462,7 @@ http://tiddlywiki.com/#WikiText
 <div background-color="#EDB431" caption="統計解析Rの記事" color="#fff" created="20160804120402058" image="logo_R.gif" link="R" modified="20180105152200147" tags="TopThumbnail" title="TopThumbnail_3_R">
 <pre></pre>
 </div>
-<div background-color="#EDB431" caption="IronPythonの記事" color="#fff" created="20191118151235221" image="logo_IronPython.gif" link="Programming" modified="20191118151544824" tags="TopThumbnail" title="TopThumbnail_4_Iron">
+<div background-color="#EDB431" caption="IronPythonの記事" color="#fff" created="20191118151235221" image="logo_IronPython.gif" link="IronPython" modified="20191204145210746" tags="TopThumbnail" title="TopThumbnail_4_Iron">
 <pre></pre>
 </div>
 <div background-color="#EDB431" caption="AsciiDocの記事" color="#fff" created="20190217021523455" image="asciidoc.gif" link="AsciiDoc" modified="20191118151535740" tags="TopThumbnail" title="TopThumbnail_5_AsciiDoc">
