@@ -27,6 +27,9 @@ WSHShell.Popup("改行削除_R.html", 0, "WaitPopup", 0);
 GrepReplace('\n', '', 'AsciiDoc.html', 'C:\\hp', 287548, 99);
 WSHShell.Popup("改行削除_AsciiDoc.html", 0, "WaitPopup", 0);
 
+GrepReplace('\n', '', 'IronPython.html', 'C:\\hp', 287548, 99);
+WSHShell.Popup("改行削除_IronPython.html", 0, "WaitPopup", 0);
+
 // index.html
 GrepReplace('<head>', '<head><link rel=\"alternate\" hreflang=\"ja\" href=\"https://waku-take-a.github.io\" /><meta name=\"description\" content=\"Tips of ImageJ, TiddlyWiki, and so on. Examples are ImageJ macros, ImageJ plugins using OpenCV, practices of TiddlyWiki.\" /><script>  (function(i,s,o,g,r,a,m){i[\'GoogleAnalyticsObject\']=r;i[r]=i[r]||function(){  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)  })(window,document,\'script\',\'https://www.google-analytics.com/analytics.js\',\'ga\');  ga(\'create\', \'UA-80755908-2\', \'auto\');  ga(\'send\', \'pageview\');</script>', 'index.html', 'C:\\hp', 287548, 99);
 WSHShell.Popup("index.html_1", 0, "WaitPopup", 0);
@@ -75,6 +78,12 @@ WSHShell.Popup("AsciiDoc.html_2", 0, "WaitPopup", 0);
 GrepReplace('AsciiDoc_Sample終わり', '<div class=\"paragraph\"><p><a href=\"https://waku-take-a.github.io/index.html\">Homeへ</a><br><a href=\"https://waku-take-a.github.io/AsciiDoc.html\">AsciiDocの記事Topへ</a><br>本ページはAsciiDocで作成しました。<br>★★★responsive_ja★★★</p>', '*.html', 'C:\\hp', 287548, 99);
 WSHShell.Popup("AsciiDoc.html_3", 0, "WaitPopup", 0);
 
+// IronPython.html
+GrepReplace('<title>IronPython: WAKU-TAKE-A  PROGRAM</title>', '<title>IronPython: WAKU-TAKE-A PROGRAM -- IronPythonの記事</title>', 'IronPython.html', 'C:\\hp', 287548, 99);
+WSHShell.Popup("IronPython.html_1", 0, "WaitPopup", 0);
+
+GrepReplace('<h2 class=\"tc-title\">IronPython</h2>', '<h2 class=\"tc-title\">IronPythonの記事</h2>', 'IronPython.html', 'C:\\hp', 287548, 99);
+WSHShell.Popup("IronPython.html_2", 0, "WaitPopup", 0);
 
 // Adsense
 GrepReplace('★★★responsive_ja★★★', '<script async src=\"//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js\"></script><!-- responsive_ja --><ins class=\"adsbygoogle\"     style=\"display:block\"     data-ad-client=\"ca-pub-6163695023100481\"     data-ad-slot=\"5149997050\"     data-ad-format=\"horizontal\"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script>', '*.html', 'C:\\hp', 287548, 99);

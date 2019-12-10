@@ -21,9 +21,7 @@ popd
 endlocal
 
 rem If we're in the Node.js directory, change to the user's home dir.
-rem if "%CD%\"=="%~dp0" cd /d "%HOMEDRIVE%%HOMEPATH%"
+if "%CD%\"=="%~dp0" cd /d "%HOMEDRIVE%%HOMEPATH%"
 
 cd /d C:\Users\nishida\Desktop\GIT\mysite
 tiddlywiki . --server
-explorer
-
