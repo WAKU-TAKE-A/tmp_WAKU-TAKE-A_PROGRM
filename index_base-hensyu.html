@@ -10136,7 +10136,7 @@ Error message and password prompt
 <div created="20191123112906971" modified="20191210131330365" title="$:/state/tab-1749438307">
 <pre>$:/core/ui/ControlPanel/Info</pre>
 </div>
-<div list="（02）Python＋pypylonで産業用カメラ制御（GrabStrategyについて） index [[Draft of 'Programming']]" title="$:/StoryList">
+<div list="index Programming （02）Python＋pypylonで産業用カメラ制御（GrabStrategyについて）" title="$:/StoryList">
 <pre></pre>
 </div>
 <div plugin-type="info" title="$:/temp/info-plugin" type="application/json">
@@ -10392,7 +10392,7 @@ http://social.msdn.microsoft.com/Forums/ja/vcgeneralja/thread/26516067-fb42-4939
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20191205141754950" modified="20191210141557617" tags="Python_Camera" title="（01）Python＋pypylonで産業用カメラ制御" type="text/vnd.tiddlywiki">
+<div created="20191205141754950" modified="20191211133242144" tags="Python_Camera" title="（01）Python＋pypylonで産業用カメラ制御" type="text/vnd.tiddlywiki">
 <pre>「[[pypylon|https://github.com/basler/pypylon]]」は、「Basler pylon Camera Software Suite」の公式pythonラッパーです。Basler社が手がけるカメラAPIのオープンソースプロジェクトです。
 
 Basler社の産業用カメラを簡単に使える非常に便利なライブラリです。しかも、「[[BSD 3-Clause|https://ja.m.wikipedia.org/wiki/BSD%E3%83%A9%E3%82%A4%E3%82%BB%E3%83%B3%E3%82%B9]]」（三条項BSDライセンス）とういう利用制限のあまりないライセンスです。
@@ -10404,6 +10404,12 @@ Windows10 64bitを対象とします。
 [[こちら|https://www.baslerweb.com/jp/sales-support/downloads/software-downloads/]]からWindows用「pylon Camera Software Suite」をダウンロードし、インストールします。
 
 [img[img/camera_pypylon_001.jpg]]
+
+サンプルが必要な場合は、「Developer」のプロファイルでインストールしてください。
+
+`C:\Program Files\Basler\pylon *\Development\Samples`
+
+にありますので参考にしてください。
 
 {{$:/core/images/down-arrow}}
 
@@ -10433,7 +10439,7 @@ numpyが入っていない場合は、それも入れておきましょう。
 
 !! __確認しましょう__
 
-[[こちら|https://github.com/WAKU-TAKE-A/pypylon_sample001]]にサンプル「camera_pylon.py」を作りました。ダウンロードし、Libフォルダに入れて以下を実行してみてください。
+[[こちら|https://github.com/WAKU-TAKE-A/pypylon_sample001]]に自作サンプル「camera_pylon.py」を作りました。ダウンロードし、Libフォルダに入れて以下を実行してみてください。
 
 ```
 from camera_pylon import *
@@ -10457,7 +10463,7 @@ help(CameraPylon)
 
 で使えるメソッドの一覧が見れます。
 
-[[こちら|https://github.com/basler/pypylon/blob/master/samples/]]のサンプルを参考にして作りました。あくまでサンプルですので、いろいろいじってみてください。
+[[pypylonのサンプル|https://github.com/basler/pypylon/blob/master/samples/]]をもとにして作りました。いろいろいじってみてください。
 
 ----
 {{プログラミングのフッター}}
@@ -10614,7 +10620,7 @@ Visual C++ 2015 Tools for Windows Desktopをインストール&lt;br&gt;
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20191210131857655" modified="20191210141715044" tags="Python_Camera" title="（02）Python＋pypylonで産業用カメラ制御（GrabStrategyについて）" type="text/vnd.tiddlywiki">
+<div created="20191210131857655" modified="20191211133453735" tags="Python_Camera" title="（02）Python＋pypylonで産業用カメラ制御（GrabStrategyについて）" type="text/vnd.tiddlywiki">
 <pre>pypylonにおける撮像は以下のような流れで行われます。
 
 `pylon.InstantCamera.StartGrabbing()`：画像の取得を開始します。
@@ -10642,13 +10648,14 @@ Visual C++ 2015 Tools for Windows Desktopをインストール&lt;br&gt;
 ストラテジーは`StartGrabbing()`で設定します。選択できるストラテジーの種類は以下の通りです。
 
 ;pylon.GrabStrategy_OneByOne
-:取得された画像は出力キューに順次保持されされます
+:・取得された画像は出力キューに順次保持されされます
 ;pylon.GrabStrategy_LatestImageOnly
-:最後に取得された画像（最新の画像）だけが出力キューに保持されます
+:・最後に取得された画像（最新の画像）だけが出力キューに保持されます
 ;pylon.GrabStrategy_LatestImages
-:最後に取得された画像から指定した数の画像が出力キューに保持されます
+:・最後に取得された画像から指定した数の画像が出力キューに保持されます
 ;pylon.GrabStrategy_UpcomingImage
-:RetrieveResultメソッドが呼ばれてから画像が出力キューに保持され、取り出されます
+:・RetrieveResultメソッドが呼ばれてから画像が出力キューに保持され、取り出されます
+:・機種によっては対応していない場合もあるようです
 
 あと、`StartGrabbing()`実行時にキューはクリアされます。
 
