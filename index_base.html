@@ -120,6 +120,26 @@ Error message and password prompt
 
 <p>This <a class="tc-tiddlylink-external" href="http://tiddlywiki.com" rel="noopener noreferrer" target="_blank">TiddlyWiki</a> contains the following tiddlers:</p><p><ul>
 
+<li>（01）C#から、C++の関数の実行（概要）</li>
+
+<li>（01）Python＋pypylonで産業用カメラ制御</li>
+
+<li>（02）C#から、C++の関数の実行（簡単な例）</li>
+
+<li>（02）Python＋pypylonで産業用カメラ制御（GrabStrategyについて）</li>
+
+<li>（03）C#から、C++の関数の実行（関数）</li>
+
+<li>（03）Python＋OpenCVでUVC規格のカメラ制御（バッファについて）</li>
+
+<li>（04）C#から、C++の関数の実行（クラス）</li>
+
+<li>（05）C#から、C++の関数の実行（いろいろな例）</li>
+
+<li>（06）C#から、C++の関数の実行（文字列のマーシャリング）</li>
+
+<li>（07）C#から、C++の関数の実行（Bitmapのマーシャリング）</li>
+
 <li>$:/config/AutoSave</li>
 
 <li>$:/config/NewJournal/Title</li>
@@ -164,11 +184,11 @@ Error message and password prompt
 
 <li>$:/state/showeditpreview</li>
 
+<li>$:/state/tab-1749438307</li>
+
 <li>$:/state/tab/moresidebar-401116514</li>
 
 <li>$:/state/tab/sidebar--1835078512</li>
-
-<li>$:/state/tab-1749438307</li>
 
 <li>$:/StoryList</li>
 
@@ -200,29 +220,19 @@ Error message and password prompt
 
 <li>$:/themes/tiddlywiki/vanilla/options/sidebarlayout</li>
 
-<li>（01）C#から、C++の関数の実行（概要）</li>
-
-<li>（01）Python＋pypylonで産業用カメラ制御</li>
-
-<li>（02）C#から、C++の関数の実行（簡単な例）</li>
-
-<li>（02）Python＋pypylonで産業用カメラ制御（GrabStrategyについて）</li>
-
-<li>（03）C#から、C++の関数の実行（関数）</li>
-
-<li>（03）Python＋OpenCVでUVC規格のカメラ制御（バッファについて）</li>
-
-<li>（04）C#から、C++の関数の実行（クラス）</li>
-
-<li>（05）C#から、C++の関数の実行（いろいろな例）</li>
-
-<li>（06）C#から、C++の関数の実行（文字列のマーシャリング）</li>
-
-<li>（07）C#から、C++の関数の実行（Bitmapのマーシャリング）</li>
-
 <li>1次元配列について</li>
 
 <li>8bit画像について</li>
+
+<li>AI2でHello World</li>
+
+<li>AI2でカメラ画像の取得</li>
+
+<li>App Inventorについて</li>
+
+<li>AppInventor</li>
+
+<li>AppInvのフッター</li>
 
 <li>AsciiDoc</li>
 
@@ -302,6 +312,8 @@ Error message and password prompt
 
 <li>Node.js上のTiddlyWikiで静的サイトを生成する方法3</li>
 
+<li>NonBlockingGenericDialogによる操作パネル</li>
+
 <li>OCV_ConnectedComponentsWithStatsプラグイン</li>
 
 <li>OCV_DistanceTransformプラグイン</li>
@@ -356,7 +368,9 @@ Error message and password prompt
 
 <li>TopThumbnail_4_Iron</li>
 
-<li>TopThumbnail_5_AsciiDoc</li>
+<li>TopThumbnail_5_AppInv</li>
+
+<li>TopThumbnail_6_AsciiDoc</li>
 
 <li>TopThumbnail_9_Prog</li>
 
@@ -444,6 +458,1081 @@ Error message and password prompt
 <!--~~ Ordinary tiddlers ~~-->
 
 <div id="storeArea" style="display:none;">
+<div created="20170112150904595" modified="20191206161254233" tags="ClrWrapper" title="（01）C#から、C++の関数の実行（概要）" type="text/vnd.tiddlywiki">
+<pre>C#は、GUIの作成や.NET Frameworkを利用したプログラミングにおいて、便利な言語です。しかし、処理速度の面でC++に劣ります。
+
+C#からC++の関数を実行することで、この処理速度におけるデメリットを補うことができます。
+
+* DllImport属性を使って実行する方法
+* C++/CLI（※1）でラッピングする方法
+
+などがあります。ここでは後者を試してみます。 
+
+C++/CLIでラッピングする方法は、C++の基本型（プリミティブ型）だけでなくクラスや構造体（※2）も、C#で利用することができます。（DllImport属性では、C++のクラスをやりとりすることは出来ません）
+
+やり方としては、C++/CLIのマネージ拡張機能を使って、C#とC++の橋渡し（マーシャリング※3）を行います。マネージ拡張機能とは、同じモジュール内でアンマネージ・コード（※4）とマネージ・コードを混在させることを可能にする機能です。
+
+C#からC++を利用するのを前提として話を進めます。
+
+!! アンマネージコードとマネージコードの違いとC++/CLIによる橋渡しについて
+
+C++/CLIは、先ほども述べたように同じモジュール内でアンマネージ・コードとマネージ・コードを混在させることが可能です。
+
+C#側からは、クラスライブラリとして利用することができます。
+
+[img[img/Wrapper00_03.png]]
+
+しかしここで問題があります。C#（マネージ・コード）の変数とC++（アンマネージ・コード）の変数は、メモリへの配置が基本型以外異なっており、単純にC#からC++に渡すことができません。
+
+[img[img/Wrapper00_01.png]]
+
+そこで基本型以外の変数については、C++/CLIにおいて、「値をコピーする」もしくは「ポインタを駆使する」などの型変換なども同時に行う必要があります。
+
+うまくC++/CLIの橋渡しができれば、通常の関数を使うようにC++の関数を、C#側から使うことが可能になります。
+
+!! ポインタを駆使する方法の概要
+
+ヒープ領域の実体部分の構造が同じ変数なら、pin_ptrやGCHandleを利用して、ポインタを抽出してマーシャリングが可能になります。ポインタは、ヒープ領域に確保されたメモリの先頭アドレスです。
+
+「値をコピーする」処理は遅いので、できるだけ「ポインタを駆使する」処理を利用してラッパーを作成します。
+
+[img[img/Wrapper00_02.png]]
+
+※1&lt;br&gt;
+C++/CLIの概要説明は以下を読んでください。&lt;br&gt;
+http://ja.wikipedia.org/wiki/C%2B%2B/CLI&lt;br&gt;
+&quot;C++マネージ拡張&quot;と比較して易しいような表現がされていますが、、、
+
+※2&lt;br&gt;
+基本型のみで構成される構造体は、比較的簡単に受け渡しできます。&lt;br&gt;
+配列やポインタなどがメンバにあると難しくなります。
+
+※3&lt;br&gt;
+異なる2つのシステム間で、データを交換できるようにデータを操作する処理。&lt;br&gt;
+上記では、C++/CLIのクラスライブラリで利用していますが、C#のクラスライブラリを利用しなければ実現できない場合もあります。&lt;br&gt;
+配列を要素に持つ構造体をマーシャリングするには、C#のクラスライブラリで定義する必要があります。&lt;br&gt;
+http://social.msdn.microsoft.com/Forums/ja/vcgeneralja/thread/26516067-fb42-4939-9aeb-bcf6d62e68da
+
+※4&lt;br&gt;
+マネージ・コード（managed code）とは：&lt;br&gt;
+.NET Frameworkにおける共通言語基盤（CLI）に準拠した仮想機械上で実行される命令（コード）のこと。&lt;br&gt;
+これに対してマネージコード以外のコードはアンマネージ・コード（unmanaged code）やネイティブ・コード （native code）と呼ばれる。
+
+----
+{{プログラミングのフッター}}
+
+★★★responsive_ja★★★</pre>
+</div>
+<div created="20191205141754950" modified="20191211133242144" tags="Python_Camera" title="（01）Python＋pypylonで産業用カメラ制御" type="text/vnd.tiddlywiki">
+<pre>「[[pypylon|https://github.com/basler/pypylon]]」は、「Basler pylon Camera Software Suite」の公式pythonラッパーです。Basler社が手がけるカメラAPIのオープンソースプロジェクトです。
+
+Basler社の産業用カメラを簡単に使える非常に便利なライブラリです。しかも、「[[BSD 3-Clause|https://ja.m.wikipedia.org/wiki/BSD%E3%83%A9%E3%82%A4%E3%82%BB%E3%83%B3%E3%82%B9]]」（三条項BSDライセンス）とういう利用制限のあまりないライセンスです。
+
+!! __準備します__
+
+Windows10 64bitを対象とします。
+
+[[こちら|https://www.baslerweb.com/jp/sales-support/downloads/software-downloads/]]からWindows用「pylon Camera Software Suite」をダウンロードし、インストールします。
+
+[img[img/camera_pypylon_001.jpg]]
+
+サンプルが必要な場合は、「Developer」のプロファイルでインストールしてください。
+
+`C:\Program Files\Basler\pylon *\Development\Samples`
+
+にありますので参考にしてください。
+
+{{$:/core/images/down-arrow}}
+
+Pythonを準備します。
+
+[[WinPython|https://winpython.github.io/]]や[[Anaconda|https://www.anaconda.com/distribution/]]など、いろいろなモジュールが最初からそろっているPythonディストリビューションを利用すると便利です。
+
+{{$:/core/images/down-arrow}}
+
+GitHubの[[pypylon|https://github.com/basler/pypylon]]の説明には、「せっかちなひとはwhlファイルをダウンロードしpipしてね」と書いてありますが、pypylonは[[PyPI（The Python Package Index）|https://pypi.org/]]に登録されているので、下のようにDOSブロンプトでPIPを実行すればインストールできます。バージョンはPIPにお任せです。
+
+`python.exe`のあるフォルダのパスを通しておくか、`python.exe`のあるフォルダで実行してください。
+
+```
+python.exe -m pip install pypylon
+```
+
+OpenCVもインストールします。pypylonはopencv-pythonと相性が良いのです。
+
+```
+python.exe -m pip install opencv-python
+```
+
+numpyが入っていない場合は、それも入れておきましょう。
+
+これで準備OKです。
+
+!! __確認しましょう__
+
+[[こちら|https://github.com/WAKU-TAKE-A/pypylon_sample001]]に自作サンプル「camera_pylon.py」を作りました。ダウンロードし、Libフォルダに入れて以下を実行してみてください。
+
+```
+from camera_pylon import *
+
+cam = CameraPylon()
+cam.open()
+cam.view()
+```
+
+OpenCVの`imshow()`を使った簡易なビュアーが立ち上がります。[ESC]キーで終了します。cam.view(0)とすれば1ショットごとに一時停止します。
+
+```
+img = cam.grab()
+```
+
+で画像を取り込みます。全ての画像はRGB画像に変換されます（画像データはBGR配列）。NumPyの配列ですのでOpenCVですぐに使うことができます。
+
+```
+help(CameraPylon)
+```
+
+で使えるメソッドの一覧が見れます。
+
+[[pypylonのサンプル|https://github.com/basler/pypylon/blob/master/samples/]]をもとにして作りました。いろいろいじってみてください。
+
+----
+{{プログラミングのフッター}}
+
+★★★responsive_ja★★★</pre>
+</div>
+<div created="20170114023645045" modified="20171105022724553" tags="ClrWrapper" title="（02）C#から、C++の関数の実行（簡単な例）" type="text/vnd.tiddlywiki">
+<pre>Visual Studio Community 2015を使います。Visual Studio C++ 2015 を使えるようにしてください（※1）。
+
+!! C#でC++のmemcpy
+
+C++のstring.hに定義されているmemcpyを利用するC++/CLIラッパーを作成します。C++のdllを作成しないので、プロジェクトの設定やプログラミングは簡単になります。
+
+今回の一番のポイントは、マネージドな配列をマーシャリングする部分です。
+
+サンプルソリューションを[ext[ここに|img/test01.zip]]置いておきますので、参考にしてください（[[サンプルプログラムにおける警告について]]）。
+
+!! 手順
+
+!!!__1. 準備__
+
+* ''C#プロジェクトの新規作成''
+*# ファイル → 新規作成 → プロジェクト → Visual C# → Windows → Windowsフォームアプリケーション
+*#* 例として名前は「test01」としてください&lt;br&gt;&lt;br&gt;
+
+* ''C++/CLI(CLR)プロジェクトの新規作成''
+*# ソリューションエクスプローラーのソリューションを右クリック → 追加 → 新しいプロジェクト → Visual C++（※2） → CLR → クラスライブラリ
+*#* 例として名前は「WrapperClass」としてください&lt;br&gt;&lt;br&gt;
+
+* ''依存関係の設定など''
+*#  ソリューションエクスプローラーのソリューションを右クリック→ プロジェクトの依存関係
+*#* コンボボックスの「test01」を選択 → 「WrapperClass」にチェック
+*# ソリューションエクスプローラーの「test01」の参照を右クリック → 参照の追加 → プロジェクト → ソリューション
+*#* 「WrapperClass」にチェック
+*# ビルド → 構成マネージャ
+*#* すべてのプロジェクトにチェックがついていることを確認
+*#* DebugとReleaseの両方を確認すること
+
+!!!__2. C++/CLI(CLR)ラッパークラスのコード__
+
+*WrapperClass.hの内容を、以下に置き換えます。
+
+```cpp
+#pragma once
+using namespace System;
+
+namespace Wrapper
+{
+	public ref class WrapperClass
+	{
+	public :
+		int MemCopy(array&lt;int&gt;^ src, array&lt;int&gt;^ dst, int size);
+	};
+}
+```
+
+*WrapperClass.cppの内容を、以下に置き換えます。
+
+```cpp
+#include &quot;stdafx.h&quot;
+#include &quot;WrapperClass.h&quot;
+#include &lt;string.h&gt;
+
+int Wrapper::WrapperClass::MemCopy(array&lt;int&gt;^ src, array&lt;int&gt;^ dst, int size)
+{
+	// ★ここがポイント
+	// 実行中、ガベージコレクションされないように、pin_ptrを使って固定する
+	pin_ptr&lt;int&gt; srcPtr = &amp;src[0];
+	pin_ptr&lt;int&gt; dstPtr = &amp;dst[0];
+
+	// memcpy実行
+	memcpy(dstPtr, srcPtr, sizeof(int) * size);
+
+	// ★ここがポイント
+	// 固定解除
+	srcPtr = nullptr;
+	dstPtr = nullptr;
+
+	return 0;
+}
+```
+
+@@color:red;
+@@font-weight:bold;
+* ポイント
+** マネージドな変数``array&lt;int&gt;^``を、``pin_ptr``で固定して、&lt;br&gt;アンマネージドな変数を扱う関数（``memcpy``）にポインタを渡しています
+** 固定した後は、解除します（必須！）
+@@
+@@
+
+!!!__2. C#のコード__
+C#のForm1クラスで試します。Form1.csの内容を、以下に置き換えます。
+
+```cs
+using System;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Windows.Forms;
+using Wrapper;
+
+namespace test01
+{
+	public partial class Form1 : Form
+	{
+		WrapperClass _wr = new WrapperClass(); //WrapperClassのインスタンスを作成
+
+		public Form1()
+		{
+			InitializeComponent();
+
+			int[] a = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
+			int[] b = new int[10];
+
+			MessageBox.Show(&quot;処理前：b[0]=&quot; + b[0].ToString() +
+			    &quot;, b[5]=&quot; + b[5].ToString() +
+			    &quot;, b[10]=&quot; + b[9].ToString());
+
+			_wr.MemCopy(a, b, 10); //処理実行（C#のインテリセンスも働きます）
+
+			MessageBox.Show(&quot;処理後：b[0]=&quot; + b[0].ToString() +
+			    &quot;, b[5]=&quot; + b[5].ToString() +
+			    &quot;, b[10]=&quot; + b[9].ToString());
+
+			Environment.Exit(0);
+		}
+	}
+}
+```
+
+!! 結果
+実行ファイルは、``.\test01\bin\Debug``と``.\test01\bin\Release``にあります。
+
+処理前、[img[img/test01_01.png]]
+
+処理後、[img[img/test01_02.png]]
+
+C++の関数で値が書き変わっています。
+&lt;br&gt;
+&lt;br&gt;
+&lt;br&gt;
+※1&lt;br&gt;
+ファイル → 新規作成 → プロジェクト → Visual C++&lt;br&gt;
+とした時に、&lt;br&gt;
+Visual C++ 2015 Tools for Windows Desktopをインストール&lt;br&gt;
+[img[img/install_cpp.png]]&lt;br&gt;
+と表示される場合は、Visual C++がインストールされていません。&lt;br&gt;
+インストールを実行してください。&lt;br&gt;
+
+----
+{{プログラミングのフッター}}
+
+★★★responsive_ja★★★</pre>
+</div>
+<div created="20191210131857655" modified="20191212114330355" tags="Python_Camera" title="（02）Python＋pypylonで産業用カメラ制御（GrabStrategyについて）" type="text/vnd.tiddlywiki">
+<pre>pypylonにおける撮像は以下のような流れで行われます。
+
+`pylon.InstantCamera.StartGrabbing()`：画像の取得を開始します。
+
+{{$:/core/images/down-arrow}}
+
+`pylon.InstantCamera.RetrieveResult()`：ストラテジー（手順）に従って撮像結果を取得します。
+
+{{$:/core/images/down-arrow}}
+
+`pylon.InstantCamera.StopGrabbing()`：画像の取得を停止します。
+
+以下は例です。
+
+```python
+    def grab(self, timeout=1000):
+        ・・・
+        self.camera.StartGrabbing(pylon.GrabStrategy_LatestImageOnly)
+        grabResult = self.camera.RetrieveResult(timeout, pylon.TimeoutHandling_ThrowException)
+        ・・・
+        self.camera.StopGrabbing()
+        ・・・
+```
+
+ストラテジーは`StartGrabbing()`で設定します。選択できるストラテジーの種類は以下の通りです。
+
+;pylon.GrabStrategy_OneByOne
+:・取得された画像は出力キューに順次保持されされます
+;pylon.GrabStrategy_LatestImageOnly
+:・最後に取得された画像（最新の画像）だけが出力キューに保持されます
+;pylon.GrabStrategy_LatestImages
+:・最後に取得された画像から指定した数の画像が出力キューに保持されます
+;pylon.GrabStrategy_UpcomingImage
+:・RetrieveResultメソッドが呼ばれてから画像が出力キューに保持され、取り出されます
+:・機種によっては対応していない場合もあるようです
+
+あと、`StartGrabbing()`実行時にキューはクリアされます。
+
+Pylonのインストールフォルダのサンプルを見てみると参考になります。
+
+----
+{{プログラミングのフッター}}
+
+★★★responsive_ja★★★</pre>
+</div>
+<div created="20170125143915947" modified="20171105022754702" tags="ClrWrapper" title="（03）C#から、C++の関数の実行（関数）" type="text/vnd.tiddlywiki">
+<pre>!! C++の関数を、C#で利用します
+
+C++の関数は例として、「配列の最大値を検索し、インデックスと最大値を返す」というものを作成してみます。
+
+基本の手順は[[（02）C#から、C++の関数の実行（簡単な例）]]と変わりませんが、C++プロジェクトも作成するので少し複雑になります。
+
+下の手順で作成されたソリューションは、[ext[ここに|img/test02.zip]]あります（[[サンプルプログラムにおける警告について]]）。
+
+!!!__1. 準備__
+
+* ''C#プロジェクトの新規作成''
+*# ファイル → 新規作成 → プロジェクト → Visual C# → Windows → Windowsフォームアプリケーション
+*#* 例として名前は「test02」とする&lt;br&gt;&lt;br&gt;
+
+* ''C++プロジェクトの新規作成''
+*#  ソリューションエクスプローラーのソリューションを右クリック → 追加 → 新しいプロジェクト → Visual C++ → Win32 プロジェクト
+*#* 例として名前は「NativeFunc」
+*#* アプリケーションの種類は「DLL」
+*#* シンボルのエクスポートにチェック&lt;br&gt;[img[img/test02_03.jpg]]&lt;br&gt;&lt;br&gt;
+
+* ''C++/CLR(CLI)ラッパークラスの新規作成''
+*#  ソリューションエクスプローラーのソリューションを右クリック → 追加 → 新しいプロジェクト → Visual C++ → CLR → クラスライブラリ
+*#* 例として名前は「WrapperClass」
+*# ソリューションエクスプローラーの「WrapperClass」を右クリック → プロバティ → リンカー → 入力 →追加の依存ファイル
+*#* $(OutDir)NativeFunc.lib
+*#* 「すべての構成」にしておくこと&lt;br&gt;[img[img/test02_04.jpg]]&lt;br&gt;&lt;br&gt;
+
+* ''依存関係の設定など''
+*#  ソリューションエクスプローラーのソリューションを右クリック → プロジェクト依存関係
+*#* コンボボックスの「test02」を選択 → 「WrapperClass」にチェック
+*#* コンボボックスの「WrapperClass」を選択 → 「NativeFunc」にチェック&lt;br&gt;[img[img/test02_05.gif]]
+*# ソリューションエクスプローラーの「test02」を左クリック → 参照を右クリック → 参照の追加
+*#* 「WrapperClass」を追加する&lt;br&gt;&lt;br&gt;
+
+* ''構成マネージャの設定''
+*#  ビルド → 構成マネージャ
+*#* アクティブ ソリューション プラットフォームをx86に設定する
+*#* 「test02」のプラットフォームのAny CPUをクリック → 新規作成 → 新しいプラットフォームをX86 → OK
+*#* すべてのプロジェクトのビルドにチェックがついていることを確認する
+*#* DebugとReleaseの両方を設定する&lt;br&gt;[img[img/test02_07.jpg]]&lt;br&gt;&lt;br&gt;
+
+* ''C#プロジェクトの出力先の変更''
+*#  ソリューションエクスプローラーの「test02」を右クリック → プロバティ → ビルド → 出力パス（※1）
+*#* Debugにおいて、「bin\x86\Debug\」を「..\Debug\」に変更する
+*#* Releaseにおいて、「bin\x86\Release\」を「..\Release\」に変更する
+*#* 今回の例では、C++の出力先と同じになるように変更しました&lt;br&gt;[img[img/test02_06.gif]]&lt;br&gt;&lt;br&gt;
+
+!!! __2. C++のコード__
+
+* NativeFunc.hの内容を、以下に置き換えます。
+
+```cpp
+#ifdef NATIVEFUNC_EXPORTS
+#define NATIVEFUNC_API __declspec(dllexport)
+#else
+#define NATIVEFUNC_API __declspec(dllimport)
+#endif
+
+namespace Native
+{
+	// num個のint配列srcから、最大値とそのインデックスを探す関数です
+	NATIVEFUNC_API void Max(int* src, int num, int* mx, int* mxIndex);
+}
+```
+
+* NativeFunc.cppの内容を、以下に置き換えます。
+
+```cpp
+#include &quot;stdafx.h&quot;
+#include &quot;NativeFunc.h&quot;
+
+NATIVEFUNC_API void Native::Max(int* src, int num, int* mx, int* mxIndex)
+{
+	*mx = src[0];
+	*mxIndex = 0;
+
+	for (int i = 0; i &lt; num; i++)
+	{
+		if (src[i] &gt; *mx)
+		{
+			*mxIndex = i;
+			*mx = src[i];
+		}
+	}
+}
+```
+
+*ポイントは特にありません。普通にコーディングします。
+
+!!!__3. C++/CLR(CLI)ラッパークラスのコード__
+
+* WrapperClass.hの内容を、以下に置き換えます。
+
+```cpp
+#pragma once
+using namespace System;
+
+namespace Wrapper {
+
+	public ref class WrapperClass
+	{
+	public:
+		void Max(array&lt;int&gt;^ src, int num, int% mx, int% mxIndex);
+	};
+}
+```
+
+* WrapperClass.cppの内容を、以下に置き換えます。
+
+```cpp
+#include &quot;stdafx.h&quot;
+#include &quot;WrapperClass.h&quot;
+#include &quot;..\NativeFunc\NativeFunc.h&quot;
+
+void Wrapper::WrapperClass::Max(array&lt;int&gt;^ src, int num, int% mx, int% mxIndex)
+{
+	// ★ここがポイント
+	// 実行中、ガベージコレクションされないように、pin_ptrを使って固定する
+	pin_ptr&lt;int&gt; psrc = &amp;src[0];
+	pin_ptr&lt;int&gt; pmx = &amp;mx;
+	pin_ptr&lt;int&gt; pMxIndex = &amp;mxIndex;
+
+	// 自作関数実行
+	Native::Max(psrc, num, pmx, pMxIndex);
+
+	// ★ここがポイント
+	// 固定解除
+	psrc = nullptr;
+	pmx = nullptr;
+	pMxIndex = nullptr;
+}
+```
+
+@@color:red;
+@@font-weight:bold;
+* ポイント
+** マネージドな変数``array&lt;int&gt;^``を、``pin_ptr``で固定して、&lt;br&gt;アンマネージドな変数を扱う関数（``Native::Max``）にポインタを渡しています
+** 固定した後は、解除します（必須！）
+@@
+@@
+
+!!!__4. C#のコード__
+
+*Form1.csの内容を、以下に置き換えます。
+
+```cs
+using System;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Windows.Forms;
+using Wrapper;
+
+namespace test02
+{
+	public partial class Form1 : Form
+	{
+		WrapperClass _wr = new WrapperClass(); //WrapperClassのインスタンスを作成
+
+		public Form1()
+		{
+			InitializeComponent();
+
+			int[] a = { 1, 2, 3, 4, 5, 6, 5, 4, 3, 2 };
+			int mx = 0;
+			int mxIndex = 0;
+			int num = 10;
+
+			MessageBox.Show(&quot;int[] a = { 1, 2, 3, 4, 5, 6, 5, 4, 3, 2 }&quot;);
+
+			_wr.Max(a, num, ref mx, ref mxIndex); //処理実行
+
+			MessageBox.Show(&quot;Max = &quot; + mx.ToString() + &quot;, MaxIndex=&quot; + mxIndex.ToString());
+			
+			Environment.Exit(0);
+		}
+	}
+}
+```
+
+!! 結果
+
+``int[] a = { 1, 2, 3, 4, 5, 6, 5, 4, 3, 2 }``
+から最大値と最大値のインデックスを取得し表示します。
+
+実行ファイルは、``.\Debug``と``.\Release``にあります。
+
+処理前、[img[img/test02_01.png]]
+
+処理後、[img[img/test02_02.png]]
+&lt;br&gt;
+&lt;br&gt;
+&lt;br&gt;
+※1&lt;br&gt;
+ｘ64を選択した場合には、「..\x64\Debug（とRelease）」にします。&lt;br&gt;
+※&lt;br&gt;
+C++自作関数内でブレークポイントを設定したい時は、test02プロジェクトのプロバティ → デバッグ →　ネイティブ コードのデバッグを有効にするにチェックを入れてください（無料でこれができるなんて感動ものです）
+
+----
+{{プログラミングのフッター}}
+
+★★★responsive_ja★★★</pre>
+</div>
+<div created="20191212113140186" modified="20200118142622674" tags="Python_Camera" title="（03）Python＋OpenCVでUVC規格のカメラ制御（バッファについて）" type="text/vnd.tiddlywiki">
+<pre>WEBカメラなどUVC規格のカメラから、Pythonで画像を取得する方法で一番有名なのは、OpenCVのVideoCaptureクラスを使う方法ではいでしょうか。
+
+以下のような簡単なプログラムで画像が取得できます。（事前に`pip install opencv-python`しておいてください）
+
+```python
+&gt;&gt;&gt; import cv2
+&gt;&gt;&gt; cap = cv2.VideoCapture(0) # 複数ある場合は適切なIDを指定してください
+&gt;&gt;&gt; ret, img = cap.read() # ret必須です
+```
+
+表示を行いたい時は、以下を実行してください。
+
+```python
+&gt;&gt;&gt; cv2.imshow(&quot;img&quot;, img)
+&gt;&gt;&gt; cv2.waitKey(1)
+```
+
+さて、`ret, img = VideoCapture.read()`は、`ret = VideoCapture.grab()`と`ret, img = VideoCapture.retrieve()`が一度ずつ行われます。それぞれのメソッドの特徴を以下にあげます。
+
+;VideoCapture.grab()
+:・カメラから次のフレームを取得し、バッファーに入れます。
+;VideoCapture.retrieve()
+:・バッファにあるフレームを画像配列（NumPyの配列）にして取得します。
+:・バッファが空の時、`ret = False`、`img = None`。
+:・バッファが空ではない時には画像を取り込みますが、キューではないので空にしたりはしません。`grab()`せずに`retrieve()`を連続実行すると同じ画像が撮り込まれます。（OpenCV4.1.0）
+
+`grab()`してから、`retrieve()`した場合。
+
+```python
+&gt;&gt;&gt; import cv2
+&gt;&gt;&gt; cap = cv2.VideoCapture(0)
+&gt;&gt;&gt; cap.grab()
+True ←撮像成功
+&gt;&gt;&gt; ret, img = cap.retrieve()
+&gt;&gt;&gt; ret
+True ←画像として取り込み成功
+&gt;&gt;&gt; ret, img = cap.retrieve()
+&gt;&gt;&gt; ret
+True ←画像として取り込み成功、ただし上と同じ画像
+```
+
+`grab()`せずに、`retrieve()`した場合。
+
+```python
+&gt;&gt;&gt; import cv2
+&gt;&gt;&gt; cap = cv2.VideoCapture(0)
+&gt;&gt;&gt; ret, img = cap.retrieve()
+&gt;&gt;&gt; ret
+False ←取り込み失敗
+&gt;&gt;&gt; img is None
+True ←imgはNone
+```
+
+マルチスレッドなどで実行すると、撮像が追随しない場合があります。つまり古い画像が取り込まれる場合があります。常に新しい画像を取得したい場合には工夫が必要です。解決方法が以下のページにありました。
+
+[[how to get the latest frame from capture device (camera) in opencv [python]|https://stackoverflow.com/questions/43665208/how-to-get-the-latest-frame-from-capture-device-camera-in-opencv-python]]
+
+Queueモジュールを利用します。まず、別スレッドで以下を常時繰り返します。&lt;br&gt;
+`VideoCapture.read()`で画像を撮り込む ⇒ キューに画像が入っている時は画像を取り出し、空の時はキューに画像を入れる
+
+次に、メインスレッドからキューに入っている画像を撮りだします。常に新しい画像になっているはずです。仮にキューが空だった時は、キューに画像が入るまで待機してくれます。（`Queue.get()`の機能）
+
+[[こちら|https://github.com/WAKU-TAKE-A/bufferlesscapture_sample001]]に自作サンプル「camera_uvc.py」を置いておきます。ダウンロードして、Libフォルダにコピーしてください。以下のような感じで使います。
+
+```python
+&gt;&gt;&gt; import camera_uvc import *
+&gt;&gt;&gt; cap = BufferlessCapture()
+&gt;&gt;&gt; img = cap.read()
+&gt;&gt;&gt;
+&gt;&gt;&gt; help(BufferlessCapture) ← Helpでメソッドの一覧が見れます
+Help on class BufferlessCapture in module camera_uvc:
+
+class BufferlessCapture(builtins.object)
+ |  Get the latest frame from capture device (camera).
+ |  
+ |  Methods defined here:
+ |  
+ |  __init__(self, id=0, width=640, height=480, exposure=-6)
+ |      Initialize
+ |  
+ |  read(self)
+ |      Read
+```
+
+!! __ひとこと__
+
+ライブラリによって撮像の考え方がずいぶん異なるな～と思いました（例えば、opencv-pythonとpypylon）。理解するのが大変。
+
+----
+{{プログラミングのフッター}}
+
+★★★responsive_ja★★★</pre>
+</div>
+<div created="20170415130227199" modified="20171105022807908" tags="ClrWrapper" title="（04）C#から、C++の関数の実行（クラス）" type="text/vnd.tiddlywiki">
+<pre>!! C++のクラスを、C#で利用します
+
+「num個のint配列srcから最大値のインデックスと最大値を探すメソッド」という機能のメソッドを含む、「FuncClass」というC++のクラスを、C#から利用します。
+
+「マネージドコードのクラスが、そのメンバにアンマネージドコードのクラスを持つことは許されていない」というルールがあるので、それをどう解決するかがポイントとなります。
+
+!!!__1. 準備__
+C#、C++/CLR（CLI）、C++の各プロジェクトは、[[（03）C#から、C++の関数の実行（関数）]]と同様に作ります。
+
+C#のクラスを「test03」などとした場合は、「test02」の部分を「test03」としてください。
+
+!!!__2. C++のコード__
+
+* NativeFunc.hの内容を、以下に置き換えます。
+
+```cpp
+#ifdef NATIVEFUNC_EXPORTS
+#define NATIVEFUNC_API __declspec(dllexport)
+#else
+#define NATIVEFUNC_API __declspec(dllimport)
+#endif
+
+namespace Native
+{
+	class NATIVEFUNC_API FuncClass
+	{
+	public:
+		// num個のint配列srcから、最大値とそのインデックスを探す関数です
+		void Max(int* src, int num, int* mx, int* mxIndex);
+	};
+}
+```
+
+* NativeFunc.cppの内容を、以下に置き換えます。
+
+```cpp
+#include &quot;stdafx.h&quot;
+#include &quot;NativeFunc.h&quot;
+
+void Native::FuncClass::Max(int* src, int num, int* mx, int* mxIndex)
+{
+	*mx = src[0];
+	*mxIndex = 0;
+
+	for (int i = 0; i &lt; num; i++) {
+		if (src[i] &gt; *mx) {
+			*mxIndex = i;
+			*mx = src[i];
+		}
+	}
+}
+```
+
+* ポイントは特にありません。
+
+!!!__3. C++/CLR(CLI)ラッパークラスのコード__
+
+* WrapperClass.hの内容を、以下に置き換えます。
+
+```cpp
+#pragma once
+#include &quot;..\NativeFunc\NativeFunc.h&quot;
+using namespace System;
+using namespace System::Runtime::InteropServices;
+using namespace System::Collections::Generic;
+
+namespace Wrapper
+{
+	public ref class WrapperClass
+	{
+	private:
+		Native::FuncClass* _na0; //★ここがポイント
+	public:
+		WrapperClass();
+		~WrapperClass();
+		!WrapperClass();
+		void Max(array&lt;int&gt;^ src, int num, int% mx, int% mxIndex);
+	}; //end class
+} //end namespace
+```
+
+* WrapperClass.cppの内容を、以下に置き換えます。
+
+```cpp
+#include &quot;stdafx.h&quot;
+#include &quot;WrapperClass.h&quot;
+
+//★ここがポイント
+Wrapper::WrapperClass::WrapperClass()
+{
+	_na0 = new Native::FuncClass();
+}
+
+//★ここがポイント
+Wrapper::WrapperClass::~WrapperClass()
+{
+	delete _na0; _na0 = nullptr;
+}
+
+//★ここがポイント
+Wrapper::WrapperClass::!WrapperClass()
+{
+	this-&gt;~WrapperClass();
+}
+
+void Wrapper::WrapperClass::Max(array&lt;int&gt;^ src, int num, int% mx, int% mxIndex)
+{
+	// 実行中、ガベージコレクションされないように、pin_ptrを使って固定する
+	pin_ptr&lt;int&gt; p_src = &amp;src[0];
+	pin_ptr&lt;int&gt; p_mx = &amp;mx;
+	pin_ptr&lt;int&gt; p_mxIndex = &amp;mxIndex;
+
+	// 自作関数実行
+	_na0-&gt;Max(p_src, num, p_mx, p_mxIndex);
+
+	// 固定解除
+	p_src = nullptr;
+	p_mx = nullptr;
+	p_mxIndex = nullptr;
+}
+```
+
+@@color:red;
+@@font-weight:bold;
+* ポイント
+** `Native::FuncClass* _na0`で、FuncClassクラスを呼び出します
+*** 「マネージドコードのクラスが、そのメンバにアンマネージドコードのクラスを持つことは許されていない」というルールは、ポインタを利用して回避します
+** コンストラクタ、デストラクタ、ファイナライザを定義します
+*** コンストラクタで、FuncClassクラスのインスタンスを作成します
+*** デストラクタやファイナライザで、インスタンスを破棄します
+*** ちなみに、.NETではデストラクタは必ず呼び出されるとは限りません
+@@
+@@
+
+!!!__4. C#のコード__
+
+*Form1.csの内容を、以下に置き換えます。
+
+```cs
+using System;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Windows.Forms;
+using Wrapper;
+
+namespace test03
+{
+    public partial class Form1 : Form
+    {
+        WrapperClass wr = new WrapperClass(); //WrapperClassのインスタンスを作成
+
+        public Form1()
+        {
+            InitializeComponent();
+
+            int[] src = { 1, 2, 3, 4, 5, 6, 5, 4, 3, 2 };
+            int mx = 0;
+            int mxIndex = 0;
+            int num = 10;
+
+            MessageBox.Show(&quot;int[] a = { 1, 2, 3, 4, 5, 6, 5, 4, 3, 2 }&quot;);
+
+            wr.Max(src, num, ref mx, ref mxIndex); //処理実行
+
+            MessageBox.Show(&quot;Max = &quot; + mx.ToString() + &quot;, MaxIndex=&quot; + mxIndex.ToString());
+
+            Environment.Exit(0);
+        }
+    }
+}
+```
+
+!! 結果
+
+結果は、[[（03）C#から、C++の関数の実行（関数）]]と同じですので省略します。
+
+上の手順で作成されたソリューションは、[ext[ここに|img/test03.zip]]にあります（[[サンプルプログラムにおける警告について]]）。
+
+----
+{{プログラミングのフッター}}
+
+★★★responsive_ja★★★</pre>
+</div>
+<div created="20170415234414531" modified="20171105022819702" tags="ClrWrapper" title="（05）C#から、C++の関数の実行（いろいろな例）" type="text/vnd.tiddlywiki">
+<pre>! 概要
+* [[（02）C#から、C++の関数の実行（簡単な例）]]
+* [[（03）C#から、C++の関数の実行（関数）]]
+* [[（04）C#から、C++の関数の実行（クラス）]]
+
+において、C#から、C++の標準関数、自作関数、自作クラスを利用する例を説明しました。
+
+以下の模式図を見てください。C++のクラス「NativeClass」の「NativeFunction」メソッドをC#で利用する例の模式図です。
+
+[img[img/Wrapper04.png]]
+
+ポイントになるのは、
+
+`「様々な引数を、どのようにC#とC++間で橋渡し（マーシャリング）をするのか？」`
+
+です。
+
+! いろいろな例
+
+以下のような引数の橋渡し方法を考えてみます。
+
+# 基本型
+# 基本型のポインタ参照
+# 基本型1次元配列
+# 基本型の配列の配列
+# 構造体型のポインタ参照
+# 構造体型1次元配列
+# 構造体型の配列の配列
+# 文字列（[[こちら|（06）C#から、C++の関数の実行（文字列のマーシャリング）]]も読んでみてください）
+
+なるべくポインタを駆使することを心がけて、橋渡し方法を考えました。当然、これ以外にもいろいろ方法があると思います。
+
+[img[img/marshalling_method_01.png]]
+
+★★★responsive_ja★★★
+
+!!!__注意点__
+
+* 上の表では省略していますが、pin_ptr、GCHandleはロック解除を忘れないでください
+
+```
+pin_ptrの場合、
+    pin_op = nullptr;
+GCHandleの場合、
+    pin_op.Free();
+```
+
+* 配列の配列からポインタを取り出すイメージ。&lt;br&gt;[img[img/DoublePointer01.png]]
+
+* 構造体は、「C++」と「C#／C++/CLI」のパッキングのサイズを一致させることを忘れないようにしてください。
+
+```
+例：
+C++の構造体：
+    #pragma pack(4)
+    typedef struct tagStruct
+    {
+	int a;
+	int b;
+    }Struct;
+    #pragma pack()
+
+C++/CLIの構造体：
+    [StructLayoutAttribute(LayoutKind::Sequential, Pack = 4)]
+    public value struct WrStruct
+    {
+        int a;
+        int b;
+    };
+
+C#の構造体：
+    [StructLayout(LayoutKind.Sequential, Pack = 4)]
+    unsafe public struct WrStruct
+    {
+        public int a;
+        public int b;
+    };
+```
+
+* 配列を要素に持つ構造体を扱う場合は、マーシャリングはさらに難しくなります。
+** 配列を要素に持つ構造体を扱う場合、&lt;br&gt;[[[C++/CLI]配列を含む構造体のpin_ptrによるメモリ受け渡し|http://social.msdn.microsoft.com/Forums/ja/vcgeneralja/thread/26516067-fb42-4939-9aeb-bcf6d62e68da]]&lt;br&gt;を参照してください。&lt;br&gt;C++/CLIでは実現できません。C#のクラスライブラリを作成し、C++/CLIで読み込みます。
+
+----
+{{プログラミングのフッター}}
+
+★★★responsive_ja★★★</pre>
+</div>
+<div created="20170603060242787" modified="20171105022830806" tags="ClrWrapper" title="（06）C#から、C++の関数の実行（文字列のマーシャリング）" type="text/vnd.tiddlywiki">
+<pre>文字列型のマーシャリングには、`Marshal::StringToHGlobalAnsi()`を使う事ができます
+
+しかし、一方通行であり、汎用性が今ひとつに感じていました。頭を整理してみました。
+
+C++では文字列は、たいてい`char`（マルチバイト文字列※1）もしくは、`wchar_t`（世界標準のワイド文字列※1）で処理されます。&lt;br&gt;
+これらは、C++のプリミティブ型1次元配列でです。
+
+なので、この二つの型（`char`、`wchar_t`）に対するC#の型があれば、やり取りできるはずです。
+
+|!C#|!C++/CLI|!C++|!備考|
+|signed char|sbyte|String::SByte|8ビット符号付整数|
+|char|String::Char|wchar_t|C#でのcharは16ビット（2バイト）。&lt;br&gt;インテリセンスでは、&lt;br&gt;「Unicode文字を表します」と表示されます。|
+
+C#で文字列を扱うのに一般的な`string`を、c#の`char`や`sbyte`に変換できれば、`pin_ptr`や`GCHandle`を使って、ポインタ渡しでC#とC++間のやり取りを行うことができます。
+
+私は、`string`におけるToCharArray()メソッドを利用します。
+
+! C#におけるstring⇔char
+
+```
+// string ⇒ char[]
+string str = &quot;abcあいう漢字&quot;;
+char[] chrs = str.ToCharArray();
+
+// char[] ⇒ string
+char[] chrs2 = new char[] { 'a', 'b', 'c', 'あ', 'い', 'う', '漢', '字' };
+string str2 = new string(chrs2);
+```
+
+これだけで良いのです。
+
+私はずいぶん長い間、stringやchar[]にも、文字コードがあると、大勘違いしてきました。（このページも長らく間違えた記載いをしていました。すいません。）
+
+C#におけるstringとchar[]は、Unicode（UTF-16）なのです。つまり、stringとchar[]間の変換においては、文字コードについて考える必要はないのです。
+
+C++においては、プロパティの全般の文字セットをUnicodeに設定する必要があります。
+
+[img[img/test_string_001.jpg]]
+
+! サンプルプログラム
+サンプルソリューションを[ext[ここに|img/test_string.zip]]置いておきますので、参考にしてください（[[サンプルプログラムにおける警告について]]）。
+
+----
+{{プログラミングのフッター}}
+
+★★★responsive_ja★★★</pre>
+</div>
+<div created="20170606204426250" modified="20171105022840469" tags="ClrWrapper" title="（07）C#から、C++の関数の実行（Bitmapのマーシャリング）" type="text/vnd.tiddlywiki">
+<pre>`Bitmapクラス`には、オブジェクトを固定するメンバ関数`LockBits()`があります。
+
+そして、固定時には、`IntPtr`（ポインタ情報）を得ることができます。
+
+これを利用すれば、`Bitmapクラス` → ポインタ（`unsigned char`配列）のマーシャリングを行うことが可能です。
+
+まず、C++/CLIにて以下のような`Bitmapクラス`を固定するためのクラスを作成します。
+
+```cs
+#pragma once
+
+using namespace System;
+
+namespace MyApp
+{
+	public ref class lockBitmap
+	{
+	private:
+		System::Drawing::Bitmap^ mSrc;
+		System::Drawing::Imaging::BitmapData^ mSrcData;
+		System::Drawing::Imaging::PixelFormat mPxFrmt;
+		int mWidth;
+		int mHeight;
+		IntPtr mPtr;
+
+	public:
+		// コンストラクタ
+		lockBitmap(System::Drawing::Bitmap^ ini)
+		{
+			if (ini == nullptr)
+				return;
+
+			if (mSrc != nullptr)
+				this-&gt;Free();
+
+			mSrc = ini;
+			mWidth = mSrc-&gt;Width;
+			mHeight = mSrc-&gt;Height;
+			mPxFrmt = mSrc-&gt;PixelFormat;
+
+			// Bitmapクラスのロック
+			System::Drawing::Rectangle rect = System::Drawing::Rectangle(0, 0, mWidth, mHeight);
+			mSrcData = mSrc-&gt;LockBits(rect, System::Drawing::Imaging::ImageLockMode::ReadOnly, mPxFrmt);
+
+			mPtr = mSrcData-&gt;Scan0;
+		}
+
+		// ロック解除
+		void Free()
+		{
+			if (mSrc == nullptr)
+				return;
+
+			// Bitmapクラスのロック解除
+			mSrc-&gt;UnlockBits(mSrcData);
+
+			mSrc = nullptr;
+			mWidth = 0;
+			mHeight = 0;
+			mPtr = IntPtr::Zero;
+		}
+
+		// ポインタ取得
+		unsigned char* GetPointer()
+		{
+			return (unsigned char*)mPtr.ToPointer();
+		}
+	};
+}
+```
+
+このクラスを使えば、C++/CLI内で簡単にポインタを取り出すことができます。
+
+```cpp
+// ------------------------------------------------
+// Bitmapクラス&quot;img&quot;から、ポインタ&quot;ptr_Img&quot;を取り出す例
+// ------------------------------------------------
+
+System::Drawing::Bitmap^ img;
+
+・・・
+
+// ロックする
+MyApp::lockBitmap^ pinImg = gcnew MyApp::lockBitmap(img);
+
+// ポインタの取り出し
+unsigned char* ptr_Img = pinImg-&gt;GetPointer();
+
+・・・アンマネージドな関数の引数として使う
+
+//ロック解除
+pinImg .Free();
+```
+
+※ System::Drawingの参照の追加が必要です。&lt;br&gt;
+※ 処理が終わったら、Free()を必ず実行すること。
+
+! 試してみます
+
+[[（03）C#から、C++の関数の実行（関数）]]の手順で、配列を逆転する関数を作成します。
+
+C#で読み込んだ画像から、上の`lockBitmap`を使って配列を取り出して、配列を逆転する関数に入れます。
+
+私が作ったサンプルプログラムは、[ext[ここに|img/test04.zip]]あります。（[[サンプルプログラムにおける警告について]]）
+
+[img[img/reverse.jpg]]
+
+----
+{{プログラミングのフッター}}
+
+★★★responsive_ja★★★</pre>
+</div>
 <div created="20160821083733011" modified="20160821083733011" title="$:/config/AutoSave">
 <pre>no</pre>
 </div>
@@ -10128,8 +11217,11 @@ Error message and password prompt
 <div created="20160821083551013" modified="20170124144137187" title="$:/SiteTitle">
 <pre>WAKU-TAKE-A  PROGRAM</pre>
 </div>
-<div created="20171207110049644" modified="20191213114035272" title="$:/state/showeditpreview">
-<pre>no</pre>
+<div created="20171207110049644" modified="20200308024524103" title="$:/state/showeditpreview">
+<pre>yes</pre>
+</div>
+<div created="20191123112906971" modified="20191210131330365" title="$:/state/tab-1749438307">
+<pre>$:/core/ui/ControlPanel/Info</pre>
 </div>
 <div created="20190223105139296" modified="20191116125026884" title="$:/state/tab/moresidebar-401116514">
 <pre>$:/core/ui/MoreSideBar/Shadows</pre>
@@ -10137,10 +11229,7 @@ Error message and password prompt
 <div created="20171105023056264" modified="20191211133628462" title="$:/state/tab/sidebar--1835078512">
 <pre>$:/core/ui/SideBar/Recent</pre>
 </div>
-<div created="20191123112906971" modified="20191210131330365" title="$:/state/tab-1749438307">
-<pre>$:/core/ui/ControlPanel/Info</pre>
-</div>
-<div list="index IronPython IronPythonの変数はC#ではどう見える？" title="$:/StoryList">
+<div list="index AppInventor AI2でカメラ画像の取得" title="$:/StoryList">
 <pre></pre>
 </div>
 <div plugin-type="info" title="$:/temp/info-plugin" type="application/json">
@@ -10189,7 +11278,7 @@ Error message and password prompt
     }
 }</pre>
 </div>
-<div created="20180419121006002" modified="20191119133222328" title="$:/temp/search">
+<div created="20180419121006002" modified="20200224125803021" title="$:/temp/search">
 <pre></pre>
 </div>
 <div author="JeremyRuston" core-version="&gt;=5.0.0" dependents="$:/themes/tiddlywiki/vanilla" description="Emphasises individual tiddlers" name="Snow White" plugin-type="theme" title="$:/themes/tiddlywiki/snowwhite" type="application/json" version="5.1.14">
@@ -10331,1078 +11420,6 @@ Error message and password prompt
 <div created="20160821083752823" modified="20160821083752823" title="$:/themes/tiddlywiki/vanilla/options/sidebarlayout">
 <pre>fluid-fixed</pre>
 </div>
-<div created="20170112150904595" modified="20191206161254233" tags="ClrWrapper" title="（01）C#から、C++の関数の実行（概要）" type="text/vnd.tiddlywiki">
-<pre>C#は、GUIの作成や.NET Frameworkを利用したプログラミングにおいて、便利な言語です。しかし、処理速度の面でC++に劣ります。
-
-C#からC++の関数を実行することで、この処理速度におけるデメリットを補うことができます。
-
-* DllImport属性を使って実行する方法
-* C++/CLI（※1）でラッピングする方法
-
-などがあります。ここでは後者を試してみます。 
-
-C++/CLIでラッピングする方法は、C++の基本型（プリミティブ型）だけでなくクラスや構造体（※2）も、C#で利用することができます。（DllImport属性では、C++のクラスをやりとりすることは出来ません）
-
-やり方としては、C++/CLIのマネージ拡張機能を使って、C#とC++の橋渡し（マーシャリング※3）を行います。マネージ拡張機能とは、同じモジュール内でアンマネージ・コード（※4）とマネージ・コードを混在させることを可能にする機能です。
-
-C#からC++を利用するのを前提として話を進めます。
-
-!! アンマネージコードとマネージコードの違いとC++/CLIによる橋渡しについて
-
-C++/CLIは、先ほども述べたように同じモジュール内でアンマネージ・コードとマネージ・コードを混在させることが可能です。
-
-C#側からは、クラスライブラリとして利用することができます。
-
-[img[img/Wrapper00_03.png]]
-
-しかしここで問題があります。C#（マネージ・コード）の変数とC++（アンマネージ・コード）の変数は、メモリへの配置が基本型以外異なっており、単純にC#からC++に渡すことができません。
-
-[img[img/Wrapper00_01.png]]
-
-そこで基本型以外の変数については、C++/CLIにおいて、「値をコピーする」もしくは「ポインタを駆使する」などの型変換なども同時に行う必要があります。
-
-うまくC++/CLIの橋渡しができれば、通常の関数を使うようにC++の関数を、C#側から使うことが可能になります。
-
-!! ポインタを駆使する方法の概要
-
-ヒープ領域の実体部分の構造が同じ変数なら、pin_ptrやGCHandleを利用して、ポインタを抽出してマーシャリングが可能になります。ポインタは、ヒープ領域に確保されたメモリの先頭アドレスです。
-
-「値をコピーする」処理は遅いので、できるだけ「ポインタを駆使する」処理を利用してラッパーを作成します。
-
-[img[img/Wrapper00_02.png]]
-
-※1&lt;br&gt;
-C++/CLIの概要説明は以下を読んでください。&lt;br&gt;
-http://ja.wikipedia.org/wiki/C%2B%2B/CLI&lt;br&gt;
-&quot;C++マネージ拡張&quot;と比較して易しいような表現がされていますが、、、
-
-※2&lt;br&gt;
-基本型のみで構成される構造体は、比較的簡単に受け渡しできます。&lt;br&gt;
-配列やポインタなどがメンバにあると難しくなります。
-
-※3&lt;br&gt;
-異なる2つのシステム間で、データを交換できるようにデータを操作する処理。&lt;br&gt;
-上記では、C++/CLIのクラスライブラリで利用していますが、C#のクラスライブラリを利用しなければ実現できない場合もあります。&lt;br&gt;
-配列を要素に持つ構造体をマーシャリングするには、C#のクラスライブラリで定義する必要があります。&lt;br&gt;
-http://social.msdn.microsoft.com/Forums/ja/vcgeneralja/thread/26516067-fb42-4939-9aeb-bcf6d62e68da
-
-※4&lt;br&gt;
-マネージ・コード（managed code）とは：&lt;br&gt;
-.NET Frameworkにおける共通言語基盤（CLI）に準拠した仮想機械上で実行される命令（コード）のこと。&lt;br&gt;
-これに対してマネージコード以外のコードはアンマネージ・コード（unmanaged code）やネイティブ・コード （native code）と呼ばれる。
-
-----
-{{プログラミングのフッター}}
-
-★★★responsive_ja★★★</pre>
-</div>
-<div created="20191205141754950" modified="20191211133242144" tags="Python_Camera" title="（01）Python＋pypylonで産業用カメラ制御" type="text/vnd.tiddlywiki">
-<pre>「[[pypylon|https://github.com/basler/pypylon]]」は、「Basler pylon Camera Software Suite」の公式pythonラッパーです。Basler社が手がけるカメラAPIのオープンソースプロジェクトです。
-
-Basler社の産業用カメラを簡単に使える非常に便利なライブラリです。しかも、「[[BSD 3-Clause|https://ja.m.wikipedia.org/wiki/BSD%E3%83%A9%E3%82%A4%E3%82%BB%E3%83%B3%E3%82%B9]]」（三条項BSDライセンス）とういう利用制限のあまりないライセンスです。
-
-!! __準備します__
-
-Windows10 64bitを対象とします。
-
-[[こちら|https://www.baslerweb.com/jp/sales-support/downloads/software-downloads/]]からWindows用「pylon Camera Software Suite」をダウンロードし、インストールします。
-
-[img[img/camera_pypylon_001.jpg]]
-
-サンプルが必要な場合は、「Developer」のプロファイルでインストールしてください。
-
-`C:\Program Files\Basler\pylon *\Development\Samples`
-
-にありますので参考にしてください。
-
-{{$:/core/images/down-arrow}}
-
-Pythonを準備します。
-
-[[WinPython|https://winpython.github.io/]]や[[Anaconda|https://www.anaconda.com/distribution/]]など、いろいろなモジュールが最初からそろっているPythonディストリビューションを利用すると便利です。
-
-{{$:/core/images/down-arrow}}
-
-GitHubの[[pypylon|https://github.com/basler/pypylon]]の説明には、「せっかちなひとはwhlファイルをダウンロードしpipしてね」と書いてありますが、pypylonは[[PyPI（The Python Package Index）|https://pypi.org/]]に登録されているので、下のようにDOSブロンプトでPIPを実行すればインストールできます。バージョンはPIPにお任せです。
-
-`python.exe`のあるフォルダのパスを通しておくか、`python.exe`のあるフォルダで実行してください。
-
-```
-python.exe -m pip install pypylon
-```
-
-OpenCVもインストールします。pypylonはopencv-pythonと相性が良いのです。
-
-```
-python.exe -m pip install opencv-python
-```
-
-numpyが入っていない場合は、それも入れておきましょう。
-
-これで準備OKです。
-
-!! __確認しましょう__
-
-[[こちら|https://github.com/WAKU-TAKE-A/pypylon_sample001]]に自作サンプル「camera_pylon.py」を作りました。ダウンロードし、Libフォルダに入れて以下を実行してみてください。
-
-```
-from camera_pylon import *
-
-cam = CameraPylon()
-cam.open()
-cam.view()
-```
-
-OpenCVの`imshow()`を使った簡易なビュアーが立ち上がります。[ESC]キーで終了します。cam.view(0)とすれば1ショットごとに一時停止します。
-
-```
-img = cam.grab()
-```
-
-で画像を取り込みます。全ての画像はRGB画像に変換されます（画像データはBGR配列）。NumPyの配列ですのでOpenCVですぐに使うことができます。
-
-```
-help(CameraPylon)
-```
-
-で使えるメソッドの一覧が見れます。
-
-[[pypylonのサンプル|https://github.com/basler/pypylon/blob/master/samples/]]をもとにして作りました。いろいろいじってみてください。
-
-----
-{{プログラミングのフッター}}
-
-★★★responsive_ja★★★</pre>
-</div>
-<div created="20170114023645045" modified="20171105022724553" tags="ClrWrapper" title="（02）C#から、C++の関数の実行（簡単な例）" type="text/vnd.tiddlywiki">
-<pre>Visual Studio Community 2015を使います。Visual Studio C++ 2015 を使えるようにしてください（※1）。
-
-!! C#でC++のmemcpy
-
-C++のstring.hに定義されているmemcpyを利用するC++/CLIラッパーを作成します。C++のdllを作成しないので、プロジェクトの設定やプログラミングは簡単になります。
-
-今回の一番のポイントは、マネージドな配列をマーシャリングする部分です。
-
-サンプルソリューションを[ext[ここに|img/test01.zip]]置いておきますので、参考にしてください（[[サンプルプログラムにおける警告について]]）。
-
-!! 手順
-
-!!!__1. 準備__
-
-* ''C#プロジェクトの新規作成''
-*# ファイル → 新規作成 → プロジェクト → Visual C# → Windows → Windowsフォームアプリケーション
-*#* 例として名前は「test01」としてください&lt;br&gt;&lt;br&gt;
-
-* ''C++/CLI(CLR)プロジェクトの新規作成''
-*# ソリューションエクスプローラーのソリューションを右クリック → 追加 → 新しいプロジェクト → Visual C++（※2） → CLR → クラスライブラリ
-*#* 例として名前は「WrapperClass」としてください&lt;br&gt;&lt;br&gt;
-
-* ''依存関係の設定など''
-*#  ソリューションエクスプローラーのソリューションを右クリック→ プロジェクトの依存関係
-*#* コンボボックスの「test01」を選択 → 「WrapperClass」にチェック
-*# ソリューションエクスプローラーの「test01」の参照を右クリック → 参照の追加 → プロジェクト → ソリューション
-*#* 「WrapperClass」にチェック
-*# ビルド → 構成マネージャ
-*#* すべてのプロジェクトにチェックがついていることを確認
-*#* DebugとReleaseの両方を確認すること
-
-!!!__2. C++/CLI(CLR)ラッパークラスのコード__
-
-*WrapperClass.hの内容を、以下に置き換えます。
-
-```cpp
-#pragma once
-using namespace System;
-
-namespace Wrapper
-{
-	public ref class WrapperClass
-	{
-	public :
-		int MemCopy(array&lt;int&gt;^ src, array&lt;int&gt;^ dst, int size);
-	};
-}
-```
-
-*WrapperClass.cppの内容を、以下に置き換えます。
-
-```cpp
-#include &quot;stdafx.h&quot;
-#include &quot;WrapperClass.h&quot;
-#include &lt;string.h&gt;
-
-int Wrapper::WrapperClass::MemCopy(array&lt;int&gt;^ src, array&lt;int&gt;^ dst, int size)
-{
-	// ★ここがポイント
-	// 実行中、ガベージコレクションされないように、pin_ptrを使って固定する
-	pin_ptr&lt;int&gt; srcPtr = &amp;src[0];
-	pin_ptr&lt;int&gt; dstPtr = &amp;dst[0];
-
-	// memcpy実行
-	memcpy(dstPtr, srcPtr, sizeof(int) * size);
-
-	// ★ここがポイント
-	// 固定解除
-	srcPtr = nullptr;
-	dstPtr = nullptr;
-
-	return 0;
-}
-```
-
-@@color:red;
-@@font-weight:bold;
-* ポイント
-** マネージドな変数``array&lt;int&gt;^``を、``pin_ptr``で固定して、&lt;br&gt;アンマネージドな変数を扱う関数（``memcpy``）にポインタを渡しています
-** 固定した後は、解除します（必須！）
-@@
-@@
-
-!!!__2. C#のコード__
-C#のForm1クラスで試します。Form1.csの内容を、以下に置き換えます。
-
-```cs
-using System;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Windows.Forms;
-using Wrapper;
-
-namespace test01
-{
-	public partial class Form1 : Form
-	{
-		WrapperClass _wr = new WrapperClass(); //WrapperClassのインスタンスを作成
-
-		public Form1()
-		{
-			InitializeComponent();
-
-			int[] a = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
-			int[] b = new int[10];
-
-			MessageBox.Show(&quot;処理前：b[0]=&quot; + b[0].ToString() +
-			    &quot;, b[5]=&quot; + b[5].ToString() +
-			    &quot;, b[10]=&quot; + b[9].ToString());
-
-			_wr.MemCopy(a, b, 10); //処理実行（C#のインテリセンスも働きます）
-
-			MessageBox.Show(&quot;処理後：b[0]=&quot; + b[0].ToString() +
-			    &quot;, b[5]=&quot; + b[5].ToString() +
-			    &quot;, b[10]=&quot; + b[9].ToString());
-
-			Environment.Exit(0);
-		}
-	}
-}
-```
-
-!! 結果
-実行ファイルは、``.\test01\bin\Debug``と``.\test01\bin\Release``にあります。
-
-処理前、[img[img/test01_01.png]]
-
-処理後、[img[img/test01_02.png]]
-
-C++の関数で値が書き変わっています。
-&lt;br&gt;
-&lt;br&gt;
-&lt;br&gt;
-※1&lt;br&gt;
-ファイル → 新規作成 → プロジェクト → Visual C++&lt;br&gt;
-とした時に、&lt;br&gt;
-Visual C++ 2015 Tools for Windows Desktopをインストール&lt;br&gt;
-[img[img/install_cpp.png]]&lt;br&gt;
-と表示される場合は、Visual C++がインストールされていません。&lt;br&gt;
-インストールを実行してください。&lt;br&gt;
-
-----
-{{プログラミングのフッター}}
-
-★★★responsive_ja★★★</pre>
-</div>
-<div created="20191210131857655" modified="20191212114330355" tags="Python_Camera" title="（02）Python＋pypylonで産業用カメラ制御（GrabStrategyについて）" type="text/vnd.tiddlywiki">
-<pre>pypylonにおける撮像は以下のような流れで行われます。
-
-`pylon.InstantCamera.StartGrabbing()`：画像の取得を開始します。
-
-{{$:/core/images/down-arrow}}
-
-`pylon.InstantCamera.RetrieveResult()`：ストラテジー（手順）に従って撮像結果を取得します。
-
-{{$:/core/images/down-arrow}}
-
-`pylon.InstantCamera.StopGrabbing()`：画像の取得を停止します。
-
-以下は例です。
-
-```python
-    def grab(self, timeout=1000):
-        ・・・
-        self.camera.StartGrabbing(pylon.GrabStrategy_LatestImageOnly)
-        grabResult = self.camera.RetrieveResult(timeout, pylon.TimeoutHandling_ThrowException)
-        ・・・
-        self.camera.StopGrabbing()
-        ・・・
-```
-
-ストラテジーは`StartGrabbing()`で設定します。選択できるストラテジーの種類は以下の通りです。
-
-;pylon.GrabStrategy_OneByOne
-:・取得された画像は出力キューに順次保持されされます
-;pylon.GrabStrategy_LatestImageOnly
-:・最後に取得された画像（最新の画像）だけが出力キューに保持されます
-;pylon.GrabStrategy_LatestImages
-:・最後に取得された画像から指定した数の画像が出力キューに保持されます
-;pylon.GrabStrategy_UpcomingImage
-:・RetrieveResultメソッドが呼ばれてから画像が出力キューに保持され、取り出されます
-:・機種によっては対応していない場合もあるようです
-
-あと、`StartGrabbing()`実行時にキューはクリアされます。
-
-Pylonのインストールフォルダのサンプルを見てみると参考になります。
-
-----
-{{プログラミングのフッター}}
-
-★★★responsive_ja★★★</pre>
-</div>
-<div created="20170125143915947" modified="20171105022754702" tags="ClrWrapper" title="（03）C#から、C++の関数の実行（関数）" type="text/vnd.tiddlywiki">
-<pre>!! C++の関数を、C#で利用します
-
-C++の関数は例として、「配列の最大値を検索し、インデックスと最大値を返す」というものを作成してみます。
-
-基本の手順は[[（02）C#から、C++の関数の実行（簡単な例）]]と変わりませんが、C++プロジェクトも作成するので少し複雑になります。
-
-下の手順で作成されたソリューションは、[ext[ここに|img/test02.zip]]あります（[[サンプルプログラムにおける警告について]]）。
-
-!!!__1. 準備__
-
-* ''C#プロジェクトの新規作成''
-*# ファイル → 新規作成 → プロジェクト → Visual C# → Windows → Windowsフォームアプリケーション
-*#* 例として名前は「test02」とする&lt;br&gt;&lt;br&gt;
-
-* ''C++プロジェクトの新規作成''
-*#  ソリューションエクスプローラーのソリューションを右クリック → 追加 → 新しいプロジェクト → Visual C++ → Win32 プロジェクト
-*#* 例として名前は「NativeFunc」
-*#* アプリケーションの種類は「DLL」
-*#* シンボルのエクスポートにチェック&lt;br&gt;[img[img/test02_03.jpg]]&lt;br&gt;&lt;br&gt;
-
-* ''C++/CLR(CLI)ラッパークラスの新規作成''
-*#  ソリューションエクスプローラーのソリューションを右クリック → 追加 → 新しいプロジェクト → Visual C++ → CLR → クラスライブラリ
-*#* 例として名前は「WrapperClass」
-*# ソリューションエクスプローラーの「WrapperClass」を右クリック → プロバティ → リンカー → 入力 →追加の依存ファイル
-*#* $(OutDir)NativeFunc.lib
-*#* 「すべての構成」にしておくこと&lt;br&gt;[img[img/test02_04.jpg]]&lt;br&gt;&lt;br&gt;
-
-* ''依存関係の設定など''
-*#  ソリューションエクスプローラーのソリューションを右クリック → プロジェクト依存関係
-*#* コンボボックスの「test02」を選択 → 「WrapperClass」にチェック
-*#* コンボボックスの「WrapperClass」を選択 → 「NativeFunc」にチェック&lt;br&gt;[img[img/test02_05.gif]]
-*# ソリューションエクスプローラーの「test02」を左クリック → 参照を右クリック → 参照の追加
-*#* 「WrapperClass」を追加する&lt;br&gt;&lt;br&gt;
-
-* ''構成マネージャの設定''
-*#  ビルド → 構成マネージャ
-*#* アクティブ ソリューション プラットフォームをx86に設定する
-*#* 「test02」のプラットフォームのAny CPUをクリック → 新規作成 → 新しいプラットフォームをX86 → OK
-*#* すべてのプロジェクトのビルドにチェックがついていることを確認する
-*#* DebugとReleaseの両方を設定する&lt;br&gt;[img[img/test02_07.jpg]]&lt;br&gt;&lt;br&gt;
-
-* ''C#プロジェクトの出力先の変更''
-*#  ソリューションエクスプローラーの「test02」を右クリック → プロバティ → ビルド → 出力パス（※1）
-*#* Debugにおいて、「bin\x86\Debug\」を「..\Debug\」に変更する
-*#* Releaseにおいて、「bin\x86\Release\」を「..\Release\」に変更する
-*#* 今回の例では、C++の出力先と同じになるように変更しました&lt;br&gt;[img[img/test02_06.gif]]&lt;br&gt;&lt;br&gt;
-
-!!! __2. C++のコード__
-
-* NativeFunc.hの内容を、以下に置き換えます。
-
-```cpp
-#ifdef NATIVEFUNC_EXPORTS
-#define NATIVEFUNC_API __declspec(dllexport)
-#else
-#define NATIVEFUNC_API __declspec(dllimport)
-#endif
-
-namespace Native
-{
-	// num個のint配列srcから、最大値とそのインデックスを探す関数です
-	NATIVEFUNC_API void Max(int* src, int num, int* mx, int* mxIndex);
-}
-```
-
-* NativeFunc.cppの内容を、以下に置き換えます。
-
-```cpp
-#include &quot;stdafx.h&quot;
-#include &quot;NativeFunc.h&quot;
-
-NATIVEFUNC_API void Native::Max(int* src, int num, int* mx, int* mxIndex)
-{
-	*mx = src[0];
-	*mxIndex = 0;
-
-	for (int i = 0; i &lt; num; i++)
-	{
-		if (src[i] &gt; *mx)
-		{
-			*mxIndex = i;
-			*mx = src[i];
-		}
-	}
-}
-```
-
-*ポイントは特にありません。普通にコーディングします。
-
-!!!__3. C++/CLR(CLI)ラッパークラスのコード__
-
-* WrapperClass.hの内容を、以下に置き換えます。
-
-```cpp
-#pragma once
-using namespace System;
-
-namespace Wrapper {
-
-	public ref class WrapperClass
-	{
-	public:
-		void Max(array&lt;int&gt;^ src, int num, int% mx, int% mxIndex);
-	};
-}
-```
-
-* WrapperClass.cppの内容を、以下に置き換えます。
-
-```cpp
-#include &quot;stdafx.h&quot;
-#include &quot;WrapperClass.h&quot;
-#include &quot;..\NativeFunc\NativeFunc.h&quot;
-
-void Wrapper::WrapperClass::Max(array&lt;int&gt;^ src, int num, int% mx, int% mxIndex)
-{
-	// ★ここがポイント
-	// 実行中、ガベージコレクションされないように、pin_ptrを使って固定する
-	pin_ptr&lt;int&gt; psrc = &amp;src[0];
-	pin_ptr&lt;int&gt; pmx = &amp;mx;
-	pin_ptr&lt;int&gt; pMxIndex = &amp;mxIndex;
-
-	// 自作関数実行
-	Native::Max(psrc, num, pmx, pMxIndex);
-
-	// ★ここがポイント
-	// 固定解除
-	psrc = nullptr;
-	pmx = nullptr;
-	pMxIndex = nullptr;
-}
-```
-
-@@color:red;
-@@font-weight:bold;
-* ポイント
-** マネージドな変数``array&lt;int&gt;^``を、``pin_ptr``で固定して、&lt;br&gt;アンマネージドな変数を扱う関数（``Native::Max``）にポインタを渡しています
-** 固定した後は、解除します（必須！）
-@@
-@@
-
-!!!__4. C#のコード__
-
-*Form1.csの内容を、以下に置き換えます。
-
-```cs
-using System;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Windows.Forms;
-using Wrapper;
-
-namespace test02
-{
-	public partial class Form1 : Form
-	{
-		WrapperClass _wr = new WrapperClass(); //WrapperClassのインスタンスを作成
-
-		public Form1()
-		{
-			InitializeComponent();
-
-			int[] a = { 1, 2, 3, 4, 5, 6, 5, 4, 3, 2 };
-			int mx = 0;
-			int mxIndex = 0;
-			int num = 10;
-
-			MessageBox.Show(&quot;int[] a = { 1, 2, 3, 4, 5, 6, 5, 4, 3, 2 }&quot;);
-
-			_wr.Max(a, num, ref mx, ref mxIndex); //処理実行
-
-			MessageBox.Show(&quot;Max = &quot; + mx.ToString() + &quot;, MaxIndex=&quot; + mxIndex.ToString());
-			
-			Environment.Exit(0);
-		}
-	}
-}
-```
-
-!! 結果
-
-``int[] a = { 1, 2, 3, 4, 5, 6, 5, 4, 3, 2 }``
-から最大値と最大値のインデックスを取得し表示します。
-
-実行ファイルは、``.\Debug``と``.\Release``にあります。
-
-処理前、[img[img/test02_01.png]]
-
-処理後、[img[img/test02_02.png]]
-&lt;br&gt;
-&lt;br&gt;
-&lt;br&gt;
-※1&lt;br&gt;
-ｘ64を選択した場合には、「..\x64\Debug（とRelease）」にします。&lt;br&gt;
-※&lt;br&gt;
-C++自作関数内でブレークポイントを設定したい時は、test02プロジェクトのプロバティ → デバッグ →　ネイティブ コードのデバッグを有効にするにチェックを入れてください（無料でこれができるなんて感動ものです）
-
-----
-{{プログラミングのフッター}}
-
-★★★responsive_ja★★★</pre>
-</div>
-<div created="20191212113140186" modified="20191212141527243" tags="Python_Camera" title="（03）Python＋OpenCVでUVC規格のカメラ制御（バッファについて）" type="text/vnd.tiddlywiki">
-<pre>WEBカメラなどUVC規格のカメラから、Pythonで画像を取得する方法で一番有名なのは、OpenCVのVideoCaptureクラスを使う方法ではいでしょうか。
-
-以下のような簡単なプログラムで画像が取得できます。（事前に`pip install opencv-python`しておいてください）
-
-```python
-&gt;&gt;&gt; import cv2
-&gt;&gt;&gt; cap = cv2.VideoCapture(0) # 複数ある場合は適切なIDを指定してください
-&gt;&gt;&gt; ret, img = cap.read() # ret必須です
-```
-
-表示を行いたい時は、以下を実行してください。
-
-```python
-&gt;&gt;&gt; cv2.imshow(&quot;img&quot;, img)
-&gt;&gt;&gt; cv2.waitKey(1)
-```
-
-さて、`ret, img = VideoCapture.read()`は、`ret = VideoCapture.grab()`と`ret, img = VideoCapture.retrieve()`が一度ずつ行われます。それぞれのメソッドの特徴を以下にあげます。
-
-;VideoCapture.grab()
-:・カメラから次のフレームを取得し、バッファーに入れます。
-;VideoCapture.retrieve()
-:・バッファにあるフレームを画像配列（NumPyの配列）にして取得します。
-:・バッファが空の時、`ret = False`、`img = None`。
-:・バッファが空ではない時には画像を取り込みますが、キューではないので空にしたりはしません。`grab()`せずに`retrieve()`を連続実行すると同じ画像が撮り込まれます。（OpenCV4.1.0）
-
-`grab()`してから、`retrieve()`した場合。
-
-```python
-&gt;&gt;&gt; import cv2
-&gt;&gt;&gt; cap = cv2.VideoCapture(0)
-&gt;&gt;&gt; cap.grab()
-True ←撮像成功
-&gt;&gt;&gt; ret, img = cap.retrieve()
-&gt;&gt;&gt; ret
-True ←画像として取り込み成功
-&gt;&gt;&gt; ret, img = cap.retrieve()
-&gt;&gt;&gt; ret
-True ←画像として取り込み成功、ただし上と同じ画像
-```
-
-`grab()`せずに、`retrieve()`した場合。
-
-```python
-&gt;&gt;&gt; import cv2
-&gt;&gt;&gt; cap = cv2.VideoCapture(0)
-&gt;&gt;&gt; ret, img = cap.retrieve()
-&gt;&gt;&gt; ret
-False ←取り込み失敗
-&gt;&gt;&gt; img is None
-True ←imgはNone
-```
-
-マルチスレッドなどで実行すると、撮像が追随しない場合があります。つまり古い画像が取り込まれる場合があります。常に新しい画像を取得したい場合には工夫が必要です。解決方法が以下のページにありました。
-
-[[how to get the latest frame from capture device (camera) in opencv [python]|https://stackoverflow.com/questions/43665208/how-to-get-the-latest-frame-from-capture-device-camera-in-opencv-python]]
-
-[[こちら|https://github.com/WAKU-TAKE-A/bufferlesscapture_sample001]]に自作サンプル「camera_uvc.py」を置いておきます。ダウンロードして、Libフォルダにコピーしてください。以下のような感じで使います。
-
-```python
-&gt;&gt;&gt; import camera_uvc import *
-&gt;&gt;&gt; cap = BufferlessCapture()
-&gt;&gt;&gt; img = cap.read()
-&gt;&gt;&gt;
-&gt;&gt;&gt; help(BufferlessCapture) ← Helpでメソッドの一覧が見れます
-Help on class BufferlessCapture in module camera_uvc:
-
-class BufferlessCapture(builtins.object)
- |  Get the latest frame from capture device (camera).
- |  
- |  Methods defined here:
- |  
- |  __init__(self, id=0, width=640, height=480, exposure=-6)
- |      Initialize
- |  
- |  read(self)
- |      Read
-```
-
-`NomalCapture`も作りましたので、比較する際にはお使いください。
-
-!! __ひとこと__
-
-ライブラリによって撮像の考え方がずいぶん異なるな～と思いました（例えば、opencv-pythonとpypylon）。理解するのが大変。
-
-----
-{{プログラミングのフッター}}
-
-★★★responsive_ja★★★</pre>
-</div>
-<div created="20170415130227199" modified="20171105022807908" tags="ClrWrapper" title="（04）C#から、C++の関数の実行（クラス）" type="text/vnd.tiddlywiki">
-<pre>!! C++のクラスを、C#で利用します
-
-「num個のint配列srcから最大値のインデックスと最大値を探すメソッド」という機能のメソッドを含む、「FuncClass」というC++のクラスを、C#から利用します。
-
-「マネージドコードのクラスが、そのメンバにアンマネージドコードのクラスを持つことは許されていない」というルールがあるので、それをどう解決するかがポイントとなります。
-
-!!!__1. 準備__
-C#、C++/CLR（CLI）、C++の各プロジェクトは、[[（03）C#から、C++の関数の実行（関数）]]と同様に作ります。
-
-C#のクラスを「test03」などとした場合は、「test02」の部分を「test03」としてください。
-
-!!!__2. C++のコード__
-
-* NativeFunc.hの内容を、以下に置き換えます。
-
-```cpp
-#ifdef NATIVEFUNC_EXPORTS
-#define NATIVEFUNC_API __declspec(dllexport)
-#else
-#define NATIVEFUNC_API __declspec(dllimport)
-#endif
-
-namespace Native
-{
-	class NATIVEFUNC_API FuncClass
-	{
-	public:
-		// num個のint配列srcから、最大値とそのインデックスを探す関数です
-		void Max(int* src, int num, int* mx, int* mxIndex);
-	};
-}
-```
-
-* NativeFunc.cppの内容を、以下に置き換えます。
-
-```cpp
-#include &quot;stdafx.h&quot;
-#include &quot;NativeFunc.h&quot;
-
-void Native::FuncClass::Max(int* src, int num, int* mx, int* mxIndex)
-{
-	*mx = src[0];
-	*mxIndex = 0;
-
-	for (int i = 0; i &lt; num; i++) {
-		if (src[i] &gt; *mx) {
-			*mxIndex = i;
-			*mx = src[i];
-		}
-	}
-}
-```
-
-* ポイントは特にありません。
-
-!!!__3. C++/CLR(CLI)ラッパークラスのコード__
-
-* WrapperClass.hの内容を、以下に置き換えます。
-
-```cpp
-#pragma once
-#include &quot;..\NativeFunc\NativeFunc.h&quot;
-using namespace System;
-using namespace System::Runtime::InteropServices;
-using namespace System::Collections::Generic;
-
-namespace Wrapper
-{
-	public ref class WrapperClass
-	{
-	private:
-		Native::FuncClass* _na0; //★ここがポイント
-	public:
-		WrapperClass();
-		~WrapperClass();
-		!WrapperClass();
-		void Max(array&lt;int&gt;^ src, int num, int% mx, int% mxIndex);
-	}; //end class
-} //end namespace
-```
-
-* WrapperClass.cppの内容を、以下に置き換えます。
-
-```cpp
-#include &quot;stdafx.h&quot;
-#include &quot;WrapperClass.h&quot;
-
-//★ここがポイント
-Wrapper::WrapperClass::WrapperClass()
-{
-	_na0 = new Native::FuncClass();
-}
-
-//★ここがポイント
-Wrapper::WrapperClass::~WrapperClass()
-{
-	delete _na0; _na0 = nullptr;
-}
-
-//★ここがポイント
-Wrapper::WrapperClass::!WrapperClass()
-{
-	this-&gt;~WrapperClass();
-}
-
-void Wrapper::WrapperClass::Max(array&lt;int&gt;^ src, int num, int% mx, int% mxIndex)
-{
-	// 実行中、ガベージコレクションされないように、pin_ptrを使って固定する
-	pin_ptr&lt;int&gt; p_src = &amp;src[0];
-	pin_ptr&lt;int&gt; p_mx = &amp;mx;
-	pin_ptr&lt;int&gt; p_mxIndex = &amp;mxIndex;
-
-	// 自作関数実行
-	_na0-&gt;Max(p_src, num, p_mx, p_mxIndex);
-
-	// 固定解除
-	p_src = nullptr;
-	p_mx = nullptr;
-	p_mxIndex = nullptr;
-}
-```
-
-@@color:red;
-@@font-weight:bold;
-* ポイント
-** `Native::FuncClass* _na0`で、FuncClassクラスを呼び出します
-*** 「マネージドコードのクラスが、そのメンバにアンマネージドコードのクラスを持つことは許されていない」というルールは、ポインタを利用して回避します
-** コンストラクタ、デストラクタ、ファイナライザを定義します
-*** コンストラクタで、FuncClassクラスのインスタンスを作成します
-*** デストラクタやファイナライザで、インスタンスを破棄します
-*** ちなみに、.NETではデストラクタは必ず呼び出されるとは限りません
-@@
-@@
-
-!!!__4. C#のコード__
-
-*Form1.csの内容を、以下に置き換えます。
-
-```cs
-using System;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Windows.Forms;
-using Wrapper;
-
-namespace test03
-{
-    public partial class Form1 : Form
-    {
-        WrapperClass wr = new WrapperClass(); //WrapperClassのインスタンスを作成
-
-        public Form1()
-        {
-            InitializeComponent();
-
-            int[] src = { 1, 2, 3, 4, 5, 6, 5, 4, 3, 2 };
-            int mx = 0;
-            int mxIndex = 0;
-            int num = 10;
-
-            MessageBox.Show(&quot;int[] a = { 1, 2, 3, 4, 5, 6, 5, 4, 3, 2 }&quot;);
-
-            wr.Max(src, num, ref mx, ref mxIndex); //処理実行
-
-            MessageBox.Show(&quot;Max = &quot; + mx.ToString() + &quot;, MaxIndex=&quot; + mxIndex.ToString());
-
-            Environment.Exit(0);
-        }
-    }
-}
-```
-
-!! 結果
-
-結果は、[[（03）C#から、C++の関数の実行（関数）]]と同じですので省略します。
-
-上の手順で作成されたソリューションは、[ext[ここに|img/test03.zip]]にあります（[[サンプルプログラムにおける警告について]]）。
-
-----
-{{プログラミングのフッター}}
-
-★★★responsive_ja★★★</pre>
-</div>
-<div created="20170415234414531" modified="20171105022819702" tags="ClrWrapper" title="（05）C#から、C++の関数の実行（いろいろな例）" type="text/vnd.tiddlywiki">
-<pre>! 概要
-* [[（02）C#から、C++の関数の実行（簡単な例）]]
-* [[（03）C#から、C++の関数の実行（関数）]]
-* [[（04）C#から、C++の関数の実行（クラス）]]
-
-において、C#から、C++の標準関数、自作関数、自作クラスを利用する例を説明しました。
-
-以下の模式図を見てください。C++のクラス「NativeClass」の「NativeFunction」メソッドをC#で利用する例の模式図です。
-
-[img[img/Wrapper04.png]]
-
-ポイントになるのは、
-
-`「様々な引数を、どのようにC#とC++間で橋渡し（マーシャリング）をするのか？」`
-
-です。
-
-! いろいろな例
-
-以下のような引数の橋渡し方法を考えてみます。
-
-# 基本型
-# 基本型のポインタ参照
-# 基本型1次元配列
-# 基本型の配列の配列
-# 構造体型のポインタ参照
-# 構造体型1次元配列
-# 構造体型の配列の配列
-# 文字列（[[こちら|（06）C#から、C++の関数の実行（文字列のマーシャリング）]]も読んでみてください）
-
-なるべくポインタを駆使することを心がけて、橋渡し方法を考えました。当然、これ以外にもいろいろ方法があると思います。
-
-[img[img/marshalling_method_01.png]]
-
-★★★responsive_ja★★★
-
-!!!__注意点__
-
-* 上の表では省略していますが、pin_ptr、GCHandleはロック解除を忘れないでください
-
-```
-pin_ptrの場合、
-    pin_op = nullptr;
-GCHandleの場合、
-    pin_op.Free();
-```
-
-* 配列の配列からポインタを取り出すイメージ。&lt;br&gt;[img[img/DoublePointer01.png]]
-
-* 構造体は、「C++」と「C#／C++/CLI」のパッキングのサイズを一致させることを忘れないようにしてください。
-
-```
-例：
-C++の構造体：
-    #pragma pack(4)
-    typedef struct tagStruct
-    {
-	int a;
-	int b;
-    }Struct;
-    #pragma pack()
-
-C++/CLIの構造体：
-    [StructLayoutAttribute(LayoutKind::Sequential, Pack = 4)]
-    public value struct WrStruct
-    {
-        int a;
-        int b;
-    };
-
-C#の構造体：
-    [StructLayout(LayoutKind.Sequential, Pack = 4)]
-    unsafe public struct WrStruct
-    {
-        public int a;
-        public int b;
-    };
-```
-
-* 配列を要素に持つ構造体を扱う場合は、マーシャリングはさらに難しくなります。
-** 配列を要素に持つ構造体を扱う場合、&lt;br&gt;[[[C++/CLI]配列を含む構造体のpin_ptrによるメモリ受け渡し|http://social.msdn.microsoft.com/Forums/ja/vcgeneralja/thread/26516067-fb42-4939-9aeb-bcf6d62e68da]]&lt;br&gt;を参照してください。&lt;br&gt;C++/CLIでは実現できません。C#のクラスライブラリを作成し、C++/CLIで読み込みます。
-
-----
-{{プログラミングのフッター}}
-
-★★★responsive_ja★★★</pre>
-</div>
-<div created="20170603060242787" modified="20171105022830806" tags="ClrWrapper" title="（06）C#から、C++の関数の実行（文字列のマーシャリング）" type="text/vnd.tiddlywiki">
-<pre>文字列型のマーシャリングには、`Marshal::StringToHGlobalAnsi()`を使う事ができます
-
-しかし、一方通行であり、汎用性が今ひとつに感じていました。頭を整理してみました。
-
-C++では文字列は、たいてい`char`（マルチバイト文字列※1）もしくは、`wchar_t`（世界標準のワイド文字列※1）で処理されます。&lt;br&gt;
-これらは、C++のプリミティブ型1次元配列でです。
-
-なので、この二つの型（`char`、`wchar_t`）に対するC#の型があれば、やり取りできるはずです。
-
-|!C#|!C++/CLI|!C++|!備考|
-|signed char|sbyte|String::SByte|8ビット符号付整数|
-|char|String::Char|wchar_t|C#でのcharは16ビット（2バイト）。&lt;br&gt;インテリセンスでは、&lt;br&gt;「Unicode文字を表します」と表示されます。|
-
-C#で文字列を扱うのに一般的な`string`を、c#の`char`や`sbyte`に変換できれば、`pin_ptr`や`GCHandle`を使って、ポインタ渡しでC#とC++間のやり取りを行うことができます。
-
-私は、`string`におけるToCharArray()メソッドを利用します。
-
-! C#におけるstring⇔char
-
-```
-// string ⇒ char[]
-string str = &quot;abcあいう漢字&quot;;
-char[] chrs = str.ToCharArray();
-
-// char[] ⇒ string
-char[] chrs2 = new char[] { 'a', 'b', 'c', 'あ', 'い', 'う', '漢', '字' };
-string str2 = new string(chrs2);
-```
-
-これだけで良いのです。
-
-私はずいぶん長い間、stringやchar[]にも、文字コードがあると、大勘違いしてきました。（このページも長らく間違えた記載いをしていました。すいません。）
-
-C#におけるstringとchar[]は、Unicode（UTF-16）なのです。つまり、stringとchar[]間の変換においては、文字コードについて考える必要はないのです。
-
-C++においては、プロパティの全般の文字セットをUnicodeに設定する必要があります。
-
-[img[img/test_string_001.jpg]]
-
-! サンプルプログラム
-サンプルソリューションを[ext[ここに|img/test_string.zip]]置いておきますので、参考にしてください（[[サンプルプログラムにおける警告について]]）。
-
-----
-{{プログラミングのフッター}}
-
-★★★responsive_ja★★★</pre>
-</div>
-<div created="20170606204426250" modified="20171105022840469" tags="ClrWrapper" title="（07）C#から、C++の関数の実行（Bitmapのマーシャリング）" type="text/vnd.tiddlywiki">
-<pre>`Bitmapクラス`には、オブジェクトを固定するメンバ関数`LockBits()`があります。
-
-そして、固定時には、`IntPtr`（ポインタ情報）を得ることができます。
-
-これを利用すれば、`Bitmapクラス` → ポインタ（`unsigned char`配列）のマーシャリングを行うことが可能です。
-
-まず、C++/CLIにて以下のような`Bitmapクラス`を固定するためのクラスを作成します。
-
-```cs
-#pragma once
-
-using namespace System;
-
-namespace MyApp
-{
-	public ref class lockBitmap
-	{
-	private:
-		System::Drawing::Bitmap^ mSrc;
-		System::Drawing::Imaging::BitmapData^ mSrcData;
-		System::Drawing::Imaging::PixelFormat mPxFrmt;
-		int mWidth;
-		int mHeight;
-		IntPtr mPtr;
-
-	public:
-		// コンストラクタ
-		lockBitmap(System::Drawing::Bitmap^ ini)
-		{
-			if (ini == nullptr)
-				return;
-
-			if (mSrc != nullptr)
-				this-&gt;Free();
-
-			mSrc = ini;
-			mWidth = mSrc-&gt;Width;
-			mHeight = mSrc-&gt;Height;
-			mPxFrmt = mSrc-&gt;PixelFormat;
-
-			// Bitmapクラスのロック
-			System::Drawing::Rectangle rect = System::Drawing::Rectangle(0, 0, mWidth, mHeight);
-			mSrcData = mSrc-&gt;LockBits(rect, System::Drawing::Imaging::ImageLockMode::ReadOnly, mPxFrmt);
-
-			mPtr = mSrcData-&gt;Scan0;
-		}
-
-		// ロック解除
-		void Free()
-		{
-			if (mSrc == nullptr)
-				return;
-
-			// Bitmapクラスのロック解除
-			mSrc-&gt;UnlockBits(mSrcData);
-
-			mSrc = nullptr;
-			mWidth = 0;
-			mHeight = 0;
-			mPtr = IntPtr::Zero;
-		}
-
-		// ポインタ取得
-		unsigned char* GetPointer()
-		{
-			return (unsigned char*)mPtr.ToPointer();
-		}
-	};
-}
-```
-
-このクラスを使えば、C++/CLI内で簡単にポインタを取り出すことができます。
-
-```cpp
-// ------------------------------------------------
-// Bitmapクラス&quot;img&quot;から、ポインタ&quot;ptr_Img&quot;を取り出す例
-// ------------------------------------------------
-
-System::Drawing::Bitmap^ img;
-
-・・・
-
-// ロックする
-MyApp::lockBitmap^ pinImg = gcnew MyApp::lockBitmap(img);
-
-// ポインタの取り出し
-unsigned char* ptr_Img = pinImg-&gt;GetPointer();
-
-・・・アンマネージドな関数の引数として使う
-
-//ロック解除
-pinImg .Free();
-```
-
-※ System::Drawingの参照の追加が必要です。&lt;br&gt;
-※ 処理が終わったら、Free()を必ず実行すること。
-
-! 試してみます
-
-[[（03）C#から、C++の関数の実行（関数）]]の手順で、配列を逆転する関数を作成します。
-
-C#で読み込んだ画像から、上の`lockBitmap`を使って配列を取り出して、配列を逆転する関数に入れます。
-
-私が作ったサンプルプログラムは、[ext[ここに|img/test04.zip]]あります。（[[サンプルプログラムにおける警告について]]）
-
-[img[img/reverse.jpg]]
-
-----
-{{プログラミングのフッター}}
-
-★★★responsive_ja★★★</pre>
-</div>
 <div created="20160703010256007" modified="20180512072548658" tags="ImageJ_Etc" title="1次元配列について" type="text/vnd.tiddlywiki">
 <pre>ImageJで使われる変数は、タイプレスです。宣言する必要はありません。
 配列は、1次元配列を利用することができます。
@@ -11455,6 +11472,216 @@ Array.show(”abc”, b); // 表示用ウィンドウを、新規に作成し表
 &lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;ImageJ&quot;&gt;{{$:/core/images/up-arrow}}ImageJの記事Topへ&lt;/$link&gt;
 
 ★★★responsive_ja★★★</pre>
+</div>
+<div created="20200217133007069" modified="20200308022332739" tags="AppInv" title="AI2でHello World" type="text/vnd.tiddlywiki">
+<pre>App Inventor 2において入門のチュートリアルは「[[Hello Codi!|https://appinventor.mit.edu/explore/ai2/hello-codi.html]]」になりますが、そこそこ複雑な設定を行います。
+
+ということで、さらに簡単な「Hello World」をやってみます。具体的な内容としては、ボタンを押したらダイアログが表示されるというプログラムです。
+
+!! __画面の説明__
+
+まず画面の説明。以下の2画面を切り替えながらプログラミングします。
+
+;デザイナー(Designer)
+:・GUI用コンポーネントを配置したり(Visible components)、カメラ・ファイル入出力などのGUIに関連しないコンポーネント(Non-visible components)を追加する画面です。
+:・一番右のプロパティーで詳細なパラメータを設定します。
+:[img[img/ai_helloworld_001.jpg]]
+
+;ブロック エディター(Blocks)
+:・デザイナーで配置したコンポーネントの振舞いを設定する画面です。
+:[img[img/ai_helloworld_002.jpg]]
+
+!! __プログラムを作ってみます__
+
+ポイントは、メッセージを表示するために Notifierコンポーネントを使うことです。Notifierコンポーネントは、メッセージダイアログを表示したり、Androidログエントリを作成したりできます。
+
+大まかな手順としては、
+
+# デザイナーで、ボタンの配置をします。
+# デザイナーで、Notifierを追加します。
+# ブロックス エディターで、ボタンが押された時にダイアログが表示されるようにします。
+
+[img[img/ai_helloworld_004.jpg]]
+
+詳細は動画でご覧ください。凡ミスで「Hello World」を表示するつもりが「OK」を表示してしまっています。。。
+
+&lt;a href=&quot;https://youtu.be/ugfLzLCgM9Q&quot; target=&quot;_blank&quot;&gt;[img[img/ai_helloworld_003.jpg]]&lt;/a&gt;
+
+[ext[こちらに|https://github.com/WAKU-TAKE-A/AI2_HelloWorld]]プロジェクトやapkファイルをおいておきます。参考にしてください。
+
+終わったら、「[[Hello Codi!|https://appinventor.mit.edu/explore/ai2/hello-codi.html]]」や「[[Hello Purr|https://appinventor.mit.edu/explore/ai2/hellopurr]]」も試してみると良いと思います。
+
+----
+{{AppInvのフッター}}
+
+★★★responsive_ja★★★</pre>
+</div>
+<div created="20200223085036919" modified="20200308024613313" tags="AppInv" title="AI2でカメラ画像の取得" type="text/vnd.tiddlywiki">
+<pre>App Inventor 2において、カメラ画像やローカルに保存された画像を扱う方法を、以下のような処理を行うプログラムを作りながら習得します。
+
+「カメラ起動ボタンもしくは画像選択ボタンをクリック」
+
+{{$:/core/images/down-arrow}}
+
+「画像の取込み」
+
+{{$:/core/images/down-arrow}}
+
+「画像保存ボタンをクリック」
+
+{{$:/core/images/down-arrow}}
+
+「画像保存」
+
+表示だけであれば、 Imageコンポーネントを使います。しかし、Imageコンポーネントは画像の編集や保存はできませんので、Canvasコンポーネントを今回は使います。
+
+
+!! __デザイナーでの作業__
+
+デザイナーで以下のように、コンポーネントを配置します。
+
+[img[img/ai_camera_01.jpg]]&lt;br&gt;&lt;small&gt;__画像1__&lt;/small&gt;
+
+Width と Heigh の部分には、Layout の TableArrangement を使っています。2行2列の設定にしています。
+
+[img[img/ai_camera_02.jpg]]&lt;br&gt;&lt;small&gt;__画像2__&lt;/small&gt;
+
+ちなみに、TextBox などにある Hint というのは、TextBoxに何も入力されていない時に、ここで設定した文字列が薄い色で表示されます。何を入力したら良いかのヒントを表示するようにします。
+
+[img[img/ai_camera_03.jpg]]&lt;br&gt;&lt;small&gt;__画像3__&lt;/small&gt;
+
+コンポーネントが増えてきたら、画像1の Components画面のように分かりやすい名前にしておくと、ブロック エディターでの作業が楽になります。
+
+Width と Height は Canvas のサイズを指定します。保存される画像のサイズに関係します。
+
+!! __ブロック エディターでの作業__
+
+ブロック エディターで以下のように、コンポーネントを配置します。
+
+[img[img/ai_camera_04.jpg]]&lt;br&gt;&lt;small&gt;__画像4__&lt;/small&gt;
+
+これだけです。以下は実際にスマホで実行した際の画面です。
+
+[img[img/ai_camera_06.jpg]]&lt;br&gt;&lt;small&gt;__画像5__&lt;/small&gt;
+
+一番下の TextBox に保存先が出力されるようになっています。&lt;br&gt;
+ちなみに、私の環境ではSDカードの /My Documents/Picturesディレクトリに保存されました。&lt;br&gt;
+（/storage/emulated/0/My Documents/Pictures）
+
+保存先を出力しなくても良い場合は、Built-In の Control の 「evaluate but ignore result」を利用します。
+
+[img[img/ai_camera_05.jpg]]&lt;br&gt;&lt;small&gt;__画像6__&lt;/small&gt;
+
+保存された画像サイズは、Width と Height で指定した数の2倍の大きさになっていました。
+
+!! __サンプルプログラム__
+
+[ext[こちらに|https://github.com/WAKU-TAKE-A/AI2_GetCameraImage]]プロジェクトやapkファイルをおいておきます。参考にしてください。
+
+----
+{{AppInvのフッター}}
+
+★★★responsive_ja★★★</pre>
+</div>
+<div created="20200216121130931" modified="20200217134139998" tags="AppInv" title="App Inventorについて" type="text/vnd.tiddlywiki">
+<pre>!! __概要__
+
+「App Inventor」は、Androidアプリを開発するソフトウェアです。Scratchライクなプログラミングでブラウザ上でブロックを組み合わせてアプリを作ります。
+
+[img[img/about_ai_001.gif]]
+
+「App Inventor」は、MITとGoogleで開発され2010年 12月15日に公開されました。しかし、2011年8月にGoogleは自社製品としての配布を終了し、その後にオープンソース化しました。
+
+現在は、MITの研究所が引き継いでいます。
+
+!! __導入__
+
+ウェブサービスですので、ブラウザがあれば開発できます。
+
+対応しているブラウザは以下の通りです。本記事ではGoogle Chromeを使います。
+
+* Mozilla Firefox 3.6以降
+* Apple Safari 5.0以降
+* Google Chrome 4.0以降
+
+プログラムは基本的にクラウドに保存されます。ローカルからの読込みとローカルへの書込みも可能です。
+
+導入は、[[公式サイト|https://appinventor.mit.edu]]にある手順で行います。
+
+[img[img/about_ai_005.jpg]]
+
+「[ext[Get Started|https://appinventor.mit.edu/explore/get-started]]」に進んでください。
+
+ブラウザの日本語翻訳機能を使うと便利です。以下はGoogle Chromeの例です。
+
+元。
+
+[img[img/about_ai_002.jpg]]
+
+翻訳後。
+
+[img[img/about_ai_003.jpg]]
+
+「[ext[Setup Instructions|https://appinventor.mit.edu/explore/ai2/setup]]」に進んでください。
+
+手順の選択（Option）としては3つあります。複数の手順を行ってもOKです。私は選択1と選択2を行いました。
+
+;選択1
+:・AndroidデバイスとWiFi接続を使用してアプリを作成します。
+:・本記事で説明します。
+
+;選択2
+:・エミュレーターを使用してアプリを作成します。
+:・本記事では説明しませんが、「The App Inventor Setup Software」をインストールする以外は選択1とあまり変わりません。
+
+;選択3
+:・WiFi接続できないので、AndroidデバイスをUSB接続してアプリを作成します。
+:・私はうまくいきませんでした。。。
+
+[ext[選択1(Option One)|https://appinventor.mit.edu/explore/ai2/setup-device-wifi]]に進みます。
+
+ブラウザの日本語翻訳機能を使えば、大体理解できると思います。手順通り行います。
+
+(1) Google Play のアプリ「[[MIT AI2 Companion|https://play.google.com/store/apps/details?id=edu.mit.appinventor.aicompanion3&amp;hl=ja]]」をAndroidデバイス（スマホ）にインストールします。
+
+{{$:/core/images/down-arrow}}
+
+(2) コンピューターとAndroidデバイスの両方を同じWiFiネットワークに接続します。
+
+{{$:/core/images/down-arrow}}
+
+(3) App Inventorプロジェクトを開き、デバイスに接続します。&lt;br&gt;
+・ この手順は、PCとAndroidデバイスの接続が切れた場合に行うので頻繁に行う手順となります。&lt;br&gt;
+・ Androidデバイスと連携がうまくいかない場合は、Resetを実行してから再度接続し直すとうまくいく場合があります。
+
+リセットからの再接続&lt;br&gt;
+[img[img/about_ai_004.gif]]
+
+!! __注意点__
+
+本記事は、2020年2月のものです。「App Inventor」のバージョンは2.57です。
+
+----
+{{AppInvのフッター}}
+
+★★★responsive_ja★★★</pre>
+</div>
+<div created="20200216141257399" modified="20200224130720509" title="AppInventor">
+<pre>[img[img/AppInv_icon.png]]
+
+「App Inventor」は、誰でも簡単にAndroidアプリを開発することのできるソフトウェアです。
+
+* [[App Inventorについて]]
+* [[AI2でHello World]]
+* [[AI2でカメラ画像の取得]]
+
+----
+&lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;
+
+★★★responsive_ja★★★</pre>
+</div>
+<div created="20200216142526093" modified="20200217131946459" tags="footer" title="AppInvのフッター" type="text/vnd.tiddlywiki">
+<pre>&lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;AppInventor&quot;&gt;{{$:/core/images/up-arrow}}App Inventorの記事Topへ&lt;/$link&gt;</pre>
 </div>
 <div created="20190217012803344" modified="20191103134949966" tags="" title="AsciiDoc" type="text/vnd.tiddlywiki">
 <pre>AsciiDocは、[[BBコード|https://ja.wikipedia.org/wiki/BB%E3%82%B3%E3%83%BC%E3%83%89]]、[[Markdown|https://ja.wikipedia.org/wiki/Markdown]]、[[reStructuredText|https://ja.wikipedia.org/wiki/ReStructuredText]]などの[[軽量マークアップ言語|https://ja.wikipedia.org/wiki/%E8%BB%BD%E9%87%8F%E3%83%9E%E3%83%BC%E3%82%AF%E3%82%A2%E3%83%83%E3%83%97%E8%A8%80%E8%AA%9E]]のひとつです。
@@ -12043,7 +12270,7 @@ XAML/WPFやMVVMの記事も書く予定です。</pre>
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20160607101906843" list="" modified="20191207131113179" tags="" title="ImageJ" type="text/vnd.tiddlywiki">
+<div created="20160607101906843" list="" modified="20200118084646709" tags="" title="ImageJ" type="text/vnd.tiddlywiki">
 <pre>[img[img/ImageJ_icon.png]]
 
 # [[ImageJについて]]
@@ -12063,6 +12290,7 @@ XAML/WPFやMVVMの記事も書く予定です。</pre>
 #* [[jarファイルの作り方（例えばFiji用）]]
 #* [[画像データの変換例]]
 #* [[画像データの変換例2]]
+#* [[NonBlockingGenericDialogによる操作パネル]]
 # [[ImageJをソースからビルドする方法]]
 # [[IJToolsUsingOpenCVプラグイン]]
 # [[スマホのカメラから画像を取得しよう]]
@@ -12077,7 +12305,7 @@ XAML/WPFやMVVMの記事も書く予定です。</pre>
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20160802114648553" modified="20190514142906835" tags="ImageJ" title="ImageJからOpenCVを利用しよう！" type="text/vnd.tiddlywiki">
+<div created="20160802114648553" modified="20200223082910996" tags="ImageJ" title="ImageJからOpenCVを利用しよう！" type="text/vnd.tiddlywiki">
 <pre>OpenCVの関数を利用するプラグインを作ってみます。関数としては、[[boundingRect()|https://docs.opencv.org/3.4.1/d3/dc0/group__imgproc__shape.html#gacb413ddce8e48ff3ca61ed7cf626a366]]です。
 
 基本は、[[NetBeansでプラグイン（Hello World）]]と変わりません。
@@ -12405,7 +12633,7 @@ Total time: 12 seconds
 ★★★responsive_ja★★★
 </pre>
 </div>
-<div created="20160606033753913" modified="20191210131620568" title="index" type="text/vnd.tiddlywiki">
+<div created="20160606033753913" modified="20200216122521760" title="index" type="text/vnd.tiddlywiki">
 <pre>&lt;div align=center style=&quot;width:300px;&quot;&gt;
 &lt;&lt;list-thumbnails filter:&quot;[tag[TopThumbnail]]&quot; width:&quot;285&quot; height:&quot;75&quot;&gt;&gt;
 &lt;/div&gt;
@@ -12420,7 +12648,7 @@ Total time: 12 seconds
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20191204143110692" modified="20191215051119568" tags="IronPython" title="IronPython" type="text/vnd.tiddlywiki">
+<div created="20191204143110692" modified="20200216143338185" tags="IronPython" title="IronPython" type="text/vnd.tiddlywiki">
 <pre>[img[img/IronPython_icon.png]]
 
 IronPythonとは.NET FrameworkおよびMono上で動作するPythonの実装です。
@@ -12821,7 +13049,7 @@ IronPythonで「[[pyserial|https://pyserial.readthedocs.io/en/latest/index.html]
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20191204145753190" modified="20191204160052136" tags="IronPython" title="IronPythonについて" type="text/vnd.tiddlywiki">
+<div created="20191204145753190" modified="20200216143350590" tags="IronPython" title="IronPythonについて" type="text/vnd.tiddlywiki">
 <pre>!! __IronPythonとは__
 
 .NET FrameworkおよびMono上で動作するPythonの実装です。
@@ -13367,6 +13595,124 @@ C:\Windows\System32\cmd.exe /k &quot;C:\Program Files\nodejs\nodevars_mysite.bat
 
 ----
 {{TiddlyWikiのフッター}}
+
+★★★responsive_ja★★★</pre>
+</div>
+<div created="20200118074738121" modified="20200118085128655" tags="ImageJ" title="NonBlockingGenericDialogによる操作パネル" type="text/vnd.tiddlywiki">
+<pre>ImageJでプラグインを作成する際に、run()中に操作パネル的なダイアログが欲しくなる時があります。
+
+これを実現するために、私は、SwingのJDialogを使っていました。
+
+しかし、ImageJのダイアログとは見た目も違うし、プログラミングも大変です。（Swingのスライダーにラベルやテキストボックスは標準でついていません）
+
+Swingの例&lt;br&gt;
+[img[img/NonBlockingGenericDialog_002.jpg]]
+
+ImageJの例&lt;br&gt;
+[img[img/NonBlockingGenericDialog_001.jpg]]
+
+そんな時、モーダレスなGenericDialogであるNonBlockingGenericDialogを見つけました。（見落としていただけですが）
+
+しかし、このクラスもあくまでImageJの作業を阻害しないだけなので、プラグイン中の操作パネルにするには、ひと工夫必要です。
+
+NonBlockingGenericDialog + Thread で実現してみました。
+
+ポイントは以下の通りです。
+
+* NonBlockingGenericDialogは、GenericDialogと全く同じ使い勝手です。
+* Threadを継承したサブクラス内で、NonBlockingGenericDialogを作成します。
+* 数値の取り出しは都度全て行うことが必要です。JDialogのように、個別のオブジェクトのイベントに対して処理を書くことはできません。
+
+以下参考例です。
+
+プラグインを実行すると、ステータスバーにループカウンターの数値を表示します。スライダーを10未満にすると処理が終わります。
+
+```java
+import ij.IJ;
+import ij.ImagePlus;
+import ij.gui.DialogListener;
+import ij.gui.GenericDialog;
+import ij.gui.NonBlockingGenericDialog;
+import ij.plugin.filter.ExtendedPlugInFilter;
+import ij.plugin.filter.PlugInFilterRunner;
+import ij.process.ImageProcessor;
+import java.awt.AWTEvent;
+
+public class Sample_ThreadDialog implements ExtendedPlugInFilter {
+    private final int FLAGS = NO_IMAGE_REQUIRED;
+    private boolean isExit = false;    
+    
+    @Override
+    public int showDialog(ImagePlus ip, String string, PlugInFilterRunner pifr) {
+        return FLAGS;
+    }
+
+    @Override
+    public void setNPasses(int i) {
+        // do nothing
+    }
+
+    @Override
+    public int setup(String string, ImagePlus ip) {
+        return FLAGS;
+    }
+
+    @Override
+    public void run(ImageProcessor ip) {
+        // スレッドを継承したサブクラスのインスタンス
+        SubClass_ThreadDialog thrddg = new SubClass_ThreadDialog();        
+        thrddg.start();
+        
+        double loop_counter = 0;
+        
+        for(;;){
+            
+            IJ.showStatus(String.valueOf(loop_counter));            
+            loop_counter = loop_counter + 1;
+            
+            if(isExit) {
+                break;
+            }
+        }
+        
+        IJ.showMessage(&quot;Finish!&quot;);
+    }
+    
+    // スレッドを継承したサブクラス    
+    public class SubClass_ThreadDialog extends Thread {
+        @Override
+        public void run() {
+
+            // GenericDialogと使い方は一緒です
+            NonBlockingGenericDialog gd = new NonBlockingGenericDialog(&quot;SubClass_ThreadDialog&quot;);        
+            gd.addSlider(&quot;value&quot;, 0, 100, 50);
+
+            gd.addDialogListener(new DialogListener(){                    
+                @Override
+                public boolean dialogItemChanged(GenericDialog gd, AWTEvent awte){                        
+                    double val = gd.getNextNumber();
+
+                    if(val &lt; 10){
+                        isExit = true;
+                        gd.dispose();
+                    }
+
+                    return true;
+                }        
+            });
+
+            gd.addMessage(&quot;Exit when value is Less than 10.&quot;);
+            gd.showDialog();
+            isExit = false;
+        }   
+    }
+}
+```
+
+[img[img/NonBlockingGenericDialog_003.jpg]]
+
+----
+{{ImageJのフッター}}
 
 ★★★responsive_ja★★★</pre>
 </div>
@@ -13946,10 +14292,13 @@ http://tiddlywiki.com/#WikiText
 <div background-color="#EDB431" caption="統計解析Rの記事" color="#fff" created="20160804120402058" image="logo_R.gif" link="R" modified="20180105152200147" tags="TopThumbnail" title="TopThumbnail_3_R">
 <pre></pre>
 </div>
-<div background-color="#EDB431" caption="IronPythonの記事" color="#fff" created="20191118151235221" image="logo_IronPython.gif" link="IronPython" modified="20191204145210746" tags="TopThumbnail" title="TopThumbnail_4_Iron">
+<div background-color="#EDB431" caption="IronPythonの記事" color="#fff" created="20191118151235221" image="logo_IronPython.png" link="IronPython" modified="20200217131930992" tags="TopThumbnail" title="TopThumbnail_4_Iron">
 <pre></pre>
 </div>
-<div background-color="#EDB431" caption="AsciiDocの記事" color="#fff" created="20190217021523455" image="asciidoc.gif" link="AsciiDoc" modified="20191118151535740" tags="TopThumbnail" title="TopThumbnail_5_AsciiDoc">
+<div background-color="#EDB431" caption="App Inventorの記事" color="#fff" created="20200216121349895" image="logo_AppInv.png" link="AppInventor" modified="20200216122840585" tags="TopThumbnail" title="TopThumbnail_5_AppInv">
+<pre></pre>
+</div>
+<div background-color="#EDB431" caption="AsciiDocの記事" color="#fff" created="20190217021523455" image="asciidoc.gif" link="AsciiDoc" modified="20200216121339628" tags="TopThumbnail" title="TopThumbnail_6_AsciiDoc">
 <pre></pre>
 </div>
 <div background-color="#EDB431" caption="プログラミングの記事" color="#fff" created="20161228155343578" image="programming.gif" link="Programming" modified="20191118151227915" tags="TopThumbnail" title="TopThumbnail_9_Prog">
@@ -14636,7 +14985,7 @@ RGB画像については、[[こちら|画像データの変換例2]]を見て�
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20160901105715725" modified="20180501203906768" tags="ImageJ_OpenCV" title="画像データの変換例2" type="text/vnd.tiddlywiki">
+<div created="20160901105715725" modified="20200118085113547" tags="ImageJ_OpenCV" title="画像データの変換例2" type="text/vnd.tiddlywiki">
 <pre>「ImageJのRGB画像データの配列」は、int配列であると[[画像データの変換例]]で述べました。
 
 では、1ピクセルの色を表現するint値から、どうやってRGBの輝度値（byte値）を取り出すのでしょうか。以下に説明します。
