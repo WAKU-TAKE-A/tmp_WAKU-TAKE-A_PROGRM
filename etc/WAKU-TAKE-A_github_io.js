@@ -30,6 +30,9 @@ WSHShell.Popup("改行削除_AsciiDoc.html", 0, "WaitPopup", 0);
 GrepReplace('\n', '', 'IronPython.html', 'C:\\hp', 287548, 99);
 WSHShell.Popup("改行削除_IronPython.html", 0, "WaitPopup", 0);
 
+GrepReplace('\n', '', 'AppInventor.html', 'C:\\hp', 287548, 99);
+WSHShell.Popup("改行削除_AppInventor.html", 0, "WaitPopup", 0);
+
 // index.html
 GrepReplace('<head>', '<head><link rel=\"alternate\" hreflang=\"ja\" href=\"https://waku-take-a.github.io\" /><meta name=\"description\" content=\"Tips of ImageJ, TiddlyWiki, and so on. Examples are ImageJ macros, ImageJ plugins using OpenCV, practices of TiddlyWiki.\" /><script>  (function(i,s,o,g,r,a,m){i[\'GoogleAnalyticsObject\']=r;i[r]=i[r]||function(){  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)  })(window,document,\'script\',\'https://www.google-analytics.com/analytics.js\',\'ga\');  ga(\'create\', \'UA-80755908-2\', \'auto\');  ga(\'send\', \'pageview\');</script>', 'index.html', 'C:\\hp', 287548, 99);
 WSHShell.Popup("index.html_1", 0, "WaitPopup", 0);
@@ -84,6 +87,13 @@ WSHShell.Popup("IronPython.html_1", 0, "WaitPopup", 0);
 
 GrepReplace('<h2 class=\"tc-title\">IronPython</h2>', '<h2 class=\"tc-title\">IronPythonの記事</h2>', 'IronPython.html', 'C:\\hp', 287548, 99);
 WSHShell.Popup("IronPython.html_2", 0, "WaitPopup", 0);
+
+// AppInventor.html
+GrepReplace('<title>AppInventor: WAKU-TAKE-A  PROGRAM</title>', '<title>AppInventor: WAKU-TAKE-A PROGRAM -- AppInventorの記事</title>', 'AppInventor.html', 'C:\\hp', 287548, 99);
+WSHShell.Popup("AppInventor.html_1", 0, "WaitPopup", 0);
+
+GrepReplace('<h2 class=\"tc-title\">AppInventor</h2>', '<h2 class=\"tc-title\">AppInventorの記事</h2>', 'AppInventor.html', 'C:\\hp', 287548, 99);
+WSHShell.Popup("AppInventor.html_2", 0, "WaitPopup", 0);
 
 // Adsense
 GrepReplace('★★★responsive_ja★★★', '<script async src=\"//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js\"></script><!-- responsive_ja --><ins class=\"adsbygoogle\"     style=\"display:block\"     data-ad-client=\"ca-pub-6163695023100481\"     data-ad-slot=\"5149997050\"     data-ad-format=\"horizontal\"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script>', '*.html', 'C:\\hp', 287548, 99);

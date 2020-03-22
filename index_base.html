@@ -134,6 +134,8 @@ Error message and password prompt
 
 <li>（04）C#から、C++の関数の実行（クラス）</li>
 
+<li>（04）PythonでTOF距離センサー</li>
+
 <li>（05）C#から、C++の関数の実行（いろいろな例）</li>
 
 <li>（06）C#から、C++の関数の実行（文字列のマーシャリング）</li>
@@ -523,7 +525,7 @@ http://social.msdn.microsoft.com/Forums/ja/vcgeneralja/thread/26516067-fb42-4939
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20191205141754950" modified="20191211133242144" tags="Python_Camera" title="（01）Python＋pypylonで産業用カメラ制御" type="text/vnd.tiddlywiki">
+<div created="20191205141754950" modified="20200322004729471" tags="Python_Camera" title="（01）Python＋pypylonで産業用カメラ制御" type="text/vnd.tiddlywiki">
 <pre>「[[pypylon|https://github.com/basler/pypylon]]」は、「Basler pylon Camera Software Suite」の公式pythonラッパーです。Basler社が手がけるカメラAPIのオープンソースプロジェクトです。
 
 Basler社の産業用カメラを簡単に使える非常に便利なライブラリです。しかも、「[[BSD 3-Clause|https://ja.m.wikipedia.org/wiki/BSD%E3%83%A9%E3%82%A4%E3%82%BB%E3%83%B3%E3%82%B9]]」（三条項BSDライセンス）とういう利用制限のあまりないライセンスです。
@@ -1003,7 +1005,7 @@ C++自作関数内でブレークポイントを設定したい時は、test02�
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20191212113140186" modified="20200118142622674" tags="Python_Camera" title="（03）Python＋OpenCVでUVC規格のカメラ制御（バッファについて）" type="text/vnd.tiddlywiki">
+<div created="20191212113140186" modified="20200322031506279" tags="Python_Camera" title="（03）Python＋OpenCVでUVC規格のカメラ制御（バッファについて）" type="text/vnd.tiddlywiki">
 <pre>WEBカメラなどUVC規格のカメラから、Pythonで画像を取得する方法で一番有名なのは、OpenCVのVideoCaptureクラスを使う方法ではいでしょうか。
 
 以下のような簡単なプログラムで画像が取得できます。（事前に`pip install opencv-python`しておいてください）
@@ -1283,6 +1285,115 @@ namespace test03
 {{プログラミングのフッター}}
 
 ★★★responsive_ja★★★</pre>
+</div>
+<div created="20200322004707779" modified="20200322032815312" tags="Python_Camera" title="（04）PythonでTOF距離センサー" type="text/vnd.tiddlywiki">
+<pre>!! __Terabee社製の「TeraRanger Evo Mini USB」__
+
+数年前にI2Cの距離センサーを使うことがありました。自分の拙い技術で配線をして使っていたのであまり気に入ってはいませんでした。それ以来、USBなどで繋げるかっちりしたものを何となく探していました。当然、Pythonからも制御できるものです。
+
+最近、Terabee社製の「TeraRanger Evo Mini USB」を見つけ、値段が4000～5000円程度（2020年1月）だったので、試しに買ってみました。
+
+Terabee社は、3D TOFカメラ、TOF距離センサー、サーマルカメラなどを作っている会社です。スイスの国境に近いフランスの会社です。製品の用途は、ロボティクス、自動化、監視、IoTのようです。
+
+購入は正規販売店のMouser Electronicsにしました。[ext[こちら|https://www.mouser.jp/ProductDetail/Terabee/TR-EVO-MINI-USB?qs=sGAEpiMZZMsG1k5vdNM%2Fc5tKHpq8eW0kiltcJTUgMzI%3D]]を参照してください。他にも販売店はあったのですが、ホームページに「東京でのサポート」と書いてあったので、こちらにしました。
+
+在庫は無く、1月に発注して納期まで2か月くらいかかりました。以下は適合証明書と本体の写真です。
+
+[img[img/TeraRangerEvo MiniUSB_001.jpg]]
+
+!! __動作確認__
+
+まずは、必要なものを[ext[こちら|https://www.terabee.com/shop/lidar-tof-range-finders/teraranger-evo-mini/#downloads]]からダウンロードします。
+
+[img[img/TeraRangerEvo MiniUSB_002.jpg]]
+
+データシート、マニュアル、TeraRanger Evo GUI（簡易GUI）をダウンロードしましょう。上の方には簡単な特徴なども書いてくれているので、読んでおくと良いと思います。
+
+`TeraRangerEvoInstaller_***.zip`を展開し、`TeraRangerEvoInstaller_***.exe`をインストールします。
+
+次に、動作の確認を行います。（ちなみに私の環境はWindows10 64bitです）
+
+TeraRanger Evo Mini USB（以降、Evo Mini）をPCにつないで、スタートメニューからTeraRanger Evoを実行します。File - Connectで正常に距離が測定されていれば、動作確認OKです。
+
+[img[img/TeraRangerEvo MiniUSB_003.gif]]
+
+!! __Pythonでの利用__
+
+マニュアル（英語なので、苦手な方は翻訳サイトを駆使しましょう）によれば、USBはシリアル制御で動くようです。
+
+Pythonでは[[pyserial|https://pypi.org/project/pyserial/]]がありますので、インストールされていない場合は「pip install pyserial」しておきましょう。
+
+以下の条件で接続します。
+
+;Baud rate
+:115200 bit/s
+;Data bits
+:8
+;Parity bit
+:None
+;Stop bit
+:1
+
+また、簡易GUIのTeraRanger Evoによると、私の環境ではポートはCOM4でした。
+
+Pythonインタプリタを起動します。（私はIDLEを使います）
+
+```python
+
+import serial
+
+conn = serial.Serial(port='COM4', baudrate=115200, bytesize=8, parity=serial.PARITY_NONE, stopbits=1)
+
+conn.read()
+```
+
+conn.read() するとEvo Miniから何かの信号が帰ってきているのがわかります。
+
+さらにマニュアルのP.20「5.1. USB/UART list of commands」に実行できるコマンドの一覧があります。以下のように設定します。
+
+;PRINT OUT MODE
+:・TEXT
+:・BYTE配列で「00 11 01 45」
+;PIXEL MODE
+:・1PX MODE
+:・BYTE配列で「00 21 01 BC」
+;RANGE MODE
+:・LONG RANGE MODE
+:・BYTE配列で「00 61 03 E9」
+
+```python
+import serial
+import time
+
+PRINTOUT_TEXT = bytearray(b'\x00\x11\x01\x45')
+PX1 = bytearray(b'\x00\x21\x01\xBC')
+RANGE_LONG = bytearray(b'\x00\x61\x03\xE9')
+
+conn = serial.Serial(port='COM4', baudrate=115200, bytesize=8, parity=serial.PARITY_NONE, stopbits=1)
+conn.write(PX1)
+conn.write(RANGE_LONG)
+conn.write(PRINTOUT_TEXT)
+
+val = ''
+
+for i in range(100):
+    res = conn.read().decode()
+    if res == '\n':
+        print(val)
+        val = ''
+    else:
+        val = val + res
+```
+
+上のスクリプトを実行すると以下のような結果になりました。非常に簡単にPythonで距離を測定することができました。
+
+[img[img/TeraRangerEvo MiniUSB_004.jpg]]
+
+----
+{{プログラミングのフッター}}
+
+★★★responsive_ja★★★
+</pre>
 </div>
 <div created="20170415234414531" modified="20171105022819702" tags="ClrWrapper" title="（05）C#から、C++の関数の実行（いろいろな例）" type="text/vnd.tiddlywiki">
 <pre>! 概要
@@ -11217,11 +11328,11 @@ C#で読み込んだ画像から、上の`lockBitmap`を使って配列を取り
 <div created="20160821083551013" modified="20170124144137187" title="$:/SiteTitle">
 <pre>WAKU-TAKE-A  PROGRAM</pre>
 </div>
-<div created="20171207110049644" modified="20200308024524103" title="$:/state/showeditpreview">
-<pre>yes</pre>
+<div created="20171207110049644" modified="20200322012822768" title="$:/state/showeditpreview">
+<pre>no</pre>
 </div>
-<div created="20191123112906971" modified="20191210131330365" title="$:/state/tab-1749438307">
-<pre>$:/core/ui/ControlPanel/Info</pre>
+<div created="20191123112906971" modified="20200322014632127" title="$:/state/tab-1749438307">
+<pre>$:/core/ui/ControlPanel/Plugins</pre>
 </div>
 <div created="20190223105139296" modified="20191116125026884" title="$:/state/tab/moresidebar-401116514">
 <pre>$:/core/ui/MoreSideBar/Shadows</pre>
@@ -11229,7 +11340,7 @@ C#で読み込んだ画像から、上の`lockBitmap`を使って配列を取り
 <div created="20171105023056264" modified="20191211133628462" title="$:/state/tab/sidebar--1835078512">
 <pre>$:/core/ui/SideBar/Recent</pre>
 </div>
-<div list="index AppInventor AI2でカメラ画像の取得" title="$:/StoryList">
+<div list="（04）PythonでTOF距離センサー index Programming （03）Python＋OpenCVでUVC規格のカメラ制御（バッファについて）" title="$:/StoryList">
 <pre></pre>
 </div>
 <div plugin-type="info" title="$:/temp/info-plugin" type="application/json">
