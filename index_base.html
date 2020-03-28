@@ -138,6 +138,8 @@ Error message and password prompt
 
 <li>（05）C#から、C++の関数の実行（いろいろな例）</li>
 
+<li>（05）PythonでTOF距離センサー（バッファについて）</li>
+
 <li>（06）C#から、C++の関数の実行（文字列のマーシャリング）</li>
 
 <li>（07）C#から、C++の関数の実行（Bitmapのマーシャリング）</li>
@@ -1005,7 +1007,7 @@ C++自作関数内でブレークポイントを設定したい時は、test02�
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20191212113140186" modified="20200322031506279" tags="Python_Camera" title="（03）Python＋OpenCVでUVC規格のカメラ制御（バッファについて）" type="text/vnd.tiddlywiki">
+<div created="20191212113140186" modified="20200328070620183" tags="Python_Camera" title="（03）Python＋OpenCVでUVC規格のカメラ制御（バッファについて）" type="text/vnd.tiddlywiki">
 <pre>WEBカメラなどUVC規格のカメラから、Pythonで画像を取得する方法で一番有名なのは、OpenCVのVideoCaptureクラスを使う方法ではいでしょうか。
 
 以下のような簡単なプログラムで画像が取得できます。（事前に`pip install opencv-python`しておいてください）
@@ -1286,7 +1288,7 @@ namespace test03
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20200322004707779" modified="20200322032815312" tags="Python_Camera" title="（04）PythonでTOF距離センサー" type="text/vnd.tiddlywiki">
+<div created="20200322004707779" modified="20200328064504056" tags="Python_Camera" title="（04）PythonでTOF距離センサー" type="text/vnd.tiddlywiki">
 <pre>!! __Terabee社製の「TeraRanger Evo Mini USB」__
 
 数年前にI2Cの距離センサーを使うことがありました。自分の拙い技術で配線をして使っていたのであまり気に入ってはいませんでした。それ以来、USBなどで繋げるかっちりしたものを何となく探していました。当然、Pythonからも制御できるものです。
@@ -1477,6 +1479,178 @@ C#の構造体：
 
 * 配列を要素に持つ構造体を扱う場合は、マーシャリングはさらに難しくなります。
 ** 配列を要素に持つ構造体を扱う場合、&lt;br&gt;[[[C++/CLI]配列を含む構造体のpin_ptrによるメモリ受け渡し|http://social.msdn.microsoft.com/Forums/ja/vcgeneralja/thread/26516067-fb42-4939-9aeb-bcf6d62e68da]]&lt;br&gt;を参照してください。&lt;br&gt;C++/CLIでは実現できません。C#のクラスライブラリを作成し、C++/CLIで読み込みます。
+
+----
+{{プログラミングのフッター}}
+
+★★★responsive_ja★★★</pre>
+</div>
+<div created="20200328064505630" modified="20200328073026702" tags="Python_Camera" title="（05）PythonでTOF距離センサー（バッファについて）" type="text/vnd.tiddlywiki">
+<pre>Terabee社製の「TeraRanger Evo Mini USB」を、Pythonで利用する方法を[[こちら|（04）PythonでTOF距離センサー]]に書きました。
+
+使っていると気づくと思いますが、計測値が最新ではないことがあります。これは、[[（03）Python＋OpenCVでUVC規格のカメラ制御（バッファについて）]]と似た現象で、PySerialのread()を実行すると、バッファ内の古い値から読み込んでいくことが原因です。
+
+同様にキュー内に（できる限り）最新の値しか入らないようにします。
+
+以下は[[サンプルプログラム|https://github.com/WAKU-TAKE-A/teraranger_evo_sample001]]です。
+
+```python
+# -*- coding: utf-8 -*-
+
+&quot;&quot;&quot;
+Distance sensor by TeraRanger Evo Mini.
+
+・PySerial is required.
+・PRINT OUT MODE = TEXT / PIXEL MODE = PIXEL1 / RANGE MODE = LONG
+&quot;&quot;&quot;
+
+import serial, queue, threading, time
+
+PRINTOUT_TEXT = bytearray(b'\x00\x11\x01\x45')
+PX1 = bytearray(b'\x00\x21\x01\xBC')
+RANGE_LONG = bytearray(b'\x00\x61\x03\xE9')
+
+class TeraRangerEvoMini:
+    def __init__(self, port='COM1', baudrate=115200, bytesize=8, parity='N', stopbits=1):
+        &quot;&quot;&quot;
+        Initialize.
+        &quot;&quot;&quot;
+        self.conn = serial.Serial(
+            port=port,
+            baudrate=baudrate,
+            bytesize=bytesize,
+            parity=parity,
+            stopbits=stopbits)
+        self.conn.write(PX1)
+        self.conn.write(RANGE_LONG)
+        self.conn.write(PRINTOUT_TEXT)
+        print('------------------------')
+        print('TeraRangerEvoMini.__init__')
+        print('------------------------')
+        print('Port = {0}'.format(port))
+        print('Baud Rate = {0}'.format(baudrate))
+        print('Byte Size = {0}'.format(bytesize))
+        print('Parity = {0}'.format(parity))
+        print('Stop Bits = {0}'.format(stopbits))
+        print('PRINT OUT MODE = TEXT')
+        print('PIXEL MODE = PIXEL1')
+        print('RANGE MODE = LONG')
+        for i in range(20):
+            val = self._get_until_lf()
+            print('Check value : {0}'.format(val))
+        self.q = queue.Queue()
+        self.t = threading.Thread(target=self._reader)
+        self.t.daemon = True
+        self.t.start()
+    def __del__(self):
+        &quot;&quot;&quot;
+        Shutdown.
+        &quot;&quot;&quot;
+        self.t.join(0)
+        self.conn.close()
+    def _get_until_lf(self):
+        &quot;&quot;&quot;
+        Read until LF.
+        &quot;&quot;&quot;
+        try:
+            val = ''
+            res = ''
+            while res != '\n':
+                val = val + res
+                res = self.conn.read().decode()
+            return int(val)
+        except:
+            return -1
+    def _reader(self):
+        &quot;&quot;&quot;
+        The queue always contains the latest values.
+        &quot;&quot;&quot;
+        while True:
+            val = self._get_until_lf()
+            if not self.q.empty():
+                try:
+                    self.q.get_nowait()
+                except queue.Empty:
+                    pass
+            self.q.put(val)
+    def open(self):
+        &quot;&quot;&quot;
+        Open.
+        &quot;&quot;&quot;
+        try:
+            if self.conn.isOpen():
+                return
+            else:
+                self.conn.open()
+            print('Reopen.')
+        except Exception as e:
+            print(e)
+    def isConnect(self):
+        &quot;&quot;&quot;
+        Check connection.
+        
+        * Closes when an error occurs.
+        &quot;&quot;&quot;
+        try:
+            if not self.conn.isOpen():
+                self.conn.open()
+            bret = self.conn.write(PRINTOUT_TEXT) == 4
+            return bret
+        except Exception as e:
+            print(e)
+            self.conn.close()
+            return False
+    def getDistance(self):
+        &quot;&quot;&quot;
+        Measure the distance.
+        &quot;&quot;&quot;
+        try:
+            if not self.conn.isOpen():
+                self.conn.open()
+            t_start = time.time()
+            val = self.q.get()
+            proc_time = time.time() - t_start
+            print('calc time : {0} ms'.format(proc_time))
+            return val
+        except Exception as e:
+            print(e)
+            return -1
+```
+
+ポイント1は、キューに最新の計測値しか入らないようにします。
+
+```
+    def _reader(self):
+        &quot;&quot;&quot;
+        The queue always contains the latest values.
+        &quot;&quot;&quot;
+        while True:
+            val = self._get_until_lf()
+            if not self.q.empty():
+                try:
+                    self.q.get_nowait()
+                except queue.Empty:
+                    pass
+            self.q.put(val)
+```
+
+ポイント2は、以下の部分で初期に20回計測して安定させます。
+
+```
+        for i in range(20):
+            val = self._get_until_lf()
+            print('Check value : {0}'.format(val))
+```
+
+ポイント3は、接続確認は実際にシリアルコマンドを書き込んで、そのレスポンスを評価します。
+
+```
+            bret = self.conn.write(PRINTOUT_TEXT) == 4
+```
+
+実際に実行すると、
+
+[img[img/TeraRangerEvo MiniUSB_005.jpg]]
 
 ----
 {{プログラミングのフッター}}
@@ -11340,7 +11514,7 @@ C#で読み込んだ画像から、上の`lockBitmap`を使って配列を取り
 <div created="20171105023056264" modified="20191211133628462" title="$:/state/tab/sidebar--1835078512">
 <pre>$:/core/ui/SideBar/Recent</pre>
 </div>
-<div list="（04）PythonでTOF距離センサー index Programming （03）Python＋OpenCVでUVC規格のカメラ制御（バッファについて）" title="$:/StoryList">
+<div list="（05）PythonでTOF距離センサー（バッファについて） index Programming （03）Python＋OpenCVでUVC規格のカメラ制御（バッファについて） （04）PythonでTOF距離センサー" title="$:/StoryList">
 <pre></pre>
 </div>
 <div plugin-type="info" title="$:/temp/info-plugin" type="application/json">
