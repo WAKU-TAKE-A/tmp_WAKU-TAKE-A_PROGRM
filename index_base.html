@@ -232,6 +232,8 @@ Error message and password prompt
 
 <li>AI2でカメラ画像の取得</li>
 
+<li>AI2でテキストの送信と受信（HTTP通信）</li>
+
 <li>App Inventorについて</li>
 
 <li>AppInventor</li>
@@ -1485,12 +1487,14 @@ C#の構造体：
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20200328064505630" modified="20200328073026702" tags="Python_Camera" title="（05）PythonでTOF距離センサー（バッファについて）" type="text/vnd.tiddlywiki">
-<pre>Terabee社製の「TeraRanger Evo Mini USB」を、Pythonで利用する方法を[[こちら|（04）PythonでTOF距離センサー]]に書きました。
+<div created="20200328064505630" modified="20200329000255571" tags="Python_Camera" title="（05）PythonでTOF距離センサー（バッファについて）" type="text/vnd.tiddlywiki">
+<pre>Terabee社製の「TeraRanger Evo Mini USB」（以降、EvoMini）を、Pythonで利用する方法を[[こちら|（04）PythonでTOF距離センサー]]に書きました。
 
-使っていると気づくと思いますが、計測値が最新ではないことがあります。これは、[[（03）Python＋OpenCVでUVC規格のカメラ制御（バッファについて）]]と似た現象で、PySerialのread()を実行すると、バッファ内の古い値から読み込んでいくことが原因です。
+使っていると気づくと思いますが、計測値が最新ではないことがあります。
 
-同様にキュー内に（できる限り）最新の値しか入らないようにします。
+PySerialの`read()`を実行すると、EvoMiniのバッファ内の古い値から読み込んでいくことが原因です。
+
+これは[[（03）Python＋OpenCVでUVC規格のカメラ制御（バッファについて）]]と同じように対策することで解決します。別スレッドでEvoMiniから常に値を読み取り、Pythonのqueueに最新の値のみ入るようする方法です。
 
 以下は[[サンプルプログラム|https://github.com/WAKU-TAKE-A/teraranger_evo_sample001]]です。
 
@@ -1617,7 +1621,7 @@ class TeraRangerEvoMini:
             return -1
 ```
 
-ポイント1は、キューに最新の計測値しか入らないようにします。
+上のサンプルのポイントの1番目は、キューに最新の計測値が入るようにするところです。
 
 ```
     def _reader(self):
@@ -1634,7 +1638,7 @@ class TeraRangerEvoMini:
             self.q.put(val)
 ```
 
-ポイント2は、以下の部分で初期に20回計測して安定させます。
+ポイントの2番目は、起動時に計測値が不安定になるので、初期化の部分で20回計測して安定させるところです。
 
 ```
         for i in range(20):
@@ -1642,13 +1646,13 @@ class TeraRangerEvoMini:
             print('Check value : {0}'.format(val))
 ```
 
-ポイント3は、接続確認は実際にシリアルコマンドを書き込んで、そのレスポンスを評価します。
+ポイントの3番目は、実際にシリアルコマンドを書き込みレスポンスを評価して接続確認するところです。PySerialの`isOpen()`は接続確認はしてくれません。
 
 ```
             bret = self.conn.write(PRINTOUT_TEXT) == 4
 ```
 
-実際に実行すると、
+上のサンプルプログラムの実行例です。
 
 [img[img/TeraRangerEvo MiniUSB_005.jpg]]
 
@@ -11502,7 +11506,7 @@ C#で読み込んだ画像から、上の`lockBitmap`を使って配列を取り
 <div created="20160821083551013" modified="20170124144137187" title="$:/SiteTitle">
 <pre>WAKU-TAKE-A  PROGRAM</pre>
 </div>
-<div created="20171207110049644" modified="20200322012822768" title="$:/state/showeditpreview">
+<div created="20171207110049644" modified="20200329004545037" title="$:/state/showeditpreview">
 <pre>no</pre>
 </div>
 <div created="20191123112906971" modified="20200322014632127" title="$:/state/tab-1749438307">
@@ -11514,7 +11518,7 @@ C#で読み込んだ画像から、上の`lockBitmap`を使って配列を取り
 <div created="20171105023056264" modified="20191211133628462" title="$:/state/tab/sidebar--1835078512">
 <pre>$:/core/ui/SideBar/Recent</pre>
 </div>
-<div list="（05）PythonでTOF距離センサー（バッファについて） index Programming （03）Python＋OpenCVでUVC規格のカメラ制御（バッファについて） （04）PythonでTOF距離センサー" title="$:/StoryList">
+<div list="AI2でテキストの送信と受信（HTTP通信） index AppInventor" title="$:/StoryList">
 <pre></pre>
 </div>
 <div plugin-type="info" title="$:/temp/info-plugin" type="application/json">
@@ -11801,7 +11805,7 @@ Array.show(”abc”, b); // 表示用ウィンドウを、新規に作成し表
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20200223085036919" modified="20200308024613313" tags="AppInv" title="AI2でカメラ画像の取得" type="text/vnd.tiddlywiki">
+<div created="20200223085036919" modified="20200329014333305" tags="AppInv" title="AI2でカメラ画像の取得" type="text/vnd.tiddlywiki">
 <pre>App Inventor 2において、カメラ画像やローカルに保存された画像を扱う方法を、以下のような処理を行うプログラムを作りながら習得します。
 
 「カメラ起動ボタンもしくは画像選択ボタンをクリック」
@@ -11820,10 +11824,11 @@ Array.show(”abc”, b); // 表示用ウィンドウを、新規に作成し表
 
 表示だけであれば、 Imageコンポーネントを使います。しかし、Imageコンポーネントは画像の編集や保存はできませんので、Canvasコンポーネントを今回は使います。
 
-
 !! __デザイナーでの作業__
 
-デザイナーで以下のように、コンポーネントを配置します。
+App Inventor 2において、カメラ画像やローカルに保存された画像を扱う方法を、以下のような処理を行うプログラムを作りながら習得します。
+
+「カメラ起動ボタンもしくは画像選択ボタンをクリック」
 
 [img[img/ai_camera_01.jpg]]&lt;br&gt;&lt;small&gt;__画像1__&lt;/small&gt;
 
@@ -11862,6 +11867,84 @@ Width と Height は Canvas のサイズを指定します。保存される画�
 !! __サンプルプログラム__
 
 [ext[こちらに|https://github.com/WAKU-TAKE-A/AI2_GetCameraImage]]プロジェクトやapkファイルをおいておきます。参考にしてください。
+
+[img[img/ai_httppost_002.jpg]]
+
+----
+{{AppInvのフッター}}
+
+★★★responsive_ja★★★</pre>
+</div>
+<div created="20200329003158856" modified="20200329033037857" tags="AppInv" title="AI2でテキストの送信と受信（HTTP通信）" type="text/vnd.tiddlywiki">
+<pre>App Inventor2（以降AI2）の利用方法について、
+
+Androidアプリケーションの作成を得意としていない私が考えたのは、Androidデバイスでテキスト／画像／バーコードなどのデータを取得し、それをPCに送信し処理してもらうことです。
+
+場合によっては、PCから結果を返信してもらうことです。
+
+まどろっこしいですが、この方法はAndroidデバイスのIoT利用にもつながるものだと思います。
+
+AI2にはデフォルトでHTTP通信のPOSTでデータの送受信の機能があります。
+
+今回は、単純なテキスト（json形式）をエコーサーバーに送信して、エコーサーバーから返信されたテキストを表示するプログラムを作成したいとおもいます。
+
+エコーサーバーは、[ext[httpbin.org|https://httpbin.org/]] を利用します。トップページには、`A simple HTTP Request &amp; Response Service.`（単純なHTTP要求および応答サービス）とあります。今回はPOSTを利用します。
+
+[img[img/ai_httppost_001.jpg]]&lt;br&gt;&lt;small&gt;__画像1__&lt;/small&gt;
+
+HTTP通信におけるGET／POST／PUTなどは、ここでは説明しません。Google検索で「http get post」あたりを調べてください。実は私もHTTP通信については素人なのです。まずはGETとPOSTあたりから勉強するのが良さそうな感じです。
+
+前回と同様に、作成したプロジェクトは[ext[こちら|https://github.com/WAKU-TAKE-A/AI2_SampleHttpPost]]に置いておきます。本ページではポイントを説明します。
+
+!! __デザイナーでの作業__
+
+送るのは、文字列と数値の2つを送ります。（とは言っても文字列に変換して送っていますが）送信内容は以下のようになります。（JSON形式）
+
+```
+{&quot;StringValue&quot;:&quot;abc&quot;,&quot;NumericValue&quot;:&quot;123&quot;}
+```
+
+デザイナーで以下のように、コンポーネントを配置していきます。
+
+[img[img/ai_httppost_002.jpg]]&lt;br&gt;&lt;small&gt;__画像2__&lt;/small&gt;
+
+デザイナーでのポイントはありません。強いて言えば、デバッグのために「全レスポンス（JSON形式）」／「抽出されたデータセット（AI2の形式）」／「各抽出された値」の全てを表示しています。
+
+!! __ブロック エディターでの作業__
+
+ブロック エディターで以下のように、コンポーネントを配置します。
+
+[img[img/ai_httppost_003.jpg]]&lt;br&gt;&lt;small&gt;__画像3__&lt;/small&gt;
+
+ユーザー定義関数（戻り値無し） [img[img/ai_httppost_004.jpg]] を使って初期化の振舞いを設定します（Init_Var）。アプリケーションの起動時と「Initialize」ボタンが押された時に実行されるようにします。
+
+[img[img/ai_httppost_005.jpg]]&lt;br&gt;&lt;small&gt;__画像5__&lt;/small&gt;
+
+ユーザー定義関数（戻り値有り） [img[img/ai_httppost_006.jpg]] を使って送信用JSON形式の文字列生成関数を作ります（Generate_JSON）。
+
+[img[img/ai_httppost_007.jpg]]&lt;br&gt;&lt;small&gt;__画像7__&lt;/small&gt;
+
+エコーサーバーから返ってきたレスポンス（RespnseContent）から「json」というキーの内容を抽出します（Get_json_Key）。抽出されたものはAI2の形式になっています。
+
+[img[img/ai_httppost_008.jpg]]&lt;br&gt;&lt;small&gt;__画像8__&lt;/small&gt;
+
+送信ボタンが押された時の振舞いを設定します。
+
+「URLを設定 → リクエストヘッダーの設定 → POSTによる送信」を行います。
+
+[img[img/ai_httppost_009.jpg]]&lt;br&gt;&lt;small&gt;__画像9__&lt;/small&gt;
+
+レスポンスがあった時の振舞いを設定します。
+
+正常時は「responseCode」は200になりますので、正常時と異常時の振舞いを設定します。異常時はポップアップが表示されます。
+
+正常時はデータを抽出します。全レスポンスからの抽出は、先ほど作った「Get_json_Key」関数を使います。App Inventor2の形式のデータセットからの抽出は、 [img[img/ai_httppost_010.jpg]] を使います。
+
+後はビルドすればOKです。
+
+以下は実行画面の例です。
+
+[img[img/ai_httppost_011.jpg]]&lt;br&gt;&lt;small&gt;__画像11__&lt;/small&gt;
 
 ----
 {{AppInvのフッター}}
@@ -11951,7 +12034,7 @@ Width と Height は Canvas のサイズを指定します。保存される画�
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20200216141257399" modified="20200224130720509" title="AppInventor">
+<div created="20200216141257399" modified="20200329010145106" title="AppInventor">
 <pre>[img[img/AppInv_icon.png]]
 
 「App Inventor」は、誰でも簡単にAndroidアプリを開発することのできるソフトウェアです。
@@ -11959,6 +12042,7 @@ Width と Height は Canvas のサイズを指定します。保存される画�
 * [[App Inventorについて]]
 * [[AI2でHello World]]
 * [[AI2でカメラ画像の取得]]
+* [[AI2でテキストの送信と受信（HTTP通信）]]
 
 ----
 &lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;
