@@ -11520,7 +11520,7 @@ C#で読み込んだ画像から、上の`lockBitmap`を使って配列を取り
 <div created="20171105023056264" modified="20191211133628462" title="$:/state/tab/sidebar--1835078512">
 <pre>$:/core/ui/SideBar/Recent</pre>
 </div>
-<div list="index" title="$:/StoryList">
+<div list="index AppInventor AI2でテキストの送信と受信（HTTP通信） AI2で画像の送信と受信（HTTP通信）" title="$:/StoryList">
 <pre></pre>
 </div>
 <div plugin-type="info" title="$:/temp/info-plugin" type="application/json">
@@ -11953,20 +11953,20 @@ HTTP通信におけるGET／POST／PUTなどは、ここでは説明しません
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20200404003657503" modified="20200404053636536" tags="AppInv" title="AI2で画像の送信と受信（HTTP通信）" type="text/vnd.tiddlywiki">
+<div created="20200404003657503" modified="20200412014219224" tags="AppInv" title="AI2で画像の送信と受信（HTTP通信）" type="text/vnd.tiddlywiki">
 <pre>[[前回|AI2でテキストの送信と受信（HTTP通信）]]、テキストの送受信をApp Inventor2（以降AI2）で行いました。
 
 今回は、画像でそれを行いたいと思います。
 
-ポイントは、画像（バイナリーデータ）をテキストデータに変換してから送信し、受信したテキストデータを再び画像に変換する処理を追加する点です。
+ポイントは、画像（バイナリーデータ）をテキスト（文字列）データに変換してから送信し、受信したデータを再び画像に変換する処理を追加する点です。
 
 前回と同様に、作成したプロジェクトは[ext[こちら|https://github.com/WAKU-TAKE-A/AI2_SampleHttpPost2]]に置いておきます。本ページではポイントを説明します。
 
 !! __拡張機能（Extension）の導入__
 
-[[こちらに|http://kio4.com/appinventor/277_extension_imagen_string.htm]] に「KIO4_File2String」というAI2の拡張機能が公開されています。
+[[こちらに|http://kio4.com/appinventor/277_extension_imagen_string.htm]] に「KIO4_File2String」というAI2の拡張機能が公開されています。ファイルをbase64の文字列に変換し、base64の文字列をファイルに変換する機能です。
 
-ファイルをbase64の文字列に変換し、base64の文字列をファイルに変換する機能です。
+作者は「Juan Antonio」さんです。ライセンスはMITです。機能とライセンスともに、非常に使い勝手の良い拡張機能です。
 
 `com.KIO4_File2String.aix` をダウンロードしてください。
 
@@ -11982,31 +11982,55 @@ HTTP通信におけるGET／POST／PUTなどは、ここでは説明しません
 
 [img[img/ai_httppost2_004.jpg]]&lt;br&gt;&lt;small&gt;__画像4__&lt;/small&gt;
 
-主な機能としては、画像4の通りです。
+`call KIO4_File2String.File2String`は、`pathFile`で指定したファイルから、文字列の作成を実行します。
+
+`call KIO4_File2String.String2File`は、`string`に文字列を指定すると、文字列からファイルを作成し、`pathSave`で指定したファイルに保存します。
+
+`when KIO4_File2String.GetString`は、`call KIO4_File2String.File2String`による文字列作成が完了した後に、実行したい処理を設定します。
 
 !! __デザイナーでの作業__
 
-送信内容は以下のようになります。（JSON形式）
-
-```
-{&quot;image&quot;:&quot;★★★Base64の文字列★★★&quot;}
-```
-
 デザイナーで以下のように、コンポーネントを配置していきます。
 
-[img[img/ai_httppost_002.jpg]]&lt;br&gt;&lt;small&gt;__画像2__&lt;/small&gt;
+[img[img/ai_httppost2_005.jpg]]&lt;br&gt;&lt;small&gt;__画像5__&lt;/small&gt;
+
+強いてポイントをあげるなら、画像ファイルから変換したテキストの表示に時間がかかるので、スイッチを使って表示ＯＮ／ＯＦＦの切り替え機能を付加しています。
 
 !! __ブロック エディターでの作業__
 
 ブロック エディターで以下のように、コンポーネントを配置していきます。
 
-[img[img/ai_httppost_003.jpg]]&lt;br&gt;&lt;small&gt;__画像3__&lt;/small&gt;
+[img[img/ai_httppost2_006.jpg]]&lt;br&gt;&lt;small&gt;__画像6__&lt;/small&gt;
+
+まずは、ユーザー定義関数を設定していきます。
+
+画像から作成された文字列を、以下のようなJSON形式で送信します。（Gerate_JSON(img_string) 関数）
+
+```
+{&quot;image&quot;:&quot;★★★Base64の文字列★★★&quot;}
+```
+
+今回もエコーサーバーには、[ext[httpbin.org|https://httpbin.org/]] を利用しますので、受信したレスポンスからデータを取得する際は、”json”というキーの値を取り出します。（Get_json_Key(ResponseContent) 関数）
+
+[img[img/ai_httppost2_007.jpg]]&lt;br&gt;&lt;small&gt;__画像7__&lt;/small&gt;
+
+アプリケーション開始時や初期化ボタンが押された時の処理を設定します。（画像7）
+
+[img[img/ai_httppost2_008.jpg]]&lt;br&gt;&lt;small&gt;__画像8__&lt;/small&gt;
+
+（画像）ファイル選択ボタン後の処理を設定します。（画像8）
+
+[img[img/ai_httppost2_009.jpg]]&lt;br&gt;&lt;small&gt;__画像9__&lt;/small&gt;
+
+送信ボタンが押された時の処理と、ファイルをテキストに変換してからの処理を指定しています。ここで、「KIO4_File2String」を使用していますが難しいポイントはないと思います。
+
+`when Web1.GotTexT`については、[[前回|AI2でテキストの送信と受信（HTTP通信）]]と同様です。
 
 !! __実行画面の例__
 
-以下は実行画面の例です。
+以下は実行画面の例です。処理時間もかかりますし、エコーサーバーにも負荷をかけますので、画像は極力小さいものを使用してください。
 
-[img[img/ai_httppost_011.jpg]]&lt;br&gt;&lt;small&gt;__画像11__&lt;/small&gt;
+[img[img/ai_httppost2_010.jpg]]&lt;br&gt;&lt;small&gt;__画像10__&lt;/small&gt;
 
 ----
 {{AppInvのフッター}}
