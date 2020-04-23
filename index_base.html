@@ -236,6 +236,8 @@ Error message and password prompt
 
 <li>AI2で画像の送信と受信（HTTP通信）</li>
 
+<li>AI2とPythonの連携</li>
+
 <li>App Inventorについて</li>
 
 <li>AppInventor</li>
@@ -11520,7 +11522,7 @@ C#で読み込んだ画像から、上の`lockBitmap`を使って配列を取り
 <div created="20171105023056264" modified="20191211133628462" title="$:/state/tab/sidebar--1835078512">
 <pre>$:/core/ui/SideBar/Recent</pre>
 </div>
-<div list="index AppInventor AI2でテキストの送信と受信（HTTP通信） AI2で画像の送信と受信（HTTP通信）" title="$:/StoryList">
+<div list="AI2とPythonの連携 index" title="$:/StoryList">
 <pre></pre>
 </div>
 <div plugin-type="info" title="$:/temp/info-plugin" type="application/json">
@@ -12037,6 +12039,90 @@ HTTP通信におけるGET／POST／PUTなどは、ここでは説明しません
 
 ★★★responsive_ja★★★</pre>
 </div>
+<div created="20200421120442442" modified="20200421124637569" tags="AppInv" title="AI2とPythonの連携" type="text/vnd.tiddlywiki">
+<pre>[[AI2で画像の送信と受信（HTTP通信）]]、画像の送受信をApp Inventor2（以降AI2）で行いました。
+
+今回は、画像の送信先をPCのウェブアプリケーションにします。PCのウェブアプリケーションは、PythonのFlaskで実現してみます。
+
+ポイントは、AI2から受信したテキストデータ（画像）を画像に戻し、OpenCVで画像処理し、再びテキストデータに変換してAI2に返信します。AI2の
+
+前回と同様に、作成したPythonのプログラムは[ext[こちら|]]に置いておきます。本ページではポイントを説明します。
+
+!! __拡張機能（Extension）の導入__
+
+[[こちらに|http://kio4.com/appinventor/277_extension_imagen_string.htm]] に「KIO4_File2String」というAI2の拡張機能が公開されています。ファイルをbase64の文字列に変換し、base64の文字列をファイルに変換する機能です。
+
+作者は「Juan Antonio」さんです。ライセンスはMITです。機能とライセンスともに、非常に使い勝手の良い拡張機能です。
+
+`com.KIO4_File2String.aix` をダウンロードしてください。
+
+[img[img/ai_httppost2_001.jpg]]&lt;br&gt;&lt;small&gt;__画像1__&lt;/small&gt;
+
+パレットの一番下Extension → Import extension でダウンロードした`com.KIO4_File2String.aix`を選択します。 
+
+[img[img/ai_httppost2_002.jpg]]&lt;br&gt;&lt;small&gt;__画像2__&lt;/small&gt;
+
+[img[img/ai_httppost2_003.jpg]]&lt;br&gt;&lt;small&gt;__画像3__&lt;/small&gt;
+
+画像3のように拡張機能が追加されます。あとはドラッグ＆ドロップで機能をアプリケーションに追加することができます。
+
+[img[img/ai_httppost2_004.jpg]]&lt;br&gt;&lt;small&gt;__画像4__&lt;/small&gt;
+
+`call KIO4_File2String.File2String`は、`pathFile`で指定したファイルから、文字列の作成を実行します。
+
+`call KIO4_File2String.String2File`は、`string`に文字列を指定すると、文字列からファイルを作成し、`pathSave`で指定したファイルに保存します。
+
+`when KIO4_File2String.GetString`は、`call KIO4_File2String.File2String`による文字列作成が完了した後に、実行したい処理を設定します。
+
+!! __デザイナーでの作業__
+
+デザイナーで以下のように、コンポーネントを配置していきます。
+
+[img[img/ai_httppost2_005.jpg]]&lt;br&gt;&lt;small&gt;__画像5__&lt;/small&gt;
+
+強いてポイントをあげるなら、画像ファイルから変換したテキストの表示に時間がかかるので、スイッチを使って表示ＯＮ／ＯＦＦの切り替え機能を付加しています。
+
+!! __ブロック エディターでの作業__
+
+ブロック エディターで以下のように、コンポーネントを配置していきます。
+
+[img[img/ai_httppost2_006.jpg]]&lt;br&gt;&lt;small&gt;__画像6__&lt;/small&gt;
+
+まずは、ユーザー定義関数を設定していきます。
+
+画像から作成された文字列を、以下のようなJSON形式で送信します。（Gerate_JSON(img_string) 関数）
+
+```
+{&quot;image&quot;:&quot;★★★Base64の文字列★★★&quot;}
+```
+
+今回もエコーサーバーには、[ext[httpbin.org|https://httpbin.org/]] を利用しますので、受信したレスポンスからデータを取得する際は、”json”というキーの値を取り出します。（Get_json_Key(ResponseContent) 関数）
+
+[img[img/ai_httppost2_007.jpg]]&lt;br&gt;&lt;small&gt;__画像7__&lt;/small&gt;
+
+アプリケーション開始時や初期化ボタンが押された時の処理を設定します。（画像7）
+
+[img[img/ai_httppost2_008.jpg]]&lt;br&gt;&lt;small&gt;__画像8__&lt;/small&gt;
+
+（画像）ファイル選択ボタン後の処理を設定します。（画像8）
+
+[img[img/ai_httppost2_009.jpg]]&lt;br&gt;&lt;small&gt;__画像9__&lt;/small&gt;
+
+送信ボタンが押された時の処理と、ファイルをテキストに変換してからの処理を指定しています。ここで、「KIO4_File2String」を使用していますが難しいポイントはないと思います。
+
+`when Web1.GotTexT`については、[[前回|AI2でテキストの送信と受信（HTTP通信）]]と同様です。
+
+!! __実行画面の例__
+
+以下は実行画面の例です。処理時間もかかりますし、エコーサーバーにも負荷をかけますので、画像は極力小さいものを使用してください。
+
+[img[img/ai_httppost2_010.jpg]]&lt;br&gt;&lt;small&gt;__画像10__&lt;/small&gt;
+
+----
+{{AppInvのフッター}}
+
+★★★responsive_ja★★★</pre>
+</div>
 <div created="20200216121130931" modified="20200217134139998" tags="AppInv" title="App Inventorについて" type="text/vnd.tiddlywiki">
 <pre>!! __概要__
 
@@ -12120,7 +12206,7 @@ HTTP通信におけるGET／POST／PUTなどは、ここでは説明しません
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20200216141257399" modified="20200404053615662" title="AppInventor">
+<div created="20200216141257399" modified="20200421124712770" title="AppInventor">
 <pre>[img[img/AppInv_icon.png]]
 
 「App Inventor」は、誰でも簡単にAndroidアプリを開発することのできるソフトウェアです。
@@ -12130,6 +12216,7 @@ HTTP通信におけるGET／POST／PUTなどは、ここでは説明しません
 * [[AI2でカメラ画像の取得]]
 * [[AI2でテキストの送信と受信（HTTP通信）]]
 * [[AI2で画像の送信と受信（HTTP通信）]]
+* [[AI2とPythonの連携]]
 
 ----
 &lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;
@@ -13968,7 +14055,7 @@ output\staticフォルダにhtmlファイルが生成されます。画像ファ
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20170114132527017" modified="20191207155423952" tags="TiddlyWiki" title="Node.js上のTiddlyWikiで静的サイトを生成する方法2" type="text/vnd.tiddlywiki">
+<div created="20170114132527017" modified="20200419034312177" tags="TiddlyWiki" title="Node.js上のTiddlyWikiで静的サイトを生成する方法2" type="text/vnd.tiddlywiki">
 <pre>日々の更新ごとに、[[Node.js上の~生成する方法|Node.js上のTiddlyWikiで静的サイトを生成する方法]]と同じ手順を行うのは、少々面倒になってきました。
 
 もう少し、簡略化できないか考えてみました。
@@ -14021,7 +14108,7 @@ C:\Windows\System32\cmd.exe /k &quot;C:\Program Files\nodejs\nodevars_mysite.bat
 
 {{$:/core/images/down-arrow}}
 
-サーバーを終了し（[Ctrl] + [C] ⇒ [Y]）、`tiddlywiki --build`を実行すれば、完了です。
+サーバーを終了し（[Ctrl] + [C] ⇒ [Y]）、`tiddlywiki --build`を実行し、出力されたhtmlのテキストを整形（ヘッダーの編集、タイトルやサブタイトルの編集、広告の埋め込みなど）すれば完成です。
 
 コマンドを入力するのは、`tiddlywiki --build`だけなので少し楽になります。
 
