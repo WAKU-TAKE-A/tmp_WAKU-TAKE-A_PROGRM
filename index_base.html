@@ -238,6 +238,8 @@ Error message and password prompt
 
 <li>AI2とPythonの連携</li>
 
+<li>AI2とPythonの連携 その2</li>
+
 <li>App Inventorについて</li>
 
 <li>AppInventor</li>
@@ -349,6 +351,8 @@ Error message and password prompt
 <li>OCV_Watershedプラグイン</li>
 
 <li>OCVが先頭に付くライブラリ</li>
+
+<li>PersonalMemo001</li>
 
 <li>Pixel Inspection Tool</li>
 
@@ -11522,7 +11526,7 @@ C#で読み込んだ画像から、上の`lockBitmap`を使って配列を取り
 <div created="20171105023056264" modified="20191211133628462" title="$:/state/tab/sidebar--1835078512">
 <pre>$:/core/ui/SideBar/Recent</pre>
 </div>
-<div list="AI2とPythonの連携 index" title="$:/StoryList">
+<div list="index AppInventor AI2で画像の送信と受信（HTTP通信） [[AI2とPythonの連携 その2]]" title="$:/StoryList">
 <pre></pre>
 </div>
 <div plugin-type="info" title="$:/temp/info-plugin" type="application/json">
@@ -11879,7 +11883,7 @@ Width と Height は Canvas のサイズを指定します。保存される画�
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20200329003158856" modified="20200404034102821" tags="AppInv" title="AI2でテキストの送信と受信（HTTP通信）" type="text/vnd.tiddlywiki">
+<div created="20200329003158856" modified="20200425025517486" tags="AppInv" title="AI2でテキストの送信と受信（HTTP通信）" type="text/vnd.tiddlywiki">
 <pre>!! __App Inventor2（以降AI2）の利用方法について__
 
 AI2は簡単にアプリケーションが作成できると言っても、AI2上でテキストや画像を自在に処理できるテクニックは私にはありません。どういった使い方ができそうか考えました。
@@ -12039,84 +12043,295 @@ HTTP通信におけるGET／POST／PUTなどは、ここでは説明しません
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20200421120442442" modified="20200421124637569" tags="AppInv" title="AI2とPythonの連携" type="text/vnd.tiddlywiki">
-<pre>[[AI2で画像の送信と受信（HTTP通信）]]、画像の送受信をApp Inventor2（以降AI2）で行いました。
+<div created="20200421120442442" modified="20200426024935164" tags="AppInv" title="AI2とPythonの連携" type="text/vnd.tiddlywiki">
+<pre>[[AI2で画像の送信と受信（HTTP通信）]]で、画像の送受信をApp Inventor2（以降AI2）で行いました。
 
-今回は、画像の送信先をPCのウェブアプリケーションにします。PCのウェブアプリケーションは、PythonのFlaskで実現してみます。
+今回は、画像の送信先をPCのウェブアプリケーション（エコーサーバー）にします。PCのウェブアプリケーションは、PythonのFlaskで実現します。
 
-ポイントは、AI2から受信したテキストデータ（画像）を画像に戻し、OpenCVで画像処理し、再びテキストデータに変換してAI2に返信します。AI2の
+ポイントは、AI2から受信したテキストデータを画像に戻し、PC上に保存し、受信したテキストデータをJSON形式にしてAI2に返信します。
 
-前回と同様に、作成したPythonのプログラムは[ext[こちら|]]に置いておきます。本ページではポイントを説明します。
+前回と同様に、作成したプログラム（今回はPythonスクリプトなど）は[ext[こちら|https://github.com/WAKU-TAKE-A/ai2-test-post]]に置いておきます。本ページではポイントを説明します。
 
-!! __拡張機能（Extension）の導入__
+!! __Flaskの簡単な説明__
 
-[[こちらに|http://kio4.com/appinventor/277_extension_imagen_string.htm]] に「KIO4_File2String」というAI2の拡張機能が公開されています。ファイルをbase64の文字列に変換し、base64の文字列をファイルに変換する機能です。
+Flaskは軽量なPython Webアプリケーションフレームワークです。簡単に開始できるのが特徴ですが、複雑なアプリケーションにスケールアップするようにも設計されています。
 
-作者は「Juan Antonio」さんです。ライセンスはMITです。機能とライセンスともに、非常に使い勝手の良い拡張機能です。
+最小限のFlaskアプリケーションは次のようになります。&lt;br&gt;
+`http://[アドレス]:[ポート番号]/`で、「Hello World!」が表示されます。
 
-`com.KIO4_File2String.aix` をダウンロードしてください。
+```python
+from flask import Flask
+app = Flask(__name__)
 
-[img[img/ai_httppost2_001.jpg]]&lt;br&gt;&lt;small&gt;__画像1__&lt;/small&gt;
+@app.route('/')
+def hello_world():
+    return 'Hello, World!'
+```
 
-パレットの一番下Extension → Import extension でダウンロードした`com.KIO4_File2String.aix`を選択します。 
+Flaskは人気のフレームワークの一つなので、入門サイトはたくさんあります。
 
-[img[img/ai_httppost2_002.jpg]]&lt;br&gt;&lt;small&gt;__画像2__&lt;/small&gt;
+今回は公式サイトのドキュメントを参考にしました。（[ext[公式サイトのクイックスタート|https://flask.palletsprojects.com/en/1.1.x/quickstart/]]）英語が苦手な方はGoggle翻訳などを利用してください。
 
-[img[img/ai_httppost2_003.jpg]]&lt;br&gt;&lt;small&gt;__画像3__&lt;/small&gt;
+Pythonにインストールしていない場合は、
 
-画像3のように拡張機能が追加されます。あとはドラッグ＆ドロップで機能をアプリケーションに追加することができます。
+```
+python -m pip install Flask
+```
 
-[img[img/ai_httppost2_004.jpg]]&lt;br&gt;&lt;small&gt;__画像4__&lt;/small&gt;
+!! __Pythonスクリプト__
 
-`call KIO4_File2String.File2String`は、`pathFile`で指定したファイルから、文字列の作成を実行します。
+今回の機能を実現するスクリプトは以下の通りです。スクリプト名は`ai2-test-post.py`です。
 
-`call KIO4_File2String.String2File`は、`string`に文字列を指定すると、文字列からファイルを作成し、`pathSave`で指定したファイルに保存します。
+```python
+#-*-coding:utf-8;-*-
 
-`when KIO4_File2String.GetString`は、`call KIO4_File2String.File2String`による文字列作成が完了した後に、実行したい処理を設定します。
+import base64
+from flask import Flask, request
 
-!! __デザイナーでの作業__
+app = Flask(__name__)
 
-デザイナーで以下のように、コンポーネントを配置していきます。
+@app.route('/')
+def index():
+    return 'Hello World!'
 
-[img[img/ai_httppost2_005.jpg]]&lt;br&gt;&lt;small&gt;__画像5__&lt;/small&gt;
+@app.route('/post', methods=[&quot;POST&quot;])
+def test_post():
+    print(request.headers)
+    str_enc = request.json['image']
+    bin_dec = base64.urlsafe_b64decode(
+        str_enc + '=' * (-len(str_enc)%4))
+    fnm = 'C:/tmp/flsk-test-post/tmp000.jpg'
+    with open(fnm, &quot;wb&quot;) as f:
+        f.write(bin_dec)
+    return '{&quot;json&quot;:{&quot;image&quot;:&quot;' + str_enc + '&quot;}}'
+```
 
-強いてポイントをあげるなら、画像ファイルから変換したテキストの表示に時間がかかるので、スイッチを使って表示ＯＮ／ＯＦＦの切り替え機能を付加しています。
+[ext[こちら|https://flask.palletsprojects.com/en/1.1.x/quickstart/]]の「A Minimal Application」、「Routing」、「HTTP Methods」などを参考にしました。
 
-!! __ブロック エディターでの作業__
+さて、`test_post()`のポイントを説明します。
 
-ブロック エディターで以下のように、コンポーネントを配置していきます。
-
-[img[img/ai_httppost2_006.jpg]]&lt;br&gt;&lt;small&gt;__画像6__&lt;/small&gt;
-
-まずは、ユーザー定義関数を設定していきます。
-
-画像から作成された文字列を、以下のようなJSON形式で送信します。（Gerate_JSON(img_string) 関数）
+受信データは以下のようになっていますので、
 
 ```
 {&quot;image&quot;:&quot;★★★Base64の文字列★★★&quot;}
 ```
 
-今回もエコーサーバーには、[ext[httpbin.org|https://httpbin.org/]] を利用しますので、受信したレスポンスからデータを取得する際は、”json”というキーの値を取り出します。（Get_json_Key(ResponseContent) 関数）
+以下のようにimageキーから画像のテキストデータを取得します。`request.get_json()`でいったん変数に代入しても構いません。
 
-[img[img/ai_httppost2_007.jpg]]&lt;br&gt;&lt;small&gt;__画像7__&lt;/small&gt;
+```python
+    str_enc = request.json['image']
+```
 
-アプリケーション開始時や初期化ボタンが押された時の処理を設定します。（画像7）
+次の行も重要です。単純に`bin_dec = base64.urlsafe_b64decode(str_enc)`としても正常にデコードされない場合があります。
 
-[img[img/ai_httppost2_008.jpg]]&lt;br&gt;&lt;small&gt;__画像8__&lt;/small&gt;
+```python
+    bin_dec = base64.urlsafe_b64decode(
+        str_enc + '=' * (-len(str_enc)%4))
+```
 
-（画像）ファイル選択ボタン後の処理を設定します。（画像8）
+これは、「[ext[base64.pyでbinascii.Error: Incorrect paddingを解決してみた|https://www.lisz-works.com/entry/python-base64-incorrect-padding]]」にあるように、base64モジュールが4文字づつで処理しているからです。4文字区切りになるように「=」を追加する必要があります。
 
-[img[img/ai_httppost2_009.jpg]]&lt;br&gt;&lt;small&gt;__画像9__&lt;/small&gt;
+そして、下のように画像ファイルを保存します。`C:/tmp/flsk-test-post/`に保存していますので、フォルダを作成しておいてください。
 
-送信ボタンが押された時の処理と、ファイルをテキストに変換してからの処理を指定しています。ここで、「KIO4_File2String」を使用していますが難しいポイントはないと思います。
+```
+    fnm = 'C:/tmp/flsk-test-post/tmp000.jpg'
+    with open(fnm, &quot;wb&quot;) as f:
+        f.write(bin_dec)
+```
+最後に、[ext[httpbin.org|https://httpbin.org/]] に似せたフォーマットで返信します。
 
-`when Web1.GotTexT`については、[[前回|AI2でテキストの送信と受信（HTTP通信）]]と同様です。
+```
+    return '{&quot;json&quot;:{&quot;image&quot;:&quot;' + str_enc + '&quot;}}'
+```
+
+!! __スクリプトの実行__
+
+スクリプトの実行は、`ai2-test-post.py`をPythonの`Lib`フォルダにコピーし、DOSプロンプト上で以下を実行します。私の環境では、`C:\WinPython3\python-3.7.4.amd64`に`python.exe`があります。
+
+```
+set FLASK_APP=ai2-test-post.py
+set FLASK_DEBUG=0
+
+cd C:\WinPython3\python-3.7.4.amd64
+python -m flask run --host=0.0.0.0
+```
+[ext[こちら|https://flask.palletsprojects.com/en/1.1.x/quickstart/]]の「Externally Visible Server」、「Debug Mode」などを参考にしました。
+
+特に、`--host=0.0.0.0`を忘れないようにしてください、デフォルトでは自分のコンピューターからのみアクセスでき、ネットワーク内の他のコンピューターからはアクセスできない仕様になっています。
 
 !! __実行画面の例__
 
-以下は実行画面の例です。処理時間もかかりますし、エコーサーバーにも負荷をかけますので、画像は極力小さいものを使用してください。
+スマホとPCを同一のWiFi環境で繋げました。私の環境では、PCのアドレスは「192.168.10.8」でした。
 
-[img[img/ai_httppost2_010.jpg]]&lt;br&gt;&lt;small&gt;__画像10__&lt;/small&gt;
+スクリプト実行後の画面。
+
+[img[img/ai-test-post-001.jpg]]&lt;br&gt;&lt;small&gt;__画像1__&lt;/small&gt;
+
+[[AI2で画像の送信と受信（HTTP通信）]]で作成した「SampleHttpPost2」を起動します。&lt;br&gt;
+URLに`http://192.168.10.8:5000/post`を入力し、「Select a image.」ボタンで画像を選択します。
+
+[img[img/ai-test-post-002.jpg]]&lt;br&gt;&lt;small&gt;__画像2__&lt;/small&gt;
+
+そして、「Send」ボタンを押します。
+
+[img[img/ai-test-post-003.jpg]]&lt;br&gt;&lt;small&gt;__画像3__&lt;/small&gt;
+
+以下は、「SampleHttpPost2」での結果画面です。
+
+[img[img/ai-test-post-004.jpg]]&lt;br&gt;&lt;small&gt;__画像4__&lt;/small&gt;
+
+ちゃんと画像が戻ってきました！
+
+----
+{{AppInvのフッター}}
+
+★★★responsive_ja★★★</pre>
+</div>
+<div created="20200426015528357" modified="20200426065709050" tags="AppInv" title="AI2とPythonの連携 その2" type="text/vnd.tiddlywiki">
+<pre>[[AI2とPythonの連携]]で、App Inventor2（以降AI2）とPythonでの簡単なやり取りを行いました。
+
+今回は、Pythonで受け取った画像データをOpenCVでぼかし処理（cv2.blur）を行ってから返信します。
+
+簡単そうに見えて、変換部分にポイント満載です。コード自体は難しくありませんので安心してください。
+
+前回と同様に、作成したプログラム（今回はPythonスクリプトなど）は[ext[こちら|https://github.com/WAKU-TAKE-A/ai2-test-post2]]に置いておきます。本ページではポイントを説明します。
+
+!! __バイナリーデータとOpenCVのMAT形式の相互変換__
+
+Python上で「OpenCV」と「Numpy」を使いますので、インストールしていない場合は以下をDOSプロンプトで実行してください。`python.exe`のあるディレクトリに移動してから実行してください。
+
+```
+python -m pip install opencv-python
+python -m pip install numpy
+```
+
+まず、「Base64の文字列 ⇒ バイナリーデータ」の変換は前回説明しましたので、省略します。
+
+「バイナリーデータ ⇒ OpenCVのMAT形式」の変換は、「OpenCV」のライブラリにはありません。「Numpy」を利用します。
+
+```
+import numpy as np
+import cv2
+
+nparr = np.fromstring([バイナリーデータ], np.uint8)
+[OpenCVのMAT形式] = cv2.imdecode(nparr, cv2.IMREAD_COLOR)
+```
+
+「OpenCVのMAT形式 ⇒ バイナリーデータ」の変換は、「OpenCV」のライブラリにあります。
+
+```
+import cv2
+
+ret, [バイナリーデータ] = cv2.imencode('.jpg', [OpenCVのMAT形式])
+```
+
+上の例はJPG形式でエンコードしています。
+
+!! __バイナリーデータをBase64の文字列に変換__
+
+これは、そんなに難しくありません。以下の通りです。
+
+```
+[Base64の文字列] = base64.b64encode([バイナリーデータ]).decode('utf-8')
+```
+
+!! __Pythonスクリプト__
+
+今回の機能を実現するスクリプトは以下の通りです。スクリプト名は`ai2-test-post2.py`です。
+
+```python
+#-*-coding:utf-8;-*-
+
+import base64
+from flask import Flask, request
+import numpy as np
+import cv2
+
+app = Flask(__name__)
+
+@app.route('/')
+def index():
+    return 'Hello World!'
+
+@app.route('/post',methods=[&quot;POST&quot;])
+def test_post():
+    print(request.headers)
+    str_enc = request.json['image']
+    bin_dec = base64.urlsafe_b64decode(
+        str_enc + '=' * (-len(str_enc) % 4))
+    fnm = 'C:/tmp/flsk-test-post/tmp000.jpg'
+    with open(fnm, &quot;wb&quot;) as f:
+        f.write(bin_dec)
+    return '{&quot;json&quot;:{&quot;image&quot;:&quot;' + str_enc + '&quot;}}'
+
+@app.route('/blur',methods=[&quot;POST&quot;])
+def test_blur():
+    print('OpenCV version is {0}'.format(cv2.__version__))
+    size = request.args.get('size', default=3, type=int)
+    str_enc = request.json['image']
+    bin_dec = base64.urlsafe_b64decode(
+        str_enc + '=' * (-len(str_enc) % 4))
+    nparr = np.fromstring(bin_dec, np.uint8)
+    img = cv2.imdecode(nparr, cv2.IMREAD_COLOR)
+    img_blur = cv2.blur(img, (size, size))
+    ret, img_enc = cv2.imencode('.jpg', img_blur)
+    str_enc_blur = base64.b64encode(img_enc).decode('utf-8')
+    return '{&quot;json&quot;:{&quot;image&quot;:&quot;' + str_enc_blur + '&quot;}}'
+```
+
+`test_blur()`におけるデータ変換は以下の部分です。
+
+```
+【Base64の文字列 ⇒ バイナリーデータ】
+    bin_dec = base64.urlsafe_b64decode(
+        str_enc + '=' * (-len(str_enc) % 4))
+
+【バイナリーデータ ⇒ OpenCVのMAT形式】
+    nparr = np.fromstring(bin_dec, np.uint8)
+    img = cv2.imdecode(nparr, cv2.IMREAD_COLOR)
+
+【OpenCVのMAT形式 ⇒ バイナリーデータ】
+    ret, img_enc = cv2.imencode('.jpg', img_blur)
+
+【バイナリーデータ ⇒ Base64の文字列】
+    str_enc_blur = base64.b64encode(img_enc).decode('utf-8')
+```
+
+ぼかし処理は以下の部分です。
+
+```
+    img_blur = cv2.blur(img, (size, size))
+```
+
+`size`は以下の部分でURLから取得しています。
+
+```
+    size = request.args.get('size', default=3, type=int)
+```
+
+ちなみにURLはこんな感じです。`http://[アドレス]:[ポート番号]/blur?size=★`。★にぼかし処理のサイズを入力します。「?」以降を省略した場合は、デフォルトの3になります。
+
+!! __実行画面の例__
+
+スマホとPCを同一のWiFi環境で繋げました。私の環境では、PCのアドレスは「192.168.10.8」でした。
+
+[[前回|AI2とPythonの連携]]と同様に、PC上でスクリプト実行します。そして、スマホ上で[[SampleHttpPost2|AI2で画像の送信と受信（HTTP通信）]]を起動し、画像を選択し、URLは以下のように設定します。（sizeはデフォルト値3になります）
+
+[img[img/ai-test-post_2-001.jpg]]&lt;br&gt;&lt;small&gt;__画像1__&lt;/small&gt;
+
+そして、「Send」ボタンを押します。
+
+[img[img/ai-test-post_2-002.jpg]]&lt;br&gt;&lt;small&gt;__画像2__&lt;/small&gt;
+
+少しボケた画像が返ってきます。次に、以下のようにURLを設定します。
+
+[img[img/ai-test-post_2-003.jpg]]&lt;br&gt;&lt;small&gt;__画像3__&lt;/small&gt;
+
+再度、「Send」ボタンを押します。
+
+[img[img/ai-test-post_2-004.jpg]]&lt;br&gt;&lt;small&gt;__画像4__&lt;/small&gt;
+
+さらに、広範囲でボケます。簡易なIoTのシステムを作成できそうな気がしませんか？
 
 ----
 {{AppInvのフッター}}
@@ -12206,7 +12421,7 @@ HTTP通信におけるGET／POST／PUTなどは、ここでは説明しません
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20200216141257399" modified="20200421124712770" title="AppInventor">
+<div created="20200216141257399" modified="20200426025352980" title="AppInventor">
 <pre>[img[img/AppInv_icon.png]]
 
 「App Inventor」は、誰でも簡単にAndroidアプリを開発することのできるソフトウェアです。
@@ -12217,6 +12432,7 @@ HTTP通信におけるGET／POST／PUTなどは、ここでは説明しません
 * [[AI2でテキストの送信と受信（HTTP通信）]]
 * [[AI2で画像の送信と受信（HTTP通信）]]
 * [[AI2とPythonの連携]]
+* [[AI2とPythonの連携 その2]]
 
 ----
 &lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;
@@ -14655,6 +14871,19 @@ warpPerspective()は、指定された行列（2×3の変換行列）を用い�
 &lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;IJToolsUsingOpenCVプラグイン&quot;&gt;{{$:/core/images/up-arrow}}IJToolsUsingOpenCVプラグインへ&lt;/$link&gt;
 
 ★★★responsive_ja★★★</pre>
+</div>
+<div created="20200425024944153" modified="20200425025020465" tags="memo" title="PersonalMemo001" type="text/vnd.tiddlywiki">
+<pre>[ext[Flask で Restful API を作る - jsonify で日本語が文字化けする時の解決方法|http://datalove.hatenadiary.jp/entry/flask-jsonify-how-to-encode-japanese]]
+
+```python
+#!/usr/bin/env python
+# -*- coding: UTF-8 -*-
+#
+from flask import Flask, jsonify
+
+app = Flask(__name__)
+app.config['JSON_AS_ASCII'] = False // &lt;-- これ
+```</pre>
 </div>
 <div created="20160604125706500" modified="20180503015551240" tags="ImageJ_Etc" title="Pixel Inspection Tool" type="text/vnd.tiddlywiki">
 <pre>[[Pixel Inspection Tool|http://imagej.nih.gov/ij/plugins/pixel-tool/index.html]]（[[ミラー|http://imagej.net/ij/plugins/pixel-tool/index.html]]）
