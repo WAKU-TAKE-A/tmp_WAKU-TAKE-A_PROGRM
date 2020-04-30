@@ -300,6 +300,16 @@ Error message and password prompt
 
 <li>IronPythonからZXing.Net</li>
 
+<li>IronPythonから統計解析Rを利用する</li>
+
+<li>IronPythonでWPF/XAMLによるGUI</li>
+
+<li>IronPythonでデータバインディング その1</li>
+
+<li>IronPythonでデータバインディング その2</li>
+
+<li>IronPythonでデータバインディング その3</li>
+
 <li>IronPythonでライブラリを扱う(PIP編)</li>
 
 <li>IronPythonについて</li>
@@ -307,6 +317,8 @@ Error message and password prompt
 <li>IronPythonのスクリプトをVisual Studio Codeで実行する方法</li>
 
 <li>IronPythonのフッター</li>
+
+<li>IronPythonのモジュールをdll化する</li>
 
 <li>IronPythonの変数はC#ではどう見える？</li>
 
@@ -11514,7 +11526,7 @@ C#で読み込んだ画像から、上の`lockBitmap`を使って配列を取り
 <div created="20160821083551013" modified="20170124144137187" title="$:/SiteTitle">
 <pre>WAKU-TAKE-A  PROGRAM</pre>
 </div>
-<div created="20171207110049644" modified="20200404033741836" title="$:/state/showeditpreview">
+<div created="20171207110049644" modified="20200429075514332" title="$:/state/showeditpreview">
 <pre>no</pre>
 </div>
 <div created="20191123112906971" modified="20200322014632127" title="$:/state/tab-1749438307">
@@ -11526,7 +11538,7 @@ C#で読み込んだ画像から、上の`lockBitmap`を使って配列を取り
 <div created="20171105023056264" modified="20191211133628462" title="$:/state/tab/sidebar--1835078512">
 <pre>$:/core/ui/SideBar/Recent</pre>
 </div>
-<div list="index AppInventor AI2で画像の送信と受信（HTTP通信） [[AI2とPythonの連携 その2]]" title="$:/StoryList">
+<div list="index IronPython IronPythonのモジュールをdll化する" title="$:/StoryList">
 <pre></pre>
 </div>
 <div plugin-type="info" title="$:/temp/info-plugin" type="application/json">
@@ -13392,7 +13404,7 @@ Total time: 12 seconds
 ★★★responsive_ja★★★
 </pre>
 </div>
-<div created="20160606033753913" modified="20200216122521760" title="index" type="text/vnd.tiddlywiki">
+<div created="20160606033753913" modified="20200430031140687" title="index" type="text/vnd.tiddlywiki">
 <pre>&lt;div align=center style=&quot;width:300px;&quot;&gt;
 &lt;&lt;list-thumbnails filter:&quot;[tag[TopThumbnail]]&quot; width:&quot;285&quot; height:&quot;75&quot;&gt;&gt;
 &lt;/div&gt;
@@ -13407,7 +13419,7 @@ Total time: 12 seconds
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20191204143110692" modified="20200216143338185" tags="IronPython" title="IronPython" type="text/vnd.tiddlywiki">
+<div created="20191204143110692" modified="20200430033103037" tags="IronPython" title="IronPython" type="text/vnd.tiddlywiki">
 <pre>[img[img/IronPython_icon.png]]
 
 IronPythonとは.NET FrameworkおよびMono上で動作するPythonの実装です。
@@ -13422,9 +13434,14 @@ IronPythonとは.NET FrameworkおよびMono上で動作するPythonの実装で�
 ** [[ZXing.Net|IronPythonからZXing.Net]]
 ** [[OpenCVSharp その1|IronPythonからOpenCVSharp その1]]
 ** [[OpenCVSharp その2|IronPythonからOpenCVSharp その2]]
+** [[IronPythonから統計解析Rを利用する]]
 * [[IronPythonの変数はC#ではどう見える？]]
-
-XAML/WPFによるGUI作成やMVVMの記事も書く予定です。
+* [[IronPythonのモジュールをdll化する]]
+* [[IronPythonでWPF/XAMLによるGUI]]
+* WPF + XAML + MVVMパターン
+** [[IronPythonでデータバインディング その1]]
+** [[IronPythonでデータバインディング その2]]
+** [[IronPythonでデータバインディング その3]]
 
 ----
 &lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;
@@ -13779,6 +13796,447 @@ ZXing（zebra crossing）は、Javaで実装されたオープンソースのマ
 
 ★★★responsive_ja★★★</pre>
 </div>
+<div created="20200430022129876" modified="20200430032342923" tags="IronPython" title="IronPythonから統計解析Rを利用する" type="text/vnd.tiddlywiki">
+<pre>R.NETを使用すると、.NET Frameworkは同じプロセスで統計解析Rを使うことができます。
+
+!! __IronPythonから利用するための手順__
+
+IronPythonから、R.NET経由で統計解析Rを利用するためのサンプル的なパッケージ「rdotnet」を作成しました。
+
+実用に耐えうるかというと甚だ疑問ですが、サンプルプログラムとして参考にして頂ける幸いです。
+
+作成手順は以下の通りです。
+
+(1) [ext[こちら|https://github.com/WAKU-TAKE-A/ExampleOfRDotNet]]のソリューションでパッケージを作成しますので、ダウンロードしてください。
+
+(2) 「wk_rdotnet.sln」をVisual Studio Communityで開きます。（今回の例では2017を利用しています）
+
+(3) R.NETは、NuGetでプロジェクトにインストールします。&lt;br&gt;
+ツール ⇒ NuGetパッケージ マネージャー ⇒ ソリューションのNuGetパッケージの管理
+
+[img[img/ipy_rdotnet_001.jpg]]
+
+①参照 ⇒ ②r.netを入力し検索 ⇒ ③R.NETを選択 ⇒ ④チェックボックスをON ⇒ ⑤インストール
+
+[img[img/ipy_rdotnet_002.jpg]]
+
+(4) ビルドします。
+
+(5) 「x64/***/rdotnet」フォルダをIronPythonの「Lib」フォルダにコピーします。
+
+(6) 環境変数「R_HOME」（Rのインストールフォルダ）と「IRONPYTHON_HOME」（IronPythonのインストールフォルダ）を設定します。
+
+[img[img/ipy_rdotnet_004.jpg]]
+
+(7) IronPythonのコンソールを起動し、以下を実行してみてください。R-3.6.3とR.NET 1.8.2の組合せで動作することを確認しました。
+
+```python
+import rdotnet
+import example
+example.RunExample()
+```
+
+[img[img/ipy_rdotnet_003.jpg]]
+
+(8) rdotnetパッケージで使える関数は、「rdotnet.html」を見てください。
+
+!! __ポイント__
+
+パッケージ「rdotnet」を構成する`__init__.py`でポイントを説明します。
+
+(1) パス設定と参照設定を適切に行った後（さらっと言いましたが、実はこの部分が結構面倒くさい）、以下を実行して得られるREngineを使います。ここが一番のポイントです。はっきり言って、残りのコードはREngineを使いやすくするための関数です。 
+
+```python
+RDotNet.REngine.SetEnvironmentVariables(...)
+Engine = RDotNet.REngine.GetInstance()
+```
+
+(2) IropnPythonでは、「SymbolicExpressionExtensionのメソッド」や「REngineExtensionのメソッド」をメソッドチェーンで簡単には使えないようなので便利関数を作っています。（以下で説明する`__getattribute__(&quot;&quot;)`を使えば見た目はわるいですが可能です）
+
+```python
+・・・例えば
+def AsCharacterMatrix(var):
+    if IsMatrix(var):
+        return RDotNet.SymbolicExpressionExtension.AsCharacterMatrix(var)
+    else:
+        return None
+・・・例えば
+def CreateCharacterVector(var):
+    global Engine
+    return RDotNet.REngineExtension.CreateCharacterVector(Engine, var)
+・・・
+```
+
+(3) REngine.Evaluate()の戻り値が、最後に与えられたコマンドの戻り値になっています。REngine.GetSymbol()が不要なので便利です。
+
+```python
+var_ipy = rdotnet.Engine.Evaluate(&quot;var_r &lt;- rnorm(100)&quot;)
+```
+
+var_ipyには、var_rが入ります。（`var_r &lt;-`部分がなくても）  
+あとは正しい型にキャストしてやれば、IronPython上で使えます。
+
+(4) IronPython上のFunction（正確にはClosure）をfuncとします。Function.Invoke()は、以下のように実行できます。
+
+```python
+func.__getattribute__(&quot;Invoke&quot;)()
+```
+
+一方、Invokeの引数はSymbolicExpressionの配列です。IronPythonからC#に渡すには、以下のようにtupleを使います。option*を引数（SymbolicExpression）とします。
+
+```python
+func.__getattribute__(&quot;Invoke&quot;)(tuple([option1, option2, option3]))
+
+```
+
+ちなみに、上の方法（`__getattribute__(&quot;メソッド名&quot;)`）でメソッドチェーンが使えるということです。少し見た目が悪いですが。
+
+!! __ひとこと__
+
+R.NETをIronPythonで使うのは、なかなか良いと思います。
+
+ただし、グラフ表示においてウィンドウサイズをマウスで変更すると落ちる場合があります。スレッドがらみでしょうが勉強が足りず、うまくいきません。。。
+
+あと、IronPython上の配列をRに渡す場合、ディープコピーが発生すると思いますので、大きなデータをRに渡す際には注意が必要です。（なるべくディープコピーの数を減らすとか）
+
+!! __ふたことめ__
+
+C#から統計解析を利用するライブラリには、R.NET(Jean-Michel Perraud, Kosei)とR.NET Community(Kosei Abe, Jean-Michel Perraud)があります。「[ext[R.NET vs R.NET.Community in NuGet|https://stackoverflow.com/questions/44160532/r-net-vs-r-net-community-in-nuget]]」には、「R.NETはR.NET.Communityに置き換えられました」とありますが、2020/4/30においてはR.NETが最新です。
+
+Rの3.6系も今回のサンプルでは動作しました。とは言え、R.NETの最終更新日が3.6系の出る前なので、3.5系を使うのが安全かもしれません。
+
+R.NETはVisual Studioは2017以上に対応しています。
+
+----
+{{IronPythonのフッター}}
+
+★★★responsive_ja★★★</pre>
+</div>
+<div created="20200428152530818" modified="20200429021034576" tags="IronPython" title="IronPythonでWPF/XAMLによるGUI" type="text/vnd.tiddlywiki">
+<pre>IronPythonのGUIをWPF/XAMLで作成してみます。
+
+[ext[こちら|https://github.com/WAKU-TAKE-A/ExampleOfXaml]]のスクリプトを使って説明します。[Clone or download]からzipファイルをダウンロードして、Visual Studio Codeで実行してみてください。
+
+スクリプトの実行方法は、「[[IronPythonのスクリプトをVisual Studio Codeで実行する方法]]」を読んで、実際に動作させてみてください。
+
+正常に動作するとウィンドウ（Example of Xaml）が表示されます。Calcを押すと足し算の結果がテキストボックスに表示されます。
+
+[img[img/ipy_xaml_001.jpg]]
+
+WPFとXAMLの詳しい内容が知りたい方は、「[ext[WPFとXAMLの関係とは？ XAMLの基礎を学ぶ|https://www.atmarkit.co.jp/ait/articles/1006/22/news101.html]]」などを読んでみてください。
+
+!! __ポイント__
+
+XAMLファイルを表示させるのは、以下の部分です。
+
+```python
+import wpf
+from System.Windows import Application, Window
+
+class Example_xaml_main(Window):
+
+    def __init__(self):
+        wpf.LoadComponent(self, 'example_xaml_view.xaml')
+```
+
+Windowクラスを継承したクラス内で、`wpf.LoadComponent`をXAMLファイルを指定して実行すればOKです。
+
+XAML自体の作成は、Visual Studioで作成しました。（インテリセンスやGUIの結果表示は便利です）
+
+今回のGUIをVisual Studio 2017で作成すると、こんな感じ。
+
+```xml
+&lt;Window x:Class=&quot;WpfApp1.MainWindow&quot;
+        xmlns=&quot;http://schemas.microsoft.com/winfx/2006/xaml/presentation&quot;
+        xmlns:x=&quot;http://schemas.microsoft.com/winfx/2006/xaml&quot;
+        xmlns:d=&quot;http://schemas.microsoft.com/expression/blend/2008&quot;
+        xmlns:mc=&quot;http://schemas.openxmlformats.org/markup-compatibility/2006&quot;
+        xmlns:local=&quot;clr-namespace:WpfApp1&quot;
+        mc:Ignorable=&quot;d&quot;
+        Title=&quot;MainWindow&quot; Height=&quot;450&quot; Width=&quot;800&quot;&gt;
+    &lt;StackPanel&gt;
+        &lt;TextBox x:Name=&quot;textBox1&quot; HorizontalAlignment=&quot;Stretch&quot; Text=&quot;1&quot;/&gt;
+        &lt;TextBox x:Name=&quot;textBox2&quot; HorizontalAlignment=&quot;Stretch&quot; Text=&quot;2&quot;/&gt;
+        &lt;Button x:Name=&quot;button1&quot;  HorizontalAlignment=&quot;Stretch&quot; Content=&quot;Calc&quot; Click=&quot;button1_Click&quot; /&gt;
+        &lt;TextBox x:Name=&quot;textBox3&quot; HorizontalAlignment=&quot;Stretch&quot; Text=&quot;&quot;/&gt;
+    &lt;/StackPanel&gt;
+&lt;/Window&gt;
+```
+
+IronPythonnで使う際に必要なものだけ残します。（自分はトライ＆エラーで編集しました）
+
+```xml
+&lt;Window 
+    xmlns=&quot;http://schemas.microsoft.com/winfx/2006/xaml/presentation&quot; 
+    xmlns:x=&quot;http://schemas.microsoft.com/winfx/2006/xaml&quot;
+    Title=&quot;Example of Xaml&quot; Height=&quot;300&quot; Width=&quot;300&quot;&gt;
+
+    &lt;StackPanel&gt;
+        &lt;TextBox x:Name=&quot;textBox1&quot; HorizontalAlignment=&quot;Stretch&quot; Text=&quot;1&quot;/&gt;
+        &lt;TextBox x:Name=&quot;textBox2&quot; HorizontalAlignment=&quot;Stretch&quot; Text=&quot;2&quot;/&gt;
+        &lt;Button x:Name=&quot;button1&quot;  HorizontalAlignment=&quot;Stretch&quot; Content=&quot;Calc&quot; Click=&quot;button1_Click&quot; /&gt;
+        &lt;TextBox x:Name=&quot;textBox3&quot; HorizontalAlignment=&quot;Stretch&quot; Text=&quot;&quot;/&gt;
+    &lt;/StackPanel&gt;
+&lt;/Window&gt;
+```
+
+IronPythonのスクリプトで、コンポーネントを使うためにx:Nameで名前を設定しておきます。&lt;br&gt;
+（C#のコードビハインドで利用する場合と同じです）
+
+Buttonを押した時の動作は、XAML上でClick=&quot;button1_Click&quot;とするだけでOKです。&lt;br&gt;
+pyファイルに、イベントを&quot;+=”などで追加する必要はありません。
+
+あとは、
+
+```python
+    def button1_Click(self, sender, e):
+        処理を書きます。
+```
+
+Python言語で使えるGUIとしては、比較的簡単なものではないでしょうか？（他にはKivyくらいしか思いつきません）
+
+----
+{{IronPythonのフッター}}
+
+★★★responsive_ja★★★</pre>
+</div>
+<div created="20200428013906239" modified="20200430055802511" tags="IronPython" title="IronPythonでデータバインディング その1" type="text/vnd.tiddlywiki">
+<pre>[[前回|IronPythonでWPF/XAMLによるGUI]]、IronPythonスクリプト上でXAMLを使ったGUIを試してみました。今回はさらに、WPF + XAML + MVVMパターンを使い、データやコマンドのバインディングしてみます。
+
+[ext[こちら|https://github.com/WAKU-TAKE-A/ExampleOfDatabinding]]のスクリプトを使って説明しますので、[Clone or download]からzipファイルをダウンロードしてください。
+
+スクリプトの実行方法は、「[[IronPythonのスクリプトをVisual Studio Codeで実行する方法]]」を読んでください。`.vscode\settings.json`の`pythonPath`を適切に設定することを忘れないでください。
+
+正常に動作すると下の画像の左上のダイアログ（Example of data binding）が表示されます。
+
+[img[img/ipy_databind1_001.jpg]]
+
+テキストボックスを変更したり、ボタンを押すとターミナルに表示される標準出力が追加されていき、データやコマンドがバインディングされているのが分かります。
+
+ちなみに、ボタンを押すと上のテキストボックスの内容が下のテキストボックスにコピーされます。
+
+!! __ポイント__
+
+!!! 1. XAMLやビューモデルの適用方法
+
+[ext[example_databinding_main.py|https://github.com/WAKU-TAKE-A/ExampleOfDatabinding/blob/master/example_databinding_main.py]]を見てください。  
+
+```python
+    def __init__(self):
+        self.vm = Example_databinding_viewmodel()
+        self.DataContext = self.vm
+        wpf.LoadComponent(self, 'example_databinding_view.xaml')
+        print('Init window.')
+```
+
+ビューモデルのインスタンスを作成し、&lt;br&gt;
+Windowのデータコンテキストにそのビューモデルを適用し、 &lt;br&gt; 
+XAMLファイルをWindowクラスに適用しています。
+
+!!! 2. `INotifyPropertyChanged`インターフェースと`ICommand`インターフェース
+
+INotifyPropertyChangedインターフェースとICommandインターフェースを実装したクラスを作成します。
+
+[ext[BindableBase|https://github.com/WAKU-TAKE-A/ExampleOfDatabinding/blob/master/bindableBase.py]]クラスと[ext[DelegateCommand|https://github.com/WAKU-TAKE-A/ExampleOfDatabinding/blob/master/delegateCommand.py]]クラスがそれにあたります。
+
+「[ext[WPF and MVVM in IronPython|http://mark-dot-net.blogspot.com/2010/10/wpf-and-mvvm-in-ironpython.html]]」や、「[ext[「IronPythonでインターフェースのイベントを実装する（貧脚レーサーのサボり日記）|https://anis774.net/blog/2011/05/308]]」などを参考にしました。（というかコピーです）
+
+!!! 3. ViewModel
+
+ViewModelである[ext[example_databinding_viewmodel.py|https://github.com/WAKU-TAKE-A/ExampleOfDatabinding/blob/master/example_databinding_viewmodel.py]]では、2のクラスを使って、変更通知プロバティやコマンドを実装しています。
+
+変更通知プロバティについては、C#でプログラミングする際に[ext[Livet|https://marketplace.visualstudio.com/items?itemName=vs-publisher-129899.Livet-WPF445MVVM]]を良く使うので、Livetのものと似た書き方になっています。
+
+コマンドについては、以下の一行でできてしまいます。
+
+```python
+14行目
+self.Run_Btn_One_Command = DelegateCommand.py(self.Run_Btn_One)
+```
+
+Run_Btn_One_Commandは、XAMLファイル内からバインディングすることができます。  
+Run_Btn_Oneは、実際に実行されるメソッドです。（デリゲートですね）
+
+
+!! __ひとこと__
+
+CPythonでは、[ext[Kivy|https://ja.wikipedia.org/wiki/Kivy]]が似たような感じかもしれません。CPythonとIronPythonだと、どうしてもモジュールの多さからCPythonに軍配が上がります。しかし、データバインディングが使える点やMVVMパターンを使ったプログラミングをできる点では、IronPython + WPF +XAMLにもメリットを感じます。
+
+----
+{{IronPythonのフッター}}
+
+★★★responsive_ja★★★</pre>
+</div>
+<div created="20200429072815029" modified="20200429131640457" tags="IronPython" title="IronPythonでデータバインディング その2" type="text/vnd.tiddlywiki">
+<pre>IronPythonスクリプト上で、WPF + XAML + MVVMパターンの続きです。
+
+今回は、INotifyPropertyChangedインターフェースとICommandインターフェースを実装したクラスをC#のライブラリで作成します。
+
+[ext[こちら|https://github.com/WAKU-TAKE-A/ExampleOfDatabinding2]]のサンプルプログラムを使って説明しますので、[Clone or download]からzipファイルをダウンロードしてください。
+
+!! __ダウンロードしたファイルの構成__
+
+* MyUtil_Ipyフォルダ
+** IronPythonでデータバインディングをデモするスクリプトがあります。
+* MyUtil.sln
+** INotifyPropertyChangedインターフェースとICommandインターフェースを実装したクラスを作成するソリューションです。
+** MyUtilフォルダは関連するフォルダです。
+
+!! __ビルド～スクリプトの実行__
+
+# `MyUtil.sln`を、Visual Studio Communityで開いてください。
+#* 作成は2015で行いました。恐らく、2017や2019でも大丈夫だと思います。
+# ビルドしてください。
+#* 64ビットのdllが作成されます。
+# Visual Studio Codeで`MyUtil_Ipy`フォルダを開いて、`example_databinding_main.py`を実行してください。
+#* スクリプトの実行方法は、「[[IronPythonのスクリプトをVisual Studio Codeで実行する方法]]」を読んでください。`.vscode\settings.json`の`pythonPath`を適切に設定することを忘れないでください。
+
+正常に動作すると以下のようなダイアログが表示されます。
+
+[img[img/ipy_databind2_001.jpg]]
+
+!! __ポイント__
+
+!!! 1. dllの読込み
+
+ViewModelである[ext[example_databinding_viewmodel.py|https://github.com/WAKU-TAKE-A/ExampleOfDatabinding2/blob/master/MyUtil_Ipy/example_databinding_viewmodel.py]]における、C#のライブラリを読み込みは以下の通りです。
+
+```python
+import clr
+clr.AddReferenceToFile(&quot;../x64/Release/MyUtil.dll&quot;)
+from MyUtil import BindableBase
+from MyUtil import DelegateCommand
+```
+
+!!! 2. スライダーとテキストボックスのバイディング
+
+今回は、スライダーとテキストボックスの値がバインディングされています。
+
+XAMLファイルにおける以下の部分で設定しています。
+
+```xml
+        &lt;TextBox Name=&quot;txtOne&quot; 
+        Text=&quot;{Binding Path=Txt_One, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}&quot; /&gt;
+        &lt;Slider Value=&quot;{Binding ElementName=txtOne, Path=Text, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}&quot;
+         Minimum=&quot;0&quot; Maximum=&quot;100&quot; /&gt;
+```
+
+テキストボックスに&quot;txtOne&quot;という名前を付けます。&lt;br&gt;  
+スライダーは、オブジェクト要素&quot;txtOne&quot;のTextの値を、自分自身（スライダー）のValueと結びつけます。
+
+!!! 3. プロパティの初期値について
+
+スライダーとテキストボックスがバインディングされていますので、スライダーで値を簡単に変えることができます。
+
+```python
+    # Txt_One property.
+    _Txt_One = 1.0
+```
+
+ViewModelの「1.0」を、「1」にしたり、「&quot;1&quot;」にすると挙動が変わります。  
+変換できないような数値がテキストボックスに入力されると、テキストボックスが赤く縁どられます。
+
+「_Txt_One = 1.0」を「_Txt_One = 1」にすると、小数点のある数値はNGになります。
+
+```python
+    # Txt_One property.
+    _Txt_One = 1
+```
+
+[img[img/ipy_databind2_002.jpg]]
+
+!! __ひとこと__
+
+一般的に使う関数やクラスはC#のライブラリにして、気軽に変更したい部分をIronPythonで作成するのが、個人的には良いと思います。C#のライブラリなら、当然C#でも使えるというメリットもあります。
+
+
+----
+{{IronPythonのフッター}}
+
+★★★responsive_ja★★★</pre>
+</div>
+<div created="20200429082033861" modified="20200430032334321" tags="IronPython" title="IronPythonでデータバインディング その3" type="text/vnd.tiddlywiki">
+<pre>IronPythonスクリプト上で、WPF + XAML + MVVMパターンの更に続きです。
+
+前回は、INotifyPropertyChangedインターフェースとICommandインターフェースを実装したクラスをC#のライブラリで作成しました。
+
+世の中には便利なMVVM(Model/View/ViewModel)パターン用インフラストラクチャがいくつもあります。
+
+[ext[Prism|https://prismlibrary.github.io/]]、[ext[MVVM Light Toolkit|https://github.com/lbugnion/mvvmlight]]、[ext[Livet|http://ugaya40.hateblo.jp/entry/Livet]]など。
+
+今回はLivetを試してみようと思います。
+
+Livetは、 尾上 雅則さんが作られた和製のインフラストラクチャーです（※1）。私は、XAMLファイルに記載されたコメントが気に入って使い始めました。
+
+```xml
+&lt;!--Viewに特別な要件が存在しない限りは、トリガーやアクションの自作にこだわらず積極的にコードビハインドを使いましょう --&gt;
+```
+
+MVVMについてインターネットで調べると、コードビハインドを使っては絶対ダメぐらいの趣旨のページを度々見かけました。しかも結構難しくてプレッシャーでしたが、このコメントで気が少し軽くなりました。
+
+!! __サンプルプログラムの実行までの手順__
+
+[ext[こちら|https://github.com/WAKU-TAKE-A/ExampleOfDatabinding3]]にサンプルプログラムを置きました。[Clone or download]からzipファイルをダウンロードしてください。
+
+Livet.dllの準備ができていない場合はここから始めます。
+
+* Livetをインストールします。Visual Studio 2015の場合は、[ext[こちら|https://marketplace.visualstudio.com/items?itemName=vs-publisher-129899.Livet-WPF445MVVM]]。Visual Studio 2017の場合は、[ext[こちら|https://marketplace.visualstudio.com/items?itemName=okazuki.livet]]。
+* Visual Studio Communityを起動します。
+* ファイル ⇒ 新規作成 ⇒ プロジェクト ⇒ Livetのプロジェクトを選択します。
+* ソリューションフォルダの中に、Livet.dllとMicrosoft.Expression.Interactions.dllとSystem.Windows.Interactivity.dll があります。
+
+Livet.dllの準備ができている場合はここから始めます。
+
+* サンプルプログラムのフォルダに、「InfrastructureAssemblies」フォルダを作成し、Livet.dllとMicrosoft.Expression.Interactions.dllとSystem.Windows.Interactivity.dllをコピーして下さい。
+* スクリプトを実行します。スクリプトの実行方法は、「[[IronPythonのスクリプトをVisual Studio Codeで実行する方法]]」を読んでください。`.vscode\settings.json`の`pythonPath`を適切に設定することを忘れないでください。
+
+正常に動作すると以下のようになります。
+
+[img[img/ipy_databind3_001.jpg]]
+
+!! __ポイント__
+
+!!! 必要な記述
+
+Livetを使うにあたり、[ext[XAMLファイル|https://github.com/WAKU-TAKE-A/ExampleOfDatabinding3/blob/master/example_databinding_view.xaml]]には、
+
+```xml
+        xmlns:l=&quot;http://schemas.livet-mvvm.net/2011/wpf&quot;
+```
+
+を追加します。
+
+また、[ext[ViewModelファイル|https://github.com/WAKU-TAKE-A/ExampleOfDatabinding3/blob/master/example_databinding_viewmodel.py]]には、
+
+```python
+import clr
+import os.path as path
+from sys import path as systemPath
+systemPath.append(path.join(path.dirname(__file__), &quot;InfrastructureAssemblies&quot;))
+clr.AddReferenceToFile(&quot;Livet.dll&quot;)
+```
+
+を追加します。dllのパスを通すことがポイントです。
+
+!! __ひとこと__
+
+簡単にバインディングができてしまいました。
+
+ちょっとボタンがほしい。GUIで結果を表示したい。スライダーで手軽にデバッグしたい。なんて時に威力を発揮しそうです。
+
+しかし、
+
+複雑なGUIをIronPythonのスクリプトで作ることには、今のところ疑問を感じます。
+
+
+※1&lt;br&gt;
+[ext[Livetのメンテナー|https://blog.okazuki.jp/entry/2018/09/18/132104]]は現在、[ext[かずきさん|https://blog.okazuki.jp/about]]です。かずきさんはC#、WPF、MVVMなどの記事を多数書いている方です。[ext[かずきさんのWPF入門|https://blog.okazuki.jp/entry/2014/12/27/200015]]には大変お世話になりました。
+
+----
+{{IronPythonのフッター}}
+
+★★★responsive_ja★★★</pre>
+</div>
 <div created="20191204144343811" modified="20191204151145941" tags="" title="IronPythonでライブラリを扱う(PIP編)" type="text/vnd.tiddlywiki">
 <pre>!! __IronPythonにおけるPIP__
 
@@ -13917,7 +14375,93 @@ IronPythonを使うかCPythonを使うかでバージョンを切り替えるの
 <div created="20191204150314950" modified="20191204150552438" tags="footer" title="IronPythonのフッター" type="text/vnd.tiddlywiki">
 <pre>&lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;IronPython&quot;&gt;{{$:/core/images/up-arrow}}IronPythonの記事Topへ&lt;/$link&gt;</pre>
 </div>
-<div created="20191210131517912" modified="20191215051411632" tags="IronPython" title="IronPythonの変数はC#ではどう見える？" type="text/vnd.tiddlywiki">
+<div created="20200430033113100" modified="20200430055922972" tags="IronPython" title="IronPythonのモジュールをdll化する" type="text/vnd.tiddlywiki">
+<pre>IronPythonのモジュールをdll化し、それを使ってみます。
+
+私はIronPython2.7.8（64bit）を使用しますので、「[ext[IronPython Compiler（ipyc.exe）|https://github.com/IronLanguages/ironpython2/tree/master/Src/IronPythonCompiler]]」を利用してdll化します。リンク先にオプションの説明もあるので確認しておくことをお勧めします。
+
+2.7.5以前のバージョンでは、`pyc.py`を使う場合もあります。
+
+IronPython2.7.8のデフォルトのインストール先は`C:\Program Files\IronPython 2.7`フォルダです。&lt;br&gt;
+`C:\IronPython27`などUACを回避するようなフォルダを指定すると使い勝手が良くなります。
+
+!! __dll化の手順__
+
+サンプルスクリプトで説明します。
+
+(1) サンプルスクリプトを用意しました。[ext[こちら|https://github.com/WAKU-TAKE-A/IpySampleProgram/blob/master/sample_pyc_001.zip]]から、`sample_pyc_001.zip`をダウンロードして、展開してください。
+
+(2) 展開した`sample_pyc_001.py`をIronPythonのフォルダの`Lib`フォルダにコピーしてください。
+
+(3) DOSプロンプトを起動し（デフォルトのインストール先の場合は管理者権限で）、以下を実行し、`sample_pyc_001.dll`を作成します。※1
+
+```shell
+cd &quot;C:\Program Files\IronPython 2.7\Lib&quot;
+..\ipyc.exe /target:dll /platform:x64 sample_pyc_001.py
+```
+※1&lt;br&gt;
+2.7.5において「pyc.py」を利用する場合は以下の通りです。&lt;br&gt;
+IronPythonのフォルダは、「C:\Program Files (x86)\IronPython 2.7」です。
+
+```shell
+cd &quot;C:\Program Files (x86)\IronPython 2.7\Lib&quot;
+..\ipy64.exe ..\pyc.py /target:dll /platform:x64 sample_pyc_001.py
+```
+
+!! __dllの実行__
+
+(1) IronPython Consoleを起動します。
+
+(2) SamplePyc001モジュールは、設定された2変数の平均計算を設定された回数実行します。
+
+・SamplePyc001.set()で、2変数の設定&lt;br&gt;
+・SamplePyc001.set_num()で、回数の設定&lt;br&gt;
+・SamplePyc001.calc()で、実行
+
+pyファイルから実行する場合の例。
+
+```python
+from sample_pyc_001 import SamplePyc001
+smp = SamplePyc001()
+smp.set(2, 9)
+smp.set_num(1000000)
+for i in xrange(100):
+    smp.calc()
+```
+
+dllファイルから実行する場合の例。
+
+```python
+import clr
+clr.AddReferenceToFile(&quot;sample_pyc_001.dll&quot;)
+from sample_pyc_001 import SamplePyc001 as SamplePyc001_dll
+smp_dll = SamplePyc001_dll()
+smp_dll.set(2, 9)
+smp_dll.set_num(1000000)
+for i in xrange(100):
+    smp_dll.calc()
+```
+
+(3) こちらが私の環境での結果（calcを10回）です。
+
+[img[img/ipy_dll_001.jpg]]
+
+calcを100回実行した時の比較です。
+
+[img[img/ipy_dll_002.jpg]]
+
+!! __ひとこと__
+
+今回のサンプルにおいては、処理時間が格段に速くなることはありませんでした。しかし、処理時間の安定性において、dllファイルから実行する方が良いようにも見えます。
+
+あと、[ext[こちら|http://elicon.blog57.fc2.com/?tag=IronPython&amp;page=1]]のサイトを参考にすれば、dllをc#から利用することもできるはずです。
+
+----
+{{IronPythonのフッター}}
+
+★★★responsive_ja★★★</pre>
+</div>
+<div created="20191210131517912" modified="20200428152612331" tags="IronPython" title="IronPythonの変数はC#ではどう見える？" type="text/vnd.tiddlywiki">
 <pre>IronPythonとC#で変数をやり取りする時に、C#ではどう見えるのか、どう変換されるのか？
 
 これは、IronPythonとC#の連携を行う際には重要な質問です。IronPythonと違い、C#は変数を定義する際に型を定義する必要があるからです。
