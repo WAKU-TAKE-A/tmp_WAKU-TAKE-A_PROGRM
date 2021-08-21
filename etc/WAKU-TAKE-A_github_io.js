@@ -1,4 +1,4 @@
-﻿//var WSHShell = new ActiveXObject("WScript.Shell");
+﻿var WSHShell = new ActiveXObject("WScript.Shell");
 
 // Title整形
 GrepReplace(' . Tips of ImageJ, TiddlyWiki, Programing and so on', '', '*.html', 'C:\\hp', 287548, 99);
@@ -6,11 +6,11 @@ GrepReplace(' . Tips of ImageJ, TiddlyWiki, Programing and so on', '', '*.html',
 
 // Subtitle追加
 GrepReplace('</a>.* (January|February|March|April|May|June|July|August|September|October|November|December) .* at .*(am|pm)', '</a>Tips of ImageJ, TiddlyWiki, and so on', 'index*.html', 'C:\\hp', 287548, 99);
-//WSHShell.Popup("Finish!", 0, "WaitPopup", 0);
+WSHShell.Popup("Finish!", 0, "WaitPopup", 0);
 
 // 改行削除
 GrepReplace('\n', '', 'index.html', 'C:\\hp', 287548, 99);
-//WSHShell.Popup("改行削除_index.html", 0, "WaitPopup", 0);
+WSHShell.Popup("改行削除_index.html", 0, "WaitPopup", 0);
 
 GrepReplace('\n', '', 'ImageJ.html', 'C:\\hp', 287548, 99);
 //WSHShell.Popup("改行削除_ImageJ.html", 0, "WaitPopup", 0);

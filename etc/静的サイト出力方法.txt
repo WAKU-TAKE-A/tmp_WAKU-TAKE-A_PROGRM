@@ -12,7 +12,7 @@ How to generate a static site with TiddlyWiki on Node.js
 ①Node.js command promptの実行。
 
 ②サイトの初期化。
-cd c:\tmp
+cd [mysiteの上の階層]
 tiddlywiki mysite --init server
 
 tiddlywiki.infoの49行目 "static/static.css" ⇒ "static.css" 
@@ -21,7 +21,7 @@ tiddlywiki.infoの49行目 "static/static.css" ⇒ "static.css"
 【2回目以降】
 
 ③サーバーの起動。
-cd c:\tmp
+cd [mysiteの上の階層]
 tiddlywiki mysite --server
 
 ④ブラウザを起動して、127.0.0.1:8080を開きます。所望のhtmlをインポートします。
@@ -34,39 +34,9 @@ tiddlywiki --build
 
 ⑦static.cssなどを、staticフォルダにコピーします。
 
+⑧c:\hp にすべてコピーします。
 
-
------English
-[The first time]
-
-1. Run "Node.js command prompt".
-
-2. Initialization of the site.
-cd c:\tmp
-tiddlywiki mysite --init server
-
-The 49th line of tiddlywiki.info is changed as follows.
-static/static.css -> static.css
-When it wasn't done this way, "static.css" wasn't output. It's lack of my study.
-
-[After the 2nd time]
-
-3. The server is started.
-cd c:\tmp
-tiddlywiki mysite --server
-
-4. A browser is started, go to "127.0.0.1: 8080". Import your html file.
-
-5. Quit.(Ctrl+C)
-
-6. It's generated after moving to the folder with tiddlywiki.info.
-cd mysite
-tiddlywiki --build
-
-7. Copy "static.css" and so on to the folder of "static".
-
-
-
+⑧sakuraエディターを起動し、ツール→キーマクロの読み込み→WAKU-TAKE-A_github_io.js→キーマクロの実行
 
 
 -----そのあと
