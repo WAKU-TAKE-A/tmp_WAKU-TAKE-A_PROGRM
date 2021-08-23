@@ -1,17 +1,6 @@
-おそらく、コマンドだけで静的サイトを出力する方法があると思うのですが、勉強不足で分かりませんでした。
-
-下はブラウザ上で、所望のhtmlファイルをインポートする方法です。
-まどろっこしいやり方ですが、所望のTiddlerをGUIで選択できるというメリットがあります。
-
-Node.js上のTiddlyWikiで静的サイトを生成する方法
-How to generate a static site with TiddlyWiki on Node.js
-
------日本語
 【初回】
 
-①Node.js command promptの実行。
-
-②サイトの初期化。
+(1) サイトの初期化。
 cd [mysiteの上の階層]
 tiddlywiki mysite --init server
 
@@ -20,124 +9,21 @@ tiddlywiki.infoの49行目 "static/static.css" ⇒ "static.css"
 
 【2回目以降】
 
-③サーバーの起動。
+(1) サーバーの起動。
 cd [mysiteの上の階層]
 tiddlywiki mysite --server
 
-④ブラウザを起動して、127.0.0.1:8080を開きます。所望のhtmlをインポートします。
+(2) ブラウザを起動して、127.0.0.1:8080を開きます。所望のhtmlをインポートします。
 
-⑤Ctrl+Cで終了。
+(3) Ctrl+Cで終了。
 
-⑥tiddlywiki.infoのあるフォルダに移動してから、静的サイトを生成します。
+(4) tiddlywiki.infoのあるフォルダに移動してから、静的サイトを生成します。
 cd mysite
 tiddlywiki --build
 
-⑦static.cssなどを、staticフォルダにコピーします。
+(5) static.cssや画像などを、staticフォルダにコピーします。
 
-⑧c:\hp にすべてコピーします。
+(6) c:\hp にすべてコピーします。
 
-⑧sakuraエディターを起動し、ツール→キーマクロの読み込み→WAKU-TAKE-A_github_io.js→キーマクロの実行
-
-
------そのあと
-
-●「. Tips of ImageJ, TiddlyWiki, Programing and so on」を削除。
-
-●index.htmlの編集。
-・以下をindex.htmlの<head>の直後に挿入
-
-<link rel="alternate" hreflang="ja" href="https://waku-take-a.github.io" />
-<meta name="description" content="Tips of ImageJ, TiddlyWiki, and so on. Examples are ImageJ macros, ImageJ plugins using OpenCV, practices of TiddlyWiki." />
-<script>
-  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-  })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
-
-  ga('create', 'UA-80755908-2', 'auto');
-  ga('send', 'pageview');
-</script>
-
-・修正1
-
-<title>Home: WAKU-TAKE-A PROGRAM -- ImageJ、TiddlyWiki、統計解析R、プログラミングなどの記事.</title>
-
-・修正2
-
-<h2 class="tc-title">
-WAKU-TAKE-A PROGRAM
-</h2>
-
-・修正3
-
-時刻を「Tips of ImageJ, TiddlyWiki, and so on」
-
-●ImageJ.htmlの以下の2点を修正
-
-<title>ImageJ: WAKU-TAKE-A PROGRAM -- ImageJの記事（ImageJのマクロ、ImageJのプラグイン）</title>
-
------
-
-<h2 class="tc-title">
-ImageJの記事
-</h2>
-
-●programming.htmlの以下の3点を修正
-
-<title>Programming: WAKU-TAKE-A PROGRAM -- プログラミングの記事</title>
-
-----
-
-<h2 class="tc-title">
-プログラミングの記事
-</h2>
-
-●R.htmlの以下の2点を修正
-
-<title>R: WAKU-TAKE-A PROGRAM -- 統計解析Rの記事</title>
-
------
-
-<h2 class="tc-title">
-統計解析Rの記事
-</h2>
-
-●TiddlyWiki.htmlの以下の2点を修正
-
-<title>TiddlyWiki: WAKU-TAKE-A PROGRAM -- TiddlyWikiの記事</title>
-
-----
-
-<h2 class="tc-title">
-TiddlyWikiの記事
-</h2>
-
-●
-★★★responsive_ja★★★
-----
-
-<script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
-<!-- responsive_ja -->
-<ins class="adsbygoogle"
-     style="display:block"
-     data-ad-client="ca-pub-6163695023100481"
-     data-ad-slot="5149997050"
-     data-ad-format="auto"></ins>
-<script>
-(adsbygoogle = window.adsbygoogle || []).push({});
-</script>
-
-★★★responsive_en★★★
-----
-
-<script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
-<!-- responsive_en -->
-<ins class="adsbygoogle"
-     style="display:block"
-     data-ad-client="ca-pub-6163695023100481"
-     data-ad-slot="3267161056"
-     data-ad-format="auto"></ins>
-<script>
-(adsbygoogle = window.adsbygoogle || []).push({});
-</script>
+(7) sakuraエディターを起動し、ツール→キーマクロの読み込み→WAKU-TAKE-A_github_io.js→キーマクロの実行
 

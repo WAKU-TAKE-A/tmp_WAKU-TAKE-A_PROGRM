@@ -506,6 +506,8 @@ Error message and password prompt
 
 <li>再帰的ファイルリスト取得マクロ</li>
 
+<li>最後にアップロードした日</li>
+
 <li>作成したプラグインの置き場所</li>
 
 <li>私の好きな保存方法</li>
@@ -11590,7 +11592,7 @@ C#で読み込んだ画像から、上の`lockBitmap`を使って配列を取り
 <div created="20171105023056264" modified="20210821051733623" title="$:/state/tab/sidebar--1835078512">
 <pre>$:/core/ui/SideBar/Recent</pre>
 </div>
-<div list="index ImageJ ImageJの導入方法と使い方 ImageJの初歩的な使い方2" title="$:/StoryList">
+<div list="index ImageJ ImageJの導入方法と使い方" title="$:/StoryList">
 <pre></pre>
 </div>
 <div plugin-type="info" title="$:/temp/info-plugin" type="application/json">
@@ -13250,7 +13252,7 @@ Javaによる機能拡張ができるので、自作ライブラリを作成し�
 <div created="20170227134132334" modified="20210626121236411" tags="footer" title="ImageJのフッター" type="text/vnd.tiddlywiki">
 <pre>&lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;ImageJ&quot;&gt;{{$:/core/images/up-arrow}}ImageJの記事Topへ&lt;/$link&gt;</pre>
 </div>
-<div created="20210820142625015" modified="20210821004608683" tags="ImageJ" title="ImageJの初歩的な使い方1" type="text/vnd.tiddlywiki">
+<div created="20210820142625015" modified="20210823112313592" tags="ImageJ" title="ImageJの初歩的な使い方1" type="text/vnd.tiddlywiki">
 <pre>!! __インストール手順__
 
 2021/8時点でのインストール方法です。
@@ -13277,7 +13279,9 @@ ImageJは以下のように「メニューバー」「ツールバー」「ス�
 
 [img[img/imageJ_inst_003.jpg]]
 
-!! __画像の読込みからのグレイスケール化__
+!! __画像の読込みとグレイスケール化__
+
+簡単な画像処理を行ってみましょう。
 
 下図のように画像ファイルをドラッグ＆ドロップするか、File→Openで画像を読み込んでください。
 
@@ -13289,7 +13293,7 @@ Image→Type→8bit を実行してください。
 
 [img[img/imageJ_inst_006.jpg]]
 
-画像処理の序盤戦の型の一つです。この後、ぼかしなどの前処理→2値化と続きます。
+RGB画像を輝度（明るさ／濃淡）情報のみにするグレイスケール化（8-bit化）は、画像処理の序盤戦で良く使う処理です。
 
 !! __TIPS__
 
@@ -13301,7 +13305,7 @@ Image→Type→8bit を実行してください。
 ★★★responsive_ja★★★
 </pre>
 </div>
-<div created="20210820143153289" modified="20210821052853640" tags="ImageJ" title="ImageJの初歩的な使い方2" type="text/vnd.tiddlywiki">
+<div created="20210820143153289" modified="20210823112709787" tags="ImageJ" title="ImageJの初歩的な使い方2" type="text/vnd.tiddlywiki">
 <pre>!! __読み込んだ画像について__
 
 [img[img/imageJ_gazou_001.jpg]]をクリックし、読み込んだ画像をどんどんズームアップしていきましょう。
@@ -13314,17 +13318,17 @@ Image→Type→8bit を実行してください。
 
 小さな正方形が並んでいます。この正方形をピクセル（画素）と言います。画像はこのピクセルで形成されています。
 
-[img[img/imageJ_gazou_003.jpg]]をクリックし、「Pixel Inspector」をクリックしてください。
+所望のピクセルにマウスを移動すると、ステータスバーに1ピクセルの情報が表示されます。
+
+[img[img/imageJ_gazou_006.jpg]]
+
+近辺の情報も表示したい場合は、[img[img/imageJ_gazou_003.jpg]]をクリックし、「Pixel Inspector」をクリックしてください。
 
 ツールバーに[img[img/imageJ_gazou_004.jpg]]が現れたと思います。クリックし、画像の所望のピクセルをクリックしてください。
 
 [img[img/imageJ_gazou_005.jpg]]
 
-ピクセルの持つ情報は赤成分(略してR)=184、緑成分(略してG)=192、青成分(略してB)=93のようです。近辺の情報も含めて表示してくれます。画像のタイプによって表示が変わります。
-
-1ピクセルの情報のみで良ければ、所望のピクセルにマウスを移動するとステータスバーに表示されます。
-
-[img[img/imageJ_gazou_006.jpg]]
+ピクセルの持つ情報は赤成分(略してR)=184、緑成分(略してG)=192、青成分(略してB)=93のようです。さらに近辺の情報も表示してくれます。
 
 !! __画像のタイプ__
 
@@ -13345,7 +13349,7 @@ ImageJで扱う画像のタイプのいくつかを説明します。
 
 画像の上部に「スケール」が映っています。これは画像の分解能（1ピクセルが何mmなのか）を知る上で大切な情報です。
 
-分解能の計測方法は以下の通りです
+分解能の計測方法の例を以下に述べます。
 
 # スケール部分の拡大
 # 「Straight Line」選択のクリック
@@ -17624,11 +17628,11 @@ Dialogの作成方法は、ImageJ API（Java）においても、同様なので
 
 [img[img/SubBack09.bmp]]</pre>
 </div>
-<div created="20160609044810784" modified="20190512130448173" tags="ImageJ" title="どんな場面で使うのか" type="text/vnd.tiddlywiki">
+<div created="20160609044810784" modified="20210823112215695" tags="ImageJ" title="どんな場面で使うのか" type="text/vnd.tiddlywiki">
 <pre>私がどんなところで&quot;ImageJ&quot;を使っているか、下にあげてみます。
 
 !画像のビュアー
-対応している画像形式も多いです。[[DICOM|https://ja.wikipedia.org/wiki/DICOM]]ファイルなんて画像も表示できます。整形外科などのX線画像を、この形式でもらえることもあります。
+対応している画像形式は多いです。[[DICOM|https://ja.wikipedia.org/wiki/DICOM]]ファイルなんて画像も表示できます。整形外科などのX線画像を、この形式でもらえることもあります。
 
 File ⇒ Open Next (Ctrl + Shit + O(ｵｰ))&lt;br&gt;
 はフォルダ内の画像を次々に表示できるので、確認作業に重宝します。
@@ -18116,6 +18120,9 @@ Array.show(lst_fnms);
 &lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;ImageJマクロのあれこれ&quot;&gt;{{$:/core/images/up-arrow}}ImageJマクロのあれこれへ&lt;/$link&gt;
 
 ★★★responsive_ja★★★</pre>
+</div>
+<div created="20210823112413479" modified="20210823112449888" tags="メモ" title="最後にアップロードした日">
+<pre>2021/8/22</pre>
 </div>
 <div created="20160604135230758" modified="20171105024537751" tags="ImageJ" title="作成したプラグインの置き場所" type="text/vnd.tiddlywiki">
 <pre>作成したプラグイン（``classファイル``）、関連する``jarファイル``や``dllファイル``は、ImageJの適切なフォルダに設置する必要があります。
