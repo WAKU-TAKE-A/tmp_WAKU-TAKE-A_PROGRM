@@ -11592,7 +11592,7 @@ C#で読み込んだ画像から、上の`lockBitmap`を使って配列を取り
 <div created="20171105023056264" modified="20210821051733623" title="$:/state/tab/sidebar--1835078512">
 <pre>$:/core/ui/SideBar/Recent</pre>
 </div>
-<div list="index TiddlyWiki" title="$:/StoryList">
+<div list="index IronPython [[IronPythonのスクリプトをVisual Studio Codeで実行する方法]] IronPythonについて" title="$:/StoryList">
 <pre></pre>
 </div>
 <div plugin-type="info" title="$:/temp/info-plugin" type="application/json">
@@ -14589,37 +14589,68 @@ Pythonで言うモジュール・パッケージ・ライブラリは以下の�
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20191123160610841" modified="20191210131438382" tags="IronPython" title="IronPythonのスクリプトをVisual Studio Codeで実行する方法" type="text/vnd.tiddlywiki">
-<pre>IronPythonのスクリプトファイルをVisual Studio Codeで実行・デバッグする方法です。2019年12月版です。
+<div created="20191123160610841" modified="20210911052922470" tags="IronPython" title="IronPythonのスクリプトをVisual Studio Codeで実行する方法" type="text/vnd.tiddlywiki">
+<pre>IronPythonのスクリプトファイルをVisual Studio Codeで実行・デバッグする方法です。2021年9月版です。
 
-__''(1) 拡張機能「Python プラグイン」を追加します''__
+Visual Studio Code 1.60.0 ＋ 拡張機能「Python プラグイン」の最新ではIronPythonは正常動作しません。私の環境では「2018.7.1」で動作しましたが、それ以降のバージョンでは正常動作しませんでした。
 
-Visual Studio Code 1.40.2 ＋ 拡張機能「Python プラグイン」の最新ではIronPythonは正常動作しません。しかし、指定したバージョンで拡張機能をインストールできますので、IronPythonが正常動作するバージョンに変更します。
+__''(1) 拡張機能「Python プラグイン」をダウンロードします''__
 
-まず、最新の「Python プラグイン」を追加します。
+Visual Studio Codeの拡張機能の「別のバージョンをインストール」のリストに「2018.7.1」が表示されなくなってしまいました。リポジトリから直接ダウンロードしてインストールします。
 
-[img[https://2.bp.blogspot.com/-LziNiM5zP9k/XRoPKGQp2HI/AAAAAAAAEBc/zbjKFjKuEGA41_CrIrNTC-wmQrGEBlVUQCKgBGAs/s1600/vscode_python_001.jpg]]
+[[microsoft/vscode-python の 2018.7.1|https://github.com/microsoft/vscode-python/releases/tag/2018.7.1]]
 
-プラグインを右クリックすると以下が表示されます。「別のバージョンをインストール」を実行します。
+[img[img/IronPython_inst_006.jpg]]
 
-[img[https://1.bp.blogspot.com/-EIBUQ7dQ5Ho/XRoPKAl9AeI/AAAAAAAAEBc/_wxdpIiKne4oPvhr9p-m6ujGaYOBwfe-wCKgBGAs/s1600/vscode_python_002.jpg]]
+`ms-python-insiders.vsix`をダウンロードしてください。
 
-「2018.7.1」を選択します。以降のバージョンでは正常動作しませんでした。
+__''(2) 拡張機能の自動アップデートをOFFにします''__
 
-[img[https://1.bp.blogspot.com/-x3vtD9XLEhA/XRoQ7-SylgI/AAAAAAAAEB4/z3GnaJh4BAMrTI5CNzzGudPiWxuek96ywCKgBGAs/s1600/vscode_python_003.jpg]]
+Visual Studio Codeのデフォルトのままだと勝手に拡張機能を更新してしまいます。これをOFFにします。
 
-自動アップデートをオフにしておいてください。ファイル ⇒ 基本設定 ⇒ 設定で以下を設定してください。
+ファイル -&gt; ユーザー設定 -&gt; 設定 -&gt; 検索バーに「extensions.auto」まで入力すると以下の項目が表示されます。
 
-[img[https://1.bp.blogspot.com/-1rrFQ4BkZ1Y/XRoPKBOP2XI/AAAAAAAAEBc/eR5rNXArPu8gM-mrOnKX2nEXIVFiJZd6wCKgBGAs/s1600/vscode_python_005.jpg]]
+[img[img/IronPython_inst_007.jpg]]
 
-念のため、こちらも。
+自動的な更新の確認機能をOFF、自動更新をなしに設定します。ここで、一度Visual Studio Codeを再起動します。
 
-[img[https://3.bp.blogspot.com/-bGwlh6InBMw/XRoPKC-HawI/AAAAAAAAEBc/zQtLHK9zDJwe76PoBVVxe4BCgKBWlfCBgCKgBGAs/s1600/vscode_python_004.jpg]]
+__''(3) 拡張機能「Python プラグイン」をインストールます''__
 
-__''(2) 「.vscod」フォルダの「settings.json」の「python.pythonPath」に適切なパスを設定します''__
+まず、「Python プラグイン」が入っているなら、アンインストールします。
 
-「.vscod」フォルダが無い場合には、まず「フォルダを開く」で実行したいファイルのフォルダを開いてください。次に、ファイル ⇒ 基本設定 ⇒ 
- 設定 ⇒ ワークスペースの設定を選択 の手順を行うことで作成されます。
+次に、[F1]キーを押し、表示された入力ボックスに「vsix」と入力すると、「拡張機能: VSIX：VSIからのインストール」が表示されますので選択します。
+
+[img[img/IronPython_inst_008.jpg]]
+
+後は、先ほどダウンロードした`ms-python-insiders.vsix`を選択してインストールしてください。
+
+__''(4) サンプルを作成します''__
+
+実際にデバッグを試してみます。`test`フォルダを作成し、そのフォルダ内に`test.py`を作成します。
+
+[img[img/IronPython_inst_009.jpg]]
+
+内容は、
+
+```python
+print(&quot;Hello 1&quot;)
+print(&quot;Hello 2&quot;)
+print(&quot;Hello 3&quot;)
+print(&quot;Hello 4&quot;)
+print(&quot;Hello 5&quot;)
+```
+
+__''(5) 「settings.json」ファイルの「python.pythonPath」に適切なパスを設定します''__
+
+ファイル -&gt; フォルダを開く
+
+先ほど作成したフォルダを開きます。
+
+ファイル -&gt; ユーザー設定 -&gt; 設定 -&gt; 「ワークスペース」タブ -&gt; 設定(JSON)を開く
+
+[img[img/IronPython_inst_010.jpg]]
+
+`.vscode\settings.json`が作成されますので以下を入力して保存してください。`python.pythonPath`は自分のPCの環境に合わせてください。
 
 ```jason
 {
@@ -14628,27 +14659,37 @@ __''(2) 「.vscod」フォルダの「settings.json」の「python.pythonPath」
 }
 ```
 
-インストールしたフォルダに設定してください。
+ちなみに別バージョンの`.vscode`がある場合は削除してください。
 
-__''(3) デバッグ ビューにおいて、歯車マークをクリックして構成を追加します''__
+__''(6) 「settings.json」ファイルを作成します''__
 
-「Python プラグイン」のバージョンを変更した場合には、すでにある「launch.json」は削除して、再度構成を追加してください。
+実行とデバッグ -&gt; launch.jsonファイルを作成します -&gt; Pythonを選択します
 
-[img[https://1.bp.blogspot.com/-yrZCB0Tpn3M/Wyozs5rMJBI/AAAAAAAAA0E/JH-iYpHk3G8pg2jBpS6hX2CUdtq4BC1jgCKgBGAs/s1600/ExampleOfDatabinding2_002.jpg]]
+[img[img/IronPython_inst_011.jpg]]
 
-__''(4) デバッグ ビューにおいて、「Current File」か「Terminal (integrated)」あたりで実行してみてください''__
+[img[img/IronPython_inst_012.jpg]]
 
-[img[https://3.bp.blogspot.com/-yis7Ghv4Id8/XRoXeYFGEMI/AAAAAAAAECM/z_FR82KTuxctYl0RrF5OTA66JeZdJt_mACKgBGAs/s1600/ExampleOfDatabinding2_003.jpg]]
+__''(4) デバッグを試してみます''__
 
-IronPythonを使うかCPythonを使うかでバージョンを切り替えるのが、吉かもしれません。
+では、デバッグを試してみます。
 
-あと、何をしてもうまくいかない時は、Visual Studio Codeを完全アンインストールしてから、再インストールするとうまくいく場合があります。
+`test.py`を選択します。
 
-完全アンインストールの方法は以下の通りです。
+[img[img/IronPython_inst_013.jpg]]
 
-# Visual Studio Codeのアンインストール
-# `C:¥Users¥ユーザー名¥AppData¥Roaming¥Code`の削除
-# `C:¥Users¥ユーザー名¥.vscode`の削除
+デバッグと実行 -&gt; 「Python: Terminal (Integrated)」
+
+[img[img/IronPython_inst_014.jpg]]
+
+「デバッグの開始」ボタン(緑色の三角形のアイコン)を押すと実行できます。ブレークポイントも使えます。
+
+[img[img/IronPython_inst_015.jpg]]
+
+ちなみに、ブレークポイントが無効になっている場合があります。そんな時は、
+
+ファイル -&gt; ユーザー設定 -&gt; 設定 -&gt; 検索バーに「allowBreakpointsEverywhere」入力し、チェックボックスをONにしてください
+
+[img[img/IronPython_inst_016.jpg]]
 
 ----
 {{IronPythonのフッター}}
