@@ -215,6 +215,8 @@ Error message and password prompt
 
 <li>$:/state/showeditpreview</li>
 
+<li>$:/state/tab-1749438307</li>
+
 <li>$:/state/tab/sidebar--595412856</li>
 
 <li>$:/status/RequireReloadDueToPluginChange</li>
@@ -280,10 +282,6 @@ Error message and password prompt
 <li>AsciiDocのフッター</li>
 
 <li>Black backgroundの設定</li>
-
-<li>Draft of 'Node-REDとスマホの連携(MQTT)'</li>
-
-<li>Draft of 'Node-REDにおけるサブフローについて'</li>
 
 <li>ExtendedPluginFilterの動作を確認しよう！</li>
 
@@ -1929,8 +1927,8 @@ C#で読み込んだ画像から、上の`lockBitmap`を使って配列を取り
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20210823112413479" modified="20211012115309536" tags="メモ" title="★★★最後にアップロードした日時">
-<pre>2021/10/12</pre>
+<div created="20210823112413479" modified="20211013142837435" tags="メモ" title="★★★最後にアップロードした日時">
+<pre>2021/10/13</pre>
 </div>
 <div commit="af89bb591dc4b83885ac8c81a2993c2db0fadb1f" title="$:/build">
 <pre>Built from branch 'tiddlywiki-com' at commit af89bb591dc4b83885ac8c81a2993c2db0fadb1f of https://github.com/Jermolene/TiddlyWiki5 at 2021-09-18 14:05:11 UTC
@@ -12209,8 +12207,11 @@ C#で読み込んだ画像から、上の`lockBitmap`を使って配列を取り
 <div created="20160821083551013" modified="20170124144137187" title="$:/SiteTitle">
 <pre>WAKU-TAKE-A  PROGRAM</pre>
 </div>
-<div created="20211001115247501" modified="20211006065518239" title="$:/state/showeditpreview">
+<div created="20211001115247501" modified="20211013121938559" title="$:/state/showeditpreview">
 <pre>no</pre>
+</div>
+<div created="20211013115033181" modified="20211013115037187" title="$:/state/tab-1749438307">
+<pre>$:/core/ui/ControlPanel/Plugins</pre>
 </div>
 <div created="20210922132200709" modified="20210922132208473" title="$:/state/tab/sidebar--595412856">
 <pre>$:/core/ui/SideBar/Recent</pre>
@@ -12218,7 +12219,7 @@ C#で読み込んだ画像から、上の`lockBitmap`を使って配列を取り
 <div title="$:/status/RequireReloadDueToPluginChange">
 <pre>no</pre>
 </div>
-<div created="20211012114319585" list="index AsciiDoc" modified="20211012115255881" title="$:/StoryList">
+<div created="20211013142827711" list="★★★最後にアップロードした日時 index" modified="20211013142827711" title="$:/StoryList">
 <pre></pre>
 </div>
 <div author="JeremyRuston" core-version="&gt;=5.0.0" dependents="$:/themes/tiddlywiki/vanilla" description="Emphasises individual tiddlers" name="Snow White" plugin-priority="0" plugin-type="theme" title="$:/themes/tiddlywiki/snowwhite" type="application/json" version="5.1.23">
@@ -13535,48 +13536,6 @@ ImageJの2値化処理には、`Make Binary` と `Convert to Mask` がありま�
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20210817143505617" modified="20210817143505617" title="Draft of 'Node-REDとスマホの連携(MQTT)'">
-<pre>今回はNode-REDとスマホ間でデータのやり取りを行います。
-
-MQTTプロトコルは、パブリッシュ/サブスクライブ型の軽量なメッセージングを提供します。低消費電力・低帯域幅なネットワーク向けのプロトコルです。 まさにIoT向けです。
-
-Node-RED &lt;=&gt; MQTTブローカー(中継サーバー) &lt;=&gt; スマホ
-
-という環境でやり取りを行います。OSはWindows10 64ビットを例に手順を書きます。
-
-!! __環境構築の手順__
-
-Node-REDはデフォルトで、MQTTブローカーと接続できるノードがありますので、特に準備は必要ありません。
-
-スマホには「[ext[IoT MQTT Panel|https://play.google.com/store/apps/details?id=snr.lab.iotmqttpanel.prod&amp;hl=ja&amp;gl=US]]」や「[ext[MQTT Dash|https://play.google.com/store/apps/details?id=net.routix.mqttdash&amp;hl=ja&amp;gl=US]]」などのアプリがあります。今回は「IoT MQTT Panel」を使います。Playストアからインストールします。
-
-MQTTブローカーには「[ext[Eclipse Mosquitto|https://mosquitto.org/download/]]」を使います。ダウンロードしインストールしてください。とりあえず、デフォルトのままで使いますので、何の設定も必要ありません。
-Quality of Service (QoS) はサービスの品質を表します。
-
-|QoS|意味|確認応答|メッセージの再送|メッセージの重複|
-|0|At Most Once&lt;br&gt;最大1回|なし|なし|なし|
-|1|At Least Once&lt;br&gt;少なくとも1回|あり|あり|あり|
-|2|Exactly Once&lt;br&gt;正確に1回|あり|あり|なし|
-
-
-
-
-
-
-
-
-</pre>
-</div>
-<div created="20210627033345693" modified="20210627033345693" title="Draft of 'Node-REDにおけるサブフローについて'">
-<pre>サブフローは、ノードの集まりを1つのノードにまとめたものです。
-
-利用するメリットとしては、
-フローの見た目の複雑さを減らす
-
-
-「Node-RED User Group Japan」の以下のページが参考になります。&lt;br&gt;
-[[サブフロー|https://nodered.jp/docs/user-guide/editor/workspace/subflows]]&lt;br&gt;</pre>
-</div>
 <div created="20160626132343935" modified="20171105024655775" tags="ImageJ" title="ExtendedPluginFilterの動作を確認しよう！" type="text/vnd.tiddlywiki">
 <pre>ExtendedPluginFilterは、ImageJにおいて非常に重要なインターフェースです。&lt;br&gt;
 他にもインターフェースはありますが、とりあえずこれを覚えておけば、他のものは推測できると思います。&lt;br&gt;
@@ -14128,10 +14087,10 @@ public class ABCD implements ExtendedPlugInFilter
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20211012003139797" modified="20211012114801355" tags="ImageJ" title="ImageJをPC起動時に自動実行する">
+<div created="20211012003139797" modified="20211013115444324" tags="ImageJ" title="ImageJをPC起動時に自動実行する">
 <pre>ImageJをPC起動時に自動実行したい場合があります。
 
-タスクスケジューラを使うと簡単に実現できますが、`ImageJ.exe`を直接実行すると、GUIが表示されず、画像処理用のマクロが実行できませんでした。(私の環境では)&lt;br&gt;
+タスクスケジューラを使うと簡単に実現できますが、`ImageJ.exe`を直接実行すると、GUIが表示されず、画像処理用のマクロが実行できませんでした。&lt;br&gt;
 タスクマネージャには実行中であることが表示されるのですが。。。
 
 BATファイルでImageJを起動するとGUIは表示されるのですが、DOS窓も表示されてしまいます。
@@ -14141,10 +14100,13 @@ BATファイルでImageJを起動するとGUIは表示されるのですが、DO
 DOS窓を表示しないようにするためには、VBScriptを使えば可能です。([ext[[Windows] バッチファイル（.bat）を非表示・最小化した状態で起動する|https://uguisu.skr.jp/Windows/bat_nowindow.html]]を参考にしました)
 
 「ならVBScriptで全て実行してしまおう」と考え、
-パス追加、カレントディレクトリ移動、ImageJ起動など全てを実行するVBスクリプト作成してみました。
+環境変数パスの追加、カレントディレクトリの移動、ImageJの起動など全てを実行するVBスクリプト作成してみました。
 以下にサンプルとして挙げておきます。
 
-ポイントは、WScript.ShellをRunする時にウィンドウ非表示の引数を指定すること、パス追加、カレントディレクト移動などです。
+ポイントは、
+
+* WScript.ShellをRunする時にウィンドウ非表示の引数を指定すること。
+* 最後に追加したパスを削除すること。こうしないと環境変数パスにどんどん追加されてしまいます。
 
 ```
 Option Explicit
@@ -14160,10 +14122,11 @@ Dim objWShell
 Set objWShell = CreateObject(&quot;WScript.Shell&quot;)
 
 'パス追加
-'・Environment(&quot;User&quot;)でダメな場合は、Environment(&quot;System&quot;)にしてみてください。
 Dim env
 Set env = objWShell.Environment(&quot;User&quot;)
-env.Item(&quot;PATH&quot;) =  env.Item(&quot;PATH&quot;) &amp; &quot;;C:\ImageJ\plugins;macros;C:\ImageJ\lib\win64&quot;
+Dim env_ini
+env_ini = env.Item(&quot;PATH&quot;)
+env.Item(&quot;PATH&quot;) =  env_ini &amp; &quot;;C:\ImageJ\plugins;macros;C:\ImageJ\lib\win64&quot;
 ' MsgBox(env.Item(&quot;PATH&quot;))    'デバッグ用
 
 'カレントディレクトの移動
@@ -14173,17 +14136,18 @@ objWShell.CurrentDirectory = &quot;C:\ImageJ&quot;
 '・サンプルはvbHideにしています。
 '・ImageJの引数に「 -macro ABC」も使えます。
 objWShell.Run &quot;ImageJ.exe&quot;, vbHide, False
- 
+
+env.Item(&quot;PATH&quot;) = env_ini     'こうしないと環境変数パスにどんどん追加されてしまいます。
 Set objWShell = Nothing    '無くても良いというページもありました。念のため、入れておきます。
 ```
 
 後は、タスクスケジューラにVBscriptを指定してやればOKです。
 
-タスクスケジューラの「終了」でImageJも終了してほしいところですが、私の環境では無理でした。
+タスクスケジューラの「終了」でImageJも終了してほしいところですが、無理でした。
 
 [img[img/imagej_autorun_002.jpg]]
 
-再起動したい時には、ImageJを直接閉じる -&gt; 再びタスクスケジューラで「実行」する。
+再起動したい時には、ImageJを直接閉じる -&gt; 再びタスクスケジューラで「実行する」。
 
 ちなみに起動しているプロセスの中から、`ImageJ.exe`を探索し終了するスクリプトは以下の通りです。
 
@@ -16099,12 +16063,12 @@ Google検索「netbeans」&lt;br&gt;
     }
 ]</pre>
 </div>
-<div created="20210815012315034" modified="20210930010120871" tags="Node-RED" title="Node-REDで画像処理(opencv4nodejs) その1" type="text/vnd.tiddlywiki">
+<div created="20210815012315034" modified="20211013124818650" tags="Node-RED" title="Node-REDで画像処理(opencv4nodejs) その1" type="text/vnd.tiddlywiki">
 <pre>「[[opencv4nodejs|https://github.com/justadudewhohacks/opencv4nodejs]]」はNode.js上で画像処理ライブラリ「OpenCV」を利用するためのモジュールです。
 
 今回は「opencv4nodejs」のインストール手順について説明します。
 
-以下は、Windows10 64bit + Node.jsバージョン14系での手順です。（PC環境によって成功の可否は異なるようです）
+以下は、Windows10 64bit + Node.jsバージョン14系での手順です。
 
 !! __インストール手順__
 
@@ -16114,17 +16078,17 @@ Google検索「netbeans」&lt;br&gt;
 
 まず、Node.jsのネイティブアドオンモジュール（C++で作成したモジュール）をコンパイルするためツール「[ext[node-gyp|https://github.com/nodejs/node-gyp]]」をインストールします。
 
-```javascript
+```shell
 &gt; npm install -g node-gyp
 ```
 
-次に、管理者権限で以下を実行し、「windows-build-tools」をインストールします。
+次に、PowerShellの管理者権限で以下を実行し、「windows-build-tools」をインストールします。ちなみに上のコマンドはDOS窓でOKです。
 
-```javascript
+```shell
 &gt; npm install -g --production windows-build-tools
 ```
 
-しかし、「windows-build-tools」のインストールが曲者です。私の環境では何時間も固まったようになり「Build Tools for Visual Studio」のインストールが失敗します。
+「windows-build-tools」のインストールが曲者です。私の環境では何時間も固まったようになり「Build Tools for Visual Studio」のインストールが失敗します。
 
 何時間待っても終了しない時は、インストール中のDOS窓を閉じ、
 `C:\Users\[YOUR ACCOUNT]\.windows-build-tools`内の`vs_BuildTools.exe`
@@ -16144,30 +16108,40 @@ Google検索「netbeans」&lt;br&gt;
 
 Winowsのスタートメニューの検索窓に「環境変数」と入力すると、「システム環境変数を編集」が表示されますので実行します。[環境変数]ボタンを押し、システム環境変数のPathを開いてください。
 
-`C:\Users\[YOUR ACCOUNT]\.windows-build-tools\python27`のパスが通っていることを確認してください。
+`C:\Users\[YOUR ACCOUNT]\.windows-build-tools\python27`のPathが通っていることを確認してください。※1
 
-（「node-gyp」はpythonを利用します。2021/8において、推奨はPython v3.6、v3.7、v3.8、v3.9のようです。私の環境では「windows-build-tools」に入っているv2.7で成功しました。）
+次に、[[CMake|https://cmake.org/download/]]をインストールします。途中でPathを追加（add）するかを質問されるので、追加してください。デフォルトは追加しないになっていますので注意してください。
 
-次に、[[CMake|https://cmake.org/download/]]をインストールします。途中でパスを追加（add）するかを質問されるので、追加してください。デフォルトは追加しないになっていますので注意してください。
-
-（私は安全を考えて、`C:\CMake`にインストールしました。「node-gyp」は空白の入ったパスを正常に処理しないようなので。）
+（私は安全を考えて、`C:\CMake`にインストールしました。「node-gyp」は空白の入ったファイル名を正常に処理しないようなので。）
 
 インストール後に以下を実行してください。
 
-```javascript
+```shell
 &gt; cmake --version
 ```
 
-CMakeのバージョンが表示されることを確認してください。
-本コマンドが実行できれば恐らくパスも通っているでしょう。
+CMakeのバージョンが表示されることを確認してください。本コマンドが実行できれば恐らくPathも通っているでしょう。
+
+さらにに、[[Git for Windows|https://gitforwindows.org/]]をインストールします。基本、デフォルト設定でインストールして問題ありませんが、エクスプローラの右クリックメニューにGitのコマンドを表示したくない場合は、コンポーネント選択画面で「Windows Explorer Integration」をOFFにしてください。
+
+[img[img/opencv4nodejs_inst_012.jpg]]
+
+インストール後に以下を実行してください。
+
+```shell
+&gt; git --version
+```
+
+Gitのバージョンが表示されることを確認してください。本コマンドが実行できれば恐らくPathも通っているでしょう。
+
 
 そして、最後に以下を実行してください。
 
-```javascript
+```shell
 &gt; npm install -g opencv4nodejs
 ```
 
-```javascript
+```shell
 &gt; opencv-build@0.1.9 install C:\Users\[YOUR ACCOUNT]\opencv4nodejs\node_modules\opencv-build
 &gt; node ./install.js
 
@@ -16203,24 +16177,29 @@ info install spawning node gyp process: node-gyp rebuild --jobs max
 
 ```
 
-途中で、`cmake --version`や`MSBuild.exeの有無`のチェックをしているようです。また、Pythonのパスが通っていないと、`node-gyp rebuild --jobs max`の部分で失敗します。
+途中で、`git --version`と`cmake --version`、`MSBuild.exeの有無`のチェックをしているようです。また、PythonのPathが通っていないと、`node-gyp rebuild --jobs max`の部分で失敗します。
 
 うまくいけば、以下のような感じで終了します。ずいぶん時間がかかりました。
 
-```javascript
+```shell
 ・・・
 
 + opencv4nodejs@5.6.0
 added 29 packages from 60 contributors and updated 1 package in 2382.262s
 ```
 
+※1&lt;br&gt;
+「node-gyp」はPythonを利用します。2021/8において、推奨はPython v3.6、v3.7、v3.8、v3.9のようです。&lt;br&gt;
+2021/8  : 「windows-build-tools」に入っているPython v2.7で成功しました。&lt;br&gt;
+2021/10 : 他のPCにインストールの際に失敗しました。(v2.7)Python v3.9をインストールし、`C:\Users\[YOUR ACCOUNT]\.windows-build-tools\python27`をPathから削除し、Python v3.9をPathに追加し成功しました。
+
 !! __正常にインストールされたかの確認__
 
-スタートメニュー =&gt; Node.js =&gt; Node.js を実行してください。
+スタートメニュー -&gt; Node.js -&gt; Node.js を実行してください。
 
 以下のように、`const cv = require(&quot;opencv4nodejs&quot;)`を実行した後、`cv`を実行してください。
 
-```javascript
+```shell
 &gt; const cv = require(&quot;opencv4nodejs&quot;)
 undefined
 &gt; cv
@@ -16239,9 +16218,9 @@ undefined
     imgproc: true,
 ```
 
-正常に実行されなかった場合の例は以下です。
+正常に実行されなかった場合の例1は以下です。
 
-```javascript
+```shell
 &gt; const cv = require(&quot;opencv4nodejs&quot;)
 Uncaught Error: The specified module could not be found.
 \\?\C:\Users\[YOUR ACCOUNT]\AppData\Roaming\npm\node_modules\opencv4nodejs\build\Release\opencv4nodejs.node
@@ -16252,9 +16231,29 @@ Uncaught Error: The specified module could not be found.
     at require (internal/modules/cjs/helpers.js:92:18)
 ```
 
-上の場合、必要なdllが読み込めなかったようです。何台かのPCでインストールを試したのですが、その1台で発生しました。
+上の場合、必要なdllが読み込めなかったようです。
 
-`C:\Users\[YOUR ACCOUNT]\AppData\Roaming\npm\node_modules\opencv4nodejs\node_modules\opencv-build\opencv\build\bin\Release`のパスを通すことで問題は解決されました。
+`C:\Users\[YOUR ACCOUNT]\AppData\Roaming\npm\node_modules\opencv4nodejs\node_modules\opencv-build\opencv\build\bin\Release`のPathを通すことで問題は解決されました。
+
+正常に実行されなかった場合の例2は以下です。
+
+```shell
+&gt; const cv = require(&quot;opencv4nodejs&quot;)
+Uncaught Error: Cannot find module 'opencv4nodejs'
+Require stack:
+- &lt;repl&gt;
+    at Function.Module._resolveFilename (internal/modules/cjs/loader.js:889:15)
+    at Function.Module._load (internal/modules/cjs/loader.js:745:27)
+    at Module.require (internal/modules/cjs/loader.js:961:19)
+    at require (internal/modules/cjs/helpers.js:92:18) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [ '&lt;repl&gt;' ]
+}
+```
+
+この場合、環境変数`NODE_PATH`を`C:\Users\[YOUR ACCOUNT]\AppData\Roaming\npm\node_modules`で作成し、環境変数Pathに`%NODE_PATH%`を追加してください。
+
+これは、Node.jsのインストール時の忘れでした。
 
 !! __注意点__
 
@@ -17607,7 +17606,7 @@ IoTサービスであるenebularにおいてNode-REDが使われていますが�
 ★★★responsive_ja★★★
 </pre>
 </div>
-<div created="20210105105045995" modified="20210814034930015" tags="Node-RED" title="Node-REDのインストール方法">
+<div created="20210105105045995" modified="20211013122135895" tags="Node-RED" title="Node-REDのインストール方法">
 <pre>Node-REDのインストール手順は以下の通りです。
 
 # Node.jsのインストール
@@ -17637,6 +17636,10 @@ Node-REDは2021年7月において、`12.17`以降が必要で、`14.x`が推奨
 他のツールは入れなくても構いません。
 
 [img[img/node-red_inst_003.jpg]]
+
+{{$:/core/images/down-arrow}}
+
+環境変数`NODE_PATH`を`C:\Users\[YOUR ACCOUNT]\AppData\Roaming\npm\node_modules`で作成し、環境変数パスに`%NODE_PATH%`を追加してください。(結構、重要ポイントです)
 
 ちなみに、インストールを失敗したり、古いバージョンのものをアンインストールした場合、以下のフォルダを削除してから再実行すると良いかもしれません。
 
