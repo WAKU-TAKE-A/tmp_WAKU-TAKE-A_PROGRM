@@ -10215,7 +10215,7 @@ GettingStarted
 <div created="20210825235336923" modified="20210929235036891" tags="UserAdd" title="NewPage" type="text/vnd.tiddlywiki">
 <pre>&lt;div class=&quot;newpage&quot;&gt;&lt;/div&gt;</pre>
 </div>
-<div created="20210825235434842" modified="20210831041040311" tags="" title="出力したPDFで改ページをする">
+<div created="20210825235434842" modified="20211019100714990" tags="" title="出力したPDFで改ページをする">
 <pre>tiddlerをpdfで出力できると、TiddlyWikiを知らない方と記事の内容を共有しやすくなります。
 
 pdf出力自体は簡単なのですが、改ページができないので少々見栄えが悪くなることが多いです。
@@ -10237,6 +10237,9 @@ div.newpage {
   break-before: page;
 }
 ```
+
+※&lt;br&gt;
+break-beforeの場合は手前で改ページします。break-afterの場合は後ろで改ページします。
 
 {{$:/core/images/down-arrow}}
 
