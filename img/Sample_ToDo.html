@@ -141,6 +141,8 @@ Error message and password prompt
 
 <p>This <a class="tc-tiddlylink-external" href="https://tiddlywiki.com" rel="noopener noreferrer" target="_blank">TiddlyWiki</a> contains the following tiddlers:</p><p><ul>
 
+<li>$:/config/PageControlButtons/Visibility/$:/core/ui/Buttons/tag-manager</li>
+
 <li>$:/config/WikiParserRules/Inline/wikilink</li>
 
 <li>$:/core</li>
@@ -171,6 +173,10 @@ Error message and password prompt
 
 <li>$:/themes/tiddlywiki/vanilla</li>
 
+<li>$:/themes/tiddlywiki/vanilla/options/sidebarlayout</li>
+
+<li>done</li>
+
 <li>List</li>
 
 <li>Sample01</li>
@@ -199,6 +205,9 @@ Error message and password prompt
 <!--~~ Ordinary tiddlers ~~-->
 
 <div id="storeArea" style="display:none;">
+<div created="20211231122504039" modified="20211231122504039" title="$:/config/PageControlButtons/Visibility/$:/core/ui/Buttons/tag-manager">
+<pre>show</pre>
+</div>
 <div created="20210811031803817" modified="20210811031803817" title="$:/config/WikiParserRules/Inline/wikilink">
 <pre>disable</pre>
 </div>
@@ -10091,19 +10100,19 @@ GettingStarted</pre>
 <div created="20210811032638690" modified="20210811142622180" title="$:/state/tab--2112689675">
 <pre>$:/core/ui/ControlPanel/Basics</pre>
 </div>
-<div created="20210811031802321" modified="20210811142617448" title="$:/state/tab-1749438307">
-<pre>$:/core/ui/ControlPanel/Info</pre>
+<div created="20210811031802321" modified="20211231122553389" title="$:/state/tab-1749438307">
+<pre>$:/core/ui/ControlPanel/Appearance</pre>
 </div>
 <div created="20210811033005866" modified="20210811033011594" title="$:/state/tab/moresidebar-1850697562">
 <pre>$:/core/ui/MoreSideBar/Shadows</pre>
 </div>
-<div created="20210811031652049" modified="20210811033104562" title="$:/state/tab/sidebar--595412856">
-<pre>$:/core/ui/SideBar/Recent</pre>
+<div created="20210811031652049" modified="20211231122518382" title="$:/state/tab/sidebar--595412856">
+<pre>$:/core/ui/SideBar/Tools</pre>
 </div>
 <div title="$:/status/RequireReloadDueToPluginChange">
 <pre>no</pre>
 </div>
-<div list="簡単な説明 ToDo List Sample01 Sample02 Sample03 Sample04 GettingStarted" title="$:/StoryList">
+<div created="20211231122519959" list="$:/ControlPanel $:/TagManager 簡単な説明 ToDo List Sample01 Sample02 Sample03 Sample04 GettingStarted" modified="20211231122550873" title="$:/StoryList">
 <pre></pre>
 </div>
 <div author="JeremyRuston" core-version="&gt;=5.0.0" dependents="$:/themes/tiddlywiki/vanilla" description="Emphasises individual tiddlers" name="Snow White" plugin-priority="0" plugin-type="theme" title="$:/themes/tiddlywiki/snowwhite" type="application/json" version="5.1.23">
@@ -10215,6 +10224,12 @@ GettingStarted</pre>
     }
 }</pre>
 </div>
+<div created="20211231122556839" modified="20211231122556839" title="$:/themes/tiddlywiki/vanilla/options/sidebarlayout">
+<pre>fluid-fixed</pre>
+</div>
+<div color="#0000ff" created="20211231122533577" modified="20211231122533923" title="done">
+<pre></pre>
+</div>
 <div created="20210811030930874" modified="20210911053132406" tags="" title="List">
 <pre>!! __Label1__
 
@@ -10241,7 +10256,7 @@ GettingStarted</pre>
 <div created="20210811030855505" deadline="12/1まで" modified="20210811031133673" progress="□□□□□□□□□□" tags="ToDo Lab1" title="Sample04">
 <pre></pre>
 </div>
-<div created="20210811025336777" modified="20210811033353955" tags="" title="ToDo" type="text/vnd.tiddlywiki">
+<div color="#ff0000" created="20210811025336777" modified="20211231122527114" tags="" title="ToDo" type="text/vnd.tiddlywiki">
 <pre>&lt;$list filter=&quot;[tag[ToDo]!tag[done]]&quot;&gt;
 
 &lt;$checkbox tag=&quot;done&quot;&gt; &lt;$link to={{!!title}}&gt;&lt;$view field=&quot;title&quot;/&gt;&lt;$view field=&quot;progress&quot;/&gt;&lt;$view field=&quot;deadline&quot;/&gt;&lt;/$link&gt;&lt;/$checkbox&gt;
