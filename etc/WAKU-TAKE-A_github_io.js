@@ -10,7 +10,7 @@ GrepReplace('. Tips of ImageJ, TiddlyWiki, Programing and so on', '', '*.html', 
 GrepReplace('</a>.* (January|February|March|April|May|June|July|August|September|October|November|December) .* at .*(am|pm)', '</a>Tips of ImageJ, TiddlyWiki, and so on', 'index*.html', 'C:\\hp', 287548, 99);
 
 // ◆index.html
-GrepReplace('<head>', '<head><link rel=\"alternate\" hreflang=\"ja\" href=\"https://waku-take-a.github.io\" /><meta name=\"description\" content=\"Tips of ImageJ, TiddlyWiki, and so on. Examples are ImageJ macros, ImageJ plugins using OpenCV, practices of TiddlyWiki.\" /><script>  (function(i,s,o,g,r,a,m){i[\'GoogleAnalyticsObject\']=r;i[r]=i[r]||function(){  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)  })(window,document,\'script\',\'https://www.google-analytics.com/analytics.js\',\'ga\');  ga(\'create\', \'UA-80755908-2\', \'auto\');  ga(\'send\', \'pageview\');</script>', 'index.html', 'C:\\hp', 287548, 99);
+GrepReplace('<head>', '<head><link rel=\"alternate\" hreflang=\"ja\" href=\"https://waku-take-a.github.io\" /><meta name=\"description\" content=\"Tips of ImageJ, TiddlyWiki, and so on. Examples are ImageJ macros, ImageJ plugins using OpenCV, practices of TiddlyWiki.\" />', 'index.html', 'C:\\hp', 287548, 99);
 
 GrepReplace('<title>index: WAKU-TAKE-A  PROGRAM', '<title>Home: WAKU-TAKE-A PROGRAM -- ImageJ、TiddlyWiki、統計解析R、プログラミングなどの記事.', 'index.html', 'C:\\hp', 287548, 99);
 
@@ -53,7 +53,7 @@ GrepReplace('<title>AppInventor: WAKU-TAKE-A  PROGRAM', '<title>AppInventor: WAK
 
 GrepReplace('<h2 class=\"tc-title\">AppInventor</h2>', '<h2 class=\"tc-title\">AppInventorの記事</h2>', 'AppInventor.html', 'C:\\hp', 287548, 99);
 
-// ◆Adsense
-GrepReplace('★★★responsive_ja★★★', '<script async src=\"//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js\"></script><!-- responsive_ja --><ins class=\"adsbygoogle\"     style=\"display:block\"     data-ad-client=\"ca-pub-6163695023100481\"     data-ad-slot=\"5149997050\"     data-ad-format=\"horizontal\"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script>', '*.html', 'C:\\hp', 287548, 99);
+// ◆Analytics and Adsense
+GrepReplace('★★★responsive_ja★★★', '', '*.html', 'C:\\hp', 287548, 99);
 
-
+GrepReplace('<head>', '<!-- Global site tag (gtag.js) - Google Analytics --><script async src=\"https://www.googletagmanager.com/gtag/js?id=UA-80755908-2\"></script><script>  window.dataLayer = window.dataLayer || [];  function gtag(){dataLayer.push(arguments);}  gtag(\'js\', new Date());  gtag(\'config\', \'UA-80755908-2\');</script><script async src=\"https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6163695023100481\" crossorigin=\"anonymous\"></script>', '*.html', 'C:\\hp', 287548, 99);

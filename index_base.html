@@ -12350,8 +12350,8 @@ C#で読み込んだ画像から、上の`lockBitmap`を使って配列を取り
 <div created="20211017041257351" modified="20211017041257351" title="$:/state/import/select-all">
 <pre>unchecked</pre>
 </div>
-<div created="20211001115247501" modified="20220716101942293" title="$:/state/showeditpreview">
-<pre>yes</pre>
+<div created="20211001115247501" modified="20220719065107923" title="$:/state/showeditpreview">
+<pre>no</pre>
 </div>
 <div created="20220212052717162" modified="20220212052717162" title="$:/state/tab--86143343">
 <pre>$:/core/ui/ControlPanel/Plugins/Installed/Plugins</pre>
@@ -12365,7 +12365,7 @@ C#で読み込んだ画像から、上の`lockBitmap`を使って配列を取り
 <div title="$:/status/RequireReloadDueToPluginChange">
 <pre>no</pre>
 </div>
-<div created="20220731054030014" list="index 連絡先 AsciiDoc [[Visual Studio CodeからPDFを出力する]]" modified="20220731055723660" title="$:/StoryList">
+<div created="20220719054416973" list="index AsciiDoc スタイルファイルについて" modified="20220719065244707" title="$:/StoryList">
 <pre></pre>
 </div>
 <div author="JeremyRuston" core-version="&gt;=5.0.0" dependents="$:/themes/tiddlywiki/vanilla" description="Emphasises individual tiddlers" name="Snow White" plugin-priority="0" plugin-type="theme" title="$:/themes/tiddlywiki/snowwhite" type="application/json" version="5.1.23">
@@ -13315,7 +13315,7 @@ def test_blur():
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20190217052353338" modified="20220716105707371" tags="AsciiDoc" title="asciidoctor-pdfによるPDF出力(フォント)" type="">
+<div created="20190217052353338" modified="20220719065234972" tags="AsciiDoc" title="asciidoctor-pdfによるPDF出力(フォント)" type="">
 <pre>PDFの出力において、フォントを変えたくなることがあります。現在、「asciidoctor-pdf」が対応しているフォントは、TrueTypeフォント（ttfファイル）とOpenTypeフォント（otfファイル）です。
 
 ここでは、フリーで手に入る以下のフォントについて簡単に説明します
@@ -13418,7 +13418,7 @@ base:
 
 他にもfallbacksの設定を文字化け防止として行っています。この設定は、「default-with-font-fallbacks-theme.yml」を参考にしています。
 
-「my-theme.yml」は、今回の例ではAsciiDocファイルと同じフォルダに設置します。AsciiDocファイルの先頭で以下のように記述します。
+「my-theme.yml」は、今回の例ではAsciiDocファイルと同じフォルダに設置します。AsciiDocファイルの属性で以下のように記述します。
 
 ```
 :imagesdir: ./img
@@ -13450,26 +13450,26 @@ AsciiDocファイルの属性で以下のように設定すれば、所望のフ
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20191025052839476" modified="20211006123103581" tags="AsciiDoc" title="asciidoctor-pdfによるPDF出力(より簡易な導入手順)" type="text/vnd.tiddlywiki">
+<div created="20191025052839476" modified="20220719055259050" tags="AsciiDoc" title="asciidoctor-pdfによるPDF出力(より簡易な導入手順)" type="text/vnd.tiddlywiki">
 <pre>[[asciidoctor-pdfによるPDF出力(導入)]]、[[asciidoctor-pdfによるPDF出力(フォント)]]、[[asciidoctor-pdfによるPDF出力(文字色)]]で、「asciidoctor-pdf」の導入手順を述べましたが、結構手間がかかります。インストール用のBATファイルを作ってみました。少しは楽になるかもしれません。
 
-Ruby2.7系、x64ビットWindows用です。
+Ruby2.7/3.0/3.1系、x64ビットWindows用です。
 
 !! インストール手順
 
-* [[こちら|https://github.com/WAKU-TAKE-A/install_asciidoctor-pdf]]の右上の[Code]ボタン ⇒ [Download ZIP]ボタンをクリックしてダウンロードしてください。
+* [ext[こちら|https://github.com/WAKU-TAKE-A/install_asciidoctor-pdf]]の右上の[Code]ボタン ⇒ [Download ZIP]ボタンをクリックしてダウンロードしてください。
 * zipファイルを展開します。（フォルダ名などに`(`、`)`などの記号が入らないようにしてください）
-* [[こちら|https://rubyinstaller.org/downloads/]]からRubyの2.7系、X64ビット用のインストーラをダウンロードします。(+Devkitじゃない方です)
-* 「1_Install_Ruby27_x64.bat」のあるフォルダにRubyのインストーラをコピーします。
+* [ext[こちら|https://rubyinstaller.org/downloads/]]からRubyの2.7/3.0/3.1系、X64ビット用のインストーラをダウンロードします。(+Devkitじゃない方でOK)
+* 「1_Install_Ruby_x64.bat」のあるフォルダにRubyのインストーラをコピーします。
 * PROXYの設定を行う時は、「http_proxy.txt」と「https_proxy.txt」に記入してください。書式は以下の通りです。`http://`を付け忘れないこと。また、`http://user:password@・・・`とするとエラーになるようです。
 
 ```
 http://プロキシのアドレス:ポート番号
 ```
 
-* すでにインストールされているRubyはアンインストールし、残ったフォルダは削除してください。
-* 「1_Install_Ruby27_x64.bat」 ⇒ 「2_Install_Modules.bat」 ⇒ 「3_Install_Fonts.bat」の順で実行します。
-* 動作の確認をするために、 [[こちら|https://github.com/WAKU-TAKE-A/asciidoctor_sample002]]をダウンロードして、「convert_pdf.bat」を実行してみてください。正常にPDFが作成されればOKです。
+* すでにインストールされているRubyはアンインストールし、残ったフォルダは''@@color:red;必ず@@''削除してください。
+* 「1_Install_Ruby_x64.bat」 ⇒ 「2_Install_Modules.bat」 ⇒ 「3_Install_Fonts.bat」の順で実行します。
+* 動作の確認をするために、 [ext[こちら|https://github.com/WAKU-TAKE-A/asciidoctor_sample002]]をダウンロードして、「convert_pdf.bat」を実行してみてください。正常にPDFが作成されればOKです。
 * 正常にPDFが作成されない場合は、「InstallLog.txt」を確認してください。
 
 [img[img/asciidoctor_013.jpg]]
@@ -13478,7 +13478,7 @@ http://プロキシのアドレス:ポート番号
 
 !! __ポイント__
 
-!!! 1_Install_Ruby27_x64.bat 
+!!! 1_Install_Ruby_x64.bat 
 
 最初に画像が表示されるくらいであまり意味はありません。Rubyのインストーラーを直接実行してもかまいません。
 
@@ -13504,7 +13504,7 @@ http://プロキシのアドレス:ポート番号
 ★★★responsive_ja★★★
 </pre>
 </div>
-<div created="20190217031313697" modified="20220716102334681" tags="AsciiDoc" title="asciidoctor-pdfによるPDF出力(導入)" type="text/vnd.tiddlywiki">
+<div created="20190217031313697" modified="20220719063241727" tags="AsciiDoc" title="asciidoctor-pdfによるPDF出力(導入)" type="text/vnd.tiddlywiki">
 <pre>AsciiDoc形式の文書ファイルは、Rubyの「asciidoctor」を利用してHTMLに変換することができます。
 
 &gt; Asciidoctorは 高速な テキストプロセッサで AsciiDoc をHTML 5, DocBook 5や他のフォーマットに変換するツールチェインを配布しています. AsciidoctorはRubyで書かれており, RubyGemとしてパッケージされ, RubyGems.org で配布されています. gemはいくつかのLinuxディストリビューション, Fedora, Debian, Ubuntuにも含まれています. Asciidoctorはオープンソース hosted on GitHub で the MIT licenceのもとに配布されます.
@@ -13634,7 +13634,7 @@ asciidoctor: WARNING: gem '★★★' is not installed. This gem is recommended 
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20200601124631679" modified="20220716105734754" tags="AsciiDoc 編集中" title="asciidoctor-pdfによるPDF出力(文字色)" type="text/vnd.tiddlywiki">
+<div created="20200601124631679" modified="20220719065108763" tags="AsciiDoc 編集中" title="asciidoctor-pdfによるPDF出力(文字色)" type="text/vnd.tiddlywiki">
 <pre>「[[asciidoctor-pdfによるPDF出力(導入)]]」でPDF出力ができるようになりましたが、実は文字色設定しても反映されません。
 
 ```
@@ -13657,11 +13657,12 @@ asciidoctor: WARNING: gem '★★★' is not installed. This gem is recommended 
 
 スタイルファイルに以下を追記してください。
 
-```
+```yaml
 #------
 # Role
 #------
 role:
+  merge: true
   white:
     font_color: #ffffff
   silver:
@@ -13696,9 +13697,12 @@ role:
     font_color: #800080
 ```
 
+{{$:/core/images/warning}}&lt;br&gt;
+「defalut-theme.yml」にはRoleカテゴリーがすでに記載されています。拡張する場合は`merge: true`などを利用してください。
+
 ちなみに、スタイルファイルについては、[[asciidoctor-pdfによるPDF出力(フォント)]]や[[スタイルファイルについて]]の記事でも触れています。
 
-文字色問題に関しては1年くらい右往左往しました。しばらく、この方法で様子を見ます。&lt;br&gt;
+文字色問題に関してはずいぶん右往左往しました。しばらく、この方法で様子を見ます。&lt;br&gt;
 （上線に関しては、修正方法が見当たりません。。。。）
 
 本記事は、「[[Asciidoctor::Discussion の Color for Text|https://discuss.asciidoctor.org/Color-for-Text-td7509.html]] 」を参考にしています。
@@ -13750,7 +13754,7 @@ ImageJの2値化処理には、`Make Binary` と `Convert to Mask` がありま�
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20220103084102246" modified="20220716101845867" tags="DearPyGui 編集中" title="DearPyGui001" type="text/vnd.tiddlywiki">
+<div created="20220103084102246" modified="20220719052155897" tags="DearPyGui" title="DearPyGui001" type="text/vnd.tiddlywiki">
 <pre>Dear PyGuiは、Python用のGUIツールキットです。簡単なだけでなく、かなり複雑なGUIの作成も可能です。
 
 C++用のGUIライブラリ「[ext[ImGui|https://github.com/ocornut/imgui]]」で構築されています。ゲームやリアルタイム3Dなどへの利用を想定していて、高速性もありそうです。
@@ -13761,7 +13765,7 @@ C++用のGUIライブラリ「[ext[ImGui|https://github.com/ocornut/imgui]]」�
 &gt; pip install dearpygui
 ```
 
-以下の例では、「WinPython-3.7.7.amd64」のIDLEを使っています。
+以下の例では、「WinPython-3.8.9.amd64」のIDLEを使っています。
 
 !! __ビューポートとアイテム__
 
@@ -13802,13 +13806,15 @@ dpg.destroy_context()
 * レンダリングの開始`start_dearpygui()`
 * コンテキストの破棄`destroy_context()`
 
-Dear PyGuiでは、一番外側のウィンドウを「ビューポート（赤枠）」、その中で作成されたものはすべて「アイテム」と呼ばれます。緑枠の「ウィンドウ」や、ウィンドウの中に作成されたボタンやテキストなどもアイテムと呼ばれます。
+Dear PyGuiでは、一番外側のウィンドウを「ビューポート（赤枠）」、その中で作成されたものはすべて「アイテム」と呼ばれます。緑枠のウィンドウや、ウィンドウの中に作成されたボタンやテキストなども「アイテム」と呼ばれます。
 
 !! __属するコンテナー__
 
 ウィンドウは子アイテムを持ことができるコンテナータイプと呼ばれるアイテムです。ボタンやテキストなどはコンテナータイプのアイテムに追加されます。
 
-サンプルスクリプト2の`with dpg.window(・・・):`内で作成されたアイテムは、自動的にそのウィンドウに属することになります。`with dpg.window(・・・):`内で作成されなくても、オプション（`, parent=～`）で属するコンテナーを指定することが可能です。
+下のサンプルスクリプト2の`with dpg.window(・・・):`内で作成されたアイテムは、自動的にそのウィンドウに属することになります。
+
+`with dpg.window(・・・):`内で作成されなくても、オプション（`, parent=～`）で属するコンテナーを指定することが可能です。
 
 ちなみに、`button1 = dpg.add_button()`の場合は、「button1」がアイテムの変数名になります。`with dpg.window() as window1;`の場合は、`as`以降の「winodw1」がアイテムの変数名になります。
 
@@ -13839,7 +13845,7 @@ dpg.destroy_context()
 
 すべてのアイテムにはユニークなIDが関連付けられている必要があります。
 
-アイテムが作成されるとIDが自動的に生成されます。後で操作する場合は、このIDを明示的に設定することで操作することができます。ユニークなIDでない場合はエラーが発生します。
+通常、アイテムが作成されるとIDが自動的に生成されます。後で操作する場合は、このIDを明示的に設定することで操作することができます。ユニークなIDでない場合はエラーが発生します。
 
 サンプルスクリプト2をタグを使った記述に書き直してみます。
 
@@ -13851,8 +13857,8 @@ import dearpygui.dearpygui as dpg
 dpg.create_context()
 dpg.create_viewport(title='Custom Title', width=600, height=300)
 
-with dpg.window(label=&quot;Label of Window1&quot;, pos=(10, 10), width=250, height=200, tag=&quot;window1&quot;)
-    dpg.add_button(label=&quot;My parerent is window1.&quot;, tag=&quot;button1&quot;)
+with dpg.window(label=&quot;Label of Window1&quot;, pos=(10, 10), width=250, height=200, tag=&quot;window1&quot;):
+    button1 = dpg.add_button(label=&quot;My parerent is window1.&quot;, tag=&quot;button1&quot;)
 
 dpg.add_button(label=&quot;My parerent is Window1, too.&quot;, parent=&quot;window1&quot;, tag=&quot;button1&quot;)
 
@@ -13862,7 +13868,7 @@ dpg.start_dearpygui()
 dpg.destroy_context()
 ```
 
-サンプルスクリプト3を実行すると2と同じ結果になります。
+サンプルスクリプト3を実行すると、ユニークなIDではないので最初エラーが発生します。`tag=&quot;button1`を`tag=&quot;button2`などとするとエラーは解消され、2と同じ結果になります。
 
 変数名を使わずに、タグを使う事でDear PyGui独自の使い方が可能になります。
 
@@ -13871,10 +13877,10 @@ dpg.destroy_context()
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20220103104633286" modified="20220716101854771" tags="DearPyGui 編集中" title="DearPyGui002">
+<div created="20220103104633286" modified="20220719052206113" tags="DearPyGui" title="DearPyGui002">
 <pre>Dear PyGuiではアイテムが操作された時にコールバック関数を実行することが可能です。
 
-コールバック関数には最大3つの引数があります。1つ目は、コールバック関数を実行するアイテムの番号です。2つ目は、Dear PyGuiによって送信されたデータです。（Noneの場合もあります）3つ目は、ユーザー指定のデータです。これらは各々、sender、app_data、user_dataと命名されています。
+コールバック関数には最大3つの引数があります。1つ目は、コールバック関数を実行するアイテムの番号です。2つ目は、Dear PyGuiによって送信されたデータです。（Noneの場合もあります）3つ目は、ユーザー指定のデータです。それぞれ、sender、app_data、user_dataと命名されています。
 
 !! __senderとapp_data__
 
@@ -13946,7 +13952,7 @@ dpg.destroy_context()
 
 </pre>
 </div>
-<div created="20220103104842710" modified="20220213080703171" tags="DearPyGui" title="DearPyGui003">
+<div created="20220103104842710" modified="20220719052212729" tags="DearPyGui" title="DearPyGui003">
 <pre>ハンドラーは、アイテムの状態が変化したときにコールバックを送信するアイテムです。ハンドラーには以下の2つがありあす。
 
 ;グローバルハンドラー
@@ -13959,6 +13965,8 @@ dpg.destroy_context()
 グローバルハンドラーは、ハンドラーレジストリに`dpg.add_mouse_***_handler(・・・)`や`dpg.add_key_***_handler(・・・)`のように追加します。
 
 ハンドラーレジストリはグローバルハンドラーを収納することができるコンテナータイプのアイテムです。`with dpg.handler_registry():`のようにウィンドウと同様に作成します。
+
+DearPyGuiでは何でもアイテムなのです。
 
 ```python
 # サンプルスクリプト6
@@ -14036,7 +14044,7 @@ dpg.destroy_context()
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20220103105623176" modified="20220716101906665" tags="DearPyGui 編集中" title="DearPyGui004">
+<div created="20220103105623176" modified="20220719052220921" tags="DearPyGui" title="DearPyGui004">
 <pre>アイテムには関連する値（value）が作成されます。テキストの場合はそのテキストの内容、チェックボックスの場合は論理値（TrueかFalse）が入っています。
 
 値の特徴しては以下の通りです。
@@ -14131,7 +14139,7 @@ dpg.destroy_context()
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20220103105651086" modified="20220716101918308" tags="DearPyGui 編集中" title="DearPyGui005">
+<div created="20220103105651086" modified="20220719052340794" tags="DearPyGui 編集中" title="DearPyGui005">
 <pre>Dear PyGuiを使って、画像ファイルを表示するアプリケーションを作ってみます。後に、画像処理なども行う予定なので、表示以外はOpenCVを利用します。
 
 画像を描画する手順としては、以下の通りです。
@@ -14164,7 +14172,7 @@ with dpg.texture_registry():
 
 image_dataには、現在はfloatのRGBA形式の配列を入力する必要があります。
 
-OpenCVを利用する場合は、`img_RGBA＝cv2.cvtColor(img, cv2.COLOR_BGR2RGBA)`を使ってRGBA形式にし、`img_RGBA/255`で0から1の少数に
+OpenCVを利用する場合は、`img_RGBA＝cv2.cvtColor(img, cv2.COLOR_BGR2RGBA)`を使ってRGBA形式にし、`img_RGBA/255`で0から1の少数に変換します。
 
 また、画像を描画するコマンドには、`dpg.draw_image()`や`dpg.add_image()`があります。今回は、`dpg.add_image()`を使います。
 
@@ -19307,7 +19315,7 @@ http://tiddlywiki.com/#WikiText
 <div background-color="#EDB431" caption="プログラミングの記事" color="#fff" created="20161228155343578" image="programming.gif" link="Programming" modified="20191118151227915" tags="TopThumbnail" title="TopThumbnail_9_Prog">
 <pre></pre>
 </div>
-<div created="20190224115755128" modified="20191022234141741" tags="AsciiDoc" title="Visual Studio CodeからPDFを出力する" type="text/vnd.tiddlywiki">
+<div created="20190224115755128" modified="20220719055838787" tags="AsciiDoc" title="Visual Studio CodeからPDFを出力する" type="text/vnd.tiddlywiki">
 <pre>「[[asciidoctor-pdfによるPDF出力(導入)]]」は済ませておいてください。
 
 上のページでは、DOSコマンドでPDF出力する方法を書きましたが、エディター（Visual Studio Codeなど）で編集して、DOSプロンプトを起動して、、、なんて手順は面倒くさいので少し工夫してみました。
@@ -19322,7 +19330,7 @@ set fname_adc=&quot;%fname%.adoc&quot;
 set fname_pdf=&quot;%fname%.pdf&quot;
 
 if exist %fname_pdf% (del %fname_pdf%)
-asciidoctor-pdf -r asciidoctor-pdf-cjk %fname_adc%
+asciidoctor-pdf -a scripts=cjk %fname_adc%
 ```
 
 `if exist ・・・`は、既に出力された古いPDFが存在する場合に削除を実行します。
@@ -19590,17 +19598,30 @@ Asciidoc形式のファイルは、Markdown形式と同様にGitHubで表示す�
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20190218132736098" modified="20200913055654798" tags="AsciiDoc" title="スタイルファイルについて" type="text/vnd.tiddlywiki">
+<div created="20190218132736098" modified="20220719065338029" tags="AsciiDoc" title="スタイルファイルについて" type="text/vnd.tiddlywiki">
 <pre>「asciidoctor-pdf」においてスタイルファイル( テーマファイル)は、フォント種・フォントサイズ・フォントタイプ・行間・ページのマージン・フッターやヘッダーなどを設定できます。ファイルはYAML形式です。
 
 !! スタイルファイルの使い方
 
-デフォルトのスタイルファイル 「default-theme.yml」をコピーして編集して使うのが良いかもしれません。「default-theme.yml」は、「asciidoctor-pdf」ライブラリのフォルダ下の「\data\themes」にあります。
+デフォルトのスタイルファイル 「default-theme.yml」をベースにして作成するのが良いと思います。「default-theme.yml」は、「asciidoctor-pdf」ライブラリのフォルダ下の「\data\themes」にあります。
 
-編集後のスタイルファイル名が「my-theme.yml」だった場合、AsciiDoc形式のファイルの属性(Attribute)で以下のように記述すれば設定が反映されます。
+「default-theme.yml」をベースにして作成する場合は、ファイルの先頭で以下のように指示してください。
+
+```yaml
+extends: default
+```
+
+もしくは、
+
+```yaml
+extends: default-theme.yml
+```
+
+作成するスタイルファイル名が「my-theme.yml」だった場合、AsciiDoc形式のファイルの属性(Attribute)で以下のように記述すれば設定が反映されます。
 
 ```
-:pdf-style: my-theme.yml
+:pdf-themesdir: ./
+:pdf-theme: my-theme.yml
 ```
 
 !! スタイルファイルを理解するためのポイント
@@ -19658,11 +19679,11 @@ heading:
 
 これらの法則が分かっていれば、ymlファイルを読む手がかりになると思います。
 
-あとは、「[[Asciidoctor PDF Theming Guide|https://github.com/asciidoctor/asciidoctor-pdf/blob/master/docs/theming-guide.adoc]]」を見れば、記述方法が分かってくると思います。Chrome系のブラウザを利用している場合は、翻訳機能を使えば理解が進むと思います。
+あとは、「[ext[Theming|https://docs.asciidoctor.org/pdf-converter/latest/theme/]]」と「[ext[Theme Keys Reference|https://docs.asciidoctor.org/pdf-converter/latest/theme/keys/]]」を見れば、記述方法が分かってくると思います。Chrome系のブラウザを利用している場合は、翻訳機能を使えば理解が進むと思います。
 
 !! サンプル
 
-[[こちら|https://github.com/WAKU-TAKE-A/asciidoctor_sample002]]にスタイルファイルと属性を使ったサンプルをおいておきます。
+[ext[こちら|https://github.com/WAKU-TAKE-A/asciidoctor_sample002]]にスタイルファイルと属性を使ったサンプルをおいておきます。
 
 サンプルは「convert_pdf.bat」を実行すると簡単にPDFにすることができます。「[[Visual Studio CodeからPDFを出力する]]」の方法で比較的簡単に編集、プレビュー表示、PDF変換ができます。
 
@@ -19670,7 +19691,7 @@ heading:
 
 !! フォントについて
 
-[[こちら|https://github.com/asciidoctor/asciidoctor-pdf/blob/master/docs/theming-guide.adoc#fonts]]を一読しておくことをお勧めします。
+[ext[こちら|https://docs.asciidoctor.org/pdf-converter/latest/theme/font/]]を一読しておくことをお勧めします。
 
 フォントセットに文字が見当たらない時は、単に「not」グリフ（¬）に置き換えられる場合があることを覚えておくと、PDFの表示がおかしくなった時の原因追及の一助になるかもしれません。
 
@@ -20412,10 +20433,10 @@ image::lena.jpg[width=128]
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20190217133756339" modified="20191021000527384" tags="AsciiDoc" title="属性について" type="text/vnd.tiddlywiki">
+<div created="20190217133756339" modified="20220719062943839" tags="AsciiDoc" title="属性について" type="text/vnd.tiddlywiki">
 <pre>asciidoctorには、種々の属性（Attribute）があり、ユーザーが変更することができます。AsciiDoc形式のファイルの先頭で記述することが多いです。
 
-[[属性|https://takumon.github.io/asciidoc-syntax-quick-reference-japanese-translation/#_属性]]は以下のように記述します。
+属性は以下のように記述します。
 
 ```
 :属性名: 属性値
@@ -20427,32 +20448,32 @@ image::lena.jpg[width=128]
 :属性名:
 ```
 
-属性の例を以下にあげます。
+属性の例を以下にあげます。（[ext[参考|https://docs.asciidoctor.org/asciidoc/latest/attributes/document-attributes-ref/]]）
 
 |!属性名|!内容|
 |:lang:|言語|
-|:doctype:|文書の種類（book、article）|
+|:doctype:|文書の種類（book、inline、manpage）|
 |:author:|作者名|
 |:revdate:|作成日|
 |:revnumber:|バージョン番号|
 |:imagesdir:|画像を保存してあるディレクトリ|
-|:pdf-fontsdir:|フォントのあるディレクトリ&lt;br&gt;（フォントの参照が、設定されたディレクトリに&lt;br&gt;変更されるので注意が必要）|
-|:pdf-style:|スタイルファイルのパス（*.yml）|
-|:source-highlighter:|どのシンタックスハイライトを利用するか設定する。&lt;br&gt;（rouge、coderayなど）|
+|:source-highlighter:|どのシンタックスハイライトを利用するか設定する。&lt;br&gt;（rouge、coderayなど、[ext[参考|https://docs.asciidoctor.org/asciidoc/latest/verbatim/source-highlighter/#source-highlighter]]）|
 |:icons:|脚注のアイコン表示をしたい場合は、fontと記述する。|
-|:toc:|目次の位置&lt;br&gt;（left、right、macro &lt;toc[]と記述された箇所&gt;）|
+|:toc:|目次の位置&lt;br&gt;（auto、left、right、macro、preamble）|
 |:toc-title:|目次のタイトル|
 |:toclevels:|目次に表示されるレベル&lt;br&gt;（3ならレベル3まで目次に表示する）|
-|:sectnums:|セクション番号付けはデフォルトではOFFです。&lt;br&gt;値無しで記述するとONになります。|
+|:sectnums:|セクション番号付けはデフォルトではOFFです。&lt;br&gt;（empty、all）|
 |:sectnumlevels:|セクション番号を付けるレベル&lt;br&gt;（3ならレベル3までセクション番号をつける）|
 |:example-caption:|例の番号に付く表示|
 |:table-caption:|表の番号に付く表示|
 |:figure-caption:|図の番号に付く表示|
-|:title-logo-image:|指定した画像をロゴにする。|
-|:title-page-background-image:|指定した画像を表紙にする。|
-|:front-cover-image:|指定したPDFを表紙にする。|
+|:title-logo-image:|指定した画像をロゴにする。（[ext[参考|https://docs.asciidoctor.org/pdf-converter/latest/asciidoc-attributes/#asciidoc-document-attributes]]）|
+|:title-page-background-image:|指定した画像を表紙にする。（[ext[参考|https://docs.asciidoctor.org/pdf-converter/latest/asciidoc-attributes/#asciidoc-document-attributes]]）|
+|:front-cover-image:|指定したPDFを表紙にする。（[ext[参考|https://docs.asciidoctor.org/pdf-converter/latest/theme/apply-theme/]]）|
+|:pdf-themesdir:|スタイルファイルのディレクトリ（[ext[参考|https://docs.asciidoctor.org/pdf-converter/latest/theme/apply-theme/]]）|
+|:pdf-theme:|スタイルファイル名（[ext[参考|https://docs.asciidoctor.org/pdf-converter/latest/theme/apply-theme/]]）|
 
-参考にしたHPは、「[[Asciidoctor 文法クイックリファレンス(日本語訳)の属性|https://takumon.github.io/asciidoc-syntax-quick-reference-japanese-translation/#_属性]]」や、「[[Asciidoctor User ManualのAttribute|https://asciidoctor.org/docs/user-manual/#attributes]]」です。
+参考にしたHPは、「[[Asciidoctor Documentation SiteのAttribute|https://docs.asciidoctor.org/asciidoc/latest/attributes/document-attributes/]]」以降の説明です。
 
 ----
 {{AsciiDocのフッター}}
@@ -20609,12 +20630,16 @@ FFTは奥が深いです。ただし、注意点としては、
 <div created="20220716101720363" list="AsciiDoc" modified="20220716101720363" title="編集中">
 <pre></pre>
 </div>
-<div created="20160606063941773" modified="20220731060032374" tags="はじめに" title="連絡先" type="text/vnd.tiddlywiki">
+<div created="20160606063941773" modified="20190608014334894" tags="はじめに" title="連絡先" type="text/vnd.tiddlywiki">
 <pre>連絡先に関しては、以下のいずれかにお願いします。
 
 &lt;a href=&quot;https://twitter.com/WAKU_TAKE_A?lang=ja&quot; target=&quot;_blank&quot;&gt;{{$:/core/images/twitter}}WAKU-TAKE-A&lt;/a&gt; （私からのフォローがなくても「ダイレクトメッセージ」を送れる設定になっています）
 &lt;br&gt;&lt;br&gt;
-&lt;a href=&quot;mailto:waku-take-a@ymail.ne.jp&quot;&gt;{{$:/core/images/mail}}メール&lt;/a&gt;
+&lt;a href=&quot;mailto:takehito.nishida@gmail.com&quot;&gt;{{$:/core/images/mail}}メール&lt;/a&gt;
+&lt;br&gt;&lt;br&gt;
+{{$:/core/images/storyview-classic}}フォーム送信
+&lt;br&gt;&lt;br&gt;
+&lt;iframe src=&quot;https://docs.google.com/forms/d/e/1FAIpQLSdJZH-iLQH5NQstL-mFQLdFIDit1EXlNTfLQVFhjFVeRLsX1g/viewform?embedded=true&quot; width=&quot;480&quot; height=&quot;640&quot; frameborder=&quot;0&quot; marginheight=&quot;0&quot; marginwidth=&quot;0&quot;&gt;読み込んでいます...&lt;/iframe&gt;
 &lt;br&gt;&lt;br&gt;
 記載ミスなどありましたら、連絡を頂けたら嬉しく思います。諸事情により返信が遅れることもありますが、なるべく早い対応をしたいと思っています。&lt;br&gt;
 ...,,[[戻る|index]],,</pre>
