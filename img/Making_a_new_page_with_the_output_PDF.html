@@ -145,6 +145,8 @@ div.newpage {
 
 <p>This <a class="tc-tiddlylink-external" href="https://tiddlywiki.com" rel="noopener noreferrer" target="_blank">TiddlyWiki</a> contains the following tiddlers:</p><p><ul>
 
+<li>$:/config/AutoSave</li>
+
 <li>$:/config/WikiParserRules/Inline/wikilink</li>
 
 <li>$:/core</li>
@@ -161,7 +163,13 @@ div.newpage {
 
 <li>$:/state/showeditpreview</li>
 
+<li>$:/state/tab--2112689675</li>
+
+<li>$:/state/tab--959111941</li>
+
 <li>$:/state/tab-1749438307</li>
+
+<li>$:/state/tab-2065006209</li>
 
 <li>$:/state/tab/moresidebar-1850697562</li>
 
@@ -195,6 +203,9 @@ div.newpage {
 <!--~~ Ordinary tiddlers ~~-->
 
 <div id="storeArea" style="display:none;">
+<div created="20220813055424756" modified="20220813055424756" title="$:/config/AutoSave">
+<pre>no</pre>
+</div>
 <div created="20210825235140730" modified="20210825235140730" title="$:/config/WikiParserRules/Inline/wikilink">
 <pre>disable</pre>
 </div>
@@ -10085,19 +10096,28 @@ GettingStarted
 <div created="20210826000852310" modified="20210826023416748" title="$:/state/showeditpreview">
 <pre>no</pre>
 </div>
-<div created="20210825235138202" modified="20210825235139050" title="$:/state/tab-1749438307">
-<pre>$:/core/ui/ControlPanel/Settings</pre>
+<div created="20220813055352345" modified="20220813055352345" title="$:/state/tab--2112689675">
+<pre>$:/core/ui/ControlPanel/Advanced</pre>
+</div>
+<div created="20220813055356193" modified="20220813055359145" title="$:/state/tab--959111941">
+<pre>$:/core/ui/ControlPanel/LoadedModules</pre>
+</div>
+<div created="20210825235138202" modified="20220813055434980" title="$:/state/tab-1749438307">
+<pre>$:/core/ui/ControlPanel/KeyboardShortcuts</pre>
+</div>
+<div created="20220813055416728" modified="20220813055432092" title="$:/state/tab-2065006209">
+<pre>$:/core/ui/ControlPanel/Saving/Gitea</pre>
 </div>
 <div created="20210825235604536" modified="20210826003802132" title="$:/state/tab/moresidebar-1850697562">
 <pre>$:/core/ui/MoreSideBar/System</pre>
 </div>
-<div created="20210825235600088" modified="20210929235040522" title="$:/state/tab/sidebar--595412856">
-<pre>$:/core/ui/SideBar/Recent</pre>
+<div created="20210825235600088" modified="20220813055732461" title="$:/state/tab/sidebar--595412856">
+<pre>$:/core/ui/SideBar/Open</pre>
 </div>
 <div title="$:/status/RequireReloadDueToPluginChange">
 <pre>no</pre>
 </div>
-<div list="出力したPDFで改ページをする NewPage GettingStarted" title="$:/StoryList">
+<div created="20220813055328325" list="出力したPDFで改ページをする NewPage GettingStarted" modified="20220813055328325" title="$:/StoryList">
 <pre></pre>
 </div>
 <div author="JeremyRuston" core-version="&gt;=5.0.0" dependents="$:/themes/tiddlywiki/vanilla" description="Emphasises individual tiddlers" name="Snow White" plugin-priority="0" plugin-type="theme" title="$:/themes/tiddlywiki/snowwhite" type="application/json" version="5.1.23">
@@ -10215,12 +10235,14 @@ GettingStarted
 <div created="20210825235336923" modified="20210929235036891" tags="UserAdd" title="NewPage" type="text/vnd.tiddlywiki">
 <pre>&lt;div class=&quot;newpage&quot;&gt;&lt;/div&gt;</pre>
 </div>
-<div created="20210825235434842" modified="20211019100714990" tags="" title="出力したPDFで改ページをする">
+<div created="20210825235434842" modified="20220813055923682" tags="" title="出力したPDFで改ページをする">
 <pre>tiddlerをpdfで出力できると、TiddlyWikiを知らない方と記事の内容を共有しやすくなります。
 
 pdf出力自体は簡単なのですが、改ページができないので少々見栄えが悪くなることが多いです。
 
 「出力したPDFで改ページをする手順」と「PDF出力の手順」を説明します。（Windows10 64bit）
+
+本ページはTiddlyWikiなので保存することが可能です。
 
 {{NewPage}}
 
@@ -10230,7 +10252,7 @@ pdf出力自体は簡単なのですが、改ページができないので少�
 
 {{$:/core/images/down-arrow}}
 
-以下を追記します。
+以下を追記します。下に「NewPage」tiddlerが開いていると思います。参考にしてください。
 
 ```
 div.newpage {
@@ -10285,7 +10307,12 @@ tiddlerに対して行えるコマンドリストが表示されます。
 
  HTMLをブラウザで開き、印刷を実行し、PDF出力してください。Windows10では標準機能です。
 
-フッターやヘッダーを消したい時は、印刷の詳細設定におけるオプションの「ヘッダーとフッター」をOFFにしてください。</pre>
+フッターやヘッダーを消したい時は、印刷の詳細設定におけるオプションの「ヘッダーとフッター」をOFFにしてください。
+
+!! __追記__
+
+印刷したいtiddler以外を閉じ、印刷を実行し、PDF出力するのが、一番手軽かもしれません。
+</pre>
 </div>
 
 
