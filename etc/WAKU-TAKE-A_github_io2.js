@@ -86,3 +86,9 @@ GrepReplace('<h2 class="tc-title">node-red_ml_002', '<h2 class="tc-title">Node-R
 // Node-REDで機械学習 その3|node-red_ml_003
 GrepReplace('<title>node-red_ml_003', '<title>Node-REDで機械学習 その3', 'node-red_ml_003.html', 'C:\\hp', 287548, 99);
 GrepReplace('<h2 class="tc-title">node-red_ml_003', '<h2 class="tc-title">Node-REDで機械学習 その3', 'node-red_ml_003.html', 'C:\\hp', 287548, 99);
+
+// アイコン ギャラリーの利用|tiddlywiki_icongallery
+GrepReplace('<title>tiddlywiki_icongallery', '<title>アイコン ギャラリーの利用', 'tiddlywiki_icongallery.html', 'C:\\hp', 287548, 99);
+GrepReplace('<h2 class="tc-title">tiddlywiki_icongallery', '<h2 class="tc-title">アイコン ギャラリーの利用', 'tiddlywiki_icongallery.html', 'C:\\hp', 287548, 99);
+
+

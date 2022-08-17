@@ -199,6 +199,8 @@ Error message and password prompt
 
 <li>$:/DefaultTiddlers</li>
 
+<li>$:/Import</li>
+
 <li>$:/isEncrypted</li>
 
 <li>$:/plugins/kookma/refnotes</li>
@@ -256,6 +258,8 @@ Error message and password prompt
 <li>$:/state/tab--86143343</li>
 
 <li>$:/state/tab-1749438307</li>
+
+<li>$:/state/tab/moresidebar-1850697562</li>
 
 <li>$:/state/tab/sidebar--595412856</li>
 
@@ -343,6 +347,8 @@ Error message and password prompt
 
 <li>ExtendedPluginFilterの動作を確認しよう！</li>
 
+<li>Icon Gallery</li>
+
 <li>IJToolsUsingOpenCV_001</li>
 
 <li>ImageJ</li>
@@ -374,6 +380,10 @@ Error message and password prompt
 <li>ImageJをソースからビルドする方法</li>
 
 <li>index</li>
+
+<li>ipy_opencvsharp1_old</li>
+
+<li>ipy_opencvsharp2_old</li>
 
 <li>IronPython</li>
 
@@ -518,6 +528,10 @@ Error message and password prompt
 <li>Rのフッター</li>
 
 <li>TiddlyWiki</li>
+
+<li>tiddlywiki_icongallery</li>
+
+<li>tiddlywiki_newpage</li>
 
 <li>TiddlyWikiについて</li>
 
@@ -11923,6 +11937,11 @@ C#で読み込んだ画像から、上の`lockBitmap`を使って配列を取り
 <div created="20160821083606511" modified="20170115130958519" title="$:/DefaultTiddlers">
 <pre>index</pre>
 </div>
+<div status="complete" title="$:/Import">
+<pre>The following tiddlers were imported:
+
+# [[ipy_opencvsharp1_old]]</pre>
+</div>
 <div title="$:/isEncrypted">
 <pre>no</pre>
 </div>
@@ -12369,8 +12388,8 @@ C#で読み込んだ画像から、上の`lockBitmap`を使って配列を取り
 <div created="20211017041257351" modified="20211017041257351" title="$:/state/import/select-all">
 <pre>unchecked</pre>
 </div>
-<div created="20211001115247501" modified="20220719065107923" title="$:/state/showeditpreview">
-<pre>no</pre>
+<div created="20211001115247501" modified="20220817062615129" title="$:/state/showeditpreview">
+<pre>yes</pre>
 </div>
 <div created="20220212052717162" modified="20220212052717162" title="$:/state/tab--86143343">
 <pre>$:/core/ui/ControlPanel/Plugins/Installed/Plugins</pre>
@@ -12378,13 +12397,16 @@ C#で読み込んだ画像から、上の`lockBitmap`を使って配列を取り
 <div created="20211013115033181" modified="20211013115037187" title="$:/state/tab-1749438307">
 <pre>$:/core/ui/ControlPanel/Plugins</pre>
 </div>
-<div created="20210922132200709" modified="20220103102010731" title="$:/state/tab/sidebar--595412856">
+<div created="20220812024530966" modified="20220812024546226" title="$:/state/tab/moresidebar-1850697562">
+<pre>$:/core/ui/MoreSideBar/Shadows</pre>
+</div>
+<div created="20210922132200709" modified="20220814034633961" title="$:/state/tab/sidebar--595412856">
 <pre>$:/core/ui/SideBar/Recent</pre>
 </div>
 <div title="$:/status/RequireReloadDueToPluginChange">
 <pre>no</pre>
 </div>
-<div created="20220731064225600" list="★★★最後にアップロードした日2 index" modified="20220731064701359" title="$:/StoryList">
+<div created="20220817062418001" list="index IronPython [[IronPythonからOpenCVSharp その1]]" modified="20220817062430137" title="$:/StoryList">
 <pre></pre>
 </div>
 <div author="JeremyRuston" core-version="&gt;=5.0.0" dependents="$:/themes/tiddlywiki/vanilla" description="Emphasises individual tiddlers" name="Snow White" plugin-priority="0" plugin-type="theme" title="$:/themes/tiddlywiki/snowwhite" type="application/json" version="5.1.23">
@@ -13653,7 +13675,7 @@ asciidoctor: WARNING: gem '★★★' is not installed. This gem is recommended 
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20200601124631679" modified="20220719065108763" tags="AsciiDoc 編集中" title="asciidoctor-pdfによるPDF出力(文字色)" type="text/vnd.tiddlywiki">
+<div created="20200601124631679" modified="20220812024514886" tags="AsciiDoc" title="asciidoctor-pdfによるPDF出力(文字色)" type="text/vnd.tiddlywiki">
 <pre>「[[asciidoctor-pdfによるPDF出力(導入)]]」でPDF出力ができるようになりましたが、実は文字色設定しても反映されません。
 
 ```
@@ -14234,6 +14256,17 @@ OpenCVを利用する場合は、`img_RGBA＝cv2.cvtColor(img, cv2.COLOR_BGR2RGB
 {{ImageJのフッター}}
 
 ★★★responsive_ja★★★</pre>
+</div>
+<div created="20211013132515594" modified="20220812025807632" tags="Learning" title="Icon Gallery" type="text/vnd.tiddlywiki">
+<pre>\define copyActions() &lt;$action-sendmessage $message=&quot;tm-copy-to-clipboard&quot; $param=&lt;&lt;imageTitle&gt;&gt;/&gt;
+
+&lt;&lt;.tip &quot;Click an icon to copy the title to the clipboard&quot;&gt;&gt;
+
+&lt;div class=&quot;tc-image-chooser&quot;&gt;
+&lt;$macrocall $name=&quot;image-picker-list&quot; filter=&quot;[all[shadows+tiddlers]tag[$:/tags/Image]]&quot; actions=&lt;&lt;copyActions&gt;&gt; /&gt;
+&lt;/div&gt;
+
+</pre>
 </div>
 <div created="20170120142416358" modified="20211017071628699" tags="ImageJ" title="IJToolsUsingOpenCV_001" type="text/vnd.tiddlywiki">
 <pre>OpenCVの関数の一部を利用するImageJ用プラグイン「[[IJToolsUsingOpenCV|https://github.com/WAKU-TAKE-A/IJToolsUsingOpenCV]]」を作りました。
@@ -15056,6 +15089,204 @@ Total time: 12 seconds
 
 ★★★responsive_ja★★★</pre>
 </div>
+<div created="20191121135845643" modified="20220814083058094" tags="IronPython" title="ipy_opencvsharp1_old" type="text/vnd.tiddlywiki">
+<pre>{{$:/core/images/warning}}OpenCvSharp4.1のころの記事です。
+
+[[OpenCV|https://ja.wikipedia.org/wiki/OpenCV]]はフリー（BSDライセンス）で使える定番の画像処理ライブラリです。
+
+CPythonには「Pillow」や「OpenCV（標準でCPythonラッパーが準備されている）」などの専用の画像処理ライブラリがあります。IronPythonにはありません。
+
+そこで、C#（.NET Framework）用のOpenCVラッパー 
+ 「[[OpenCvSharp|https://github.com/shimat/opencvsharp]]」を使って、この画像処理ライブラリをIronPythonから利用します。
+
+!! __IronPythonから利用するための手順__
+
+[[IronPythonからC#のライブラリを利用する]] の手順で行いますが、一から説明するのは大変なので、[[こちら|https://github.com/WAKU-TAKE-A/ExampleOfOpenCvSharp/tree/For_OpenCvSharp4]] のソリューションを使って説明します。
+
+* 新規にプロジェクトを作成します。&lt;br&gt;（上のサンプルを使う場合は不要です。)
+
+{{$:/core/images/down-arrow}}
+
+* NugetでOpenCvSharpをインストールします。「OpenCvSharp4.Windows (OpenCV 4.x wrapper. All-in-one package for Windows)」で検索します。&lt;br&gt;[img[img/IronPython_nlog_001.jpg]]&lt;br&gt;[img[img/IronPython_opencvsharp_001.jpg]]
+
+{{$:/core/images/down-arrow}}
+
+* 「wk_util_opencvsharp」プロジェクトの参照に、 「OpenCvSharp.Blob.dll」、「OpenCvSharp.dll」、「OpenCvSharp.Extensions.dll」、「OpenCvSharp.UserInterface.dll」を追加します。&lt;br&gt;（上のサンプルでは、net461フォルダのものを使います）&lt;br&gt;[img[img/IronPython_opencvsharp_011
+.jpg]]&lt;br&gt;参照を右クリック ⇒ 参照の追加&lt;br&gt;[img[img/IronPython_opencvsharp_012.jpg]]&lt;br&gt;[img[img/IronPython_opencvsharp_002.jpg]]
+
+{{$:/core/images/down-arrow}}
+
+* 簡単なプログラムを作成します。
+* 上のサンプルでは「Form1.cs」に簡易なテストプログラムを書いています。&lt;br&gt;[img[img/IronPython_opencvsharp_003.jpg]]
+* 後でIronPythonのライブラリにしたいので、出力パスを `..\x64\[Release or Debug]\opencvsharp\` にしています。「wk_opencvsharp」プロジェクトのプロパティを確認してください。&lt;br&gt;[img[img/IronPython_opencvsharp_004.jpg]]
+
+{{$:/core/images/down-arrow}}
+
+* ビルドして動作を確認します。
+* 上のサンプルでは`lena.jpg`を読み込んで、画像処理して表示します。&lt;br&gt;[img[img/IronPython_opencvsharp_005.jpg]]
+{{$:/core/images/down-arrow}}
+* `__ini__.py`を作成します。（サンプルのものを参考にしてください）
+* 面倒くさいのは、パスを通す設定と参照設定です。
+* 画像の要素アクセスやポインタ操作に関する関数やクラスを「wk_util_opencvsharp」で作りました。「その2」で説明します。
+* Cv2、Matクラス、`OpenCvSharp.Extensions.BitmapConverter.ToBitmap()
+`と`OpenCvSharp.Extensions.BitmapConverter.ToMat()`などの変換用の関数、定番のBitmapクラスやPixelFormatなどを使いやすいようにしています。&lt;br&gt;[img[img/IronPython_opencvsharp_006.jpg]]&lt;br&gt;・・・&lt;br&gt;[img[img/IronPython_opencvsharp_007.jpg]]
+
+{{$:/core/images/down-arrow}}
+
+* 最後にReleaseでビルドし、生成された `opencvsharp`フォルダを、IronPythonの `Lib`フォルダにコピーします。
+* 上のサンプルにおいては、 `example.py` も用意しています。&lt;br&gt;[img[img/IronPython_opencvsharp_008.jpg]]
+
+{{$:/core/images/warning}}&lt;br&gt;
+環境変数パス`IRONPYTHON_HOME`の設定を忘れないようにしてください。（例：C:\IronPython27）
+
+!! __ひとこと__
+
+OpenCvSharpを使うことでIronPython上でも、CPythonと同じような使い勝手でOpenCVを利用できそうです。
+
+example.pyの内容：
+
+```python
+# -*- coding: utf-8 -*-
+
+&quot;&quot;&quot;
+Example of OpenCvSharp (for 64bit)
+&quot;&quot;&quot;
+
+from opencvsharp import *
+
+def RunExample():
+    # Read an image from a file.
+    fn = path.join(IPY_OPENCVSHARP, &quot;lena.jpg&quot;)
+    src = Cv2.ImRead(fn, OpenCvSharp.ImreadModes.Color)
+    # Prepare the processed image.
+    size = OpenCvSharp.Size(252, 256)
+    dst = OpenCvSharp.Mat(size, OpenCvSharp.MatType.CV_8UC3)
+    # Run Sobel filter.
+    Cv2.Sobel(src, dst, src.Depth(), 1, 1)
+    # Display the original image.
+    Cv2.ImShow(&quot;src&quot;, src)
+    # Display the processed image.
+    Cv2.ImShow(&quot;dst&quot;, dst)
+    # Wait for key input.
+    Cv2.WaitKey(0)
+    # Dispose
+    src.Dispose()
+    dst.Dispose()
+
+if __name__ == '__main__':
+    RunExample()
+```
+
+NumPyが使えないのは痛いですが、Mat同士の加算・減算・乗算・除算、Matの行（もしくは列）ごとの合計値・平均値・最大値・最小値、ソート程度であればOpenCV内で行うことが可能です。[[こちら|http://opencv.jp/cookbook/opencv_mat.html]]を参考にしてください。
+
+ちなみに、
+
+クラスやメソッドの簡単な説明は、`help(クラス名やメソッド名)`のコマンドで見ることが可能です。[TAB]による補完機能もあります。
+
+[img[img/IronPython_opencvsharp_010.jpg]]
+
+{{$:/core/images/warning}}&lt;br&gt;
+MatはDispose()しないと、メモリーリークの原因になりますので注意してください。
+
+----
+{{IronPythonのフッター}}
+
+★★★responsive_ja★★★</pre>
+</div>
+<div created="20191123081042129" modified="20220814083321531" tags="IronPython" title="ipy_opencvsharp2_old" type="text/vnd.tiddlywiki">
+<pre>{{$:/core/images/warning}}OpenCvSharp4.1のころの記事です。
+
+[[IronPythonからOpenCVSharp その1|ipy_opencvsharp1_old]] で、IronPythonからOpenCVを使う事ができるようになりました。
+
+しかし、個人的に欲しいなあ、という機能がいくつかあったのでC++/CLIで作成しました。以下にヘッダーファイルをあげます。
+
+```cs
+// wk_util_opencvsharp.h
+
+#pragma once
+
+using namespace System;
+using namespace OpenCvSharp;
+using namespace System::Drawing;
+using namespace System::Drawing::Imaging;
+using namespace System::Windows::Threading;
+
+namespace wk_util_opencvsharp
+{
+	public ref class Cv2Util
+	{
+	public:
+		static void Memcopy(IntPtr src, IntPtr dst, int num);
+		static Byte GetByteValue(Mat^ mat, int index);
+		static void SetByteValue(Mat^ mat, int index, Byte value);
+		static void GrayscalePalette(Bitmap^ bmp);
+		static int SizeOfSbyte();
+		static int SizeOfByte();
+		static int SizeOfShort();
+		static int SizeOfUshort();
+		static int SizeOfInt();
+		static int SizeOfUint();
+		static int SizeOfLong();
+		static int SizeOfUlong();
+		static int SizeOfChar();
+		static int SizeOfFloat();
+		static int SizeOfDouble();
+		static int SizeOfDecimal();
+		static int SizeOfBool();
+		static void DoEvents();
+	};
+
+	public ref class LockBitmap
+	{
+	private:
+		System::Drawing::Bitmap^ _src;
+		System::Drawing::Imaging::BitmapData^ _srcData;
+		System::Drawing::Imaging::PixelFormat _pf;
+		int _w;
+		int _h;
+		int _st;
+		IntPtr _ip;
+
+	public:
+		LockBitmap(System::Drawing::Bitmap^ ini);
+
+		void Free();
+
+		property IntPtr Ptr
+		{
+			IntPtr get()
+			{
+				return _ip;
+			}
+		}
+	};
+}
+
+
+```
+
+簡単に関数やクラスを説明します。
+
+* 「void Memcopy(IntPtr src, IntPtr dst, int num)」
+** C#の「Marshal.Copy()」は、「IntPtr」同士のコピーできません。C++の「memcpy」を利用しました。まさにC++/CLIのマネージ拡張機能の活用です。&lt;br&gt;&lt;br&gt;
+* 「Byte GetByteValue(Mat^ mat, int index)」と「void SetByteValue(Mat^ mat, int index, Byte value)」
+** IronPythonから、「Mat.At」、「Mat.Get」、「Mat.GetArray()」などで、画像データであるMatの要素にうまくアクセスすることができませんでした。（Set系もです。）勉強不足です。。。
+** 代りに「Mat.DataPointer」を利用した簡単な関数を作成しました。&lt;br&gt;&lt;br&gt;
+* 「void GrayscalePalette(Bitmap^ bmp)」
+** Bitmapクラスを「PixelFormat.Format8bppIndexed」で新規作成した時、カラーパレットはグレイスケールになっていません。
+** カラーパレットをグレイスケールにする関数です。&lt;br&gt;&lt;br&gt;
+* 「int SizeOf***()」
+** C++の「sizeof」関数です。&lt;br&gt;&lt;br&gt;
+* 「LockBitmapクラス」
+** Bitmapクラスから先頭ポインタを取得するためのクラスです。使い方は以下の通りです。&lt;br&gt;[img[img/IronPython_opencvsharp_013.jpg]]
+
+詳細は「wk_util_opencvsharp.cpp」を見てください。そんなに難しいことはしていません。
+
+----
+{{IronPythonのフッター}}
+
+★★★responsive_ja★★★</pre>
+</div>
 <div created="20191204143110692" modified="20200430063543580" tags="IronPython" title="IronPython" type="text/vnd.tiddlywiki">
 <pre>[img[img/IronPython_icon.png]]
 
@@ -15122,10 +15353,10 @@ IronPython Consoleのショートカットをデスクトップなどにコピ�
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20191124130927013" modified="20210911125721132" tags="IronPython" title="IronPythonインストール時の注意点" type="text/vnd.tiddlywiki">
+<div created="20191124130927013" modified="20220811061225123" tags="IronPython" title="IronPythonインストール時の注意点" type="text/vnd.tiddlywiki">
 <pre>基本的には、[[IronPython.net|https://ironpython.net/]] から最新のものをダウンロードしインストールすればOKです。ただし、Windows10の場合は少し注意が必要です。
 
-以下は2.7.9の例です。
+以下は2.7.9の例です。（3.4系でも同じです。2022/08）
 
 [img[img/IronPython_inst_001.jpg]]
 
@@ -15207,7 +15438,7 @@ IronPythonのLibフォルダにコピーするファイルを準備し、コピ�
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20191117032815131" modified="20200501004647454" tags="IronPython" title="IronPythonからNLog" type="text/vnd.tiddlywiki">
+<div created="20191117032815131" modified="20220813063607105" tags="IronPython" title="IronPythonからNLog" type="text/vnd.tiddlywiki">
 <pre>!! __NLogについて__
 
 [[NLog|https://nlog-project.org/]]は、.NETプラットフォーム向けの柔軟で無料のロギングプラットフォームです。
@@ -15218,7 +15449,7 @@ IronPythonのLibフォルダにコピーするファイルを準備し、コピ�
 * ログメッセージはさまざまなレイアウトで出力可能です
 * 構造化ログへ対応しています
 
-IronPythonにもloggingというライブラリがありますが、こちらはプログラム(API)のみで利用します。こちらも便利ですが、NLogの方がより高機能です。
+IronPythonにもloggingというライブラリがあります。こちらも手軽で便利ですが、NLogの方がより高機能です。
 
 !! __IronPythonから利用するための手順__
 
@@ -15237,13 +15468,16 @@ IronPythonにもloggingというライブラリがありますが、こちらは
 * `NLog.config` の13行目と31行目で以下のように設定しているので、作業フォルダにログが出力されます。&lt;br&gt;[img[img/IronPython_nlog_005.jpg]]&lt;br&gt;[img[img/IronPython_nlog_004.jpg]]
 * `NLog.config` の記述方法については、[[こちら|https://github.com/nlog/nlog/wiki/Configuration-file]]を参考にしてください。英語ですが、Chromeの翻訳機能などを使えばだいたい理解できます。
 {{$:/core/images/down-arrow}}
-* `__ini__.py`を作成します。
+* `__ini__.py`を作成します。私の作ったファイルが、実行ファイルと同フォルダにある同じフォルダに入っていますので参考にしてください。
 * 面倒くさいのは、パスを通す設定と参照設定です。上のサンプルの `__ini__.py` において8割方がそうです。
 * 後は、Configurationファイルに従ってログのクラスを生成する関数だけ準備しています。&lt;br&gt;[img[img/IronPython_nlog_006.jpg]]
 * NLogはかなり使いやすいライブラリです。それでも、IronPythonから使う場合にはラッピングしてやらないと使えません。是非、自分なりのライブラリを作ってみてください。
 {{$:/core/images/down-arrow}}
-* 最後にReleaseでビルドし、生成された `nlog`フォルダを、IronPythonの `Lib`フォルダにコピーします。
-* 上のサンプルにおいては、 `example.py` も用意しています。以下のスクリプトを実行すればログが`nlog`フォルダ出力されます。&lt;br&gt;[img[img/IronPython_nlog_008.jpg]]
+* 最後にReleaseでビルドし、生成された `nlog`フォルダ（実行ファイルのあるフォルダ）を、IronPythonの `Lib`フォルダにコピーします。
+* 上のサンプルにおいては、 `example.py` も用意しています。IronPythonのコンソールを起動し、以下のスクリプトを実行すればログが`nlog`フォルダ出力されます。&lt;br&gt;[img[img/IronPython_nlog_008.jpg]]
+
+{{$:/core/images/warning}}&lt;br&gt;
+環境変数パス`IRONPYTHON_HOME`の設定を忘れないようにしてください。（例：C:\IronPython27）
 
 !! __ひとこと__
 
@@ -15254,41 +15488,69 @@ IronPythonにもloggingというライブラリがありますが、こちらは
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20191121135845643" modified="20210912004529694" tags="IronPython" title="IronPythonからOpenCVSharp その1" type="text/vnd.tiddlywiki">
-<pre>[[OpenCV|https://ja.wikipedia.org/wiki/OpenCV]]はフリー（BSDライセンス）で使える定番の画像処理ライブラリです。
+<div created="20191121135845643" modified="20220817070358613" tags="IronPython" title="IronPythonからOpenCVSharp その1" type="text/vnd.tiddlywiki">
+<pre>[[OpenCV|https://ja.wikipedia.org/wiki/OpenCV]]はフリー（OpenCV 4.4以前: 三条項BSDライセンス / OpenCV 4.5以降: Apache v2）で使える定番の画像処理ライブラリです。
 
-CPythonには「Pillow」や「OpenCV（標準でCPythonラッパーが準備されている）」などの専用の画像処理ライブラリがあります。IronPythonにはありません。
+CPythonには「Pillow」や「OpenCV」などの専用の画像処理ライブラリがあり、pipコマンドで簡単にインストールできます。IronPythonにはありません。
 
 そこで、C#（.NET Framework）用のOpenCVラッパー 
  「[[OpenCvSharp|https://github.com/shimat/opencvsharp]]」を使って、この画像処理ライブラリをIronPythonから利用します。
 
+{{$:/core/images/warning}}&lt;br&gt;
+本記事は[[こちら|ipy_opencvsharp1_old]]の記事を、「Visual Studio 2022」 + 「OpenCvSharp 4.6」 + 「IronPython 3.4」の内容で修正しています。 ちなみに、.NET Framework 4.8です。.Net Core系も考えましたが、.NET MAUIの件もあるので様子見です。
 
 !! __IronPythonから利用するための手順__
 
-[[IronPythonからC#のライブラリを利用する]] の手順で行いますが、一から説明するのは大変なので、[[こちら|https://github.com/WAKU-TAKE-A/ExampleOfOpenCvSharp]] のソリューションを使って説明します。
+[[IronPythonからC#のライブラリを利用する]] の手順で行いますが、一から説明するのは大変なので、[[こちら|https://github.com/WAKU-TAKE-A/ExampleOfOpenCvSharp]] のサンプルとなるソリューションを使って説明します。
 
-* 新規にプロジェクトを作成します。&lt;br&gt;（上のサンプルを使う場合は不要です。)
+* 新規にプロジェクトを作成します。&lt;br&gt;（サンプルを使う場合は不要です。)
+
 {{$:/core/images/down-arrow}}
-* NugetでOpenCvSharpをインストールします。「OpenCvSharp4.Windows (OpenCV 4.x wrapper. All-in-one package for Windows)」で検索します。&lt;br&gt;[img[img/IronPython_nlog_001.jpg]]&lt;br&gt;[img[img/IronPython_opencvsharp_001.jpg]]
+
+* NugetでOpenCvSharpをインストールします。「OpenCvSharp4」で検索します。&lt;br&gt;[img[img/IronPython_nlog_001.jpg]]&lt;br&gt;[img[img/IronPython_opencvsharp_101.jpg]]
+
+{{$:/core/images/warning}}&lt;br&gt;
+「OpenCvSharp 4.5」以上では、.NET Framework 4.8のみのdllが含まれています。「OpenCvSharp 4.4」においては、.NET Framework 4.8と.NET Framework 4.6のdllが含まれています。「IronPython 3.4」において、.NET Framework 4.8で作成されたサンプルが動作しました。
+
 {{$:/core/images/down-arrow}}
-* 「wk_util_opencvsharp」プロジェクトの参照に、 「OpenCvSharp.Blob.dll」、「OpenCvSharp.dll」、「OpenCvSharp.Extensions.dll」、「OpenCvSharp.UserInterface.dll」を追加します。&lt;br&gt;（上のサンプルでは、net461フォルダのものを使います）&lt;br&gt;[img[img/IronPython_opencvsharp_011
-.jpg]]&lt;br&gt;参照を右クリック ⇒ 参照の追加&lt;br&gt;[img[img/IronPython_opencvsharp_012.jpg]]&lt;br&gt;[img[img/IronPython_opencvsharp_002.jpg]]
+
+* さらに、Nugetで「OpenCvSharp4.Extensions」をインストールします。&lt;br&gt;[img[img/IronPython_opencvsharp_102.jpg]]
+
 {{$:/core/images/down-arrow}}
+
+* サンプルの 「wk_util_opencvsharp」プロジェクトでは、以下のような便利関数やクラスを準備しました。OpenCvSharpの機能は使っていませんので、参照の追加は不要です。
+** OpenCvSharpのMemoryHelperが使えない時のための「Memcopy」
+** SizeOf()を簡単に利用するための関数
+** Bitmapクラスのロックし、IntPtrを取得するためのクラス
+
+{{$:/core/images/down-arrow}}
+
 * 簡単なプログラムを作成します。
-* 上のサンプルでは「Form1.cs」に簡易なテストプログラムを書いています。&lt;br&gt;[img[img/IronPython_opencvsharp_003.jpg]]
-* 後でIronPythonのライブラリにしたいので、出力パスを `..\x64\[Release or Debug]\opencvsharp\` にしています。「wk_opencvsharp」プロジェクトのプロパティを確認してください。&lt;br&gt;[img[img/IronPython_opencvsharp_004.jpg]]
+* サンプルでは「Form1.cs」に簡易なテストプログラムを書いています。&lt;br&gt;[img[img/IronPython_opencvsharp_003.jpg]]
+
 {{$:/core/images/down-arrow}}
+
+* 後でIronPythonのライブラリにしたいので、出力パスを `..\x64\[Release or Debug]\opencvsharp\` にしています。「wk_opencvsharp」プロジェクトのプロパティを確認してください。&lt;br&gt;[img[img/IronPython_opencvsharp_004.jpg]]
+
+{{$:/core/images/down-arrow}}
+
 * ビルドして動作を確認します。
 * 上のサンプルでは`lena.jpg`を読み込んで、画像処理して表示します。&lt;br&gt;[img[img/IronPython_opencvsharp_005.jpg]]
+
 {{$:/core/images/down-arrow}}
-* `__ini__.py`を作成します。
-* 面倒くさいのは、パスを通す設定と参照設定です。上のサンプルの `__ini__.py` において8割方がそうです。
-* 画像の要素アクセスやポインタ操作に関する関数やクラスを「wk_util_opencvsharp」で作りました。「その2」で説明します。
+
+* `__ini__.py`を作成します。サンプルではすでに準備されています。参考にしてください。
+* 面倒くさいのは、パスを通す設定と参照設定です。
 * Cv2、Matクラス、`OpenCvSharp.Extensions.BitmapConverter.ToBitmap()
 `と`OpenCvSharp.Extensions.BitmapConverter.ToMat()`などの変換用の関数、定番のBitmapクラスやPixelFormatなどを使いやすいようにしています。&lt;br&gt;[img[img/IronPython_opencvsharp_006.jpg]]&lt;br&gt;・・・&lt;br&gt;[img[img/IronPython_opencvsharp_007.jpg]]
+
 {{$:/core/images/down-arrow}}
+
 * 最後にReleaseでビルドし、生成された `opencvsharp`フォルダを、IronPythonの `Lib`フォルダにコピーします。
 * 上のサンプルにおいては、 `example.py` も用意しています。&lt;br&gt;[img[img/IronPython_opencvsharp_008.jpg]]
+
+{{$:/core/images/warning}}&lt;br&gt;
+環境変数パス`IRONPYTHON_HOME`の設定を忘れないようにしてください。（例：C:\IronPython34）
 
 !! __ひとこと__
 
@@ -15296,11 +15558,52 @@ OpenCvSharpを使うことでIronPython上でも、CPythonと同じような使�
 
 example.pyの内容：
 
-[img[img/IronPython_opencvsharp_009.jpg]]
+```python
+# -*- coding: utf-8 -*-
 
-NumPyが使えないのは痛いですが、Mat同士の加算・減算・乗算・除算、Matの行（もしくは列）ごとの合計値・平均値・最大値・最小値、ソート程度であればOpenCV内で行うことが可能です。[[こちら|http://opencv.jp/cookbook/opencv_mat.html]]を参考にしてください。
+&quot;&quot;&quot;
+Example of OpenCvSharp (for 64bit)
+&quot;&quot;&quot;
 
-ちなみに、
+from opencvsharp import *
+
+def RunExample():
+    # Read an image from a file.
+    fn = path.join(IPY_OPENCVSHARP, &quot;lena.jpg&quot;)
+    src = Cv2.ImRead(fn, OpenCvSharp.ImreadModes.Color)
+    # Prepare the processed image.
+    size = OpenCvSharp.Size(252, 256)
+    dst = OpenCvSharp.Mat(size, OpenCvSharp.MatType.CV_8UC3)
+    # Run Sobel filter.
+    Cv2.Sobel(src, dst, src.Depth(), 1, 1)
+    # Display the original image.
+    Cv2.ImShow(&quot;src&quot;, src)
+    # Display the processed image.
+    Cv2.ImShow(&quot;dst&quot;, dst)
+    # Wait for key input.
+    Cv2.WaitKey(0)
+    # Dispose
+    src.Dispose()
+    dst.Dispose()
+
+if __name__ == '__main__':
+    RunExample()
+```
+
+NumPyが使えないのは痛いですが、Mat同士の加算・乗算、Mat要素の合計値・平均値・最大値・最小値、Matの列のソート程度であればOpenCV内で行うことが可能です。[[こちら|https://shimat.github.io/opencvsharp_docs/html/7b686c13-aaa7-5f3a-e2be-7da57895443f.htm]]を参考にしてください。
+
+|!計算内容|!関数|!備考|
+|加算と減算|Mat.Add||
+|乗算と除算|Mat.Mul||
+|絶対値|Mat.Abs||
+|絶対値の自然対数|Mat.Log|dst = log(abs(src))|
+|平均値|Mat.Mean||
+|平均値と標準偏差|Mat.MeanStdDev||
+|最大値と最小値|Mat.MinMaxIdx、Mat.MinMaxLoc||
+|累乗|Mat.Pow|b = a^^power^^|
+|平方根|Mat.Sqrt|b = a^^0.5^^|
+|和|Mat.Sum||
+|各行列の列のソート|Mat.Sort||
 
 クラスやメソッドの簡単な説明は、`help(クラス名やメソッド名)`のコマンドで見ることが可能です。[TAB]による補完機能もあります。
 
@@ -15311,10 +15614,84 @@ NumPyが使えないのは痛いですが、Mat同士の加算・減算・乗算
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20191123081042129" modified="20191204154944966" tags="IronPython" title="IronPythonからOpenCVSharp その2" type="text/vnd.tiddlywiki">
-<pre>[[IronPythonからOpenCVSharp その1]] で、IronPythonからOpenCVを使う事ができるようになりました。
+<div created="20220814075641432" modified="20220816070300894" tags="IronPython" title="IronPythonからOpenCVSharp その2" type="text/vnd.tiddlywiki">
+<pre>[[IronPythonからOpenCVSharp その1]] で、IronPythonからOpenCVを使う事ができることが確認できたと思います。
 
-しかし、個人的に欲しいなあ、という機能がいくつかあったのでC++/CLIで作成しました。以下にヘッダーファイルをあげます。
+とは言っても、CPythonでOpenCVを使うのと比較すると、「こんな時はどうするの？」ということが多々あります。以下に一部を説明しようと思います。
+
+!! (1) `Mat.Get&lt;T&gt;()`と`Mat.Set&lt;T&gt;()`について
+
+画像を読み込み、各ピクセルにアクセスするための関数「Mat.Get」「Mat.Set」。これらをOpenCVSharp上で以下のように使用するとエラーが表示されてしまいます。
+
+```python
+&gt;&gt;&gt; from opencvsharp import *
+&gt;&gt;&gt; from OpenCvSharp import Vec3b
+&gt;&gt;&gt; 
+&gt;&gt;&gt; fn = path.join(IPY_OPENCVSHARP, &quot;lena.jpg&quot;)
+&gt;&gt;&gt; img = Cv2.ImRead(fn, OpenCvSharp.ImreadModes.Color)
+&gt;&gt;&gt; 
+&gt;&gt;&gt; img.Get[Vec3b](0, 0)
+Traceback (most recent call last):
+  File &quot;&lt;stdin&gt;&quot;, line 1, in &lt;module&gt;
+TypeError: Multiple targets could match: Get(Int32, Int32), Get(Array[Int32])
+&gt;&gt;&gt; 
+```
+
+ちなみに、C#における`&lt;T&gt;function()`はIronPython上では`[T]function()`となります。
+
+エラーの内容は、「オーバーロード（多重定義）されている関数だから明示的に対応してください」ということだと思います。
+
+[ext[こちらの「Method overloads」|https://ironpython.net/documentation/dotnet/dotnet.html#method-overloads]]の記述が参考になると思います。
+
+エラーで「Get(Int32, Int32)」と言われているので、まず、「System.Int32」を使えるようにし、以下のようにOverloadsを利用すると正常に動作します。長ったらしくなるので、「Method overloads」の記事のようにしたり、関数化するのが良いかもしれません。
+
+```python
+&gt;&gt;&gt; 
+&gt;&gt;&gt; from System import Int32
+&gt;&gt;&gt; img.Get[Vec3b].Overloads[Int32, Int32](0, 0)
+&lt;OpenCvSharp.Vec3b object at 0x000000000000002B [Vec3b (127, 137, 224)]&gt;
+&gt;&gt;&gt; 
+```
+
+!! (2) `Mat.ToBtimap()`について
+
+MatをC#のBitmapに変換する関数は、C#上では以下のように簡単に利用できます。
+
+[img[img/IronPython_opencvsharp_103.jpg]]
+
+しかし、IronPythonのMatからでは利用できません。
+
+```python
+&gt;&gt;&gt;  
+&gt;&gt;&gt; img.ToBitmap()
+Traceback (most recent call last):
+  File &quot;&lt;stdin&gt;&quot;, line 1, in &lt;module&gt;
+AttributeError: 'Mat' object has no attribute 'ToBitmap'
+&gt;&gt;&gt; 
+```
+
+「ToBitmap」関数は「OpenCvSharp.Extensions.BitmapConverter.ToBitmap」にあるので、「__init__.py」で以下のように簡単に扱えるようにしておきます。
+
+```python
+ToBitmap = OpenCvSharp.Extensions.BitmapConverter.ToBitmap
+```
+
+以下のように使うことができます。
+
+```python
+&gt;&gt;&gt; 
+&gt;&gt;&gt; ToBitmap(img)
+&lt;System.Drawing.Bitmap object at 0x000000000000002C [System.Drawing.Bitmap]&gt;
+&gt;&gt;&gt; 
+```
+
+!! (3)`Mat`のコピーや、その他便利関数
+
+IronPythonにおいて（C#においても）、「Mat.Data」で「Mat」のIntPtr（ポインタ）を取得することが可能です。
+
+C#の「Marshal.Copy()」は、「IntPtr」同士のコピーできません。C++の「memcpy」を利用した関数を「wk_util_opencvsharp」プロジェクトで作成しました。
+
+以下に「wk_util_opencvsharp」のヘッダーファイルをあげます。（どんな関数が定義されているか分かります。）
 
 ```cs
 // wk_util_opencvsharp.h
@@ -15332,7 +15709,6 @@ namespace wk_util_opencvsharp
 	public ref class Cv2Util
 	{
 	public:
-		static IntPtr GetIntPtrFromMat(Mat^ mat);
 		static void Memcopy(IntPtr src, IntPtr dst, int num);
 		static Byte GetByteValue(Mat^ mat, int index);
 		static void SetByteValue(Mat^ mat, int index, Byte value);
@@ -15379,35 +15755,37 @@ namespace wk_util_opencvsharp
 	};
 }
 
-
 ```
 
 簡単に関数やクラスを説明します。
 
-* ''`IntPtr GetIntPtrFromMat(Mat^ mat)`''
-** 本格的な画像処理を行い始めると、画像データ（バイト配列）のポインタを取得して操作したくなることがあります。OpenCvSharpでは、`Mat.DataPointer` でポインタを取得できます。しかし戻り値が、`unsigned char*` なのでIronPython上では扱えません。
-** Matからポインタを`IntPtr`で取得する関数です。&lt;br&gt;&lt;br&gt;
-* ''`void Memcopy(IntPtr src, IntPtr dst, int num)`''
-** C#の`Marshal.Copy()`は、`IntPtr`同士のコピーできません。C++の`memcpy`を利用しました。まさにC++/CLIのマネージ拡張機能です。&lt;br&gt;&lt;br&gt;
-* ''`Byte GetByteValue(Mat^ mat, int index)` と `void SetByteValue(Mat^ mat, int index, Byte value)`''
-** IronPythonから、`Mat.At&lt;T&gt;()`、`Get&lt;T&gt;()`、`GetArray()` などで、画像データであるMatの要素にうまくアクセスすることができませんでした。（Set系もです。）勉強不足です。。。
-** 代りに`Mat.DataPointer` を利用した簡単な関数を作成しました。&lt;br&gt;&lt;br&gt;
-* ''`void GrayscalePalette(Bitmap^ bmp)`''
-** Bitmapクラスを `PixelFormat.Format8bppIndexed` で新規作成した時、カラーパレットはグレイスケールになっていません。
+* 「void Memcopy(IntPtr src, IntPtr dst, int num)」
+** C#の「Marshal.Copy()」は、「IntPtr」同士のコピーできません。C++の「memcpy」を利用しました。まさにC++/CLIのマネージ拡張機能の活用です。&lt;br&gt;&lt;br&gt;
+* 「Byte GetByteValue(Mat^ mat, int index)」と「void SetByteValue(Mat^ mat, int index, Byte value)」
+** IronPythonから、「Mat.At」、「Mat.Get」、「Mat.GetArray()」などで、画像データであるMatの要素にうまくアクセスすることができませんでした。（Set系もです。）勉強不足です。。。
+** 代りに「Mat.DataPointer」を利用した簡単な関数を作成しました。&lt;br&gt;&lt;br&gt;
+* 「void GrayscalePalette(Bitmap^ bmp)」
+** Bitmapクラスを「PixelFormat.Format8bppIndexed」で新規作成した時、カラーパレットはグレイスケールになっていません。
 ** カラーパレットをグレイスケールにする関数です。&lt;br&gt;&lt;br&gt;
-* ''`int SizeOf***()`'' 
-** C++の `sizeof`関数です。&lt;br&gt;&lt;br&gt;
-* ''`LockBitmapクラス`''
+* 「int SizeOf***()」
+** C++の「sizeof」関数です。&lt;br&gt;&lt;br&gt;
+* 「LockBitmapクラス」
 ** Bitmapクラスから先頭ポインタを取得するためのクラスです。使い方は以下の通りです。&lt;br&gt;[img[img/IronPython_opencvsharp_013.jpg]]
 
-詳細は `wk_util_opencvsharp.cpp` を見てください。そんなに難しいことはしていません。
+コードの詳細は「wk_util_opencvsharp.cpp」を見てください。そんなに難しいことはしていません。
+
+{{$:/core/images/warning}}&lt;br&gt;
+実は[ext[こちら|https://shimat.github.io/opencvsharp_docs/index.html]]のドキュメントにあるように、「OpenCvSharp.Util::MemoryHelper」に「CopyMemory」があるのですが、なぜか見当たりませんでした。
+
+{{$:/core/images/warning}}&lt;br&gt;
+OpenCvSharp4.1のころの[[こちら|ipy_opencvsharp2_old]]の記事から大幅に変更しました。
 
 ----
 {{IronPythonのフッター}}
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20191119133808388" modified="20191204151842191" tags="IronPython" title="IronPythonからZXing.Net" type="text/vnd.tiddlywiki">
+<div created="20191119133808388" modified="20220813064807778" tags="IronPython" title="IronPythonからZXing.Net" type="text/vnd.tiddlywiki">
 <pre>ZXing.Netは、[[ZXing|https://github.com/zxing/zxing]]ベースの.Net用バーコード画像処理ライブラリです。
 
 ZXing（zebra crossing）は、Javaで実装されたオープンソースのマルチフォーマット1D / 2Dバーコード画像処理ライブラリで、バーコード（QRコード、PDF 417、EAN、UPC、Aztec、Data Matrix、Codabarなど）の読取りや生成を行うことができます。
@@ -15434,9 +15812,12 @@ ZXing（zebra crossing）は、Javaで実装されたオープンソースのマ
 * 最後にReleaseでビルドし、生成された `zxing`フォルダを、IronPythonの `Lib`フォルダにコピーします。
 * 上のサンプルにおいては、 `example.py` も用意しています。&lt;br&gt;[img[img/IronPython_zxing_006.jpg]]
 
+{{$:/core/images/warning}}&lt;br&gt;
+環境変数パス`IRONPYTHON_HOME`の設定を忘れないようにしてください。（例：C:\IronPython27）
+
 !! __ひとこと__
 
-最近のOpenCVではQRコードを読めるようになったようですが、定番の「ZXing」を使えるようにしておくことにはメリットがあると思います。
+OpenCVでQRコードを読めるようになったようですが、定番の「ZXing」を使えるようにしておくことにはメリットがあると思います。
 
 ----
 {{IronPythonのフッター}}
@@ -15950,10 +16331,10 @@ Pythonで言うモジュール・パッケージ・ライブラリは以下の�
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20191123160610841" modified="20210912063649703" tags="IronPython" title="IronPythonのスクリプトをVisual Studio Codeで実行する方法" type="text/vnd.tiddlywiki">
-<pre>IronPythonのスクリプトファイルをVisual Studio Codeで実行・デバッグする方法です。2021年9月版です。
+<div created="20191123160610841" modified="20220812022816757" tags="IronPython" title="IronPythonのスクリプトをVisual Studio Codeで実行する方法" type="text/vnd.tiddlywiki">
+<pre>IronPythonのスクリプトファイルをVisual Studio Codeで実行・デバッグする方法です。2022年8月版です。
 
-Visual Studio Code 1.60.0 ＋ 拡張機能「Python プラグイン」の最新版ではIronPythonは正常動作しません。私の環境では「Python プラグイン」の「2018.7.1」というバージョンで動作しましたが、それ以降のバージョンでは正常動作しませんでした。
+私の環境では、拡張機能「Python プラグイン」の最新版ではIronPythonは正常動作しませんでした。「Python プラグイン」の「2018.7.1」というバージョンで動作しましたが、それ以降のバージョンでは正常動作しませんでした。（2系・3系でも「2018.7.1」なら動きました）
 
 __''(1) 拡張機能「Python プラグイン」をダウンロードします''__
 
@@ -19235,7 +19616,7 @@ macro &quot;Pixel Inspector Built-in Tool&quot; {}
 <div created="20170325133259384" modified="20191116125141453" tags="footer" title="Rのフッター" type="text/vnd.tiddlywiki">
 <pre>&lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;R&quot;&gt;{{$:/core/images/up-arrow}}Rの記事Topへ&lt;/$link&gt;</pre>
 </div>
-<div created="20160708125714594" list="TiddlyWikiについて TiddlyWikiの機能" modified="20211018140228486" tags="TiddlyWiki" title="TiddlyWiki" type="text/vnd.tiddlywiki">
+<div created="20160708125714594" list="TiddlyWikiについて TiddlyWikiの機能" modified="20220813052407061" tags="TiddlyWiki" title="TiddlyWiki" type="text/vnd.tiddlywiki">
 <pre>[img[img/TiddlyWiki_icon.png]]
 
 # [[TiddlyWikiについて]]
@@ -19249,12 +19630,132 @@ macro &quot;Pixel Inspector Built-in Tool&quot; {}
 #* [[Node.js上のTiddlyWikiで静的サイトを生成する方法3]]
 # [ext[出力したPDFで改ページをする方法|img/Making_a_new_page_with_the_output_PDF.html]]
 # [ext[TiddlyWikiでToDoリストの例|img/Sample_ToDo.html]]
+# [[アイコン ギャラリーの利用|tiddlywiki_icongallery]]
 &lt;br&gt;
 
 ----
 &lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;
 
 ★★★responsive_ja★★★</pre>
+</div>
+<div created="20220812030630768" modified="20220813051537285" tags="TiddlyWiki" title="tiddlywiki_icongallery">
+<pre>TiddlyWikiには便利なアイコンがデフォルトで用意されています。
+
+[img[img/icon_gallery_000.png]]
+
+しかし、以下のような文字列を記述しなくてはいけません。覚えていられません。
+
+```
+{{$:/core/images/add-comment}}
+```
+
+TiddlyWikiのサイトにはアイコンギャラリーが置いてあります。これを利用して作業性をあげましょう。
+
+!! __手順__
+
+https://tiddlywiki.com/
+
+にアクセスします。
+
+検索ボックスに「icon gallery」と入力し、「Icon Gallery」を探します。
+
+[img[img/icon_gallery_001.png]]
+
+以下の手順で、自PCにエクスポートします。
+
+[img[img/icon_gallery_002.png]]
+
+エクスポートしたファイルを自PCのTiddlyWikiにドラッグ アンド ドロップして、インポートします。
+
+[img[img/icon_gallery_003.png]]
+
+「Icon Gallery」を開いて、利用したいアイコンをクリックすれば、クリップボードにコピーできます。
+
+[img[img/icon_gallery_004.png]]
+
+後は、前後に`{{`と`}}`を付けてやれば、表示されるはずです。
+
+----
+{{TiddlyWikiのフッター}}</pre>
+</div>
+<div created="20220813051504614" modified="20220813052105736" tags="TiddlyWiki" title="tiddlywiki_newpage">
+<pre>tiddlerをpdfで出力できると、TiddlyWikiを知らない方と記事の内容を共有しやすくなります。
+
+pdf出力自体は簡単なのですが、改ページができないので少々見栄えが悪くなることが多いです。
+
+「出力したPDFで改ページをする手順」と「PDF出力の手順」を説明します。（Windows10 64bit）
+
+{{NewPage}}
+
+!! __出力したPDFで改ページをする手順__
+
+サイドバーの「More」タブの「System」タブを選択し、「[[$:/boot/boot.css]]」を開きます。
+
+{{$:/core/images/down-arrow}}
+
+以下を追記します。
+
+```
+div.newpage {
+  break-before: page;
+}
+```
+
+※&lt;br&gt;
+break-beforeの場合は手前で改ページします。break-afterの場合は後ろで改ページします。
+
+{{$:/core/images/down-arrow}}
+
+「NewPage」というtiddlerを作成してください。
+
+;タイトル
+:NewLine
+
+;内容
+:`&lt;div class=&quot;newpage&quot;&gt;&lt;/div&gt;`
+
+{{$:/core/images/down-arrow}}
+
+いったん保存し、再読み込みしてください。
+
+あとはtiddler内の改ページしたい位置に、`{{NewPage}}`を入れればOKです。
+
+TiddlyWiki上では何の表示もされず、PDF化した時に改ページされます。
+
+ちなみに、このtiddlerのタイトルの直前にも、`{{NewPage}}`を挿入していますので、出力すると改ページされているはずです。試してみてください。
+
+{{NewPage}}
+
+!! __PDF出力の手順__
+
+tiddlerをpdfで印刷する方法を以下に説明します。
+
+tiddlerの右上、{{more_action.jpg}}をクリック
+
+{{$:/core/images/down-arrow}}
+
+tiddlerに対して行えるコマンドリストが表示されます。
+
+{{$:/core/images/down-arrow}}
+
+{{$:/core/images/export-button}} 「export tiddler」 
+
+{{$:/core/images/down-arrow}}
+
+「Static HTML」
+
+{{$:/core/images/down-arrow}}
+
+ HTMLをブラウザで開き、印刷を実行し、PDF出力してください。Windows10では標準機能です。
+
+フッターやヘッダーを消したい時は、印刷の詳細設定におけるオプションの「ヘッダーとフッター」をOFFにしてください。
+
+!! __ひとこと__
+
+印刷したいtiddler以外をすべて閉じ、印刷を実行し、PDF出力するのが一番手軽かもしれません。
+
+----
+{{TiddlyWikiのフッター}}</pre>
 </div>
 <div created="20160628103703143" list="TiddlyWikiの導入方法と新しいTiddlerの作り方 私の好きな保存方法 記法について" modified="20171105030332668" tags="TiddlyWiki" title="TiddlyWikiについて" type="text/vnd.tiddlywiki">
 <pre>単一のHTMLファイルで動く[[Wiki|https://ja.wikipedia.org/wiki/%E3%82%A6%E3%82%A3%E3%82%AD]]です。ローカルPCにダウンロードして、個人的なWikiとして使うことが多いと思います。
@@ -19273,7 +19774,7 @@ TiddlyWikiの1つのHTMLファイルは、複数の「Tiddler」で構成され�
 <div created="20170325132619347" modified="20191204150311747" tags="footer" title="TiddlyWikiのフッター" type="text/vnd.tiddlywiki">
 <pre>&lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;TiddlyWiki&quot;&gt;{{$:/core/images/up-arrow}}TiddlyWikiの記事Topへ&lt;/$link&gt;</pre>
 </div>
-<div created="20160706055103669" modified="20171105030429279" tags="TiddlyWiki" title="TiddlyWikiの機能" type="text/vnd.tiddlywiki">
+<div created="20160706055103669" modified="20220812030640604" tags="TiddlyWiki" title="TiddlyWikiの機能" type="text/vnd.tiddlywiki">
 <pre>TiddlyWikiのマクロやウィジェットなどの機能の説明は、
 
 http://tiddlywiki.com/#WikiText 
@@ -20396,12 +20897,12 @@ jre\bin\javaw.exe
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20160701035209792" modified="20171105030353621" tags="TiddlyWiki" title="私の好きな保存方法" type="text/vnd.tiddlywiki">
+<div created="20160701035209792" modified="20220813062833511" tags="TiddlyWiki" title="私の好きな保存方法" type="text/vnd.tiddlywiki">
 <pre>Tiddlerの編集後の保存方法は、以下のやり方を好んで使います。
 
 必要なアプリケーションは、「[[Gecko系のブラウザ|https://ja.wikipedia.org/wiki/Gecko]]」と「テキスト編集ソフト」です。
 
-以下の説明では、Gecko系のブラウザは「[[Waterfox|https://www.waterfoxproject.org/]]」、テキスト編集ソフトは「[[サクラエディタ|http://sakura-editor.sourceforge.net/index.html.ja]]」とします。
+以下の説明では、Gecko系のブラウザは「[[Waterfox|https://www.waterfoxproject.org/]]」、テキスト編集ソフトは「[[サクラエディタ|http://sakura-editor.sourceforge.net/index.html.ja]]」とします。（最近では「Google Chrome」がメインブラウザになりました。あまりhtmlを直接変数することがなくなったからです。）
 
 まず、TiddlyWikiのファイルをGecko系のブラウザで開きます。編集後、[img[img/save_button.jpg]]クリックします。
 
