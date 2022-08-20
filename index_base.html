@@ -381,6 +381,8 @@ Error message and password prompt
 
 <li>index</li>
 
+<li>ipy_gettype1_old</li>
+
 <li>ipy_opencvsharp1_old</li>
 
 <li>ipy_opencvsharp2_old</li>
@@ -530,8 +532,6 @@ Error message and password prompt
 <li>TiddlyWiki</li>
 
 <li>tiddlywiki_icongallery</li>
-
-<li>tiddlywiki_newpage</li>
 
 <li>TiddlyWikiについて</li>
 
@@ -12406,7 +12406,7 @@ C#で読み込んだ画像から、上の`lockBitmap`を使って配列を取り
 <div title="$:/status/RequireReloadDueToPluginChange">
 <pre>no</pre>
 </div>
-<div created="20220817062418001" list="index IronPython [[IronPythonからOpenCVSharp その1]]" modified="20220817062430137" title="$:/StoryList">
+<div created="20220819051802974" list="index IronPython IronPythonのモジュールをdll化する" modified="20220819061444497" title="$:/StoryList">
 <pre></pre>
 </div>
 <div author="JeremyRuston" core-version="&gt;=5.0.0" dependents="$:/themes/tiddlywiki/vanilla" description="Emphasises individual tiddlers" name="Snow White" plugin-priority="0" plugin-type="theme" title="$:/themes/tiddlywiki/snowwhite" type="application/json" version="5.1.23">
@@ -15089,6 +15089,79 @@ Total time: 12 seconds
 
 ★★★responsive_ja★★★</pre>
 </div>
+<div created="20191210131517912" modified="20220819055603681" tags="IronPython" title="ipy_gettype1_old" type="text/vnd.tiddlywiki">
+<pre>{{$:/core/images/warning}}IronPython 2.7のころの記事です。
+
+IronPythonとC#で変数をやり取りする時に、C#ではどう見えるのか、どう変換されるのか？
+
+これは、IronPythonとC#の連携を行う際には重要な質問です。IronPythonと違い、C#は変数を定義する際に型を定義する必要があるからです。
+
+C#には`GetType()`関数があるのでこれを使って確認してみます。
+
+[[こちら|https://github.com/WAKU-TAKE-A/ExampleOfGetType/tree/For_IronPython2.7]]にサンプルプログラムを作成しました。
+
+以下のように、`GetType()`を利用した`GetTypeCS()`と`GetTypeCs_IList()`を作成しました。
+
+IronPythonのリストは、C#の関数の引数をIList型にしておけば渡すことが可能です。
+
+```cs
+public static string GetTypeCs_IList(IList&lt;object&gt; obj)
+```
+
+以下、プログラムです。
+
+```cs
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace MyUtil
+{
+    public class MyFunction
+    {
+        public static string GetTypeCs(object obj)
+        {
+            try
+            {
+                return obj.GetType().ToString();
+            }
+            catch (Exception ex)
+            {
+                string msg = &quot;Exception &quot; + System.Reflection.MethodBase.GetCurrentMethod().Name + &quot; : &quot; + ex.Message;
+                throw new ApplicationException(msg);
+            }
+        }
+
+        public static string GetTypeCs_IList(IList&lt;object&gt; obj)
+        {
+            try
+            {
+                return obj[0].GetType().ToString();
+            }
+            catch (Exception ex)
+            {
+                string msg = &quot;Exception &quot; + System.Reflection.MethodBase.GetCurrentMethod().Name + &quot; : &quot; + ex.Message;
+                throw new ApplicationException(msg);
+            }
+        }
+
+    }
+}
+```
+
+`GetTypeCs.sln`を開き''Releaseビルド''してから、`Release`フォルダをVisual Studio Codeで開き、`example_GetTypeCs.py`を実行してください。
+
+[img[ExampleOfGetType001.jpg|https://2.bp.blogspot.com/-bDsKHxFa06A/WygZ03QgXHI/AAAAAAAAAxY/XN7NXc4gbUUX4fTeM7ztusYIrMKukojdgCKgBGAs/s640/ExampleOfGetType001.jpg]]
+
+IronPythonのLongは、C#ではSystem.Numerics.BigIntegerのようです。
+
+----
+{{IronPythonのフッター}}
+
+★★★responsive_ja★★★</pre>
+</div>
 <div created="20191121135845643" modified="20220814083058094" tags="IronPython" title="ipy_opencvsharp1_old" type="text/vnd.tiddlywiki">
 <pre>{{$:/core/images/warning}}OpenCvSharp4.1のころの記事です。
 
@@ -15193,7 +15266,7 @@ MatはDispose()しないと、メモリーリークの原因になりますの�
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20191123081042129" modified="20220814083321531" tags="IronPython" title="ipy_opencvsharp2_old" type="text/vnd.tiddlywiki">
+<div created="20191123081042129" modified="20220819055547465" tags="IronPython" title="ipy_opencvsharp2_old" type="text/vnd.tiddlywiki">
 <pre>{{$:/core/images/warning}}OpenCvSharp4.1のころの記事です。
 
 [[IronPythonからOpenCVSharp その1|ipy_opencvsharp1_old]] で、IronPythonからOpenCVを使う事ができるようになりました。
@@ -15488,7 +15561,7 @@ IronPythonにもloggingというライブラリがあります。こちらも手
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20191121135845643" modified="20220817070358613" tags="IronPython" title="IronPythonからOpenCVSharp その1" type="text/vnd.tiddlywiki">
+<div created="20191121135845643" modified="20220819053849854" tags="IronPython" title="IronPythonからOpenCVSharp その1" type="text/vnd.tiddlywiki">
 <pre>[[OpenCV|https://ja.wikipedia.org/wiki/OpenCV]]はフリー（OpenCV 4.4以前: 三条項BSDライセンス / OpenCV 4.5以降: Apache v2）で使える定番の画像処理ライブラリです。
 
 CPythonには「Pillow」や「OpenCV」などの専用の画像処理ライブラリがあり、pipコマンドで簡単にインストールできます。IronPythonにはありません。
@@ -15614,14 +15687,25 @@ NumPyが使えないのは痛いですが、Mat同士の加算・乗算、Mat要
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20220814075641432" modified="20220816070300894" tags="IronPython" title="IronPythonからOpenCVSharp その2" type="text/vnd.tiddlywiki">
+<div created="20220814075641432" modified="20220819053839538" tags="IronPython" title="IronPythonからOpenCVSharp その2" type="text/vnd.tiddlywiki">
 <pre>[[IronPythonからOpenCVSharp その1]] で、IronPythonからOpenCVを使う事ができることが確認できたと思います。
 
 とは言っても、CPythonでOpenCVを使うのと比較すると、「こんな時はどうするの？」ということが多々あります。以下に一部を説明しようと思います。
 
-!! (1) `Mat.Get&lt;T&gt;()`と`Mat.Set&lt;T&gt;()`について
+!! (1) Mat必ずDisposeしてください
 
-画像を読み込み、各ピクセルにアクセスするための関数「Mat.Get」「Mat.Set」。これらをOpenCVSharp上で以下のように使用するとエラーが表示されてしまいます。
+OpenCvSharpの多くのクラスは、IDisposableが実装されています。
+
+しかし、MatやMatExprクラスは特殊で、必ずDispose()メソッドが必要です。そうしないとメモリーリークが発生します。
+
+{{$:/core/images/warning}}&lt;br&gt;
+ちなみに、C#でもBitmapクラスはDispose()メソッドが必須です。
+
+!! (2) `Mat.Get&lt;T&gt;`と`Mat.Set&lt;T&gt;`について
+
+画像を読み込み、各ピクセルにアクセスするための関数「Mat.Get」「Mat.Set」。これらをOpenCVSharp上で「img.Get[T](0, 0)」のように使用するとエラーが表示されてしまいます。
+
+ちなみに、C#における`&lt;T&gt;function()`はIronPython上では`[T]function()`となります。
 
 ```python
 &gt;&gt;&gt; from opencvsharp import *
@@ -15636,14 +15720,11 @@ Traceback (most recent call last):
 TypeError: Multiple targets could match: Get(Int32, Int32), Get(Array[Int32])
 &gt;&gt;&gt; 
 ```
-
-ちなみに、C#における`&lt;T&gt;function()`はIronPython上では`[T]function()`となります。
-
 エラーの内容は、「オーバーロード（多重定義）されている関数だから明示的に対応してください」ということだと思います。
 
 [ext[こちらの「Method overloads」|https://ironpython.net/documentation/dotnet/dotnet.html#method-overloads]]の記述が参考になると思います。
 
-エラーで「Get(Int32, Int32)」と言われているので、まず、「System.Int32」を使えるようにし、以下のようにOverloadsを利用すると正常に動作します。長ったらしくなるので、「Method overloads」の記事のようにしたり、関数化するのが良いかもしれません。
+エラーで「Get(Int32, Int32)」と言われているので、まず、「System.Int32」を使えるようにし、次にOverloadsを利用すると正常に動作します。長ったらしくなるので、「Method overloads」の記事のようにしたり、関数化するのが良いかもしれません。
 
 ```python
 &gt;&gt;&gt; 
@@ -15653,7 +15734,7 @@ TypeError: Multiple targets could match: Get(Int32, Int32), Get(Array[Int32])
 &gt;&gt;&gt; 
 ```
 
-!! (2) `Mat.ToBtimap()`について
+!! (3) `Mat.ToBtimap`について
 
 MatをC#のBitmapに変換する関数は、C#上では以下のように簡単に利用できます。
 
@@ -15670,7 +15751,7 @@ AttributeError: 'Mat' object has no attribute 'ToBitmap'
 &gt;&gt;&gt; 
 ```
 
-「ToBitmap」関数は「OpenCvSharp.Extensions.BitmapConverter.ToBitmap」にあるので、「__init__.py」で以下のように簡単に扱えるようにしておきます。
+「ToBitmap」関数は「OpenCvSharp.Extensions.BitmapConverter.ToBitmap」にあるので、以下のように簡単に扱えるようにしておくと良いと思います。
 
 ```python
 ToBitmap = OpenCvSharp.Extensions.BitmapConverter.ToBitmap
@@ -15685,13 +15766,13 @@ ToBitmap = OpenCvSharp.Extensions.BitmapConverter.ToBitmap
 &gt;&gt;&gt; 
 ```
 
-!! (3)`Mat`のコピーや、その他便利関数
+!! (4) その他の便利関数
 
-IronPythonにおいて（C#においても）、「Mat.Data」で「Mat」のIntPtr（ポインタ）を取得することが可能です。
+IronPythonにおいて（C#においても）、「Mat.Data」で「Mat」のIntPtrを取得することが可能です。
 
-C#の「Marshal.Copy()」は、「IntPtr」同士のコピーできません。C++の「memcpy」を利用した関数を「wk_util_opencvsharp」プロジェクトで作成しました。
+C#の「Marshal.Copy()」は、「IntPtr」同士の配列コピーできません。C++の「memcpy」を利用した関数を「wk_util_opencvsharp」プロジェクトで作成しました。その他にもOpenCvSharpであると便利そうな関数を入れておきました。
 
-以下に「wk_util_opencvsharp」のヘッダーファイルをあげます。（どんな関数が定義されているか分かります。）
+以下に「wk_util_opencvsharp」のヘッダーファイルをあげます。（どんな関数が定義されているか分かります）
 
 ```cs
 // wk_util_opencvsharp.h
@@ -15710,8 +15791,6 @@ namespace wk_util_opencvsharp
 	{
 	public:
 		static void Memcopy(IntPtr src, IntPtr dst, int num);
-		static Byte GetByteValue(Mat^ mat, int index);
-		static void SetByteValue(Mat^ mat, int index, Byte value);
 		static void GrayscalePalette(Bitmap^ bmp);
 		static int SizeOfSbyte();
 		static int SizeOfByte();
@@ -15760,22 +15839,22 @@ namespace wk_util_opencvsharp
 簡単に関数やクラスを説明します。
 
 * 「void Memcopy(IntPtr src, IntPtr dst, int num)」
-** C#の「Marshal.Copy()」は、「IntPtr」同士のコピーできません。C++の「memcpy」を利用しました。まさにC++/CLIのマネージ拡張機能の活用です。&lt;br&gt;&lt;br&gt;
-* 「Byte GetByteValue(Mat^ mat, int index)」と「void SetByteValue(Mat^ mat, int index, Byte value)」
-** IronPythonから、「Mat.At」、「Mat.Get」、「Mat.GetArray()」などで、画像データであるMatの要素にうまくアクセスすることができませんでした。（Set系もです。）勉強不足です。。。
-** 代りに「Mat.DataPointer」を利用した簡単な関数を作成しました。&lt;br&gt;&lt;br&gt;
+** C#の「Marshal.Copy()」は「IntPtr」同士の配列コピーできません。C++の「memcpy」を利用しました。まさにC++/CLIのマネージ拡張機能の活用です。&lt;br&gt;&lt;br&gt;
+
 * 「void GrayscalePalette(Bitmap^ bmp)」
 ** Bitmapクラスを「PixelFormat.Format8bppIndexed」で新規作成した時、カラーパレットはグレイスケールになっていません。
 ** カラーパレットをグレイスケールにする関数です。&lt;br&gt;&lt;br&gt;
+
 * 「int SizeOf***()」
 ** C++の「sizeof」関数です。&lt;br&gt;&lt;br&gt;
+
 * 「LockBitmapクラス」
 ** Bitmapクラスから先頭ポインタを取得するためのクラスです。使い方は以下の通りです。&lt;br&gt;[img[img/IronPython_opencvsharp_013.jpg]]
 
 コードの詳細は「wk_util_opencvsharp.cpp」を見てください。そんなに難しいことはしていません。
 
 {{$:/core/images/warning}}&lt;br&gt;
-実は[ext[こちら|https://shimat.github.io/opencvsharp_docs/index.html]]のドキュメントにあるように、「OpenCvSharp.Util::MemoryHelper」に「CopyMemory」があるのですが、なぜか見当たりませんでした。
+実は[ext[こちら|https://shimat.github.io/opencvsharp_docs/index.html]]のドキュメントにあるように、「OpenCvSharp.Util::MemoryHelper」に「CopyMemory」があるのですが、なぜか「MemoryHelper」が見当たりません。。。
 
 {{$:/core/images/warning}}&lt;br&gt;
 OpenCvSharp4.1のころの[[こちら|ipy_opencvsharp2_old]]の記事から大幅に変更しました。
@@ -15824,7 +15903,7 @@ OpenCVでQRコードを読めるようになったようですが、定番の「
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20200430022129876" modified="20210912002945405" tags="IronPython" title="IronPythonから統計解析Rを利用する" type="text/vnd.tiddlywiki">
+<div created="20200430022129876" modified="20220818072148255" tags="IronPython" title="IronPythonから統計解析Rを利用する" type="text/vnd.tiddlywiki">
 <pre>R.NETを使用すると、.NET Frameworkは同じプロセスで統計解析Rを使うことができます。
 
 !! __IronPythonから利用するための手順__
@@ -15931,7 +16010,7 @@ R.NETをIronPythonで使うのは、なかなか良いと思います。
 
 C#から統計解析を利用するライブラリには、R.NET(Jean-Michel Perraud, Kosei)とR.NET Community(Kosei Abe, Jean-Michel Perraud)があります。「[ext[R.NET vs R.NET.Community in NuGet|https://stackoverflow.com/questions/44160532/r-net-vs-r-net-community-in-nuget]]」には、「R.NETはR.NET.Communityに置き換えられました」とありますが、2021年9月に検索すると「R.NET 1.90(2020/10/04)」が最新のようです。
 
-R 4.1.1で今回のサンプルが動作しました。とは言え、R.NETの最終更新日が4.0系の出る前ですので、安定動作するかは不明です。
+R 4.2.1で今回のサンプルが動作しました。とは言え、R.NETの最終更新日が4.0系の出る前ですので、安定動作するかは不明です。
 
 ----
 {{IronPythonのフッター}}
@@ -16441,7 +16520,7 @@ __''(4) デバッグを試してみます''__
 <div created="20191204150314950" modified="20191204150552438" tags="footer" title="IronPythonのフッター" type="text/vnd.tiddlywiki">
 <pre>&lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;{{$:/core/images/blank}}&lt;$link to=&quot;IronPython&quot;&gt;{{$:/core/images/up-arrow}}IronPythonの記事Topへ&lt;/$link&gt;</pre>
 </div>
-<div created="20200430033113100" modified="20210911130512674" tags="IronPython" title="IronPythonのモジュールをdll化する" type="text/vnd.tiddlywiki">
+<div created="20200430033113100" modified="20220819062030070" tags="IronPython" title="IronPythonのモジュールをdll化する" type="text/vnd.tiddlywiki">
 <pre>IronPythonのモジュールをdll化し、それを使ってみます。
 
 私はIronPython2.7.11（64bit）を使用しますので、「[ext[IronPython Compiler（ipyc.exe）|https://github.com/IronLanguages/ironpython2/tree/master/Src/IronPythonCompiler]]」を利用してdll化します。リンク先にオプションの説明もあるので確認しておくことをお勧めします。
@@ -16491,7 +16570,7 @@ from sample_pyc_001 import SamplePyc001
 smp = SamplePyc001()
 smp.set(2, 9)
 smp.set_num(1000000)
-for i in xrange(100):
+for i in range(100):
     smp.calc()
 ```
 
@@ -16504,7 +16583,7 @@ from sample_pyc_001 import SamplePyc001 as SamplePyc001_dll
 smp_dll = SamplePyc001_dll()
 smp_dll.set(2, 9)
 smp_dll.set_num(1000000)
-for i in xrange(100):
+for i in range(100):
     smp_dll.calc()
 ```
 
@@ -16522,17 +16601,25 @@ calcを100回実行した時の比較です。
 
 あと、[ext[こちら|http://elicon.blog57.fc2.com/?tag=IronPython&amp;page=1]]のサイトを参考にすれば、dllをc#から利用することもできるはずです。
 
+{{$:/core/images/warning}}&lt;br&gt;
+IronPython 3.4においても、上と同じような手順で問題ありません。ただし、2.7の時は「xrange」を、3.4の時は「range」を使うと良いでしょう。（3.4に「xrange」はありません）サンプルでは、両方で動作するように「range」を利用しています。
+
 ----
 {{IronPythonのフッター}}
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20191210131517912" modified="20210911125512099" tags="IronPython" title="IronPythonの変数はC#ではどう見える？" type="text/vnd.tiddlywiki">
+<div created="20220819053731946" modified="20220819061453530" tags="IronPython" title="IronPythonの変数はC#ではどう見える？" type="text/vnd.tiddlywiki">
 <pre>IronPythonとC#で変数をやり取りする時に、C#ではどう見えるのか、どう変換されるのか？
 
 これは、IronPythonとC#の連携を行う際には重要な質問です。IronPythonと違い、C#は変数を定義する際に型を定義する必要があるからです。
 
 C#には`GetType()`関数があるのでこれを使って確認してみます。
+
+{{$:/core/images/warning}}&lt;br&gt;
+本記事は[[こちら|ipy_gettype1_old]]の記事を、「Visual Studio 2022」 + 「IronPython 3.4」の内容で修正しています。 ちなみに、.NET Framework 4.8です。IronPython 3.4.0-beta1でintとlongが統合されたようです。Int32を超える数になると、BigIntegerになるので注意が必要です。
+
+!! __サンプルによる確認__
 
 [[こちら|https://github.com/WAKU-TAKE-A/ExampleOfGetType]]にサンプルプログラムを作成しました。
 
@@ -16587,11 +16674,11 @@ namespace MyUtil
 }
 ```
 
-`GetTypeCs.sln`を開き''Releaseビルド''してから、`Release`フォルダをVisual Studio Codeで開き、`example_GetTypeCs.py`を実行してください。
+`GetTypeCs.sln`を開き''Releaseビルド''してから、`Release`フォルダをVisual Studio Codeで開き（手順は[[こちら|IronPythonのスクリプトをVisual Studio Codeで実行する方法]]を参考にしてください）、`example_GetTypeCs.py`を実行してください。
 
-[img[ExampleOfGetType001.jpg|https://2.bp.blogspot.com/-bDsKHxFa06A/WygZ03QgXHI/AAAAAAAAAxY/XN7NXc4gbUUX4fTeM7ztusYIrMKukojdgCKgBGAs/s640/ExampleOfGetType001.jpg]]
+[img[img/ironpython_gettype_001.jpg]]
 
-IronPythonのLongは、C#ではSystem.Numerics.BigIntegerのようです。
+IronPython 3.4-beta1以降では、int（Int32）とlong（BigInteger）が統合されており、C#のコード上では注意が必要です。（IronPython上でも「1L」のような表記はできなくなりました）
 
 ----
 {{IronPythonのフッター}}
@@ -19674,85 +19761,6 @@ https://tiddlywiki.com/
 [img[img/icon_gallery_004.png]]
 
 後は、前後に`{{`と`}}`を付けてやれば、表示されるはずです。
-
-----
-{{TiddlyWikiのフッター}}</pre>
-</div>
-<div created="20220813051504614" modified="20220813052105736" tags="TiddlyWiki" title="tiddlywiki_newpage">
-<pre>tiddlerをpdfで出力できると、TiddlyWikiを知らない方と記事の内容を共有しやすくなります。
-
-pdf出力自体は簡単なのですが、改ページができないので少々見栄えが悪くなることが多いです。
-
-「出力したPDFで改ページをする手順」と「PDF出力の手順」を説明します。（Windows10 64bit）
-
-{{NewPage}}
-
-!! __出力したPDFで改ページをする手順__
-
-サイドバーの「More」タブの「System」タブを選択し、「[[$:/boot/boot.css]]」を開きます。
-
-{{$:/core/images/down-arrow}}
-
-以下を追記します。
-
-```
-div.newpage {
-  break-before: page;
-}
-```
-
-※&lt;br&gt;
-break-beforeの場合は手前で改ページします。break-afterの場合は後ろで改ページします。
-
-{{$:/core/images/down-arrow}}
-
-「NewPage」というtiddlerを作成してください。
-
-;タイトル
-:NewLine
-
-;内容
-:`&lt;div class=&quot;newpage&quot;&gt;&lt;/div&gt;`
-
-{{$:/core/images/down-arrow}}
-
-いったん保存し、再読み込みしてください。
-
-あとはtiddler内の改ページしたい位置に、`{{NewPage}}`を入れればOKです。
-
-TiddlyWiki上では何の表示もされず、PDF化した時に改ページされます。
-
-ちなみに、このtiddlerのタイトルの直前にも、`{{NewPage}}`を挿入していますので、出力すると改ページされているはずです。試してみてください。
-
-{{NewPage}}
-
-!! __PDF出力の手順__
-
-tiddlerをpdfで印刷する方法を以下に説明します。
-
-tiddlerの右上、{{more_action.jpg}}をクリック
-
-{{$:/core/images/down-arrow}}
-
-tiddlerに対して行えるコマンドリストが表示されます。
-
-{{$:/core/images/down-arrow}}
-
-{{$:/core/images/export-button}} 「export tiddler」 
-
-{{$:/core/images/down-arrow}}
-
-「Static HTML」
-
-{{$:/core/images/down-arrow}}
-
- HTMLをブラウザで開き、印刷を実行し、PDF出力してください。Windows10では標準機能です。
-
-フッターやヘッダーを消したい時は、印刷の詳細設定におけるオプションの「ヘッダーとフッター」をOFFにしてください。
-
-!! __ひとこと__
-
-印刷したいtiddler以外をすべて閉じ、印刷を実行し、PDF出力するのが一番手軽かもしれません。
 
 ----
 {{TiddlyWikiのフッター}}</pre>
