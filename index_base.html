@@ -297,6 +297,8 @@ Error message and password prompt
 
 <li>about_node-red</li>
 
+<li>ai2_samplehttppost3</li>
+
 <li>AI2でカメラ画像の取得</li>
 
 <li>AI2でテキストの送信と受信（HTTP通信）</li>
@@ -556,6 +558,8 @@ Error message and password prompt
 <li>TopThumbnail_7_AsciiDoc</li>
 
 <li>TopThumbnail_9_Prog</li>
+
+<li>tortoisegit_personalaccesstokens01</li>
 
 <li>Visual Studio CodeからPDFを出力する</li>
 
@@ -12388,8 +12392,8 @@ C#で読み込んだ画像から、上の`lockBitmap`を使って配列を取り
 <div created="20211017041257351" modified="20211017041257351" title="$:/state/import/select-all">
 <pre>unchecked</pre>
 </div>
-<div created="20211001115247501" modified="20220817062615129" title="$:/state/showeditpreview">
-<pre>yes</pre>
+<div created="20211001115247501" modified="20220920015301864" title="$:/state/showeditpreview">
+<pre>no</pre>
 </div>
 <div created="20220212052717162" modified="20220212052717162" title="$:/state/tab--86143343">
 <pre>$:/core/ui/ControlPanel/Plugins/Installed/Plugins</pre>
@@ -12406,7 +12410,7 @@ C#で読み込んだ画像から、上の`lockBitmap`を使って配列を取り
 <div title="$:/status/RequireReloadDueToPluginChange">
 <pre>no</pre>
 </div>
-<div created="20220819051802974" list="index IronPython IronPythonのモジュールをdll化する" modified="20220819061444497" title="$:/StoryList">
+<div created="20220920012953494" list="ai2_samplehttppost3 AppInventor index" modified="20220920013805219" title="$:/StoryList">
 <pre></pre>
 </div>
 <div author="JeremyRuston" core-version="&gt;=5.0.0" dependents="$:/themes/tiddlywiki/vanilla" description="Emphasises individual tiddlers" name="Snow White" plugin-priority="0" plugin-type="theme" title="$:/themes/tiddlywiki/snowwhite" type="application/json" version="5.1.23">
@@ -12654,7 +12658,112 @@ IoTサービスであるenebularにおいてNode-REDが使われていますが�
 ★★★responsive_ja★★★
 </pre>
 </div>
-<div created="20200223085036919" modified="20211018140510298" tags="AppInventor" title="AI2でカメラ画像の取得" type="text/vnd.tiddlywiki">
+<div created="20220918113231230" modified="20220920015305083" tags="AppInventor" title="ai2_samplehttppost3" type="text/vnd.tiddlywiki">
+<pre>!! __App Inventor2（以降AI2）とNode-REDの連携__
+
+今回は、Node-REDと連携するプログラムを作ってみます。
+
+「Camera コンポーネントで撮像した画像ファイルを、Web コンポーネントのPostFileで、Node-REDに送信しファイル保存する」というプログラムを作成します。
+
+Node-REDは、ハードウェアデバイス／API／オンラインサービスなどを相互に接続するために開発されたビジュアルプログラミング開発ツールです。
+
+ローコード 開発を目指して作られており、上記程度の内容なら（画像ファイルを受信し、ファイル保存する）、Pythonよりも簡単に実現することが可能です。
+
+Node-REDのインストールや使い方は、[[こちら|Node-RED]]を参考にしてください。
+
+作成したAI2のプログラムは[ext[こちら|https://github.com/WAKU-TAKE-A/AI2_SampleHttpPost3]]に置いておきます。本ページではポイントを説明します。
+
+!! __デザイナーでの作業__
+
+以下のように配置しました。
+
+[img[img/ai_httppost3_001.jpg]]
+
+# 「Initialize.」ボタン
+#* 初期化します。
+# テキストボックス
+#* URLを設定するテキストボックスです。
+#* TinyDB コンポーネントを利用して、前回起動時の設定値を保存しておけるようにします。
+# 「Take a pictures.」ボタン
+#* Camera コンポーネントを起動します。
+# キャンバス
+#* Camera コンポーネントで撮像した画像を表示します。撮像した画像はファイルに保存されます。
+#  「Send.」ボタン
+#* Node-REDに画像ファイルを、HTTPのPostメソッドを使って送信します。（Web コンポーネント）
+#* 送信後、画像ファイルを削除します。（File コンポーネント）
+# テキストボックス
+#* 保存された画像ファイルのパス名、進捗などメッセージを表示します。
+
+!! __ブロック エディターでの作業__
+
+以下のように配置しました。
+
+[img[img/ai_httppost3_002.png]]
+
+ポイントを簡単に説明します。
+
+# 「Init_Var」関数（Procedures）&lt;br&gt;[img[img/ai_httppost3_003.jpg]]
+#* 初期化を行う関数です。
+#* アプリケーションが起動した時に[img[img/ai_httppost3_005.jpg]]、「Initialize.」ボタンが押された時[img[img/ai_httppost3_006.jpg]]に実行されます。
+# 「getFileName」関数（Procedures）&lt;br&gt;[img[img/ai_httppost3_004.jpg]]
+#* フルパスからファイル名のみを取得する関数です。
+#* 「/」で分割し、得られた配列の最後の文字列を返します。
+# 「Take a picture.」ボタンを押した時に[img[img/ai_httppost3_007.jpg]]、カメラ アプリが起動します。
+# カメラ アプリ内で「保存」が押された時に[img[img/ai_httppost3_008.jpg]]、以下が実行されます。
+#* 得られる引数「image」は保存された画像のフルパスが入っています。他でも使えるようにグローバル変数「imagePath」に代入します。
+#* File コンポーネントで操作できるパスに変換し、グローバル変数「picturesPath」に代入します。
+#* AI2で扱えるパスについては、「[ext[Some basics on Android storage system|https://community.appinventor.mit.edu/t/some-basics-on-android-storage-system/21556]]」を参考にしてください。
+# 「Send.」ボタンを押した時に[img[img/ai_httppost3_009.jpg]]、Web コンポーネントのPostFileが実行されます。
+# レスポンスが返ってきたら[img[img/ai_httppost3_010.jpg]]、レスポンスの表示と撮像した画像の削除を行います。
+# スマホの戻るボタンが押されたら[img[img/ai_httppost3_011.jpg]]、TinyDBにURLが保存され、次回起動時に利用されます。
+
+!! __Node-REDの設定__
+
+Node-REDのフローチャートは非常に簡単です。以下のようなフローチャートを作りました。
+
+[img[img/ai_httppost3_012.jpg]]
+
+# 「http in」ノード
+#* 設定は&lt;br&gt;[img[img/ai_httppost3_013.jpg]]
+#* これだけでサーバー機能が動作します。
+# 「template」ノード
+#* ファイルを受け取ったら、「Receive !」を返します。
+#* 設定は&lt;br&gt;[img[img/ai_httppost3_014.jpg]]
+# 「http response」ノードは設置するだけ
+# 「file」ノード
+#* 設定は&lt;br&gt;[img[img/ai_httppost3_015.jpg]]
+#* 本例では、「c:/tmp/postfile.png」に書き込まれます。
+# 「image」ノードは設置するだけ
+#* もしインストールしていなければ、インストールしておきましょう。画像を扱う際には必須のノードです。
+
+!! __実行画面の例__
+
+AI2の起動画面。
+
+[img[img/ai_httppost3_017.jpg]]
+
+「Take a picture.」ボタンでカメラ アプリを起動し、撮像と保存を行った時のAI2の画面。
+
+[img[img/ai_httppost3_018.jpg]]
+
+「Send.」ボタンを押した時。
+
+[img[img/ai_httppost3_019.jpg]]
+
+Node-REDで受信が完了した時。
+
+[img[img/ai_httppost3_020.jpg]]
+
+画像を受信した時のNode-REDの画面。
+
+[img[img/ai_httppost3_016.jpg]]
+
+Python以上に簡単でした。ハマれば強力です。
+
+----
+{{AppInvのフッター}}</pre>
+</div>
+<div created="20200223085036919" modified="20220912131303144" tags="AppInventor" title="AI2でカメラ画像の取得" type="text/vnd.tiddlywiki">
 <pre>App Inventor 2において、カメラ画像やローカルに保存された画像を扱う方法を、以下のような処理を行うプログラムを作りながら習得します。
 
 「カメラ起動ボタンもしくは画像選択ボタンをクリック」
@@ -12719,12 +12828,20 @@ Width と Height は Canvas のサイズを指定します。保存される画�
 
 [img[img/ai_httppost_002.jpg]]
 
+!! __ひとこと__
+
+「Camera1.TakePicture」すると、実は撮像画像がファイルに保存されます。
+
+ファイル名は、「When Camera1.AfterPicture」における「get image」がそうです。実は、「get image」で得られるのは画像データではなく、撮像した画像を保存するファイル名だったのです。
+
+すると、上のアプリも画像サイズ変換アプリのようにも見えてきます。
+
 ----
 {{AppInvのフッター}}
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20200329003158856" modified="20211018140523845" tags="AppInventor" title="AI2でテキストの送信と受信（HTTP通信）" type="text/vnd.tiddlywiki">
+<div created="20200329003158856" modified="20220918113428124" tags="AppInventor" title="AI2でテキストの送信と受信（HTTP通信）" type="text/vnd.tiddlywiki">
 <pre>!! __App Inventor2（以降AI2）の利用方法について__
 
 AI2は簡単にアプリケーションが作成できると言っても、AI2上でテキストや画像を自在に処理できるテクニックは私にはありません。どういった使い方ができそうか考えました。
@@ -13305,7 +13422,7 @@ def test_blur():
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20200216141257399" modified="20211018140452712" tags="AppInventor" title="AppInventor">
+<div created="20200216141257399" modified="20220920013051083" tags="AppInventor" title="AppInventor">
 <pre>[img[img/AppInv_icon.png]]
 
 「App Inventor」は、誰でも簡単にAndroidアプリを開発することのできるソフトウェアです。
@@ -13317,6 +13434,7 @@ def test_blur():
 * [[AI2で画像の送信と受信（HTTP通信）]]
 * [[AI2とPythonの連携]]
 * [[AI2とPythonの連携 その2]]
+* [[AI2とNode-REDの連携|ai2_samplehttppost3]]
 
 ----
 &lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;
@@ -13795,7 +13913,7 @@ ImageJの2値化処理には、`Make Binary` と `Convert to Mask` がありま�
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20220103084102246" modified="20220719052155897" tags="DearPyGui" title="DearPyGui001" type="text/vnd.tiddlywiki">
+<div created="20220103084102246" modified="20220820120752603" tags="DearPyGui" title="DearPyGui001" type="text/vnd.tiddlywiki">
 <pre>Dear PyGuiは、Python用のGUIツールキットです。簡単なだけでなく、かなり複雑なGUIの作成も可能です。
 
 C++用のGUIライブラリ「[ext[ImGui|https://github.com/ocornut/imgui]]」で構築されています。ゲームやリアルタイム3Dなどへの利用を想定していて、高速性もありそうです。
@@ -19619,7 +19737,7 @@ macro &quot;Pixel Inspector Built-in Tool&quot; {}
 
 ★★★responsive_ja★★★</pre>
 </div>
-<div created="20161228155726526" modified="20220213081240532" title="Programming" type="text/vnd.tiddlywiki">
+<div created="20161228155726526" modified="20220820120306175" title="Programming" type="text/vnd.tiddlywiki">
 <pre>ここでは、プログラミングに関する記事をとりとめなく書いていこうと思います。
 
 !! __C#__
@@ -19649,6 +19767,10 @@ macro &quot;Pixel Inspector Built-in Tool&quot; {}
 [[（05）Dear PyGuiで画像表示アプリ|DearPyGui005]]&lt;br&gt;
 [[（05）Dear PyGuiでWEBカメラ表示アプリ|DearPyGui006]]&lt;br&gt;
 [[（05）Dear PyGuiでブロブ解析|DearPyGui007]]&lt;br&gt;
+
+!!! その他
+
+・ [[TortoiseGitに、GitHubの個人アクセストークンのを登録する手順|tortoisegit_personalaccesstokens01]]
 
 ----
 &lt;$link to=&quot;index&quot;&gt;{{$:/core/images/home-button}}Homeへ&lt;/$link&gt;
@@ -19842,6 +19964,58 @@ http://tiddlywiki.com/#WikiText
 </div>
 <div background-color="#EDB431" caption="プログラミングの記事" color="#fff" created="20161228155343578" image="programming.gif" link="Programming" modified="20191118151227915" tags="TopThumbnail" title="TopThumbnail_9_Prog">
 <pre></pre>
+</div>
+<div created="20220820111300282" modified="20220820120826446" tags="programming_etc" title="tortoisegit_personalaccesstokens01">
+<pre>TortoiseGitにおいて、
+
+GitHubのアクセストークンの有効期限が切れると、プッシュなどの際に以下のようなエラーが出るようになりました。
+
+[img[img/github_personalaccesstokens_001.jpg]]
+
+アクセストークンを生成しなおし、TortoiseGitに登録しなおす必要があります。私は以下のような手順で行いました。
+
+まず、[ext[こちら|https://github.com/settings/tokens]]にアクセスしてください。
+
+以下のボタンを押します。
+
+[img[img/github_personalaccesstokens_002.jpg]]
+
+必要な項目を設定し、一番下のボタンで生成します。
+
+[img[img/github_personalaccesstokens_003.jpg]]
+
+[img[img/github_personalaccesstokens_004.jpg]]
+
+「有効期限無し」は好ましくないようです。私はカスタムで設定しました。（1年）
+
+表示されるトークンは必ず、メモ（コピー）してください。
+
+では、次にTortoiseGitに覚えさせます。（Windows10）
+
+適当な個人のリポジトリをクローンし、プッシュしてください。
+
+「Connect to GitHub」ダイアログが表示されます。「Sign in with a code」を押してください。
+
+[img[img/github_personalaccesstokens_005.jpg]]
+
+×を押します。
+
+[img[img/github_personalaccesstokens_006.jpg]]
+
+ユーザー名を入力してください。
+
+[img[img/github_personalaccesstokens_007.jpg]]
+
+生成されたトークンを入力してください。
+
+[img[img/github_personalaccesstokens_008.jpg]]
+
+うまくプッシュできました。
+
+[img[img/github_personalaccesstokens_009.jpg]]
+
+----
+{{プログラミングのフッター}}</pre>
 </div>
 <div created="20190224115755128" modified="20220719055838787" tags="AsciiDoc" title="Visual Studio CodeからPDFを出力する" type="text/vnd.tiddlywiki">
 <pre>「[[asciidoctor-pdfによるPDF出力(導入)]]」は済ませておいてください。
