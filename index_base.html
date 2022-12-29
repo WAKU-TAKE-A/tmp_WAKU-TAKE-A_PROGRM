@@ -381,6 +381,8 @@ Error message and password prompt
 
 <li>DearPyGui007</li>
 
+<li>DearPyGui008</li>
+
 <li>ExtendedPluginFilterの動作を確認しよう！</li>
 
 <li>Icon Gallery</li>
@@ -2161,7 +2163,7 @@ C#で読み込んだ画像から、上の`lockBitmap`を使って配列を取り
 <div created="20170124144205780" modified="20170124144205780" title="$:/config/PageControlButtons/Visibility/$:/plugins/tiddlywiki/markdown/new-markdown-button">
 <pre>hide</pre>
 </div>
-<div created="20171218122312686" modified="20211016120725690" title="$:/config/RelinkOnRename">
+<div created="20171218122312686" modified="20221214123721074" title="$:/config/RelinkOnRename">
 <pre>yes</pre>
 </div>
 <div created="20160821083707739" modified="20160821083711674" title="$:/config/ViewToolbarButtons/Visibility/$:/core/ui/Buttons/more-tiddler-actions">
@@ -12543,7 +12545,7 @@ C#で読み込んだ画像から、上の`lockBitmap`を使って配列を取り
 <div title="$:/status/RequireReloadDueToPluginChange">
 <pre>no</pre>
 </div>
-<div created="20221211121014049" list="★★★最後にアップロードした日7 ★★★最後にアップロードした日6 index" modified="20221211121014049" title="$:/StoryList">
+<div created="20221214120200306" list="DearPyGui007 DearPyGui006 index Programming" modified="20221214123251127" title="$:/StoryList">
 <pre></pre>
 </div>
 <div author="JeremyRuston" core-version="&gt;=5.0.0" dependents="$:/themes/tiddlywiki/vanilla" description="Emphasises individual tiddlers" name="Snow White" plugin-priority="0" plugin-type="theme" title="$:/themes/tiddlywiki/snowwhite" type="application/json" version="5.1.23">
@@ -14424,7 +14426,7 @@ dpg.destroy_context()
 ----
 {{プログラミングのフッター}}</pre>
 </div>
-<div created="20220103105651086" modified="20221003022550776" tags="DearPyGui" title="DearPyGui005">
+<div created="20220103105651086" modified="20221214121213982" tags="DearPyGui" title="DearPyGui005">
 <pre>Dear PyGuiを使って、画像ファイルを表示するアプリケーションを作ってみます。後に、画像処理なども行う予定なので、表示以外はOpenCVを利用します。
 
 画像を描画する手順としては、以下の通りです。
@@ -14486,41 +14488,43 @@ delItemIfExist = lambda x: dpg.delete_item(x) if dpg.does_item_exist(x) else &qu
 imread_rgba = lambda x : cv2.cvtColor(cv2.imread(x), cv2.COLOR_BGR2RGBA)
 
 # 画像ファイルをテクスチャーレジストリに登録し、描画する関数
-def draw_image_opencv(img, tag_texture_registry, parent=None):
+def draw_image_opencv(img, tag_texture, parent=None):
     h, w, ch = img.shape
+    dpg_txtr = &quot;txtr_for_draw_image_opencv&quot;
+    dpg_img = &quot;img_for_draw_image_opencv&quot;
     if ch != 4:
         return
-    delItemIfExist(&quot;txtr_for_this_func&quot;)
-    delItemIfExist(&quot;img_for_this_func&quot;)
-    dpg.add_static_texture(w, h, img/255, parent=tag_texture_registry, tag=&quot;txtr_for_this_func&quot;)
+    delItemIfExist(dpg_txtr)
+    delItemIfExist(dpg_img)
+    dpg.add_static_texture(w, h, img/255, parent=tag_texture, tag=dpg_txtr)
     if parent is None:
-        return dpg.add_image(&quot;txtr_for_this_func&quot;, tag =&quot;img_for_this_func&quot;, width=w, height=h)
+        return dpg.add_image(dpg_txtr, tag =dpg_img, width=w, height=h)
     else:
-        return dpg.add_image(&quot;txtr_for_this_func&quot;, parent=parent, tag =&quot;img_for_this_func&quot;, width=w, height=h)
+        return dpg.add_image(dpg_txtr, parent=parent, tag =dpg_img, width=w, height=h)
 
 # ボタンを押した時のコールバック
 def button_callback(sender, app_data, user_data):
     fname = eg.fileopenbox()
     img = imread_rgba(fname)
-    draw_image_opencv(img, &quot;texture_registry_01&quot;, parent=&quot;window2&quot;)
+    draw_image_opencv(img, &quot;texture_01&quot;, parent=&quot;window2&quot;)
  
 # 以下、DearPyGuiの基本構成 
 dpg.create_context()
 dpg.create_viewport(title='Title', width=600, height=600)
 
-# テクスチャーレジストリの作成
-with dpg.texture_registry(tag=&quot;texture_registry_01&quot;):
+# テクスチャーレジストの作成
+with dpg.texture_registry(tag=&quot;texture_01&quot;):
     pass
 
 # window01の作成
-with dpg.window(label=&quot;window01&quot;):
+with dpg.window(tag=&quot;window01&quot;):
     dpg.add_button(label=&quot;file open&quot;, callback=button_callback)
 
 # windows02の作成（Default.pngを読み込みます）
-with dpg.window(label=&quot;window02&quot;, pos=(100,0), width=400, height=400, tag=&quot;window2&quot;, horizontal_scrollbar=True):
+with dpg.window(tag=&quot;window02&quot;, pos=(100,0), width=400, height=400, tag=&quot;window2&quot;, horizontal_scrollbar=True):
     fname = DIR + &quot;/Default.png&quot;
     img = imread_rgba(fname)
-    draw_image_opencv(img, &quot;texture_registry_01&quot;)
+    draw_image_opencv(img, &quot;texture_01&quot;)
 
 dpg.setup_dearpygui()
 dpg.show_viewport()
@@ -14554,10 +14558,23 @@ dpg.destroy_context()
 
 `dpg.create_context()`以降は、今まで繰り返してきたDearPyGuiのアイテムの作成や表示などの基本的な流れです。
 
+`dearpygui.dearpygui.window(**kwargs)`の引数の1つの「tag」について少し説明します。
+
+「tag」はプログラムでアイテムを参照するために使用されるユニークな IDです。「label 」が使用されていない場合は、これが「label 」になります。
+
+サンプル10では以下のようにしています。
+
+```
+with dpg.window(tag=&quot;window01&quot;):
+    ・・・
+```
+
+つまり、「label 」もwindow01になります。
+
 ----
 {{プログラミングのフッター}}</pre>
 </div>
-<div created="20220212235650833" modified="20221003023531095" tags="DearPyGui 編集中" title="DearPyGui006">
+<div created="20220212235650833" modified="20221214122606605" tags="DearPyGui 編集中" title="DearPyGui006">
 <pre>Dear PyGuiを使って、WEBカメラによる撮像画像（OpenCVのVideoCaptureクラスを利用）を表示するアプリケーションを作ってみます。
 
 アプリケーションの動作としては、以下の通りです。
@@ -14608,19 +14625,27 @@ print(f&quot;Height = {CAP_H}&quot;)
 # 初期は[stop]の状態
 isContinuousGrab = False
 
-# テクスチャーに画像を登録します
-def grab_image(tag_texture):
+# 撮像した画像
+frame = None
+
+# テクスチャー「dynamic_texture」に画像を登録します
+def set_image_to_dynamic_texture(image):
+    image = cv2.cvtColor(image, cv2.COLOR_BGR2RGBA)
+    dpg.set_value(&quot;dynamic_texture&quot;, image/255)
+
+# 連続撮像を行い、テクスチャー「dynamic_texture」に画像を登録します
+def grab_and_set_image():
+    global frame
     while isContinuousGrab:
         ret, frame = CAP.read()
-        img = cv2.cvtColor(frame, cv2.COLOR_BGR2RGBA)
-        dpg.set_value(tag_texture, img/255)
+        set_image_to_dynamic_texture(frame)
 
 # [start]ボタンを押した時のコールバック
 def button_start(sender, app_data, user_data):
     global isContinuousGrab
     if isContinuousGrab is not True:
         isContinuousGrab = True
-        thread = threading.Thread(target=grab_image, args=(&quot;dynamic_texture&quot;,))
+        thread = threading.Thread(target=grab_and_set_image)
         thread.start()
 
 # [stop]ボタンを押した時のコールバック
@@ -14669,16 +14694,19 @@ dpg.destroy_context()
 
 次に、「関数」や「コールバック関数」の設定をしています。
 
-;`def grab_image(tag_texture)`
-: ・テクスチャーにWEBカメラで撮像した画像をセットしています。
+;`def set_image_to_dynamic_texture(image)`
+: ・テクスチャーに画像をセットする関数です。
 : ・セットできる形式は、floatのRGBA形式です。
 : ・テクスチャーを生成しなおす必要はありません。静的テクスチャーの時よりもコードが簡素です。
+
+;`def grab_and_set_image()`
+: ・ 連続撮像し、撮像した画像を引数に「set_image_to_dynamic_texture」を実行します。
 : ・isContinuousGrabがTrueの時のみループします。
+: ・今後のことを考えて、最後に撮像した画像はグローバル変数にしておきます。
 
 ;`button_start(sender, app_data, user_data)`
 : ・[start]ボタンを押した時のコールバックです。
 : ・フリーズしないようにスレッドで実行しています。
-: ・Pythonのスレッドで引数を扱う際に参考したのは、[ext[「Pythonスクリプト【スレッドを使おう②～引数】」|https://mulberrytassel.com/python-practice-thread-2/]]です。
 
 ;`button_stop(sender, app_data, user_data)`
 : ・[stop]ボタンを押した時のコールバックです。
@@ -14693,8 +14721,198 @@ dpg.destroy_context()
 ----
 {{プログラミングのフッター}}</pre>
 </div>
-<div created="20220212235709910" modified="20220716101814215" tags="DearPyGui 編集中" title="DearPyGui007">
-<pre>OpenCVによるブロブ解析の結果の描画</pre>
+<div created="20221214123658905" modified="20221214123750483" tags="DearPyGui" title="DearPyGui007">
+<pre></pre>
+</div>
+<div created="20220212235709910" modified="20221214123722326" tags="DearPyGui" title="DearPyGui008">
+<pre>[[（06）Dear PyGuiでWEBカメラ表示アプリ|DearPyGui006]]において、WEBカメラによる撮像画像を表示するアプリケーションを作りました。
+
+次に、
+
+[stop]ボタンで連続撮像が中止された時の最後の画像に対して、ブロブ解析（OpenCVのSimpleBlobDetector_create関数）を行ってみます。
+
+以下は、サンプルクリプト12です。
+
+
+```python
+# サンプルスクリプト12
+
+import os
+import threading
+import numpy as np
+import cv2
+import dearpygui.dearpygui as dpg
+
+# UVCカメラは0で起動します。適当な番号にしてください。
+# この時点でテクスチャーのサイズが決まります。
+CAP = cv2.VideoCapture(0)
+ret, frame = CAP.read()
+CAP_W = int(CAP.get(cv2.CAP_PROP_FRAME_WIDTH))
+CAP_H = int(CAP.get(cv2.CAP_PROP_FRAME_HEIGHT))
+print(f&quot;Width = {CAP_W}&quot;)
+print(f&quot;Height = {CAP_H}&quot;)
+
+# 初期は[stop]の状態
+isContinuousGrab = False
+
+# 撮像した画像
+frame = None
+
+# ブロブ解析の結果
+keypoints = None
+
+# 描画されている表の行数
+table_row_num = 0
+
+# テクスチャー「dynamic_texture」に画像を登録します
+def set_image_to_dynamic_texture(image):
+    image = cv2.cvtColor(image, cv2.COLOR_BGR2RGBA)
+    dpg.set_value(&quot;dynamic_texture&quot;, image/255)
+
+# 連続撮像を行い、テクスチャー「dynamic_texture」に画像を登録します
+def grab_and_set_image():
+    global frame
+    while isContinuousGrab:
+        ret, frame = CAP.read()
+        set_image_to_dynamic_texture(frame)
+
+# テーブル「table01」にデータを表示します。同時に画像にインデックス番号の描画を行います。
+def draw_table_and_index(image):
+    global isContinuousGrab
+    global keypoints
+    global table_row_num
+    if isContinuousGrab is not False:
+        return
+    if 0 &lt; table_row_num:
+        for i in range(0, table_row_num):
+            dpg.delete_item(f&quot;Row{i}&quot;)
+    num = len(keypoints)
+    for i in range(0, num):
+        with dpg.table_row(tag=f&quot;Row{i}&quot;, parent=&quot;table01&quot;):
+            ind = i+1
+            x = keypoints[i].pt[0]
+            y = keypoints[i].pt[1]
+            size = keypoints[i].size
+            dpg.add_text(str(ind))
+            dpg.add_text(str(x))
+            dpg.add_text(str(y))
+            dpg.add_text(str(size))
+            cv2.putText(image, str(ind), (int(x),int(y)), fontFace=cv2.FONT_HERSHEY_SIMPLEX, fontScale=0.5, color=(0,0,255), thickness=1)
+    dpg.set_value(&quot;blob_num&quot;, &quot;Number of blobs : &quot; + str(len(keypoints)))
+    table_row_num = num
+    return image
+
+# [start]ボタンを押した時のコールバック
+def button_start(sender, app_data, user_data):
+    global isContinuousGrab
+    if isContinuousGrab is not True:
+        isContinuousGrab = True
+        thread = threading.Thread(target=grab_and_set_image)
+        thread.start()
+
+# [stop]ボタンを押した時のコールバック
+def button_stop(sender, app_data, user_data):
+    global isContinuousGrab
+    if isContinuousGrab is not False:
+        isContinuousGrab = False
+
+# [blob_analisys]ボタンを押した時のコールバック
+def button_blob(sender, app_data, user_data):
+    global isContinuousGrab
+    global keypoints
+    if isContinuousGrab is not False:
+        return
+    params = cv2.SimpleBlobDetector_Params()
+    params.filterByArea = True
+    params.minArea = 100
+    params.maxArea = 2500
+    params.filterByCircularity = False
+    params.filterByColor = False
+    params.filterByConvexity = False
+    params.filterByInertia = False
+    detector = cv2.SimpleBlobDetector_create(params) 
+    keypoints = detector.detect(frame)
+    blank = np.zeros((1, 1))  
+    img_blobs = cv2.drawKeypoints(frame, keypoints, blank, (0, 0, 255), cv2.DRAW_MATCHES_FLAGS_DRAW_RICH_KEYPOINTS)
+    img_blobs = draw_table_and_index(img_blobs)
+    set_image_to_dynamic_texture(img_blobs)    
+
+# 以下、DearPyGuiの基本構成     
+dpg.create_context()
+dpg.create_viewport(title='Title', width=640, height=480)
+
+# テクスチャーレジストリの作成
+with dpg.texture_registry():
+    img_white = np.ones((CAP_W, CAP_H, 4), np.uint8)
+    dpg.add_dynamic_texture(CAP_W, CAP_H, img_white, tag=&quot;dynamic_texture&quot;)
+
+# window01の作成（ボタンの作成）
+with dpg.window(tag=&quot;window01&quot;):
+    dpg.add_button(label=&quot;start&quot;, callback=button_start)
+    dpg.add_button(label=&quot;stop&quot;, callback=button_stop)
+    dpg.add_button(label=&quot;blob_analisys&quot;, callback=button_blob)
+
+# window02の作成（画像の表示）
+with dpg.window(tag=&quot;window02&quot;, pos=(100,0), width=500, height=300):
+    dpg.add_image(&quot;dynamic_texture&quot;, tag=&quot;dynamic_image&quot;)
+
+# window03の作成（テーブルの表示）
+with dpg.window(tag=&quot;window03&quot;, pos=(100,300), width=500, height=100):
+    dpg.add_text(&quot;Number of blobs : &quot;, tag=&quot;blob_num&quot;)
+    with dpg.table(header_row=True,
+                   resizable=True, policy=dpg.mvTable_SizingStretchProp,
+                   row_background=True, 
+                   borders_outerH=True, borders_innerV=True, borders_innerH=True, borders_outerV=True,
+                   tag=&quot;table01&quot;):
+        dpg.add_table_column(label=&quot;No&quot;, tag=&quot;HeaderNo&quot;)
+        dpg.add_table_column(label=&quot;X&quot;, tag=&quot;HeaderX&quot;)
+        dpg.add_table_column(label=&quot;Y&quot;, tag=&quot;HeaderY&quot;)
+        dpg.add_table_column(label=&quot;Size&quot;, tag=&quot;HeaderSize&quot;)
+
+dpg.setup_dearpygui()
+dpg.show_viewport()
+dpg.start_dearpygui()
+dpg.destroy_context()
+```
+
+[start] ⇒ [stop]で以下のような画像が得られたとします。
+
+・・・画像・・・
+
+[blob_analisys]を押すと、ブロブ解析の結果が表示されます。
+
+・・・画像・・・
+
+サンプル12を簡単に説明します。
+
+撮像部分は、[[（06）Dear PyGuiでWEBカメラ表示アプリ|DearPyGui006]]のままです。
+
+異なるの、ブロブ解析の結果用テーブルのための「window03」と、[blob_analisys]ボタンを押したときのコールバック関数「button_blob」です。
+
+;`def button_blob(sender, app_data, user_data)`
+: ・ 以下のように連続撮像が中止している時のみ処理されるようにします。
+
+```python
+    global isContinuousGrab
+    if isContinuousGrab is not False:
+        return
+```
+
+: ・ 「cv2.SimpleBlobDetector_***」について、詳しくは[[cv::SimpleBlobDetectorクラス リファレンス|https://docs.opencv.org/4.6.0/d0/d7a/classcv_1_1SimpleBlobDetector.html]]をご覧ください。非常に簡単にアルゴリズムを説明すると、「2値化 ⇒ 連結成分の抽出 ⇒ 距離によるグループ化 ⇒ フィルタリング」という処理を実行します。
+
+フィルタリングの種類としては、面積（filterByArea）／真円度（filterByCircularity）／明るさ（filterByColor）／凸性（filterByConvexity）／慣性モーメント（filterByInertia）があります。
+
+本例では、一連のアルゴリズムはデフォルト設定、フィルタリングについては、面積（filterByArea）だけを使っています。
+
+以下で得られた結果（keypoints）を「cv2.drawKeypoints」で画像を作成し表示しています。
+
+```
+keypoints = detector.detect(frame)
+```
+
+様々なパラメータをアイテムで可変にすれば、簡易の画像処理ソフトになります。本例を作りながら、いろいろ想像してしまいました。
+
+これくらいのプログラム量で出来てしまうのは驚きです。</pre>
 </div>
 <div created="20160626132343935" modified="20171105024655775" tags="ImageJ" title="ExtendedPluginFilterの動作を確認しよう！" type="text/vnd.tiddlywiki">
 <pre>ExtendedPluginFilterは、ImageJにおいて非常に重要なインターフェースです。&lt;br&gt;
