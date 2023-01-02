@@ -33,3 +33,23 @@ GrepReplace('<h2 class="tc-title">tortoisegit_personalaccesstokens01', '<h2 clas
 // （06）Dear PyGuiでWEBカメラ表示アプリ|DearPyGui006
 GrepReplace('<title>DearPyGui006', '<title>（06）Dear PyGuiでWEBカメラ表示アプリ', 'DearPyGui006.html', 'C:\\hp', 287548, 99);
 GrepReplace('<h2 class="tc-title">DearPyGui006', '<h2 class="tc-title">（06）Dear PyGuiでWEBカメラ表示アプリ', 'DearPyGui006.html', 'C:\\hp', 287548, 99);
+
+// （07）Dear PyGuiのテーブル機能|DearPyGui007
+GrepReplace('<title>DearPyGui007', '<title>（07）Dear PyGuiのテーブル機能', 'DearPyGui007.html', 'C:\\hp', 287548, 99);
+GrepReplace('<h2 class="tc-title">DearPyGui007', '<h2 class="tc-title">（07）Dear PyGuiのテーブル機能', 'DearPyGui007.html', 'C:\\hp', 287548, 99);
+
+// （08）Dear PyGuiでブロブ解析アプリ|DearPyGui008
+GrepReplace('<title>DearPyGui008', '<title>（08）Dear PyGuiでブロブ解析アプリ', 'DearPyGui008.html', 'C:\\hp', 287548, 99);
+GrepReplace('<h2 class="tc-title">DearPyGui008', '<h2 class="tc-title">（08）Dear PyGuiでブロブ解析アプリ', 'DearPyGui008.html', 'C:\\hp', 287548, 99);
+
+// TiddlyWikiのアップデート|tiddlywiki_update
+GrepReplace('<title>tiddlywiki_update', '<title>TiddlyWikiのアップデート', 'tiddlywiki_update.html', 'C:\\hp', 287548, 99);
+GrepReplace('<h2 class="tc-title">tiddlywiki_update', '<h2 class="tc-title">TiddlyWikiのアップデート', 'tiddlywiki_update.html', 'C:\\hp', 287548, 99);
+
+// TiddlyWiki上でAsciiDoc記法の利用|asciidoc_on_tiddlywiki
+GrepReplace('<title>asciidoc_on_tiddlywiki', '<title>（08）Dear PyGuiでブロブ解析アプリ', 'asciidoc_on_tiddlywiki.html', 'C:\\hp', 287548, 99);
+GrepReplace('<h2 class="tc-title">asciidoc_on_tiddlywiki', '<h2 class="tc-title">TiddlyWiki上でAsciiDoc記法の利用', 'asciidoc_on_tiddlywiki.html', 'C:\\hp', 287548, 99);
+
+// 複数のTiddlerの編集|tiddlywiki_commander_plugin
+GrepReplace('<title>tiddlywiki_commander_plugin', '<title>複数のTiddlerの編集', 'tiddlywiki_commander_plugin.html', 'C:\\hp', 287548, 99);
+GrepReplace('<h2 class="tc-title">tiddlywiki_commander_plugin', '<h2 class="tc-title">複数のTiddlerの編集', 'tiddlywiki_commander_plugin.html', 'C:\\hp', 287548, 99);

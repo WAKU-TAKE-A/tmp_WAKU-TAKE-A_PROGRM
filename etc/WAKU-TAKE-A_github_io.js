@@ -54,6 +54,4 @@ GrepReplace('<title>AppInventor: WAKU-TAKE-A  PROGRAM', '<title>AppInventor: WAK
 GrepReplace('<h2 class=\"tc-title\">AppInventor</h2>', '<h2 class=\"tc-title\">AppInventorの記事</h2>', 'AppInventor.html', 'C:\\hp', 287548, 99);
 
 // ◆Analytics and Adsense
-GrepReplace('★★★responsive_ja★★★', '', '*.html', 'C:\\hp', 287548, 99);
-
 GrepReplace('<head>', '<head><!-- Global site tag (gtag.js) - Google Analytics --><script async src=\"https://www.googletagmanager.com/gtag/js?id=UA-80755908-2\"></script><script>  window.dataLayer = window.dataLayer || [];  function gtag(){dataLayer.push(arguments);}  gtag(\'js\', new Date());  gtag(\'config\', \'UA-80755908-2\');</script><script async src=\"https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6163695023100481\" crossorigin=\"anonymous\"></script>', '*.html', 'C:\\hp', 287548, 99);
