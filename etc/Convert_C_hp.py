@@ -26,7 +26,7 @@ for file in files:
         #★★★
         pattern02 = re.compile('</a>.* (January|February|March|April|May|June|July|August|September|October|November|December) .* at .*(am|pm)')
         strFr = re.sub(pattern02, '</a>Tips of ImageJ, TiddlyWiki, and so on', strFr)
-        strFr = re.sub(pattern_head, '<head><!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RB0F8HLXSX"></script><script>  window.dataLayer = window.dataLayer || [];  function gtag(){dataLayer.push(arguments);}  gtag('js', new Date());  gtag('config', 'G-RB0F8HLXSX');</script><link rel=\"alternate\" hreflang=\"ja\" href=\"https://waku-take-a.github.io\" /><meta name=\"description\" content=\"Tips of ImageJ, TiddlyWiki, and so on. Examples are ImageJ macros, ImageJ plugins using OpenCV, practices of TiddlyWiki.\" />', strFr)
+        strFr = re.sub(pattern_head, '<head><!-- Google tag (gtag.js) --><script async src=\"https://www.googletagmanager.com/gtag/js?id=G-RB0F8HLXSX\"></script><script>  window.dataLayer = window.dataLayer || [];  function gtag(){dataLayer.push(arguments);}  gtag(\'js\', new Date());  gtag(\'config\', \'G-RB0F8HLXSX\');</script><link rel=\"alternate\" hreflang=\"ja\" href=\"https://waku-take-a.github.io\" /><meta name=\"description\" content=\"Tips of ImageJ, TiddlyWiki, and so on. Examples are ImageJ macros, ImageJ plugins using OpenCV, practices of TiddlyWiki.\" />', strFr)
         pattern04 = re.compile('<title>index: WAKU-TAKE-A  PROGRAM')
         strFr = re.sub(pattern04, '<title>Home: WAKU-TAKE-A PROGRAM -- ImageJ、TiddlyWiki、統計解析R、プログラミングなどの記事.', strFr)
         pattern05 = re.compile('<h2 class=\"tc-title\">index</h2>')
@@ -40,7 +40,7 @@ for file in files:
 # Convert titles
 print("【タイトル変換】")
 
-with open(os.path.dirname(__file__) + '/convert_title.csv', encoding='utf-8') as fcsv:
+with open(os.getcwd() + '/convert_title.csv', encoding='utf-8') as fcsv:
     reader = csv.DictReader(fcsv)
     dcts = [row for row in reader]
 
