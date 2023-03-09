@@ -1,4 +1,4 @@
-[TiddlyWikiのサーバー起動方法]
+[TiddlyWikiのサーバーの使い方]
 
 C:\Program Files\nodejs
 に、nodevars_mysite.batをコピーする
@@ -10,3 +10,8 @@ Ctrl+Cで終了すると、mysiteフォルダに移動します
 
 tiddlywiki --build
 で出力完了
+
+\mysite\output\static
+に出力されるのでコピーする
+
+RunMultipleBatFiles.exe ⇒ RUN
