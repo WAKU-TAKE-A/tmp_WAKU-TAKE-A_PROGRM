@@ -50,3 +50,4 @@ about_environment_variable_path,環境変数Pathについて
 node-red_install_001_old,Node-REDのインストール方法(旧)
 install_chocolatey,Chocolateyの導入手順
 node-red_opencv_001_old,Node-REDで画像処理(opencv4nodejs) その1(旧)
+DoCMakeWithVS,Visual Studio上でCMakeによるビルド
