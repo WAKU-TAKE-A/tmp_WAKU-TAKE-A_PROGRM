@@ -56,3 +56,6 @@ use_opencv470_or_later_from_ImageJ_old,ImageJからOpenCV4.7.0以降を利用し
 node-red_on_android_001,AndroidスマホでNode-REDを使う その1
 node-red_on_android_002,AndroidスマホでNode-REDを使う その2
 node-red_on_android_003,AndroidスマホでNode-REDを使う その3
+dashboard_template_001,ダッシュボードのtemplateについて その1
+dashboard_template_002,ダッシュボードのtemplateについて その2
+use_smartphone_camera_on_node-red,スマホのカメラをNode-REDから使う
