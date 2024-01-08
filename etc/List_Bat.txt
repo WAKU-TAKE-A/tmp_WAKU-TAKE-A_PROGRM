@@ -1,4 +1,4 @@
 rem -----Require FastCopy and Python-----
 
 fcp /cmd=force_copy ..\..\mysite\output\static\ /to="c:\hp"
-"C:\WinPython37\python-3.7.7.amd64\python.exe" Convert_C_hp.py
+"C:\WinPython39\python-3.9.5.amd64\python.exe" Convert_C_hp.py
