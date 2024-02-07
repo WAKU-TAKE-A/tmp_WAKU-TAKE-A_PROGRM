@@ -61,3 +61,5 @@ dashboard_template_002,ダッシュボードのtemplateについて その2
 use_smartphone_camera_on_nodered,スマホのカメラをNode-REDから使う
 08_About_VS_Settings,（08）Visual Studioの設定
 launch4j_001,Launch4jでImageJ.exeを作成する
+DataBindingWithIronPython3_Old,IronPythonでデータバインディング その3（旧）
+DataBindingWithIronPython3,IronPythonでデータバインディング その3
