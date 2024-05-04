@@ -65,3 +65,4 @@ DataBindingWithIronPython3_Old,IronPythonでデータバインディング そ�
 DataBindingWithIronPython3,IronPythonでデータバインディング その3
 Blur_GaussianBlur_MedianBlur,OCV_Blur/OCV_GaussianBlur/OCV_MedianBlur
 SelectROI,選択領域を作成するプラグイン
+EdgeExtraction,エッジ抽出プラグイン
