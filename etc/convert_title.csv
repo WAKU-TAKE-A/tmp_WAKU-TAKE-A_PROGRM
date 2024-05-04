@@ -63,3 +63,5 @@ use_smartphone_camera_on_nodered,スマホのカメラをNode-REDから使う
 launch4j_001,Launch4jでImageJ.exeを作成する
 DataBindingWithIronPython3_Old,IronPythonでデータバインディング その3（旧）
 DataBindingWithIronPython3,IronPythonでデータバインディング その3
+Blur_GaussianBlur_MedianBlur,OCV_Blur/OCV_GaussianBlur/OCV_MedianBlur
+SelectROI,選択領域を作成するプラグイン
