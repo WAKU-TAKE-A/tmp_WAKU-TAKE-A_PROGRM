@@ -14,4 +14,6 @@ tiddlywiki --build
 \mysite\output\static
 に出力されるのでコピーする
 
+FastCopyをインストールし、fcp.exeのあるフォルダをパスに通しておきましょう。
+
 RunMultipleBatFiles.exe ⇒ RUN
