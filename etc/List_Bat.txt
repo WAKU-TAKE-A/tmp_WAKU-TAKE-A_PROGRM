@@ -1,5 +1,6 @@
 rem -----Require FastCopy and Python-----
 
+cd "C:\Users\nishida\Desktop\GIT\mysite" && tiddlywiki --build
 fcp /cmd=force_copy ..\..\mysite\output\static\ /to="c:\hp"
 fcp /cmd=force_copy ..\img\ /to="c:\hp\img"
 "C:\WinPython3\python-3.10.11.amd64\python.exe" Convert_C_hp.py
