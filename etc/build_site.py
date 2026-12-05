@@ -125,8 +125,12 @@ def postprocess(folder, csv_path):
                    '<a href="%s/AsciiDoc.html">AsciiDocの記事Topへ</a><br>本ページはAsciiDocで作成しました。'
                    % (SITE_URL, SITE_URL), s)
         if name == "index.html":
-            s = re.sub(re.compile(r'</a>.* (January|February|March|April|May|June|July|August|September|October|November|December) .* at .*(am|pm)'),
-                       '</a>Tips of ImageJ, TiddlyWiki, and so on', s)
+            s = re.sub(
+                r'<div class="tc-subtitle tc-clearfix">.*?</div>',
+                '<div class="tc-subtitle tc-clearfix">Tips of ImageJ, TiddlyWiki, and so on</div>',
+                s,
+                count=1,
+            )
             s = s.replace("<head>", '<head><link rel="alternate" hreflang="ja" href="%s" />'
                           '<meta name="description" content="%s" />' % (SITE_URL, DESCRIPTION), 1)
             s = re.sub(re.compile(r'<title>index: WAKU-TAKE-A  PROGRAM'),
