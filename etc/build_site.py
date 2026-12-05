@@ -19,7 +19,7 @@ Convert_C_hp.py の後継。Windows / Linux 両対応 (パスは引数で指定)
   python build_site.py --source ../index_base.html --out ./hp_out \
       --reference <現行公開サイトのフォルダ> [--tw <tiddlywiki.js のパス>]
 
-前提: Node.js と tiddlywiki パッケージ (npm install tiddlywiki@5.3.6)。
+前提: Node.js と tiddlywiki パッケージ (npm install tiddlywiki@5.4.1)。
 --tw を省略すると ./node_modules/tiddlywiki/tiddlywiki.js を探す。
 """
 import argparse, csv, glob, json, os, re, shutil, subprocess, sys
@@ -55,6 +55,18 @@ STATIC_BUILD = [
 ]
 
 
+def lp(path):
+    """Windows の MAX_PATH (260文字) 制限を回避するため \\\\?\\ プレフィックスを付与する"""
+    p = os.path.abspath(path)
+    if os.name == "nt" and not p.startswith("\\\\?\\"):
+        return "\\\\?\\UNC\\" + p[2:] if p.startswith("\\\\") else "\\\\?\\" + p
+    return p
+
+
+def list_ext(folder, ext):
+    return sorted(f for f in os.listdir(lp(folder)) if f.endswith(ext))
+
+
 def run(cmd):
     print("+", " ".join(cmd))
     r = subprocess.run(cmd, capture_output=True, text=True)
@@ -82,8 +94,8 @@ def is_excluded(title):
 def build_filter(tid_dir):
     """公開対象のフィルタ文字列を作る (.tid のタイトル一覧から除外分を引く)"""
     titles = []
-    for path in glob.glob(os.path.join(tid_dir, "*.tid")) + glob.glob(os.path.join(tid_dir, "*.md")):
-        with open(path, encoding="utf-8", errors="replace") as f:
+    for name in list_ext(tid_dir, ".tid") + list_ext(tid_dir, ".md"):
+        with open(os.path.join(lp(tid_dir), name), encoding="utf-8", errors="replace") as f:
             head = f.read(2048)
         m = re.search(r"^title:\s*(.+)$", head, re.M)
         if m:
@@ -97,13 +109,13 @@ def build_filter(tid_dir):
 def postprocess(folder, csv_path):
     """Convert_C_hp.py の整形を継承し、GA は GA4 に一本化する"""
     titles = {}
-    if os.path.exists(csv_path):
-        with open(csv_path, encoding="utf-8") as f:
+    if os.path.exists(lp(csv_path)):
+        with open(lp(csv_path), encoding="utf-8") as f:
             for row in csv.DictReader(f):
                 titles[row["filename"]] = row["title"]
     changed = 0
-    for path in glob.glob(os.path.join(folder, "*.html")):
-        name = os.path.basename(path)
+    for name in list_ext(folder, ".html"):
+        path = os.path.join(lp(folder), name)
         with open(path, encoding="utf-8") as f:
             s = f.read()
         orig = s
@@ -150,9 +162,9 @@ def main():
     tw = find_tw(args.tw)
     work = args.work
     wiki = os.path.join(work, "wiki")
-    if os.path.exists(work):
-        shutil.rmtree(work)
-    os.makedirs(work)
+    if os.path.exists(lp(work)):
+        shutil.rmtree(lp(work))
+    os.makedirs(lp(work))
 
     # 1) 本体 -> フォルダ形式
     run(["node", tw, "--load", os.path.abspath(args.source), "--savewikifolder", os.path.abspath(wiki)])
@@ -162,54 +174,59 @@ def main():
     # 2) 静的ビルド (公開対象のみをフィルタで描画する。
     #    フッター等の部品 tiddler は除外しても描画時に参照されるため、
     #    wiki からは取り除かず、描画フィルタで選別する)
-    info_path = os.path.join(wiki, "tiddlywiki.info")
-    info = json.load(open(info_path, encoding="utf-8"))
+    info_path = lp(os.path.join(wiki, "tiddlywiki.info"))
+    with open(info_path, encoding="utf-8") as f:
+        info = json.load(f)
     info["build"] = {"static": STATIC_BUILD}
-    json.dump(info, open(info_path, "w", encoding="utf-8"), ensure_ascii=False, indent=4)
+    with open(info_path, "w", encoding="utf-8") as f:
+        json.dump(info, f, ensure_ascii=False, indent=4)
     run(["node", tw, os.path.abspath(wiki), "--build", "static"])
     static_dir = os.path.join(wiki, "output", "static")
 
     # 3) 出力フォルダへ集約
     out = args.out
-    if os.path.exists(out):
-        shutil.rmtree(out)
-    os.makedirs(out)
-    for path in glob.glob(os.path.join(static_dir, "*.html")):
-        shutil.copy2(path, out)
-    css = os.path.join(wiki, "output", "static", "static.css")
+    if os.path.exists(lp(out)):
+        shutil.rmtree(lp(out))
+    os.makedirs(lp(out))
+    for name in list_ext(static_dir, ".html"):
+        shutil.copy2(os.path.join(lp(static_dir), name), os.path.join(lp(out), name))
+    css = lp(os.path.join(wiki, "output", "static", "static.css"))
     if os.path.exists(css):
-        shutil.copy2(css, out)
+        shutil.copy2(css, os.path.join(lp(out), "static.css"))
     src_dir = args.assets_from or os.path.dirname(os.path.abspath(args.source))
     for item in ("img", "favicon.ico", "static.css"):
-        p = os.path.join(src_dir, item)
+        p = lp(os.path.join(src_dir, item))
+        dst = os.path.join(lp(out), item)
         if os.path.isdir(p):
-            shutil.copytree(p, os.path.join(out, item))
+            shutil.copytree(p, dst)
         elif os.path.exists(p):
-            shutil.copy2(p, out)
+            shutil.copy2(p, dst)
     for logo in glob.glob(os.path.join(src_dir, "logo_*")) + glob.glob(os.path.join(src_dir, "*.gif")):
-        shutil.copy2(logo, out)
+        shutil.copy2(lp(logo), os.path.join(lp(out), os.path.basename(logo)))
     # 再生成しない既存ページ (AsciiDoc サンプルはそのまま引き継ぐ。2026-12-05 決定)
     for sample in glob.glob(os.path.join(src_dir, "AsciiDoc_Sample_*.html")):
-        shutil.copy2(sample, out)
+        shutil.copy2(lp(sample), os.path.join(lp(out), os.path.basename(sample)))
 
     # 4) 整形
     csv_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "convert_title.csv")
     postprocess(out, csv_path)
 
     # 5) 差分レポート
-    pages = sorted(os.path.basename(p) for p in glob.glob(os.path.join(out, "*.html")))
+    pages = list_ext(out, ".html")
     print("output pages: %d" % len(pages))
     if args.reference:
-        ref = sorted(os.path.basename(p) for p in glob.glob(os.path.join(args.reference, "*.html")))
+        ref = list_ext(args.reference, ".html")
         print("reference pages: %d" % len(ref))
         print("only in output (new):", [p for p in pages if p not in ref])
         print("only in reference (not regenerated):", [p for p in ref if p not in pages])
         diff = []
         for p in pages:
-            rp = os.path.join(args.reference, p)
+            rp = os.path.join(lp(args.reference), p)
             if os.path.exists(rp):
-                a = open(rp, encoding="utf-8", errors="replace").read()
-                b = open(os.path.join(out, p), encoding="utf-8", errors="replace").read()
+                with open(rp, encoding="utf-8", errors="replace") as f1:
+                    a = f1.read()
+                with open(os.path.join(lp(out), p), encoding="utf-8", errors="replace") as f2:
+                    b = f2.read()
                 if a != b:
                     diff.append(p)
         print("pages differing from reference: %d / %d" % (len(diff), len(pages)))

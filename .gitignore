@@ -1,0 +1,6 @@
+# Build outputs and working directories (build_site.ps1 / build_site.py)
+hp_out/
+etc/node_modules/
+etc/.build_work/
+__pycache__/
+*.pyc

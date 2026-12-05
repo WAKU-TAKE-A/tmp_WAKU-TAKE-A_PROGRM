@@ -7,7 +7,7 @@
 ## 全体像
 
 ```
-index_base.html (本体: TiddlyWiki 5.3.5 単一ファイル)
+index_base.html (本体: TiddlyWiki 5.4.1 単一ファイル / 2026/12/5時点)
   -> etc/build_site.ps1 (一発ビルド)
   -> hp_out/ (完成サイト 235 ページ)
   -> etc/publish_site.ps1 (Pages リポジトリへコピー + 旧ページ削除)
@@ -21,7 +21,7 @@ index_base.html (本体: TiddlyWiki 5.3.5 単一ファイル)
 
 - Windows, PowerShell
 - Node.js (LTS), Python 3
-- TiddlyWiki 5.3.6 は初回ビルド時に etc/ へ npm install される (etc/package.json)
+- TiddlyWiki 5.4.1 は初回ビルド時に etc/ へ npm install される (etc/package.json)
 
 ## ビルド
 
