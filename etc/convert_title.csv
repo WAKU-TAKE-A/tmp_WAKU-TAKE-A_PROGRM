@@ -142,7 +142,6 @@ asciidoc_attributes,属性について
 asciidoc_auto_numbering,図や表の自動連続採番について
 asciidoc_pdf_font,asciidoctor-pdfによるPDF出力(フォント)
 asciidoc_pdf_font_color,asciidoctor-pdfによるPDF出力(文字色)
-asciidoc_pdf_font_color_old,asciidoctor-pdfによるPDF出力(文字色)_旧
 asciidoc_pdf_install,asciidoctor-pdfによるPDF出力(導入)
 asciidoc_pdf_simple_install,asciidoctor-pdfによるPDF出力(より簡易な導入手順)
 asciidoc_style_file,スタイルファイルについて

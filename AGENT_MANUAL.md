@@ -9,7 +9,7 @@
 ```
 index_base.html (本体: TiddlyWiki 5.4.1 単一ファイル / 2026/12/5時点)
   -> etc/build_site.ps1 (一発ビルド)
-  -> hp_out/ (完成サイト: 本体 236 ページ + リダイレクト 96 ページ = 計 332 ページ)
+  -> hp_out/ (完成サイト: 本体 235 ページ + リダイレクト 96 ページ = 計 331 ページ)
   -> etc/publish_site.ps1 (Pages リポジトリへコピー + 旧ページ削除)
   -> 人間が git status を確認して commit / push (エージェントは push しない)
 ```
@@ -45,8 +45,8 @@ PUBLISH_FILTER と EXCLUDE_* を参照。
 
 次をすべて確認し、結果をレポートに書くこと。
 
-1. ページ数が本体 236 (TW 231 + AsciiDocサンプル 5) + リダイレクト 96 (計 332)。増減したら理由を特定する
-2. 本体 236 ページに GA4 (G-RB0F8HLXSX) が 1 回だけ入り、UA (UA-80755908-2) が無い（リダイレクト 96 ページには GA4 / AdSense を入れない）
+1. ページ数が本体 235 (TW 230 + AsciiDocサンプル 5) + リダイレクト 96 (計 331)。増減したら理由を特定する
+2. 本体 235 ページに GA4 (G-RB0F8HLXSX) が 1 回だけ入り、UA (UA-80755908-2) が無い（リダイレクト 96 ページには GA4 / AdSense を入れない）
 3. 作業用ページ (★★★*, *のフッター, TopThumbnail_*, GettingStarted, IconGallery)
    が出力に含まれていない
 4. AsciiDoc_Sample_003〜007.html が出力にある
