@@ -97,3 +97,9 @@ powershell -ExecutionPolicy Bypass -File .\publish_site.ps1 -PagesRepo <Pagesク
   新しい部品 (フッター等) が漏れていないかを確認する
 - 特定ページだけ崩れる: そのページを -Reference の現行版と比べ、
   原因が本体・スクリプト・CSV のどれかを切り分けてから直す
+
+## 記事手順の実機検証（エージェント向け）
+
+- `RunMultipleBatFiles.exe` を使う記事（`asciidoc_pdf_simple_install` 等）は、GUI ランチャーである `RunMultipleBatFiles.exe` を実行する必要はない。同フォルダ内の `List_Bat.txt` に書かれたバッチ・コマンドを CLI から順に実行すればよい
+- PowerShell の `>` リダイレクトは UTF-16LE（BOM 付き）になるため、`gem environment gemdir > gemdir.txt` のようなファイル出力は `cmd /c` 経由で実行する
+- 外部 URL からのダウンロードを含む手順（フォント取得など）を検証するときは、コマンドの終了コード 0 だけでなく、保存されたファイルのサイズや先頭バイト（HTML エラーページや GitHub `/blob/` ページが保存されていないか）も確認する
