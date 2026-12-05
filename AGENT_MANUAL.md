@@ -1,0 +1,97 @@
+# AGENT_MANUAL.md — WAKU-TAKE-A PROGRAM サイト運用手順書
+
+このリポジトリ（tmp_WAKU-TAKE-A_PROGRM）は、サイト https://waku-take-a.github.io/ の
+作業リポジトリである。本書は Windows 上で作業するエージェント向けの手順書。
+公開先リポジトリは WAKU-TAKE-A/WAKU-TAKE-A.github.io（別クローン）。
+
+## 全体像
+
+```
+index_base.html (本体: TiddlyWiki 5.3.5 単一ファイル)
+  -> etc/build_site.ps1 (一発ビルド)
+  -> hp_out/ (完成サイト 235 ページ)
+  -> etc/publish_site.ps1 (Pages リポジトリへコピー + 旧ページ削除)
+  -> 人間が git status を確認して commit / push (エージェントは push しない)
+```
+
+旧来の手順（Node版TWサーバー + ブラウザ import + FastCopy + Convert_C_hp.py）は廃止。
+サーバー起動もブラウザ import も不要。
+
+## 環境
+
+- Windows, PowerShell
+- Node.js (LTS), Python 3
+- TiddlyWiki 5.3.6 は初回ビルド時に etc/ へ npm install される (etc/package.json)
+
+## ビルド
+
+```powershell
+cd etc
+powershell -ExecutionPolicy Bypass -File .\build_site.ps1
+# 現行公開サイトと比べる場合:
+powershell -ExecutionPolicy Bypass -File .\build_site.ps1 -Reference <公開サイトのクローン>
+```
+
+build_site.py の処理: 本体読込 → 公開フィルタで静的ビルド → 整形
+(サブタイトル除去 / convert_title.csv のタイトル変換 / GA4+AdSense を全ページへ /
+index.html 専用処理) → img・ロゴ・AsciiDocサンプルの引き継ぎ → 差分サマリ出力。
+
+公開フィルタの要点: フッター等の部品 tiddler は wiki から取り除いてはいけない
+(記事が参照する)。描画対象だけをフィルタで選ぶ。除外条件は build_site.py の
+PUBLISH_FILTER と EXCLUDE_* を参照。
+
+## ビルド後の検証 (必須)
+
+次をすべて確認し、結果をレポートに書くこと。
+
+1. ページ数が 235 (TW 230 + AsciiDocサンプル 5)。増減したら理由を特定する
+2. 全ページに GA4 (G-RB0F8HLXSX) が 1 回だけ入り、UA (UA-80755908-2) が無い
+3. 作業用ページ (★★★*, *のフッター, TopThumbnail_*, GettingStarted, IconGallery)
+   が出力に含まれていない
+4. AsciiDoc_Sample_003〜007.html が出力にある
+5. index.html のタイトルが「Home: WAKU-TAKE-A PROGRAM -- ...」になっている
+6. -Reference を付けた場合、新規ページが 0 件であること
+7. 本文の想定外差分が無いこと (既知の想定内差分は次節)
+
+## 既知の想定内差分 (2026-12-05 ベースライン)
+
+- 日付: 新方式では本体の作成/更新日がそのまま出る (旧方式は import 日時に化けていた)
+- Markdown 記事 10 件 (OCV_*.md / WK_*.md): 旧公開版は [[タイトル|URL]] が
+  生テキストで表示されていたが、新方式では正しくリンクになる (改善)
+- 3 件 (Blur_GaussianBlur_MedianBlur / EdgeExtraction / SelectROI): 旧公開版にだけ
+  残っていたタグ行が消える (本体が正)
+
+## 修正の分担 (どこを直すか)
+
+| 対象 | 直す場所 |
+|---|---|
+| 記事の本文 | 本体 index_base.html (TiddlyWiki で編集。単一ファイルのまま) |
+| GA / AdSense / 全ページ共通の整形 | etc/build_site.py |
+| スラッグ名ページのタイトル | etc/convert_title.csv |
+| 削除する旧ページ | etc/legacy_delete.txt に追記 |
+
+公開済み HTML を直接編集してはいけない。再生成で消える。
+
+## 公開
+
+```powershell
+cd etc
+powershell -ExecutionPolicy Bypass -File .\publish_site.ps1 -PagesRepo <Pagesクローンのパス>
+```
+
+- hp_out の中身を Pages リポジトリへコピーし、legacy_delete.txt の 38 件を削除する
+- スクリプトは commit / push しない。git status を人間が確認してから公開する
+- home_v2/ と test-site/ はビルド対象外。触らない
+
+## レポート形式 (実行ごとに)
+
+次を短く報告する: ビルド成否 / ページ数 / 検証 1〜7 の結果 /
+想定外差分があればページ名と内容 / 公開した場合は削除件数と git status の要約。
+
+## トラブル時
+
+- tiddlywiki.js が無い: etc/ で `npm install` を実行する
+- ページ数が合わない: 本体に tiddler が増減していないか、除外条件に
+  新しい部品 (フッター等) が漏れていないかを確認する
+- 特定ページだけ崩れる: そのページを -Reference の現行版と比べ、
+  原因が本体・スクリプト・CSV のどれかを切り分けてから直す

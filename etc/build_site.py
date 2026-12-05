@@ -1,0 +1,219 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+build_site.py - WAKU-TAKE-A PROGRAM 一気通貫ビルド (v0.1)
+
+本体 index_base.html から静的サイトを生成し、整形までを1本で行う。
+Convert_C_hp.py の後継。Windows / Linux 両対応 (パスは引数で指定)。
+
+手順:
+  1. TiddlyWiki CLI で本体を読み込み、作業フォルダ (.tid 形式) に展開する
+  2. 公開対象だけを静的ビルドする (作業用 tiddler はフィルタで除外)
+  3. 整形: サブタイトル除去 / タイトル変換 (convert_title.csv) /
+     GA4 + AdSense を全ページへ挿入 / index.html の専用処理
+  4. 付帯ファイル (static.css, img/, favicon, ロゴ類) と
+     再生成しない既存ページ (legacy_pages.txt) を出力へコピー
+  5. 参照フォルダ (現行公開サイト) との差分レポートを出す
+
+使い方:
+  python build_site.py --source ../index_base.html --out ./hp_out \
+      --reference <現行公開サイトのフォルダ> [--tw <tiddlywiki.js のパス>]
+
+前提: Node.js と tiddlywiki パッケージ (npm install tiddlywiki@5.3.6)。
+--tw を省略すると ./node_modules/tiddlywiki/tiddlywiki.js を探す。
+"""
+import argparse, csv, glob, json, os, re, shutil, subprocess, sys
+
+GA4_ID = "G-RB0F8HLXSX"
+ADSENSE_CLIENT = "ca-pub-6163695023100481"
+SITE_URL = "https://waku-take-a.github.io"
+DESCRIPTION = ("Tips of ImageJ, TiddlyWiki, and so on. Examples are ImageJ macros, "
+               "ImageJ plugins using OpenCV, practices of TiddlyWiki.")
+SUBTITLE_RE = re.compile(r'...Tips of ImageJ, TiddlyWiki, Programing and so on')
+
+GA4_TAG = ('<!-- Google tag (gtag.js) -->'
+           '<script async src="https://www.googletagmanager.com/gtag/js?id=%s"></script>'
+           '<script>  window.dataLayer = window.dataLayer || [];  '
+           'function gtag(){dataLayer.push(arguments);}  '
+           "gtag('js', new Date());  gtag('config', '%s');</script>") % (GA4_ID, GA4_ID)
+ADSENSE_TAG = ('<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=%s" '
+               'crossorigin="anonymous"></script>') % ADSENSE_CLIENT
+HEAD_INSERT = GA4_TAG + ADSENSE_TAG
+
+# 公開しない tiddler の条件 (タイトル基準)
+EXCLUDE_PREFIXES = ("★★★", "TopThumbnail_")
+EXCLUDE_SUFFIXES = ("のフッター",)
+EXCLUDE_TITLES = {"GettingStarted", "IconGallery", "$:/StoryList"}
+
+PUBLISH_FILTER = ("[!is[system]] -[prefix[★★★]] -[prefix[TopThumbnail_]] "
+                  "-[suffix[のフッター]] -[[GettingStarted]] -[[IconGallery]]")
+STATIC_BUILD = [
+    "--render", "$:/core/templates/static.template.html", "static.html", "text/plain",
+    "--render", PUBLISH_FILTER, "[encodeuricomponent[]addprefix[static/]addsuffix[.html]]",
+    "text/plain", "$:/core/templates/static.tiddler.html",
+    "--render", "$:/core/templates/static.template.css", "static/static.css", "text/plain",
+]
+
+
+def run(cmd):
+    print("+", " ".join(cmd))
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    if r.returncode != 0:
+        print(r.stdout[-2000:]); print(r.stderr[-2000:])
+        sys.exit("command failed: %s" % cmd[0])
+    return r
+
+
+def find_tw(explicit):
+    if explicit:
+        return explicit
+    for cand in ("node_modules/tiddlywiki/tiddlywiki.js",
+                 os.path.join("..", "tw_cli_test", "node_modules", "tiddlywiki", "tiddlywiki.js")):
+        if os.path.exists(cand):
+            return cand
+    sys.exit("tiddlywiki.js が見つかりません。--tw で指定してください")
+
+
+def is_excluded(title):
+    return (title.startswith(EXCLUDE_PREFIXES) or title.endswith(EXCLUDE_SUFFIXES)
+            or title in EXCLUDE_TITLES)
+
+
+def build_filter(tid_dir):
+    """公開対象のフィルタ文字列を作る (.tid のタイトル一覧から除外分を引く)"""
+    titles = []
+    for path in glob.glob(os.path.join(tid_dir, "*.tid")) + glob.glob(os.path.join(tid_dir, "*.md")):
+        with open(path, encoding="utf-8", errors="replace") as f:
+            head = f.read(2048)
+        m = re.search(r"^title:\s*(.+)$", head, re.M)
+        if m:
+            titles.append(m.group(1).strip())
+    keep = [t for t in titles if not is_excluded(t)]
+    excluded = [t for t in titles if is_excluded(t)]
+    print("tiddlers: %d, publish: %d, excluded: %d" % (len(titles), len(keep), len(excluded)))
+    return keep, excluded
+
+
+def postprocess(folder, csv_path):
+    """Convert_C_hp.py の整形を継承し、GA は GA4 に一本化する"""
+    titles = {}
+    if os.path.exists(csv_path):
+        with open(csv_path, encoding="utf-8") as f:
+            for row in csv.DictReader(f):
+                titles[row["filename"]] = row["title"]
+    changed = 0
+    for path in glob.glob(os.path.join(folder, "*.html")):
+        name = os.path.basename(path)
+        with open(path, encoding="utf-8") as f:
+            s = f.read()
+        orig = s
+        s = SUBTITLE_RE.sub("", s)
+        s = re.sub(re.compile("AsciiDoc_Sample終わり"),
+                   '<div class="paragraph"><p><a href="%s/index.html">Homeへ</a><br>'
+                   '<a href="%s/AsciiDoc.html">AsciiDocの記事Topへ</a><br>本ページはAsciiDocで作成しました。'
+                   % (SITE_URL, SITE_URL), s)
+        if name == "index.html":
+            s = re.sub(re.compile(r'</a>.* (January|February|March|April|May|June|July|August|September|October|November|December) .* at .*(am|pm)'),
+                       '</a>Tips of ImageJ, TiddlyWiki, and so on', s)
+            s = s.replace("<head>", '<head><link rel="alternate" hreflang="ja" href="%s" />'
+                          '<meta name="description" content="%s" />' % (SITE_URL, DESCRIPTION), 1)
+            s = re.sub(re.compile(r'<title>index: WAKU-TAKE-A  PROGRAM'),
+                       '<title>Home: WAKU-TAKE-A PROGRAM -- ImageJ、TiddlyWiki、統計解析R、プログラミングなどの記事.', s)
+            s = re.sub(re.compile(r'<h2 class="tc-title">index</h2>'),
+                       '<h2 class="tc-title">WAKU-TAKE-A PROGRAM</h2>', s)
+        # GA4 + AdSense を全ページへ (再実行しても二重に入らない)
+        if GA4_ID not in s:
+            s = s.replace("<head>", "<head>" + HEAD_INSERT, 1)
+        # タイトル変換 (convert_title.csv)
+        stem = name[:-5]  # .html を除く
+        if stem in titles:
+            s = re.sub(re.compile("<title>" + re.escape(stem)), "<title>" + titles[stem], s)
+            s = re.sub(re.compile('<h2 class="tc-title">' + re.escape(stem)),
+                       '<h2 class="tc-title">' + titles[stem], s)
+        if s != orig:
+            changed += 1
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(s)
+    print("postprocessed files changed: %d" % changed)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--source", required=True, help="本体 index_base.html")
+    ap.add_argument("--out", required=True, help="出力フォルダ")
+    ap.add_argument("--reference", help="現行公開サイトのフォルダ (差分レポート用)")
+    ap.add_argument("--tw", help="tiddlywiki.js のパス")
+    ap.add_argument("--work", default=".build_work", help="作業フォルダ")
+    ap.add_argument("--assets-from", help="img/ や static.css のコピー元 (本体と同じフォルダ)")
+    args = ap.parse_args()
+
+    tw = find_tw(args.tw)
+    work = args.work
+    wiki = os.path.join(work, "wiki")
+    if os.path.exists(work):
+        shutil.rmtree(work)
+    os.makedirs(work)
+
+    # 1) 本体 -> フォルダ形式
+    run(["node", tw, "--load", os.path.abspath(args.source), "--savewikifolder", os.path.abspath(wiki)])
+    tid_dir = os.path.join(wiki, "tiddlers")
+    keep, excluded = build_filter(tid_dir)
+
+    # 2) 静的ビルド (公開対象のみをフィルタで描画する。
+    #    フッター等の部品 tiddler は除外しても描画時に参照されるため、
+    #    wiki からは取り除かず、描画フィルタで選別する)
+    info_path = os.path.join(wiki, "tiddlywiki.info")
+    info = json.load(open(info_path, encoding="utf-8"))
+    info["build"] = {"static": STATIC_BUILD}
+    json.dump(info, open(info_path, "w", encoding="utf-8"), ensure_ascii=False, indent=4)
+    run(["node", tw, os.path.abspath(wiki), "--build", "static"])
+    static_dir = os.path.join(wiki, "output", "static")
+
+    # 3) 出力フォルダへ集約
+    out = args.out
+    if os.path.exists(out):
+        shutil.rmtree(out)
+    os.makedirs(out)
+    for path in glob.glob(os.path.join(static_dir, "*.html")):
+        shutil.copy2(path, out)
+    css = os.path.join(wiki, "output", "static", "static.css")
+    if os.path.exists(css):
+        shutil.copy2(css, out)
+    src_dir = args.assets_from or os.path.dirname(os.path.abspath(args.source))
+    for item in ("img", "favicon.ico", "static.css"):
+        p = os.path.join(src_dir, item)
+        if os.path.isdir(p):
+            shutil.copytree(p, os.path.join(out, item))
+        elif os.path.exists(p):
+            shutil.copy2(p, out)
+    for logo in glob.glob(os.path.join(src_dir, "logo_*")) + glob.glob(os.path.join(src_dir, "*.gif")):
+        shutil.copy2(logo, out)
+    # 再生成しない既存ページ (AsciiDoc サンプルはそのまま引き継ぐ。2026-12-05 決定)
+    for sample in glob.glob(os.path.join(src_dir, "AsciiDoc_Sample_*.html")):
+        shutil.copy2(sample, out)
+
+    # 4) 整形
+    csv_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "convert_title.csv")
+    postprocess(out, csv_path)
+
+    # 5) 差分レポート
+    pages = sorted(os.path.basename(p) for p in glob.glob(os.path.join(out, "*.html")))
+    print("output pages: %d" % len(pages))
+    if args.reference:
+        ref = sorted(os.path.basename(p) for p in glob.glob(os.path.join(args.reference, "*.html")))
+        print("reference pages: %d" % len(ref))
+        print("only in output (new):", [p for p in pages if p not in ref])
+        print("only in reference (not regenerated):", [p for p in ref if p not in pages])
+        diff = []
+        for p in pages:
+            rp = os.path.join(args.reference, p)
+            if os.path.exists(rp):
+                a = open(rp, encoding="utf-8", errors="replace").read()
+                b = open(os.path.join(out, p), encoding="utf-8", errors="replace").read()
+                if a != b:
+                    diff.append(p)
+        print("pages differing from reference: %d / %d" % (len(diff), len(pages)))
+
+
+if __name__ == "__main__":
+    main()

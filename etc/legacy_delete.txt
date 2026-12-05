@@ -1,0 +1,41 @@
+# 旧世代の重複ページ削除リスト (2026-12-05 決定)
+# 現行230ページ + home_v2 のどこからもリンクされていないことを機械確認済み。
+# ファイル名は GitHub リポジトリ上の名前 (URLエンコード済み) 。
+IronPython%E3%81%8B%E3%82%89NLog.html
+IronPython%E3%81%8B%E3%82%89OpenCVSharp%20%E3%81%9D%E3%81%AE1.html
+IronPython%E3%81%8B%E3%82%89OpenCVSharp%20%E3%81%9D%E3%81%AE2.html
+IronPython%E3%81%8B%E3%82%89ZXing.Net.html
+IronPython%E3%81%A7%E3%83%87%E3%83%BC%E3%82%BF%E3%83%90%E3%82%A4%E3%83%B3%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B0%20%E3%81%9D%E3%81%AE3.html
+IronPython%E3%81%A7%E3%83%A9%E3%82%A4%E3%83%96%E3%83%A9%E3%83%AA%E3%82%92%E6%89%B1%E3%81%86(PIP%E7%B7%A8).html
+IronPython%E3%81%AE%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88%E3%82%92Visual%20Studio%20Code%E3%81%A7%E5%AE%9F%E8%A1%8C%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95.html
+IronPython%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB%E6%99%82%E3%81%AE%E6%B3%A8%E6%84%8F%E7%82%B9.html
+OCV_AdaptiveThreshold.html
+OCV_BilateralFilter.html
+OCV_ConnectedComponentsWithStats.html
+OCV_DistanceTransform%E3%83%97%E3%83%A9%E3%82%B0%E3%82%A4%E3%83%B3.html
+OCV_EqualizeHist.html
+OCV_FeatDet%E3%81%8C%E5%85%88%E9%A0%AD%E3%81%AB%E4%BB%98%E3%81%8F%E3%83%97%E3%83%A9%E3%82%B0%E3%82%A4%E3%83%B3.html
+OCV_FloodFill%E3%83%97%E3%83%A9%E3%82%B0%E3%82%A4%E3%83%B3.html
+OCV_FloodFill.html
+OCV_GrabCut%E3%83%97%E3%83%A9%E3%82%B0%E3%82%A4%E3%83%B3.html
+OCV_HoughLines%E3%81%A8OCV_HoughLinesP%E3%83%97%E3%83%A9%E3%82%B0%E3%82%A4%E3%83%B3.html
+OCV_LinearPolar%E3%81%A8OCV_LogPolar%E3%83%97%E3%83%A9%E3%82%B0%E3%82%A4%E3%83%B3.html
+OCV_MatchTemplate%E3%83%97%E3%83%A9%E3%82%B0%E3%82%A4%E3%83%B3.html
+OCV_MorphologyEx.html
+OCV_WarpAffine%E3%83%97%E3%83%A9%E3%82%B0%E3%82%A4%E3%83%B3.html
+OCV_WarpPerspective.html
+OCV_WarpPolar%E3%83%97%E3%83%A9%E3%82%B0%E3%82%A4%E3%83%B3.html
+OCV_Watershed%E3%83%97%E3%83%A9%E3%82%B0%E3%82%A4%E3%83%B3.html
+OCV__LoadLibrary.html
+WK_GetProperty%E3%83%97%E3%83%A9%E3%82%B0%E3%82%A4%E3%83%B3.html
+WK_HoughCircles%E3%83%97%E3%83%A9%E3%82%B0%E3%82%A4%E3%83%B3.html
+WK_HuMoments%E3%83%97%E3%83%A9%E3%82%B0%E3%82%A4%E3%83%B3.html
+WK_RoiMan%E3%81%8C%E5%85%88%E9%A0%AD%E3%81%AB%E4%BB%98%E3%81%8F%E3%83%97%E3%83%A9%E3%82%B0%E3%82%A4%E3%83%B3.html
+WK_RoiMan_LinearFitting.html
+asciidoctor-pdf%E3%81%AB%E3%82%88%E3%82%8BPDF%E5%87%BA%E5%8A%9B(%E3%82%88%E3%82%8A%E7%B0%A1%E6%98%93%E3%81%AA%E5%B0%8E%E5%85%A5%E6%89%8B%E9%A0%86).html
+asciidoctor-pdf%E3%81%AB%E3%82%88%E3%82%8BPDF%E5%87%BA%E5%8A%9B(%E3%83%95%E3%82%A9%E3%83%B3%E3%83%88).html
+asciidoctor-pdf%E3%81%AB%E3%82%88%E3%82%8BPDF%E5%87%BA%E5%8A%9B(%E5%B0%8E%E5%85%A5).html
+asciidoctor-pdf%E3%81%AB%E3%82%88%E3%82%8BPDF%E5%87%BA%E5%8A%9B(%E6%96%87%E5%AD%97%E8%89%B2).html
+asciidoctor-pdf%E3%81%AB%E3%82%88%E3%82%8BPDF%E5%87%BA%E5%8A%9B(%E6%96%87%E5%AD%97%E8%89%B2)_%E6%97%A7.html
+use_smartphone_camera_on_node-red.html
+test.html
