@@ -208,12 +208,18 @@ def main():
         shutil.copy2(lp(sample), os.path.join(lp(out), os.path.basename(sample)))
 
     # 4) 整形
-    csv_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "convert_title.csv")
+    etc_dir = os.path.dirname(os.path.abspath(__file__))
+    csv_path = os.path.join(etc_dir, "convert_title.csv")
     postprocess(out, csv_path)
 
-    # 5) 差分レポート
+    # 5) リダイレクトページ生成 (AdSense / GA4 は挿入しない)
+    content_pages = list_ext(out, ".html")
+    redirects_csv = os.path.join(etc_dir, "redirects.csv")
+    redirects_count = generate_redirects(out, redirects_csv)
+
+    # 6) 差分レポート
     pages = list_ext(out, ".html")
-    print("output pages: %d" % len(pages))
+    print("output pages: %d (+ %d redirects = %d)" % (len(content_pages), redirects_count, len(pages)))
     if args.reference:
         ref = list_ext(args.reference, ".html")
         print("reference pages: %d" % len(ref))
@@ -230,6 +236,44 @@ def main():
                 if a != b:
                     diff.append(p)
         print("pages differing from reference: %d / %d" % (len(diff), len(pages)))
+
+
+REDIRECT_TEMPLATE = """<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="refresh" content="0; url={new}" />
+<link rel="canonical" href="{site_url}/{new}" />
+<title>ページ移動のお知らせ</title>
+<script>location.replace("{new}");</script>
+</head>
+<body>
+<p>このページは移動しました。<a href="{new}">新しいページへ移動</a></p>
+</body>
+</html>
+"""
+
+
+def generate_redirects(out_dir, redirects_csv):
+    """redirects.csv から軽量リダイレクト HTML を生成する (AdSense/GA4 は入れない)"""
+    if not os.path.exists(lp(redirects_csv)):
+        return 0
+    count = 0
+    with open(lp(redirects_csv), encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            old_fn = row["old_filename"].strip()
+            new_fn = row["new_filename"].strip()
+            if not old_fn or not new_fn:
+                continue
+            dst = os.path.join(lp(out_dir), old_fn)
+            if os.path.exists(dst):
+                sys.exit("redirect target collides with generated page: %s" % old_fn)
+            html_str = REDIRECT_TEMPLATE.format(new=new_fn, site_url=SITE_URL)
+            with open(dst, "w", encoding="utf-8") as out_f:
+                out_f.write(html_str)
+            count += 1
+    print("redirects generated: %d" % count)
+    return count
 
 
 if __name__ == "__main__":

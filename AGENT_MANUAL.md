@@ -9,7 +9,7 @@
 ```
 index_base.html (本体: TiddlyWiki 5.4.1 単一ファイル / 2026/12/5時点)
   -> etc/build_site.ps1 (一発ビルド)
-  -> hp_out/ (完成サイト 234 ページ)
+  -> hp_out/ (完成サイト: 本体 236 ページ + リダイレクト 96 ページ = 計 332 ページ)
   -> etc/publish_site.ps1 (Pages リポジトリへコピー + 旧ページ削除)
   -> 人間が git status を確認して commit / push (エージェントは push しない)
 ```
@@ -34,7 +34,8 @@ powershell -ExecutionPolicy Bypass -File .\build_site.ps1 -Reference <公開サ�
 
 build_site.py の処理: 本体読込 → 公開フィルタで静的ビルド → 整形
 (サブタイトル除去 / convert_title.csv のタイトル変換 / GA4+AdSense を全ページへ /
-index.html 専用処理) → img・ロゴ・AsciiDocサンプルの引き継ぎ → 差分サマリ出力。
+index.html 専用処理) → img・ロゴ・AsciiDocサンプルの引き継ぎ →
+redirects.csv からリダイレクト HTML 生成 (GA4/AdSense なし) → 差分サマリ出力。
 
 公開フィルタの要点: フッター等の部品 tiddler は wiki から取り除いてはいけない
 (記事が参照する)。描画対象だけをフィルタで選ぶ。除外条件は build_site.py の
@@ -44,8 +45,8 @@ PUBLISH_FILTER と EXCLUDE_* を参照。
 
 次をすべて確認し、結果をレポートに書くこと。
 
-1. ページ数が 234 (TW 229 + AsciiDocサンプル 5)。増減したら理由を特定する
-2. 全ページに GA4 (G-RB0F8HLXSX) が 1 回だけ入り、UA (UA-80755908-2) が無い
+1. ページ数が本体 236 (TW 231 + AsciiDocサンプル 5) + リダイレクト 96 (計 332)。増減したら理由を特定する
+2. 本体 236 ページに GA4 (G-RB0F8HLXSX) が 1 回だけ入り、UA (UA-80755908-2) が無い（リダイレクト 96 ページには GA4 / AdSense を入れない）
 3. 作業用ページ (★★★*, *のフッター, TopThumbnail_*, GettingStarted, IconGallery)
    が出力に含まれていない
 4. AsciiDoc_Sample_003〜007.html が出力にある
@@ -68,6 +69,7 @@ PUBLISH_FILTER と EXCLUDE_* を参照。
 | 記事の本文 | 本体 index_base.html (TiddlyWiki で編集。単一ファイルのまま) |
 | GA / AdSense / 全ページ共通の整形 | etc/build_site.py |
 | スラッグ名ページのタイトル | etc/convert_title.csv |
+| 旧 URL からのリダイレクト | etc/redirects.csv |
 | 削除する旧ページ | etc/legacy_delete.txt に追記 |
 
 公開済み HTML を直接編集してはいけない。再生成で消える。
@@ -79,7 +81,7 @@ cd etc
 powershell -ExecutionPolicy Bypass -File .\publish_site.ps1 -PagesRepo <Pagesクローンのパス>
 ```
 
-- hp_out の中身を Pages リポジトリへコピーし、legacy_delete.txt の 41 件を削除する
+- hp_out の中身を Pages リポジトリへコピーし、legacy_delete.txt の 38 件を削除する
 - スクリプトは commit / push しない。git status を人間が確認してから公開する
 - home_v2/ と test-site/ はビルド対象外。触らない
 

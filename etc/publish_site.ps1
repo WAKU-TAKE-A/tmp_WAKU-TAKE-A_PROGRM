@@ -28,7 +28,9 @@ if (-not (Test-Path (Join-Path $PagesRepo ".git"))) {
 }
 
 # 1. Copy build output (root files + directories such as img\)
-Copy-Item -Path (Join-Path $BuildOut "*") -Destination $PagesRepo -Recurse -Force
+# Use robocopy to handle paths longer than Windows MAX_PATH (260 chars) without touching unrelated folders.
+robocopy $BuildOut $PagesRepo /E /R:1 /W:1 /NFL /NDL /NJH /NJS
+if ($LASTEXITCODE -ge 8) { throw "robocopy failed with exit code $LASTEXITCODE" }
 Write-Host "Copied build output to $PagesRepo"
 
 # 2. Delete legacy pages
