@@ -22,6 +22,8 @@ index_base.html (本体: TiddlyWiki 5.4.1 単一ファイル / 2026/12/5時点)
 - Windows, PowerShell
 - Node.js (LTS), Python 3
 - TiddlyWiki 5.4.1 は初回ビルド時に etc/ へ npm install される (etc/package.json)
+- 長いパス対策（必須）: 公開先リポジトリには最長234文字のファイル名があり、Windowsの260文字制限に当たる。クローン前に `git config --global core.longpaths true` を実行し、あわせて短いフォルダ名でクローンする（例: C:\GIT\pages）。既定名のままでは C:\GIT\WAKU-TAKE-A.github.io でも最長263文字になり不足する。
+- ビルド出力も同じ長さのファイル名を含む。作業リポジトリが深い場所にある場合は `build_site.ps1 -Out C:\GIT\out` のように短い出力先を指定し、`publish_site.ps1 -BuildOut` も同じ場所に合わせる。
 
 ## ビルド
 
