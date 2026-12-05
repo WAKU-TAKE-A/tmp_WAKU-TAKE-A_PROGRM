@@ -9,7 +9,7 @@
 ```
 index_base.html (本体: TiddlyWiki 5.4.1 単一ファイル / 2026/12/5時点)
   -> etc/build_site.ps1 (一発ビルド)
-  -> hp_out/ (完成サイト 235 ページ)
+  -> hp_out/ (完成サイト 234 ページ)
   -> etc/publish_site.ps1 (Pages リポジトリへコピー + 旧ページ削除)
   -> 人間が git status を確認して commit / push (エージェントは push しない)
 ```
@@ -44,7 +44,7 @@ PUBLISH_FILTER と EXCLUDE_* を参照。
 
 次をすべて確認し、結果をレポートに書くこと。
 
-1. ページ数が 235 (TW 230 + AsciiDocサンプル 5)。増減したら理由を特定する
+1. ページ数が 234 (TW 229 + AsciiDocサンプル 5)。増減したら理由を特定する
 2. 全ページに GA4 (G-RB0F8HLXSX) が 1 回だけ入り、UA (UA-80755908-2) が無い
 3. 作業用ページ (★★★*, *のフッター, TopThumbnail_*, GettingStarted, IconGallery)
    が出力に含まれていない
@@ -79,7 +79,7 @@ cd etc
 powershell -ExecutionPolicy Bypass -File .\publish_site.ps1 -PagesRepo <Pagesクローンのパス>
 ```
 
-- hp_out の中身を Pages リポジトリへコピーし、legacy_delete.txt の 38 件を削除する
+- hp_out の中身を Pages リポジトリへコピーし、legacy_delete.txt の 41 件を削除する
 - スクリプトは commit / push しない。git status を人間が確認してから公開する
 - home_v2/ と test-site/ はビルド対象外。触らない
 
