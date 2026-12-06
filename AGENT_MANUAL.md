@@ -113,3 +113,11 @@ powershell -ExecutionPolicy Bypass -File .\publish_site.ps1 -PagesRepo <Pagesク
 - **ハング対策**: `-eval` や `-help` は GUI が開いたまま終了しないため自動検証に使わない。`-batch` でもエラーやダイアログ発生時に JVM が残留することがあるため呼び出し側でタイムアウトを設定する。また複数ウィンドウを切り替えるマクロは `setBatchMode(true);` を入れないとハングすることがある
 - **OpenCV 連携（`IJToolsUsingOpenCV`）**: `OCV_*` プラグインを実行する前に必ず `OCV__LoadLibrary`（`run("Load Library (OpenCV)");`）でネイティブライブラリをロードすること。OpenCV 4.7.0 以降の手順は `use_opencv470_or_later_from_ImageJ` を正とし、旧記事 `imagej_use_opencv` と混同しないこと
 - **記事一覧とスラッグ表示**: 英語スラッグ化した記事に対して `<<list-links filter:"...">>` を使うと英語スラッグ名がそのまま表示される。日本語タイトルで一覧表示したい場合（`imagej_macro_tips` 等）は `[[日本語タイトル|英語スラッグ]]` の明示リンクで記述すること
+
+### IronPython 関連
+
+- **ランタイム2系統の使い分け（`net8.0` / `net462`）**: `IronPython.*.*.*.zip`（ドット区切り）の `Install-IronPython.ps1` で `net8.0` 版（`ipy.bat`）と `net462` 版（`ipy.exe` / `ipyc.exe`）の両方を構築できる。`net8.0` 版は `ipy.runtimeconfig.json` が `Microsoft.NETCore.App` のみを読み込むため、既定では `System.Windows.Forms` や `wpf` が動かない。WPF / WinForms / `ipyc.exe` / `R.NET` 記事は `net462` 版の `ipy.exe` で検証すること
+- **`.NET 8.0` の `System.Drawing` 参照**: `net8.0-windows`（`UseWindowsForms=true`）を `dotnet build` しても `System.Drawing.Common.dll` は出力フォルダにコピーされない。IronPython `.NET 8.0` から使う場合は `C:\Program Files\dotnet\shared\Microsoft.WindowsDesktop.App\8.0.*` をパスに追加し、`System.Drawing.Common.dll` と `Microsoft.Win32.SystemEvents.dll` を `clr.AddReferenceToFileAndPath` で明示参照すること
+- **C# ライブラリのビルド（Visual Studio なし）**: `.NET 8.0` プロジェクトは `dotnet build -c Release` で直接ビルドできる。旧 `.NET Framework 4.8` ライブラリ（`BindableBase` / `LivetCask` / `R.NET` 等）も、`TargetFramework=net48` と `Microsoft.NETFramework.ReferenceAssemblies` を指定した一時 SDK-style `.csproj` を使えば `dotnet build` でビルド・NuGet 復元できる（標準の `csc.exe` は C# 5 までのため `?.` 等で失敗する点に注意）
+- **CLI 実行とハング・ゴミファイル対策**: `ipy.bat -c` に改行を含む複数行コードを PowerShell から渡すと 1 行目しか実行されないため、検証コードは `.py` ファイルに保存して実行する。WPF 検証は `ContentRendered` 内で確認後に `win.Close()` して自動終了させ、`Cv2.ImShow` / `MessageBox` / `input` 等はヘッドレス検証またはモックでハングを防ぐ。`ExampleOfNLog` 等でデスクトップに出力されたテストログは検証後に削除する
+- **環境変数と R 連携**: `IRONPYTHON_HOME` や `R_HOME`（Chocolatey `r.project` 導入先など）はシステム環境変数を汚さず、検証セッション内（`$env:IRONPYTHON_HOME` / `$env:R_HOME`）で設定すること
