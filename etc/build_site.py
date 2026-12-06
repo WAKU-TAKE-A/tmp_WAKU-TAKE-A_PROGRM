@@ -23,6 +23,8 @@ Convert_C_hp.py の後継。Windows / Linux 両対応 (パスは引数で指定)
 --tw を省略すると ./node_modules/tiddlywiki/tiddlywiki.js を探す。
 """
 import argparse, csv, glob, json, os, re, shutil, subprocess, sys
+from datetime import datetime, timedelta, timezone
+from xml.sax.saxutils import escape
 
 GA4_ID = "G-RB0F8HLXSX"
 ADSENSE_CLIENT = "ca-pub-6163695023100481"
@@ -221,6 +223,9 @@ def main():
     redirects_csv = os.path.join(etc_dir, "redirects.csv")
     redirects_count = generate_redirects(out, redirects_csv)
 
+    # 5b) sitemap.xml 生成 (本体ページのみ。リダイレクトは含めない)
+    generate_sitemap(out, content_pages)
+
     # 6) 差分レポート
     pages = list_ext(out, ".html")
     print("output pages: %d (+ %d redirects = %d)" % (len(content_pages), redirects_count, len(pages)))
@@ -278,6 +283,30 @@ def generate_redirects(out_dir, redirects_csv):
             count += 1
     print("redirects generated: %d" % count)
     return count
+
+
+def generate_sitemap(out_dir, content_pages):
+    """本体 HTML 一覧から sitemap.xml を生成する (リダイレクトは含めない)"""
+    lastmod = datetime.now(timezone(timedelta(hours=9))).strftime("%Y-%m-%dT%H:%M:%S+09:00")
+    urls = [SITE_URL + "/"] + [
+        f"{SITE_URL}/{p}" for p in sorted([p for p in content_pages if p != "index.html"], key=lambda s: s.lower())
+    ]
+    lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ]
+    for u in urls:
+        lines.append("  <url>")
+        lines.append(f"    <loc>{escape(u)}</loc>")
+        lines.append(f"    <lastmod>{lastmod}</lastmod>")
+        lines.append("  </url>")
+    lines.append("</urlset>")
+    lines.append("")
+    dst = os.path.join(lp(out_dir), "sitemap.xml")
+    with open(dst, "w", encoding="utf-8", newline="\n") as out_f:
+        out_f.write("\n".join(lines))
+    print("sitemap.xml generated: %d urls" % len(urls))
+    return len(urls)
 
 
 if __name__ == "__main__":
