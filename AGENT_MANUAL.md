@@ -105,3 +105,11 @@ powershell -ExecutionPolicy Bypass -File .\publish_site.ps1 -PagesRepo <Pagesク
 - `RunMultipleBatFiles.exe` を使う記事（`asciidoc_pdf_simple_install` 等）は、GUI ランチャーである `RunMultipleBatFiles.exe` を実行する必要はない。同フォルダ内の `List_Bat.txt` に書かれたバッチ・コマンドを CLI から順に実行すればよい
 - PowerShell の `>` リダイレクトは UTF-16LE（BOM 付き）になるため、`gem environment gemdir > gemdir.txt` のようなファイル出力は `cmd /c` 経由で実行する
 - 外部 URL からのダウンロードを含む手順（フォント取得など）を検証するときは、コマンドの終了コード 0 だけでなく、保存されたファイルのサイズや先頭バイト（HTML エラーページや GitHub `/blob/` ページが保存されていないか）も確認する
+
+### ImageJ 関連
+
+- **JDK バージョン**: ImageJ / プラグイン開発・実機検証には **JDK 17 LTS（Chocolatey の `zulu17`）** を使用すること。Java 25 では ImageJ プラグインに不具合が出るため使用しない。なお `zulu17` は `PATH` のみ追加され `JAVA_HOME` は自動設定されない点に注意する
+- **CLI からのマクロ実行・検証**: `ImageJ.exe -batch` は `javaw.exe` 起動のため標準出力（`print()`）が出ず終了しない場合がある。CLI 検証は `java -cp <ij.jar> ij.ImageJ -ijpath <ImageJフォルダ> -batch <macro.ijm> [引数]` を使うこと
+- **ハング対策**: `-eval` や `-help` は GUI が開いたまま終了しないため自動検証に使わない。`-batch` でもエラーやダイアログ発生時に JVM が残留することがあるため呼び出し側でタイムアウトを設定する。また複数ウィンドウを切り替えるマクロは `setBatchMode(true);` を入れないとハングすることがある
+- **OpenCV 連携（`IJToolsUsingOpenCV`）**: `OCV_*` プラグインを実行する前に必ず `OCV__LoadLibrary`（`run("Load Library (OpenCV)");`）でネイティブライブラリをロードすること。OpenCV 4.7.0 以降の手順は `use_opencv470_or_later_from_ImageJ` を正とし、旧記事 `imagej_use_opencv` と混同しないこと
+- **記事一覧とスラッグ表示**: 英語スラッグ化した記事に対して `<<list-links filter:"...">>` を使うと英語スラッグ名がそのまま表示される。日本語タイトルで一覧表示したい場合（`imagej_macro_tips` 等）は `[[日本語タイトル|英語スラッグ]]` の明示リンクで記述すること
