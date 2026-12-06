@@ -45,7 +45,7 @@ PUBLISH_FILTER と EXCLUDE_* を参照。
 
 ## ビルド後の検証 (必須)
 
-次をすべて確認し、結果をレポートに書くこと。
+次をすべて確認し、結果をレポートに書くこと（`python tools/verify_build.py` で 1〜7 の自動検証と品質チェックを一括実行できる）。
 
 1. ページ数が本体 235 (TW 230 + AsciiDocサンプル 5) + リダイレクト 96 (計 331)。増減したら理由を特定する
 2. 本体 235 ページに GA4 (G-RB0F8HLXSX) が 1 回だけ入り、UA (UA-80755908-2) が無い（リダイレクト 96 ページには GA4 / AdSense を入れない）
@@ -68,13 +68,25 @@ PUBLISH_FILTER と EXCLUDE_* を参照。
 
 | 対象 | 直す場所 |
 |---|---|
-| 記事の本文 | 本体 index_base.html (TiddlyWiki で編集。単一ファイルのまま) |
+| 記事の本文 | 本体 index_base.html (TiddlyWiki で編集。単一ファイルのまま。エージェントは `tools/tw_tool.py` 経由で編集) |
 | GA / AdSense / 全ページ共通の整形 | etc/build_site.py |
 | スラッグ名ページのタイトル | etc/convert_title.csv |
 | 旧 URL からのリダイレクト | etc/redirects.csv |
 | 削除する旧ページ | etc/legacy_delete.txt に追記 |
 
 公開済み HTML を直接編集してはいけない。再生成で消える。
+
+## エージェント用ツール（tools/）
+
+エージェントが `index_base.html` の読み取り・編集やビルド後検証を行うときは、毎回ワンオフのスクリプトを書かず `tools/` の標準ツールを使うこと（Python 3 標準ライブラリのみ、UTF-8 / LF / `\u003C` エスケープ / `modified` 更新を自動保証する）。
+
+- **`tools/tw_tool.py`**: `index_base.html` 内の `tiddlywiki-tiddler-store` を操作する CLI
+  - 一覧・検索・取得: `list --tag <TAG>` / `search "<pat>" --tag <TAG>` / `get <title> --lines`（`--out <file>` で書き出し可）
+  - 編集・作成・削除: `replace <title> --old-file a.txt --new-file b.txt`（既定で 1 件一致のみ許可、全置換は `--all`）、`set <title> --file body.txt`（新規は `--create`、変更確認は `--dry-run`）、`delete <title>`
+  - 差分・静的監査: `diff --stat`（`HEAD` との tiddler 単位の差分）、`audit --tag <TAG> --urls`（内部 wikilink 切れ・ローカル画像欠損・外部 URL 抽出）
+- **`tools/verify_build.py`**: `hp_out/` のビルド後検証を自動実行する CLI
+  - 全般検査: `python tools/verify_build.py`（ページ数、GA4/UA、リダイレクト HTML、除外ページ漏洩、AsciiDoc サンプル、`index.html` タイトル、`sitemap.xml`、リンク切れ/画像欠損）
+  - カテゴリ厳格検査: `python tools/verify_build.py --tag <TAG> --strict`（対象カテゴリの `tc-tiddlylink-missing` や画像欠損を 1 件でも検出したら終了コード 1）
 
 ## 公開
 
